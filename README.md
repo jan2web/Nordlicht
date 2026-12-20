@@ -16,7 +16,8 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Raumansicht:** Lichter, Schalter, Rollläden, Tore, Klima, Fenster und Melder eines Raums, automatisch sortiert.
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Dazu auf Wunsch PV-Anlage und Wetter. Ein Tipp auf einen Wert öffnet sein Diagramm.
 - **Fitness:** eigener Bereich für Werte von Uhr oder Waage, auf der Hausübersicht oder in einem Raum.
-- **Weihnachtsansicht:** Countdown bis Heiligabend, Adventskranz, Uhrzeit, Schnee und ein Baum, der mit deinen Weihnachtslichtern leuchtet.
+- **Begrüßung:** Oben steht „Hallo“ mit dem Namen des angemeldeten Benutzers.
+- **Weihnachtslook:** verschneite Winternacht als Hintergrund und Schnee auf Karten und Knöpfen.
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
 - **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
@@ -50,9 +51,10 @@ area: wohnzimmer
 
 | Option | Bedeutung |
 |---|---|
-| `view` | `room` für einen Raum, `house` für das ganze Haus, `christmas` für die Weihnachtsansicht |
+| `view` | `room` für einen Raum, `house` für das ganze Haus |
 | `area` | Der Raum, nur bei `room` |
 | `title` | Eigener Titel |
+| `hide_greeting` | `true` blendet die Begrüßung aus |
 | `hide` | Geräte, die nie erscheinen sollen (Liste) |
 | `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
 | `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |
@@ -78,24 +80,12 @@ background_angle: 145             # Richtung in Grad, nur bei gradient
 
 | Option | Bedeutung |
 |---|---|
-| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` langsam ziehende Farbwolken, `points` Lichtpunkte, die Maus und Finger ausweichen, `christmas` Winternacht mit Schnee |
+| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` langsam ziehende Farbwolken, `points` Lichtpunkte, die Maus und Finger ausweichen, `christmas` Weihnachtslook mit Winternacht, Schneefall und Schnee auf Karten und Knöpfen |
 | `background_image` | Bild hochladen oder Adresse angeben, zum Beispiel `/local/bild.jpg` |
 | `background_color_1` bis `background_color_3` | Farben für Farbverlauf, Farbwolken und Lichtpunkte |
 | `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
 
 Bewegte Hintergründe brauchen zusammen mit der Glasoptik mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.
-
-## Weihnachtsansicht
-
-```yaml
-type: custom:raum-dashboard-card
-view: christmas
-christmas_lights:          # freiwillig
-  - switch.lichterkette
-  - light.weihnachtsbaum
-```
-
-Ohne `christmas_lights` sucht die Karte selbst nach Lichtern und Schaltern mit Namen wie Lichterkette, Stern oder Weihnachten. Ist mindestens eins davon an, leuchtet der Baum. Nach Heiligabend zählt die Ansicht bis Neujahr weiter. Die Außentemperatur kommt aus `outdoor_temperature` oder der Wettervorhersage.
 
 ## Anordnen
 

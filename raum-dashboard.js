@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.10
+/* Raum-Dashboard für Home Assistant – Version 0.11
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -70,27 +70,14 @@
   const PV = { solar: ["Solar", "sun", "amber", ["solar"]], grid: ["Netz", "grid", "red", ["grid_import", "grid_export"]], home: ["Hausverbrauch", "home", "blue", ["solar", "grid_import", "grid_export", "battery_discharge", "battery_charge"]], battery: ["Speicher", "battery", "orange", ["battery_soc", "battery_charge", "battery_discharge"]] };
   const PV_LABEL = { solar: "Solar", grid_import: "Netzbezug", grid_export: "Einspeisung", battery_soc: "Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt" };
   // --- Weihnachten
-  const XMAS = /weihnacht|lichterkette|christbaum|tannenbaum|schwibbogen|adventskranz|christmas|xmas|\bstern\b/i;
-  // Wie viele Tage noch, welcher Advent, was steht groß da?
-  function xmasDay(now) {
-    const y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), day = (a, b, c) => Math.round((Date.UTC(a, b, c) - Date.UTC(y, m, d)) / 864e5);
-    const fourth = 25 - (new Date(y, 11, 25).getDay() || 7); // Sonntag vor dem 25. Dezember
-    const advent = [21, 14, 7, 0].filter((back) => day(y, 11, fourth - back) <= 0).length;
-    if (m === 0 && d <= 6) return { candles: 4, title: "Frohes neues Jahr", text: "Alles Gute für " + y };
-    if (m === 11 && d === 24) return { candles: 4, title: "Frohe Weihnachten", text: "Heute ist Heiligabend" };
-    if (m === 11 && (d === 25 || d === 26)) return { candles: 4, title: "Frohe Weihnachten", text: `${d - 24}. Weihnachtstag` };
-    if (m === 11 && d > 26) { const n = day(y + 1, 0, 1); return { candles: 4, title: "Guten Rutsch", n, text: n === 1 ? "Tag bis Neujahr" : "Tage bis Neujahr" }; }
-    const n = day(y, 11, 24), today = advent && now.getDay() === 0;
-    return { candles: advent, title: advent ? "Schöne Adventszeit" : "Bald ist Weihnachten", n, text: n === 1 ? "Tag bis Heiligabend" : "Tage bis Heiligabend", extra: today ? `Heute ist der ${advent}. Advent` : "" };
-  }
-  const wreath = (lit) => `<svg class="wreath" viewBox="0 0 320 150" role="img" aria-label="Adventskranz, ${lit} von 4 Kerzen brennen"><ellipse cx="160" cy="126" rx="150" ry="20" fill="#173d2b"/>${[0, 1, 2, 3].map((i) => {
-    const x = 48 + i * 74.7, on = i < lit;
-    return `<g>${on ? `<circle class="halo" cx="${x}" cy="36" r="34" fill="url(#xh)"/>` : ""}<rect x="${x - 14}" y="56" width="28" height="66" rx="5" fill="#b3262e"/><rect x="${x - 14}" y="56" width="9" height="66" rx="4.500" fill="#d8444b"/><path d="M${x} 56v-9" stroke="#2b1a14" stroke-width="2.500"/>${on ? `<path class="flame f${i}" d="M${x} 18c7 10 9 15 9 20a9 9 0 0 1-18 0c0-5 2-10 9-20Z" fill="#ffc23d"/><path d="M${x} 31c3 5 4 7 4 9a4 4 0 0 1-8 0c0-2 1-4 4-9Z" fill="#fff6d0"/>` : ""}</g>`;
-  }).join("")}<path d="M8 124q10-18 22-4 10-18 24-3 11-17 25-1 11-17 26-1 11-17 27-1 12-17 28 0 12-17 28 0 11-17 27 1 11-16 25 1 11-16 24 3 10-14 22 4-6 24-152 24T8 124Z" fill="#23593d"/>${[24, 86, 122, 198, 234, 296].map((x, i) => `<circle cx="${x}" cy="${[126, 133, 137, 137, 133, 126][i]}" r="6.500" fill="${i % 2 ? "#e9b949" : "#d8444b"}"/>`).join("")}<defs><radialGradient id="xh"><stop stop-color="#ffcf6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs></svg>`;
-  const BULBS = [[150, 92], [128, 118], [174, 124], [108, 158], [146, 150], [190, 164], [120, 196], [164, 192], [86, 222], [208, 218], [136, 236], [180, 240], [64, 286], [104, 270], [150, 280], [198, 276], [238, 288]];
-  const tree = (lit) => `<svg class="tree ${lit ? "lit" : ""}" viewBox="0 0 300 390" aria-hidden="true"><ellipse cx="150" cy="366" rx="128" ry="15" fill="#e8f0f8" opacity=".85"/><rect x="134" y="306" width="32" height="54" rx="4" fill="#5b3a27"/><path d="M150 196c30 46 66 84 112 112-70 22-154 22-224 0 46-28 82-66 112-112Z" fill="#1a4a33"/><path d="M150 122c26 44 56 80 94 106-60 20-128 20-188 0 38-26 68-62 94-106Z" fill="#205a3d"/><path d="M150 48c20 42 42 74 72 98-46 18-98 18-144 0 30-24 52-56 72-98Z" fill="#287049"/><path d="M88 138q60 26 120-4M66 214q84 34 170-6M50 296q100 34 202-6" fill="none" stroke="#f0cf7a" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle class="glow" cx="150" cy="44" r="46" fill="url(#xs)"/><path d="m150 18 7.600 16.500 18 2.200-13.300 12.300 3.500 17.800L150 58l-15.800 8.800 3.500-17.800-13.300-12.300 18-2.200Z" fill="#ffd766"/>${BULBS.map(([x, y], i) => `<circle class="bulb b${i % 4}" cx="${x}" cy="${y}" r="6.500" style="--c:${["#ff6a5f", "#ffd25c", "#69c3ff", "#83e69a"][i % 4]}"/>`).join("")}<g><rect x="40" y="330" width="46" height="36" rx="4" fill="#b3262e"/><path d="M63 330v36M40 346h46" stroke="#ffe3a1" stroke-width="5"/><rect x="214" y="322" width="54" height="44" rx="4" fill="#2f5f95"/><path d="M241 322v44M214 342h54" stroke="#f3f6fb" stroke-width="5"/></g><defs><radialGradient id="xs"><stop stop-color="#ffe08a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs></svg>`;
   const fir = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0-100 26-58H14L38-24H20L48 12H7v16H-7V12h-41l28-36h-18l24-34h-12Z"/>`;
-  const SCENE = `<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#071226"/><stop offset=".6" stop-color="#15294a"/><stop offset="1" stop-color="#34507a"/></linearGradient><radialGradient id="w"><stop stop-color="#ffc56a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#n)"/><g fill="#dfeaff">${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 487) % 1600}" cy="${(i * 211) % 600}" r="${1 + (i % 3) * 0.6}" opacity="${0.35 + (i % 4) * 0.15}"/>`).join("")}</g><path d="M1335.6 96.300A54 54 0 1 1 1287.800 183.700A50 50 0 0 0 1335.600 96.300Z" fill="#f3efdc"/><path d="M0 790q260-150 560-40t560-50 480 30v270H0Z" fill="#4a6690"/><g fill="#16304a">${[[90, 800, 1], [170, 790, 0.8], [300, 765, 1.1], [620, 780, 0.9], [980, 770, 1], [1060, 760, 0.8], [1440, 745, 1.1], [1540, 760, 0.9]].map((a) => fir(...a)).join("")}</g><path d="M0 880q380-110 800-30t800-50v200H0Z" fill="#8fa8c8"/><circle cx="800" cy="850" r="120" fill="url(#w)"/><g><path d="M745 820h110v56H745Z" fill="#4b2f25"/><path d="m728 824 72-54 72 54Z" fill="#eef4fb"/><path d="M762 838h22v20h-22ZM816 838h22v20h-22Z" fill="#ffcf73"/></g><path d="M0 940q420-70 860-18t740-32v110H0Z" fill="#c7d6e8"/></svg>`;
+  const lamps = ["#ff6a5f", "#ffd25c", "#69c3ff", "#83e69a"];
+  // Geschmückter Baum: Tanne, Kugeln und Stern im Maß der Tanne.
+  const xtree = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cy="-100" r="34" fill="url(#w)"/><path fill="#1d5238" d="M0-100 26-58H14L38-24H20L48 12H7v16H-7V12h-41l28-36h-18l24-34h-12Z"/>${[[0, -74], [-9, -60], [10, -56], [-15, -34], [2, -38], [18, -30], [-27, 4], [-9, -8], [9, 2], [28, 5]].map(([a, b], i) => `<circle cx="${a}" cy="${b}" r="3.400" fill="${lamps[i % 4]}"/>`).join("")}<path d="m0-114 3.600 8 8.600 1-6.400 6 1.700 8.500L0-95l-7.500 4.500 1.700-8.500-6.400-6 8.600-1Z" fill="#ffd766"/></g>`;
+  // Schneehaube: linke Ecke, wiederholbare Mitte, rechte Ecke. Wird als Rahmenbild auf jede Breite gezogen.
+  const SNOW = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="30"><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#f1f6fc"/><stop offset="1" stop-color="#c6d8ec"/></linearGradient><path fill="url(#g)" d="M9 23C12 14 24 3 40 3C50 3 58 0 72 1S96 6 112 5S146 3 160 3C176 3 188 14 191 23C187 24 184 19 178 20S170 15 160 15C150 15 148 22 140 22S132 14 122 14S108 27 99 27S90 15 80 15S66 20 60 20S50 15 40 15C30 15 28 20 22 19S13 24 9 23Z"/></svg>');
+  const SNOWBALL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 20"><path fill="#f4f8fd" d="M5 17C9 7 16 1 25 1S40 7 43 17C39 18 38 13 34 13S29 17 25 17S20 11 16 12S10 19 5 17Z"/></svg>');
+  const SCENE = `<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#071226"/><stop offset=".6" stop-color="#15294a"/><stop offset="1" stop-color="#34507a"/></linearGradient><radialGradient id="w"><stop stop-color="#ffc56a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#n)"/><g fill="#dfeaff">${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 487) % 1600}" cy="${(i * 211) % 600}" r="${1 + (i % 3) * 0.6}" opacity="${0.35 + (i % 4) * 0.15}"/>`).join("")}</g><path d="M1335.6 96.300A54 54 0 1 1 1287.800 183.700A50 50 0 0 0 1335.600 96.300Z" fill="#f3efdc"/><path d="M0 790q260-150 560-40t560-50 480 30v270H0Z" fill="#4a6690"/><g fill="#16304a">${[[90, 800, 1], [170, 790, 0.8], [300, 765, 1.1], [620, 780, 0.9], [980, 770, 1], [1060, 760, 0.8], [1440, 745, 1.1], [1540, 760, 0.9]].map((a) => fir(...a)).join("")}</g><path d="M0 880q380-110 800-30t800-50v200H0Z" fill="#8fa8c8"/><circle cx="800" cy="850" r="120" fill="url(#w)"/><g><path d="M745 820h110v56H745Z" fill="#4b2f25"/><path d="m728 824 72-54 72 54Z" fill="#eef4fb"/><path d="M762 838h22v20h-22ZM816 838h22v20h-22Z" fill="#ffcf73"/></g>${xtree(985, 870, 1.5)}${xtree(250, 905, 1.9)}${xtree(1400, 890, 1.7)}<path d="M0 940q420-70 860-18t740-32v110H0Z" fill="#c7d6e8"/></svg>`;
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
@@ -146,7 +133,7 @@ button:disabled{cursor:default}
 .bg:not([hidden])+.wrap{position:relative;background:none;--line:rgba(255,255,255,.14);--card:rgba(34,35,42,.24);--tile:rgba(44,45,53,.27);--dim:rgba(44,45,53,.27);--rm:rgba(34,35,42,.24);
   --amber:rgba(156,119,32,.47);--blue:rgba(48,98,160,.44);--green:rgba(40,118,78,.44);--red:rgba(156,60,78,.44);--orange:rgba(158,92,40,.47)}
 .bg:not([hidden])+.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.07)}
-.bg:not([hidden])+.wrap :is(h1,h2,h3,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.bg:not([hidden])+.wrap :is(h1,h2,h3,.hi,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .wrap{container-type:inline-size;padding:24px 20px 40px;border-radius:var(--ha-card-border-radius,12px);
   background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
@@ -166,9 +153,9 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .box>h2{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;margin:0 4px 14px}
 .stack{display:grid;gap:10px}
 .pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.pill{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .2s,transform .1s}
+.pill{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .2s,transform .1s}
 .pill>*{position:relative}
-.pill .fill{position:absolute;inset:0 auto 0 0;background:var(--amber);transition:width .2s}
+.pill .track{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.pill .fill{position:absolute;inset:0 auto 0 0;background:var(--amber);transition:width .2s}
 .pill[data-dim]{touch-action:pan-y}
 .pill.amber{background:var(--amber)}.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.red{background:var(--red)}.pill.orange{background:var(--orange)}
 .pill.dimmed{background:var(--dim)}
@@ -224,24 +211,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .ghost>*{width:100%;height:100%;margin:0!important;background-color:#34353b}
 .scene{inset:0;width:100%;height:100%}
-.xm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px 40px;align-items:center}
-.panel>.xm{min-height:calc(100vh - var(--header-height,56px) - 64px)}
-.xm :is(h1,.num,.txt,.clock){text-shadow:0 2px 14px rgba(2,8,20,.7)}
-.xm h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,5cqw,58px);font-weight:400}
-.xm .clock{font-size:20px;margin-bottom:10px;font-variant-numeric:tabular-nums}.xm .clock b{font-size:30px;margin-right:10px}
-.xm .count{display:flex;align-items:center;gap:20px;margin:18px 0 6px}
-.xm .num{font-family:Georgia,"Times New Roman",serif;font-size:clamp(84px,15cqw,176px);line-height:.95;color:#ffe2a0;font-variant-numeric:lining-nums}
-.xm .txt{font-size:clamp(20px,2.6cqw,30px);font-weight:600;max-width:11ch}.xm .txt.alone{max-width:none;color:#ffe2a0}
-.xm .extra{display:inline-block;margin:4px 0 8px;padding:8px 16px;border-radius:20px;background:rgba(140,30,38,.8);font-weight:600}
-.wreath{display:block;width:min(100%,400px);margin:10px 0 18px}
-.xm .cats{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),220px))}.xm .act{margin-bottom:12px}
-.tree{display:block;width:100%;max-height:min(74vh,640px);filter:drop-shadow(0 16px 30px rgba(2,8,20,.5))}
-.bulb{fill:#5d6f74;transition:fill .6s}.tree .glow{opacity:0;transition:opacity .6s}.tree.lit .glow{opacity:1}
-.tree.lit .bulb{fill:var(--c);stroke:var(--c);stroke-width:7;stroke-opacity:.3;animation:twinkle 3.600s ease-in-out infinite}
-.tree.lit .b1{animation-delay:-.9s}.tree.lit .b2{animation-delay:-1.800s}.tree.lit .b3{animation-delay:-2.700s}
-@keyframes twinkle{50%{opacity:.45}}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 2.300s ease-in-out infinite}.f1{animation-duration:2.900s}.f2{animation-duration:1.900s}.f3{animation-duration:2.600s}
-@keyframes flicker{0%,100%{transform:scale(1) rotate(-1deg)}35%{transform:scale(.95,1.07) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-2deg)}}
+.hi{font-size:17px;font-weight:600;color:var(--soft);margin-bottom:2px;overflow-wrap:anywhere}
+/* Weihnachten: Schnee auf Karten und Knöpfen. Die Höhe bleibt über dem Text. */
+.bg.xmas+.wrap{--lift:0 6px 20px rgba(0,0,0,.2);--card:rgba(18,30,54,.62);--tile:rgba(24,38,66,.62);--dim:rgba(24,38,66,.62);--rm:rgba(18,30,54,.62);--amber:rgba(112,86,30,.78);--blue:rgba(34,76,130,.72);--green:rgba(26,88,64,.72);--red:rgba(124,42,62,.72);--orange:rgba(124,70,34,.74)}
+.bg.xmas+.wrap :is(.box,.mini,.act,.head .round){position:relative}
+.bg.xmas+.wrap :is(.box,.mini,.room,.act,.cats .pill,.stack .pill)::after{content:"";position:absolute;z-index:1;pointer-events:none;left:0;right:0;top:-7px;height:17px;background:linear-gradient(#fbfdff,#f0f5fc) 50% 27%/calc(100% + 4px) 25% no-repeat padding-box border-box;border:0 solid transparent;border-width:0 32px;border-image:url("${SNOW}") 0 40 fill/0 32px round stretch}
+.bg.xmas+.wrap.wrap :is(.box,.room)::after{top:-9px;height:25px;border-width:0 40px;border-image-width:0 40px}
+.bg.xmas+.wrap :is(.room,.pill,.act,.mini):nth-child(even)::after{transform:scaleX(-1)}
+.bg.xmas+.wrap .head .round::after{content:"";position:absolute;pointer-events:none;left:2px;right:2px;top:-5px;height:18px;background:url("${SNOWBALL}") center/100% 100% no-repeat}
 /* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
 .wrap{--amber:rgba(150,114,28,.56);--blue:rgba(44,92,152,.52);--green:rgba(36,112,72,.52);--red:rgba(150,56,72,.52);--orange:rgba(152,88,36,.56);
   --blur:blur(24px) saturate(1.35) brightness(.86);
@@ -256,12 +233,12 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 @container(max-width:560px){
   .box{padding:0;border:0;background:none;border-radius:0;margin-bottom:10px}
   .box[class]{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .bg.xmas+.wrap.wrap.wrap .box::after{content:none}
   .box .pill{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift)}
   .bg:not([hidden])+.wrap .box{--tile:rgba(44,45,53,.27);--dim:rgba(44,45,53,.27)}
   .cats,.box .pair{grid-template-columns:1fr 1fr}
   .cats .pill{padding:8px 12px;gap:9px}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
-  .xm{grid-template-columns:1fr;gap:10px}.xm .tree{max-height:380px}.xm .act{width:100%}.xm .cats{grid-template-columns:1fr 1fr}
   .acts{flex:1 1 100%}.act{flex:1 1 40%;justify-content:center;padding:0 12px}.act[data-k=light]{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -294,7 +271,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     static getConfigForm() {
       const ent = (name, d, multiple) => ({ name, selector: { entity: { filter: { domain: d }, ...(multiple && { multiple: true }) } } });
       const labels = {
-        view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)",
+        view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)", hide_greeting: "Begrüßung „Hallo …“ ausblenden",
         solar: "Solarleistung (mehrere möglich)", grid_import: "Netzbezug", grid_export: "Einspeisung",
         battery_soc: "Speicher-Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt",
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
@@ -302,29 +279,28 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung des Farbverlaufs", background_dim: "Abdunkeln",
-        christmas_lights: "Weihnachtslichter",
       };
       return {
         schema: [
-          { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Ganzes Haus" }, { value: "room", label: "Ein Raum" }, { value: "christmas", label: "Weihnachten" }] } } },
+          { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Ganzes Haus" }, { value: "room", label: "Ein Raum" }] } } },
           { name: "area", selector: { area: {} } },
           { name: "title", selector: { text: {} } },
+          { name: "hide_greeting", selector: { boolean: {} } },
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
           { type: "expandable", name: "", title: "Hintergrund", flatten: true, schema: [
-            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "points", label: "Bewegt: Lichtpunkte" }, { value: "christmas", label: "Bewegt: Winternacht mit Schnee" }] } } },
+            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "points", label: "Bewegt: Lichtpunkte" }, { value: "christmas", label: "Weihnachten: Winternacht und Schnee" }] } } },
             { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
             { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
             { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
             { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
           ] },
-          { type: "expandable", name: "", title: "Weihnachten", flatten: true, schema: [{ name: "christmas_lights", selector: { entity: { multiple: true, filter: { domain: ["light", "switch", "input_boolean"] } } } }] },
           { type: "expandable", name: "", title: "Fitness", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Auf der Hausübersicht" }, { value: "room", label: "In einem Raum" }, { value: "both", label: "Beides" }] } } }, { name: "fitness_area", selector: { area: {} } }] },
           { type: "expandable", name: "", title: "PV-Anlage (nur Hausansicht)", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
           { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
         computeLabel: (s) => labels[s.name] || s.title || s.name,
-        computeHelper: (s) => ({ christmas_lights: "Nur für die Ansicht „Weihnachten“. Ohne Auswahl sucht die Karte selbst nach Namen wie Lichterkette, Stern oder Weihnachten.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für Farbverlauf, Polarlicht und Lichtpunkte.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
+        computeHelper: (s) => ({ background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für Farbverlauf, Polarlicht und Lichtpunkte.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
       };
     }
     setConfig(config) {
@@ -349,8 +325,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule(); clearInterval(this._clock); this._clock = setInterval(() => { if (this._config?.view === "christmas") this._schedule(); }, 5000); }
-    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); clearInterval(this._clock); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule(); }
+    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -475,7 +451,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const dim = modes.some((m) => m !== "onoff");
       if (!dim) return this._pill({ tone: on ? "amber" : "", ic: "bulb", small, big: on ? "An" : "Aus", id, act: "toggle" });
       const pct = this._pending.get(id) ?? (on ? Math.max(1, Math.round((s.attributes.brightness ?? 255) / 2.55)) : 0);
-      return this._pill({ ic: "bulb", icTone: pct ? "amber" : "mute", small, big: pct ? `${pct} %` : "Aus", id, act: "toggle", cls: "dimmed", extra: `<i class="fill" style="width:${pct}%"></i>` })
+      return this._pill({ ic: "bulb", icTone: pct ? "amber" : "mute", small, big: pct ? `${pct} %` : "Aus", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="width:${pct}%"></i></i>` })
         .replace("<button ", `<button data-dim="${pct}" `);
     }
     _switch(id, room) {
@@ -573,7 +549,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const fit = this._fitness("room", r.id);
       if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
       const h = this._arrange(`room:${r.id}`, boxes);
-      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t"><h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? HINT : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
+      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? HINT : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
         <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.</p>`}</div>`;
     }
 
@@ -625,7 +601,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       part("cats", "Kategorien", wrapped("cats", "cats", this._arrange("cats", cats)), false);
       part("fitness", "Fitness", wrapped("cats", "fitness", fit));
       for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
-      return `<header class="head" data-k="house"><div class="t"><h1>${esc(c.title || "Unser Haus")}</h1>${this._edit ? `<p class="sub">${HINT}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
+      return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || "Unser Haus")}</h1>${this._edit ? `<p class="sub">${HINT}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
         <div class="flow" data-k="flow" data-list="house">${this._arrange("house", parts)}</div>`;
     }
     _roomCard(r) {
@@ -640,27 +616,6 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(r.name)} öffnen"></button>
         <div class="r1"><span class="n">${esc(r.name)}</span>${t != null ? `<span class="temp">${this._num(t)}°</span>` : ""}</div>
         <div class="r2"><div class="facts">${facts.map(([tone, ic, x]) => `<div>${icon(ic, tone)}<span>${esc(x)}</span></div>`).join("")}</div>${r.lights.length ? `<button class="round" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(r.id)}" aria-label="${on ? "Alle Lichter aus" : "Lichter wieder an"}: ${esc(r.name)}" title="${on ? "Alle Lichter aus" : "Lichter wieder an"}">${icon("power", on ? "amber" : "mute")}</button>` : ""}</div></article>`;
-    }
-
-    // --- Ansicht: Weihnachten
-    _today() { return new Date(); }
-    _xmasLights() {
-      const own = list(this._config.christmas_lights);
-      if (own.length) return own.filter((id) => this._s(id));
-      return this._index.all.flatMap((r) => [...r.lights, ...r.switches]).filter((id) => ["light", "switch", "input_boolean"].includes(domain(id)) && XMAS.test(`${id} ${this._name(id)}`));
-    }
-    _viewChristmas() {
-      const c = this._config, now = this._today(), x = xmasDay(now), lang = this._hass.locale?.language || "de", ids = this._xmasLights(), on = ids.filter((id) => this._on(id)).length;
-      const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.")), wa = wid && this._s(wid).attributes;
-      const out = c.outdoor_temperature ? this._val(c.outdoor_temperature) : wa?.temperature != null ? `${this._num(wa.temperature)} °C` : "";
-      return `<div class="xm" data-k="xmas"><div>
-        <p class="clock"><b>${now.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" })}</b>${esc(now.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }))}${out ? ` · ${esc(out)} draußen` : ""}</p>
-        <h1>${esc(c.title || x.title)}</h1>
-        <div class="count">${x.n ? `<span class="num">${x.n}</span><span class="txt">${esc(x.text)}</span>` : `<span class="txt alone">${esc(x.text)}</span>`}</div>
-        ${x.extra ? `<p class="extra">${esc(x.extra)}</p>` : ""}
-        ${wreath(x.candles)}
-        ${ids.length ? `<button class="act ${on ? "amber" : ""}" data-k="xmas" data-a="xmas" data-v="${on ? "off" : "on"}">${icon("power", on ? "" : "amber")}Weihnachtslichter ${on ? "aus" : "an"}</button><div class="cats">${ids.map((id) => domain(id) === "light" ? this._light(id) : this._switch(id)).join("")}</div>` : ""}
-      </div>${tree(!ids.length || on > 0)}</div>`;
     }
 
     // --- Fenster mit Details
@@ -692,7 +647,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._background();
       if (!this._index) this._build();
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
-      const html = this._config.view === "christmas" ? this._viewChristmas() : r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus."}</p>`;
+      const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus."}</p>`;
       this._put(this._root, html);
       if (this._popup) {
         this._put(this._dlg, this._viewPopup());
@@ -708,7 +663,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // --- Hintergrund
     // Liegt in einer eigenen Ebene hinter der Karte und wird nur neu gebaut, wenn sich die Einstellung ändert.
     async _background() {
-      const c = this._config, plain = !c.background || c.background === "default", mode = plain ? (c.view === "christmas" ? "christmas" : "default") : c.background, image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
+      const c = this._config, mode = c.background || "default", image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
       const own = [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
       const key = JSON.stringify([mode, image, own, angle, c.background_dim]);
       if (key === this._bgKey || !this.isConnected) return;
@@ -716,6 +671,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._bgStop?.(); this._bgStop = null;
       const on = ["gradient", "aurora", "points", "christmas"].includes(mode) || (mode === "image" && !!image);
       this._bg.hidden = !on;
+      this._bg.classList.toggle("xmas", mode === "christmas");
       this._bg.replaceChildren();
       if (!on) return;
       const base = [[27, 58, 107], [91, 45, 110], [20, 92, 88]];
@@ -820,6 +776,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return [...items].sort((a, b) => at(a) - at(b));
     }
     _arrange(key, parts) { return this._sorted(key, parts, ([k]) => k).map(([, html]) => html).join(""); }
+    // Begrüßt, wer gerade in Home Assistant angemeldet ist.
+    _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">Hallo ${esc(name)}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
     _tools(quick, any) {
       if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools"><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${armed ? "Nochmal tippen" : "Zurücksetzen"}</button><button class="act blue" data-k="done" data-a="done">Fertig</button></div>`; }
@@ -1053,7 +1011,6 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         case "press": if (this._confirmed(v)) this._call(domain(v), PRESS.has(domain(v)) && domain(v).endsWith("button") ? "press" : "turn_on", { entity_id: v }); break;
         case "cover": if (x === "stop_cover" || !this._isGate(v) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
         case "temp": this._setTemp(v, Number(x)); break;
-        case "xmas": { const ids = this._xmasLights().filter((id) => this._ok(id) && (v === "on" || this._on(id))); if (ids.length) this._call("homeassistant", `turn_${v}`, { entity_id: ids }); break; }
         case "lightsoff": this._lightsOff(v, scope); break;
         // Im ganzen Haus könnte jemand schlafen: zweites Tippen bestätigt.
         case "lightson": if (v !== "*" || this._confirmed("*")) this._lightsOn(v, scope); break;
