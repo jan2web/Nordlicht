@@ -22,6 +22,12 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 
 ## Installieren
 
+[![Dieses Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=raum-dashboard&category=plugin)
+
+Der Button öffnet das Repository direkt in deinem Home Assistant. HACS muss dafür schon eingerichtet sein. Danach „Raum-Dashboard“ installieren und die Seite neu laden.
+
+Oder von Hand:
+
 1. Im Marketplace (HACS) auf „Über einen GitHub-Link hinzufügen“ gehen. In älteren Versionen heißt das ⋮ → „Benutzerdefinierte Repositories“, Typ „Dashboard“.
 2. `https://github.com/jan2web/raum-dashboard` eintragen und hinzufügen.
 3. „Raum-Dashboard“ suchen, installieren und die Seite neu laden.
