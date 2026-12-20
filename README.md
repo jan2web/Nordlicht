@@ -1,29 +1,60 @@
 # Raum-Dashboard
 
-Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze Haus selbst baut. Du wählst nur den Raum. Neue Geräte erscheinen von allein in der passenden Kategorie, sobald sie dem Raum zugewiesen sind.
+Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze Haus selbst zusammenstellt. Du wählst nur den Raum aus. Neue Geräte erscheinen von allein in der passenden Kategorie, sobald sie dem Raum zugewiesen sind.
+
+> [!IMPORTANT]
+> **Privates Projekt, mit KI erstellt.** Ich habe diese Karte für mein eigenes Zuhause gemacht. Der Code und diese Beschreibung wurden mit Claude, einer KI von Anthropic, geschrieben. Öffentlich ist das Repository vor allem, weil HACS nur öffentliche Repositorys laden kann.
+>
+> - Getestet ist die Karte nur in meinem eigenen Home Assistant. Bei dir kann sie sich anders verhalten.
+> - Es gibt keine Garantie und keinen Support. Änderungen können jederzeit und ohne Ankündigung kommen.
+> - Die Karte schaltet echte Geräte, auch Rollläden, Heizungen und Tore. Prüfe nach dem Einrichten, ob alles richtig einsortiert ist. Du benutzt sie auf eigene Gefahr.
+
+*English: This is a private hobby project, written with AI (Claude by Anthropic) for my own home. It is provided as is, without warranty or support. The card's interface is in German only.*
+
+## Was sie kann
+
+- **Raumansicht:** Lichter, Schalter, Rollläden, Tore, Klima, Fenster und Melder eines Raums, automatisch sortiert.
+- **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Dazu auf Wunsch PV-Anlage und Wetter.
+- **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
+- **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
+- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
 
 ## Installieren
 
-1. In HACS oben rechts auf ⋮ → „Benutzerdefinierte Repositories“.
-2. Adresse dieses Repositorys eintragen, Typ „Dashboard“, hinzufügen.
-3. „Raum-Dashboard“ suchen, herunterladen und die Seite neu laden.
-4. Findet Home Assistant die Karte nicht, unter Einstellungen → Dashboards → ⋮ → Ressourcen `/hacsfiles/raum-dashboard/raum-dashboard.js` als JavaScript-Modul eintragen.
+1. Im Marketplace (HACS) auf „Über einen GitHub-Link hinzufügen“ gehen. In älteren Versionen heißt das ⋮ → „Benutzerdefinierte Repositories“, Typ „Dashboard“.
+2. `https://github.com/jan2web/raum-dashboard` eintragen und hinzufügen.
+3. „Raum-Dashboard“ suchen, installieren und die Seite neu laden.
 
-## Benutzen
+Findet Home Assistant die Karte danach nicht, trage unter Einstellungen → Dashboards → ⋮ → Ressourcen `/hacsfiles/raum-dashboard/raum-dashboard.js` als JavaScript-Modul ein.
 
-Ansicht vom Typ „Panel (einzelne Karte)“ anlegen und die Karte „Raum-Dashboard“ hinzufügen. Alles Weitere stellst du im Karteneditor ein.
+## Einrichten
+
+Lege eine Ansicht vom Typ „Panel (einzelne Karte)“ an und füge die Karte „Raum-Dashboard“ hinzu. Alles Weitere stellst du im Karteneditor ein.
 
 ```yaml
 type: custom:raum-dashboard-card
-view: room      # oder house für das ganze Haus
+view: room        # oder house für das ganze Haus
 area: wohnzimmer
 ```
 
-Für die Hausansicht lassen sich außerdem Sensoren wählen: `solar` (Liste), `grid_import`, `grid_export`, `battery_soc`, `battery_charge`, `battery_discharge`, `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` und `status` (Liste). `hide` blendet einzelne Geräte aus, `hide_areas` ganze Räume in der Hausansicht. Geräte ausgeblendeter Räume zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit.
+| Option | Bedeutung |
+|---|---|
+| `view` | `room` für einen Raum, `house` für das ganze Haus |
+| `area` | Der Raum, nur bei `room` |
+| `title` | Eigener Titel |
+| `hide` | Geräte, die nie erscheinen sollen (Liste) |
+| `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
+| `solar` | Sensoren für die Solarleistung (Liste) |
+| `grid_import`, `grid_export` | Netzbezug und Einspeisung |
+| `battery_soc`, `battery_charge`, `battery_discharge` | Ladestand, Laden und Entladen des Speichers |
+| `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Wetterwerte. Ohne Angabe nimmt die Karte die Wettervorhersage aus Home Assistant, außer beim Regen. |
+| `status` | Weitere Geräte für den Statusbereich (Liste) |
 
-## Kategorien
+Die Optionen ab `solar` gelten nur für die Hausansicht.
 
-| Gerätetyp | Kategorie |
+## So wird einsortiert
+
+| Gerätetyp in Home Assistant | Kategorie |
 |---|---|
 | Licht | Lichter |
 | Schalter, Steckdose, Ventilator, Taste, Skript, Szene | Steckdosen und Schalter |
@@ -32,10 +63,12 @@ Für die Hausansicht lassen sich außerdem Sensoren wählen: `solar` (Liste), `g
 | Heizung, Raumluft, Akkus | Klima |
 | Fenster- und Türsensor | Fenster und Türen |
 | Bewegung, Rauch, Wasser | Melder |
-| Mediaplayer, Schloss, Kamera, Saugroboter | Weitere Geräte |
+| Mediaplayer, Schloss, Kamera, Saugroboter, Ventil | Weitere Geräte |
 
-Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht. Tore und Starttasten brauchen ein zweites Tippen.
+Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
 
-Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an. Das gilt beim Einschalten über diese Karte.
+## Daten
 
-„Alle Lichter aus“ merkt sich, welche Lichter wie hell an waren. Sind alle aus, wird daraus „Lichter wieder an“. Im Raum zählt das letzte Ausschalten, auch am Wandtaster. Im ganzen Haus zählt der letzte Druck auf „Alle Lichter aus“, und das Einschalten braucht ein zweites Tippen. Gemerkt wird pro Home-Assistant-Benutzer.
+Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser.
+
+Wenn du ein Problem meldest, entferne vorher private Angaben wie Raumnamen, Entitätsnamen und Adressen aus Texten und Screenshots.
