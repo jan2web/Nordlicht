@@ -1,0 +1,197 @@
+<p align="center"><img src="https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/logo.svg" width="120" alt="Logo"></p>
+
+# Nordlicht
+
+[English](https://github.com/jan2web/raum-dashboard/blob/main/README.md) · **Deutsch**
+
+Eine Karte für Home Assistant, die dein Dashboard selbst zusammenstellt. Du wählst einen Raum, und sie findet Lichter, Schalter, Rollläden, Heizung und Sensoren darin. Weist du dem Raum ein neues Gerät zu, erscheint es von allein.
+
+![Hausansicht mit allen Räumen](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/house-de.png)
+
+Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher Einstellung, sonst Englisch.
+
+## Was sie kann
+
+- **Raumansicht:** alle Geräte eines Raums, sortiert nach Lichtern, Schaltern, Rollläden, Toren, Klima, Fenstern und Meldern.
+- **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
+- **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
+- **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
+- **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
+- **Dein Aussehen:** eigenes Bild, Farbverlauf oder bewegter Hintergrund. Auch Symbole, die du in Home Assistant gewählt hast, werden übernommen.
+- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen.
+
+| Raumansicht | Am Handy |
+|---|---|
+| ![Raumansicht](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/room-de.png) | ![Handyansicht](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/phone-de.png) |
+
+Die Bilder zeigen ein erfundenes Zuhause.
+
+## Installieren
+
+Du brauchst [HACS](https://hacs.xyz).
+
+[![Dieses Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=raum-dashboard&category=plugin)
+
+1. Klicke auf den Button und installiere „Nordlicht“.
+2. Lade die Seite im Browser neu.
+
+<details>
+<summary>Ohne den Button</summary>
+
+1. Öffne in HACS ⋮ → „Benutzerdefinierte Repositories“.
+2. Füge `https://github.com/jan2web/raum-dashboard` mit dem Typ „Dashboard“ hinzu.
+3. Suche „Nordlicht“, installiere es und lade die Seite neu.
+
+Findet Home Assistant die Karte nicht, trage unter Einstellungen → Dashboards → ⋮ → Ressourcen `/hacsfiles/raum-dashboard/raum-dashboard.js` als JavaScript-Modul ein.
+
+</details>
+
+## Einrichten, Schritt für Schritt
+
+**1. Weise deine Geräte den Räumen zu.** Die Karte zeigt nur, was in Home Assistant einen Bereich hat. Öffne unter Einstellungen → Geräte & Dienste ein Gerät, tippe auf den Stift und wähle den Bereich. Die Räume selbst verwaltest du unter Einstellungen → Bereiche.
+
+**2. Ordne die Räume den Etagen zu** (freiwillig). Die Hausansicht gruppiert die Räume nach Etagen. Die Etagen legst du auf derselben Seite wie die Bereiche an.
+
+**3. Lege ein Dashboard an.** Füge unter Einstellungen → Dashboards ein neues, leeres Dashboard hinzu und öffne es.
+
+**4. Stelle die Ansicht auf volle Breite.** Tippe oben rechts auf den Stift, bearbeite die Ansicht und wähle als Typ „Panel (einzelne Karte)“.
+
+**5. Füge die Karte hinzu.** Tippe auf „Karte hinzufügen“, suche „Nordlicht“ und wähle „Ganzes Haus“ oder „Ein Raum“ mit dem gewünschten Raum.
+
+**6. Prüfe das Ergebnis.** Schau nach, ob alles richtig einsortiert ist, bevor du die Karte im Alltag benutzt. Sie schaltet echte Geräte, auch Rollläden, Heizungen und Tore.
+
+Mehr brauchst du nicht. PV-Anlage, Wetter, Fitness und Hintergrund sind freiwillig und stehen im selben Karteneditor.
+
+> [!TIP]
+> Fang mit der Hausansicht an. Von dort öffnest du jeden Raum mit einem Tipp und brauchst kein eigenes Dashboard pro Raum.
+
+<details>
+<summary>Lieber mit YAML?</summary>
+
+```yaml
+type: custom:raum-dashboard-card
+view: house
+```
+
+Für einen einzelnen Raum:
+
+```yaml
+type: custom:raum-dashboard-card
+view: room
+area: wohnzimmer # die ID deines Bereichs
+```
+
+</details>
+
+## So bedienst du sie
+
+| Was du möchtest | Was du tust |
+|---|---|
+| Einen Raum öffnen | In der Hausansicht auf die Raumkachel tippen |
+| Licht an oder aus | Antippen. Dimmbare Lampen gehen mit der letzten Helligkeit wieder an. |
+| Volle Helligkeit | Dimmbare Lampe zweimal antippen |
+| Dimmen | Auf der Lampe nach links oder rechts wischen |
+| Alle Lichter aus | „Alle Lichter aus“ tippen, oder den runden Knopf auf einer Raumkachel nur für diesen Raum |
+| Dieselben Lichter wieder an | Denselben Knopf noch einmal tippen. Im ganzen Haus bestätigt ein zweites Tippen. |
+| Rollläden bewegen | Pfeile benutzen, das Quadrat hält an |
+| Heizung verstellen | Plus oder Minus tippen |
+| Ein Tor öffnen, ein Skript starten | Zweimal tippen: Das erste fragt nach, das zweite bestätigt |
+| Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
+| Details oder ein Diagramm sehen | Sensor oder Wert antippen, Lampe oder Schalter gedrückt halten |
+
+### Reihenfolge ändern
+
+1. Tippe oben auf das Kreuz mit den Pfeilen.
+2. Ziehe die Kacheln am Griff an ihren Platz. Mit der Tastatur geht es am Griff mit den Pfeiltasten.
+3. Tippe auf „Fertig“. „Zurücksetzen“ stellt die automatische Reihenfolge wieder her.
+
+Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern. Räume bleiben in ihrem Stockwerk und Geräte in ihrer Kategorie. Andere geöffnete Geräte zeigen die neue Reihenfolge nach dem Neuladen.
+
+### Etwas fehlt oder klappt nicht?
+
+| Problem | Lösung |
+|---|---|
+| Ein Gerät erscheint nicht | Prüfe, ob es einen Bereich hat und in Home Assistant nicht ausgeblendet ist. Einstellungs- und Diagnosewerte fehlen mit Absicht. |
+| Ein Gerät ist falsch einsortiert | Die Kategorie richtet sich nach dem [Gerätetyp](#so-wird-einsortiert). |
+| Ein Gerät soll nicht erscheinen | Trage es im Karteneditor unter „Diese Geräte nie anzeigen“ ein |
+| Der Knopf zum Anordnen fehlt | Ihn sehen nur Administratoren |
+| Ein Update ist nicht zu sehen | Mit Strg + F5 neu laden, am Handy die App ganz schließen und neu öffnen |
+| Auf einem alten Tablet ruckelt es | Wähle ein Bild oder einen Farbverlauf statt eines bewegten Hintergrunds |
+
+## Optionen
+
+### Allgemein
+
+| Option | Bedeutung |
+|---|---|
+| `view` | `room` für einen Raum, `house` für das ganze Haus |
+| `area` | Der Raum, nur bei `room` |
+| `title` | Eigener Titel |
+| `hide` | Geräte, die nie erscheinen sollen (Liste) |
+| `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
+| `hide_greeting` | `true` blendet die Begrüßung mit dem Benutzernamen aus |
+| `soft_look` | `true` macht Karten durchsichtiger und Farben blasser, dafür mit weniger Kontrast |
+
+### Hausansicht
+
+| Option | Bedeutung |
+|---|---|
+| `solar` | Sensoren für die Solarleistung (Liste) |
+| `grid_import`, `grid_export` | Netzbezug und Einspeisung |
+| `battery_soc`, `battery_charge`, `battery_discharge` | Ladestand, Laden und Entladen des Speichers |
+| `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Wetterwerte. Ohne Angabe nimmt die Karte die Wettervorhersage aus Home Assistant, außer beim Regen. |
+| `status` | Weitere Geräte für den Statusbereich (Liste) |
+
+### Fitness
+
+| Option | Bedeutung |
+|---|---|
+| `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |
+| `fitness_place`, `fitness_area` | Nur Hausansicht: `house` (Standard), `room` oder `both`, dazu der Raum |
+
+Diese Werte sieht jeder, der das Dashboard öffnen kann.
+
+### Hintergrund
+
+| Option | Bedeutung |
+|---|---|
+| `background` | `default` (Standard), `image` (Bild), `gradient` (Farbverlauf), `aurora` (Polarlicht), `silk` (Seide), `rays` (Lichtstrahlen), `waves` (Wellenlinien), `points` (Lichtpunkte) oder `christmas` (Weihnachten) |
+| `background_image` | Bild hochladen oder Adresse angeben, zum Beispiel `/local/bild.jpg` |
+| `background_color_1` bis `background_color_3` | Zwei oder drei Farben für den Farbverlauf und alle bewegten Hintergründe außer `christmas` |
+| `background_angle` | Richtung in Grad, bei `gradient` und `silk` |
+| `background_speed` | Tempo in Prozent, 0 bis 300 |
+| `background_strength` | Leuchtkraft von `aurora`, `silk`, `rays` und `waves` in Prozent, 20 bis 200 |
+| `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
+
+Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl.
+
+## So wird einsortiert
+
+| Gerätetyp in Home Assistant | Kategorie |
+|---|---|
+| Licht | Lichter |
+| Schalter, Steckdose, Ventilator, Taste, Skript, Szene | Steckdosen und Schalter |
+| Rollladen, Jalousie | Rollläden |
+| Garagentor, Hoftor | Tor |
+| Heizung, Raumluft, Akkus | Klima |
+| Fenster- und Türsensor | Fenster und Türen |
+| Bewegung, Rauch, Wasser | Melder |
+| Mediaplayer, Schloss, Kamera, Saugroboter, Ventil | Weitere Geräte |
+
+Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ oder „gate“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
+
+## Daten
+
+Die Karte spricht nur mit deinem Home Assistant. Einzige Ausnahme: Gibst du als Hintergrund die Internetadresse eines Bildes an, lädt dein Browser es von dort. Die Anordnung und die letzten Lichtzustände werden in Home Assistant und in deinem Browser gespeichert.
+
+## Über das Projekt
+
+Das ist ein Hobbyprojekt, das in meinem eigenen Zuhause entstanden ist. **Der Code und diese Beschreibung wurden mit KI geschrieben** (Claude von Anthropic). Ich entscheide, was hineinkommt, und benutze die Karte selbst zu Hause.
+
+Getestet ist sie bisher nur in meinem eigenen Home Assistant (Version 2026.12), bei dir kann sie sich also anders verhalten. Eine Garantie gibt es nicht.
+
+Fehler gefunden oder eine Idee? [Schreib ein Issue](https://github.com/jan2web/raum-dashboard/issues). Entferne vorher bitte private Angaben wie Namen und Adressen aus Texten und Screenshots. Ich kümmere mich in meiner Freizeit darum, eine Antwort kann also etwas dauern.
+
+## Lizenz
+
+[MIT](https://github.com/jan2web/raum-dashboard/blob/main/LICENSE): Du darfst die Karte frei nutzen, ändern und weitergeben.

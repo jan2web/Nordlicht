@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Logo">
+  <defs>
+    <linearGradient id="n" x2="0" y2="1"><stop stop-color="#0b1230"/><stop offset="1" stop-color="#090b14"/></linearGradient>
+    <linearGradient id="a" x2="1"><stop stop-color="#2fe0a8"/><stop offset=".5" stop-color="#3fa4ff"/><stop offset="1" stop-color="#a25bff"/></linearGradient>
+    <linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient>
+    <filter id="s" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+    <filter id="w" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+    <clipPath id="c"><rect width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="url(#n)"/>
+    <g fill="none" stroke="url(#a)" stroke-linecap="round" filter="url(#s)">
+      <path d="M-40 214C70 90 170 250 280 150S450 60 560 150" stroke-width="84" opacity=".85"/>
+      <path d="M-40 330C90 230 190 350 320 270S470 210 560 270" stroke-width="46" opacity=".5"/>
+    </g>
+    <path d="M256 132 112 250v128a34 34 0 0 0 34 34h220a34 34 0 0 0 34-34V250Z" fill="url(#g)" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+    <rect x="212" y="282" width="88" height="88" rx="22" fill="#ffc04a" opacity=".75" filter="url(#w)"/>
+    <rect x="212" y="282" width="88" height="88" rx="22" fill="#ffc552"/>
+  </g>
+  <rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="6"/>
+</svg>

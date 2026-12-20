@@ -1,10 +1,185 @@
-/* Raum-Dashboard für Home Assistant – Version 0.15.0
+/* Nordlicht für Home Assistant – Version 1.0.0
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
  */
 (() => {
   "use strict";
+
+  // ---------------------------------------------------------------- Sprache
+  // Deutsch steht direkt im Code und ist zugleich der Schlüssel. Wessen Home Assistant auf
+  // Deutsch steht, sieht Deutsch, alle anderen Englisch. Weitere Sprachen: hier ergänzen.
+  // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
+  const TEXT = {
+    en: {
+      "Lichter": "Lights",
+      "Steckdosen und Schalter": "Outlets and switches",
+      "Rollläden": "Blinds",
+      "Tor": "Gate",
+      "Klima": "Climate",
+      "Fenster und Türen": "Windows and doors",
+      "Melder": "Detectors",
+      "Weitere Geräte": "More devices",
+      "Solar": "Solar",
+      "Netz": "Grid",
+      "Hausverbrauch": "Home usage",
+      "Speicher": "Battery",
+      "Netzbezug": "From grid",
+      "Einspeisung": "To grid",
+      "Ladestand": "Charge level",
+      "Speicher lädt": "Battery charging",
+      "Speicher entlädt": "Battery discharging",
+      "Solar jetzt": "Solar now",
+      "Hausverbrauch ca.": "Home (est.)",
+      "PV-Anlage": "Solar system",
+      "Außen": "Outdoor",
+      "Feuchte": "Humidity",
+      "Wind": "Wind",
+      "Regen heute": "Rain today",
+      "Wetter": "Weather",
+      "Status": "Status",
+      "Am Griff ziehen, um etwas zu verschieben.": "Drag the handles to move things.",
+      "Ohne Raum": "No room",
+      "Weitere Räume": "More rooms",
+      "Räume": "Rooms",
+      "{0} Räume": ["{0} room","{0} rooms"],
+      "kein Messwert": "no reading",
+      "Nicht erreichbar": "Unavailable",
+      "Öffnet …": "Opening …",
+      "Schließt …": "Closing …",
+      "Zu": "Closed",
+      "Offen": "Open",
+      "{0} offen": "{0} open",
+      "{0} zu": "{0} closed",
+      "Rollladen offen": "Blind open",
+      "Rollladen zu": "Blind closed",
+      "Rollläden zu": "Blinds closed",
+      "{0} Rollläden offen": "{0} blinds open",
+      "{0} von {1} Rollläden offen": "{0} of {1} blinds open",
+      "{0} Fenster offen": ["{0} window open","{0} windows open"],
+      "{0} Fenster/Türen offen": ["{0} window/door open","{0} windows/doors open"],
+      "Fenster zu": "Windows closed",
+      "Fenster/Türen zu": "Windows/doors closed",
+      "An": "On",
+      "Aus": "Off",
+      "Nochmal tippen": "Tap again",
+      "Starten": "Start",
+      "öffnen": "open",
+      "anhalten": "stop",
+      "schließen": "close",
+      "kälter": "cooler",
+      "wärmer": "warmer",
+      "Erkannt": "Detected",
+      "Ruhig": "Clear",
+      "Luftfeuchte": "Humidity",
+      "Feinstaub": "Particulates",
+      " · lüften": " · ventilate",
+      "Alle Lichter aus": "All lights off",
+      "Alle Lichter aus ({0})": "All lights off ({0})",
+      "Lichter wieder an": "Lights back on",
+      "Rollläden auf": "Open blinds",
+      "Rollladen auf": "Open blind",
+      "Rollläden zu|Knopf": "Close blinds",
+      "Rollladen zu|Knopf": "Close blind",
+      "{0} Feuchte": "{0} humidity",
+      "Raumluft": "Indoor air",
+      "Akkus": "Batteries",
+      "Niedrigster {0}": "Lowest {0}",
+      "Niedrigste {0}": "Lowest {0}",
+      "Weitere Sensoren": "More sensors",
+      "{0} Werte": ["{0} value","{0} values"],
+      "Fitness": "Fitness",
+      "Zurück zur Hausübersicht": "Back to the house view",
+      "Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.": "No devices are assigned to this room yet. As soon as you assign one in Home Assistant, it appears here.",
+      "Fenster": "Windows",
+      "Alle zu": "All closed",
+      "{0} an": "{0} on",
+      "Alle aus": "All off",
+      "Alle offen": "All open",
+      "{0} von {1} offen": "{0} of {1} open",
+      "Schalter": "Switches",
+      "Heizung": "Heating",
+      "Batterien": "Batteries",
+      "Überblick": "Overview",
+      "Kategorien": "Categories",
+      "Unser Haus": "Our home",
+      "{0} Lichter an": ["{0} light on","{0} lights on"],
+      "Licht aus": "Lights off",
+      "{0} Schalter an": ["{0} switch on","{0} switches on"],
+      "Schalter aus": "Switches off",
+      "{0} öffnen": "Open {0}",
+      "Schließen": "Close",
+      "Wähle einen Sensor, um sein Diagramm zu sehen.": "Choose a sensor to see its chart.",
+      "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen.": "This room no longer exists in Home Assistant. Choose another one in the card editor.",
+      "Wähle im Karteneditor einen Raum aus.": "Choose a room in the card editor.",
+      "Hallo {0}": "Hello {0}",
+      "Zurücksetzen": "Reset",
+      "Fertig": "Done",
+      "Anordnen": "Arrange",
+      "Die Anordnung konnte nicht gespeichert werden.": "The arrangement could not be saved.",
+      "{0} verschieben, mit Pfeiltasten": "Move {0} with the arrow keys",
+      "Noch kein letzter Lichtzustand bekannt.": "No previous light state known yet.",
+      "Keine Konfiguration": "No configuration",
+      "Baut das Dashboard für einen Raum oder das ganze Haus automatisch.": "Builds the dashboard for a room or the whole house automatically.",
+      "Ansicht": "View",
+      "Raum": "Room",
+      "Eigener Titel": "Custom title",
+      "Diese Geräte nie anzeigen": "Never show these devices",
+      "Diese Räume ausblenden (nur Hausansicht)": "Hide these rooms (house view only)",
+      "Begrüßung „Hallo …“ ausblenden": "Hide the greeting “Hello …”",
+      "Weicher Look": "Soft look",
+      "Solarleistung (mehrere möglich)": "Solar power (several possible)",
+      "Speicher-Ladestand": "Battery charge level",
+      "Außentemperatur": "Outdoor temperature",
+      "Außenfeuchte": "Outdoor humidity",
+      "Zusätzlich im Status anzeigen": "Also show in the status area",
+      "Fitnesswerte (mehrere möglich)": "Fitness values (several possible)",
+      "Wo anzeigen (nur Hausansicht)": "Where to show them (house view only)",
+      "In diesem Raum": "In this room",
+      "Hintergrund": "Background",
+      "Bild": "Picture",
+      "Farbe 1": "Colour 1",
+      "Farbe 2": "Colour 2",
+      "Farbe 3 (freiwillig)": "Colour 3 (optional)",
+      "Richtung": "Direction",
+      "Tempo": "Speed",
+      "Stärke": "Strength",
+      "Abdunkeln": "Dimming",
+      "Ganzes Haus": "Whole house",
+      "Ein Raum": "One room",
+      "Standard": "Default",
+      "Eigenes Bild": "Own picture",
+      "Eigener Farbverlauf": "Own gradient",
+      "Bewegt: Polarlicht": "Animated: aurora",
+      "Bewegt: Seide": "Animated: silk",
+      "Bewegt: Lichtstrahlen": "Animated: light rays",
+      "Bewegt: Wellenlinien": "Animated: waves",
+      "Bewegt: Lichtpunkte": "Animated: light points",
+      "Weihnachten: Winternacht und Schnee": "Christmas: winter night and snow",
+      "Auf der Hausübersicht": "In the house view",
+      "In einem Raum": "In a room",
+      "Beides": "Both",
+      "PV-Anlage (nur Hausansicht)": "Solar system (house view only)",
+      "Wetter und Status (nur Hausansicht)": "Weather and status (house view only)",
+      "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.": "More transparent cards and paler colours, with less contrast.",
+      "Nur für „Eigenes Bild“.": "Only for “Own picture”.",
+      "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.": "The colours apply to the gradient and all animated backgrounds except Christmas.",
+      "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.": "For animated backgrounds, 100% is normal. They stand still if “reduce motion” is turned on in the device.",
+      "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.": "Brightness of aurora, silk, light rays and waves, 100% is normal.",
+      "Für Farbverlauf und Seide.": "For the gradient and silk.",
+      "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
+    },
+  };
+  let lang = "de";
+  const useLang = (hass) => {
+    const l = String(hass?.locale?.language || hass?.language || document.documentElement.lang || "en").slice(0, 2).toLowerCase(), next = l === "de" || TEXT[l] ? l : "en";
+    return next !== lang && ((lang = next), true);
+  };
+  const tr = (de, ...v) => {
+    const x = TEXT[lang]?.[de] ?? de.split("|")[0];
+    return (Array.isArray(x) ? x[Number(v[0]) === 1 ? 0 : 1] : x).replace(/\{(\d)\}/g, (_, i) => v[i]);
+  };
+  const percent = (n) => `${n}${lang === "de" ? " " : ""}%`;
 
   // ---------------------------------------------------------------- Regeln
   const CATEGORY = {
@@ -305,6 +480,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // --- Schnittstelle zu Home Assistant
     static getStubConfig() { return { view: "house" }; }
     static getConfigForm() {
+      useLang(document.querySelector("home-assistant")?.hass);
       const ent = (name, d, multiple) => ({ name, selector: { entity: { filter: { domain: d }, ...(multiple && { multiple: true }) } } });
       const labels = {
         view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)", hide_greeting: "Begrüßung „Hallo …“ ausblenden", soft_look: "Weicher Look",
@@ -318,15 +494,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       };
       return {
         schema: [
-          { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Ganzes Haus" }, { value: "room", label: "Ein Raum" }] } } },
+          { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Ganzes Haus") }, { value: "room", label: tr("Ein Raum") }] } } },
           { name: "area", selector: { area: {} } },
           { name: "title", selector: { text: {} } },
           { name: "hide_greeting", selector: { boolean: {} } },
           { name: "soft_look", selector: { boolean: {} } },
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
-          { type: "expandable", name: "", title: "Hintergrund", flatten: true, schema: [
-            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "silk", label: "Bewegt: Seide" }, { value: "rays", label: "Bewegt: Lichtstrahlen" }, { value: "waves", label: "Bewegt: Wellenlinien" }, { value: "points", label: "Bewegt: Lichtpunkte" }, { value: "christmas", label: "Weihnachten: Winternacht und Schnee" }] } } },
+          { type: "expandable", name: "", title: tr("Hintergrund"), flatten: true, schema: [
+            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
             { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
             { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
             { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
@@ -334,16 +510,16 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
             { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
             { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
           ] },
-          { type: "expandable", name: "", title: "Fitness", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Auf der Hausübersicht" }, { value: "room", label: "In einem Raum" }, { value: "both", label: "Beides" }] } } }, { name: "fitness_area", selector: { area: {} } }] },
-          { type: "expandable", name: "", title: "PV-Anlage (nur Hausansicht)", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
-          { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
+          { type: "expandable", name: "", title: tr("Fitness"), flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Auf der Hausübersicht") }, { value: "room", label: tr("In einem Raum") }, { value: "both", label: tr("Beides") }] } } }, { name: "fitness_area", selector: { area: {} } }] },
+          { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
+          { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
-        computeLabel: (s) => labels[s.name] || s.title || s.name,
-        computeHelper: (s) => ({ soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
+        computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
+        computeHelper: (s) => tr(({ soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
-      if (!config) throw new Error("Keine Konfiguration");
+      if (!config) throw new Error(tr("Keine Konfiguration"));
       this._config = { view: config.area && !config.view ? "room" : "house", ...config };
       this._index = null;
       this._room = this._fromHash();
@@ -352,7 +528,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set hass(hass) {
       const old = this._hass;
       this._hass = hass;
-      const registry = !old || old.entities !== hass.entities || old.devices !== hass.devices || old.areas !== hass.areas || old.floors !== hass.floors;
+      const registry = useLang(hass) || !old || old.entities !== hass.entities || old.devices !== hass.devices || old.areas !== hass.areas || old.floors !== hass.floors;
       if (!old) this._loadLayout();
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
@@ -388,7 +564,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
       const blank = (id, name) => ({ id, name, lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], more: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
-      const none = blank("", "Ohne Raum");
+      const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
         const id = e.entity_id, st = states[id];
         if (!st || e.hidden || hide.has(id)) continue;
@@ -427,7 +603,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       }
       if (singles.length) groups.push({ key: "*einzeln", name: singles.map((s) => s.name).join(", "), rooms: singles.flatMap((s) => s.rooms) });
       const loose = shown.filter((r) => !floors[r.area.floor_id]);
-      if (loose.length) groups.push({ key: "*ohne", name: groups.length ? "Weitere Räume" : "Räume", rooms: loose });
+      if (loose.length) groups.push({ key: "*ohne", name: tr(groups.length ? "Weitere Räume" : "Räume"), rooms: loose });
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
@@ -460,11 +636,12 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _num(v, digits = 1) { return Number(v).toLocaleString(this._hass.locale?.language || "de", { maximumFractionDigits: digits }); }
     _val(id, digits = 1) {
       const s = this._s(id);
-      if (!s || ["unavailable", "unknown"].includes(s.state)) return "kein Messwert";
+      if (!s || ["unavailable", "unknown"].includes(s.state)) return tr("kein Messwert");
       if (s.state === "" || Number.isNaN(Number(s.state))) return this._hass.formatEntityState?.(s) ?? s.state;
       const u = s.attributes.unit_of_measurement;
-      return this._num(s.state, digits) + (u ? `\u00a0${u}` : "");
+      return this._num(s.state, digits) + (u ? (u === "%" && lang !== "de" ? u : `\u00a0${u}`) : "");
     }
+    _deg() { return `\u00a0${this._hass.config?.unit_system?.temperature || "°C"}`; }
     _name(id, room) {
       let n = (this._s(id)?.attributes.friendly_name || id).trim();
       if (room?.name && n.toLowerCase().startsWith(room.name.toLowerCase() + " ")) n = n.slice(room.name.length + 1);
@@ -482,25 +659,25 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const v = s && (domain(r.temp) === "climate" ? s.attributes.current_temperature : s.state);
       return v == null || v === "" || Number.isNaN(Number(v)) ? null : Number(v);
     }
-    _isGate(id) { const s = this._s(id); return ["garage", "gate", "door"].includes(s?.attributes.device_class) || /tor$/i.test((s?.attributes.friendly_name || "").trim()); }
+    _isGate(id) { const s = this._s(id); return ["garage", "gate", "door"].includes(s?.attributes.device_class) || /(tor|gate)$/i.test((s?.attributes.friendly_name || "").trim()); }
     _isOpen(id) { const s = this._s(id); return this._ok(id) && s.state !== "unknown" && s.state !== "closed"; }
     _coverText(id) {
       const s = this._s(id);
-      if (!this._ok(id)) return "Nicht erreichbar";
-      if (s.state === "opening") return "Öffnet …";
-      if (s.state === "closing") return "Schließt …";
-      if (s.state === "closed") return "Zu";
+      if (!this._ok(id)) return tr("Nicht erreichbar");
+      if (s.state === "opening") return tr("Öffnet …");
+      if (s.state === "closing") return tr("Schließt …");
+      if (s.state === "closed") return tr("Zu");
       const p = s.attributes.current_position;
-      return p == null || p >= 100 ? "Offen" : `${p} % offen`;
+      return p == null || p >= 100 ? tr("Offen") : tr("{0} offen", percent(p));
     }
     _coverSummary(ids) {
       const open = ids.filter((id) => this._isOpen(id)).length;
-      if (ids.length === 1) return open ? "Rollladen offen" : "Rollladen zu";
-      return !open ? "Rollläden zu" : open === ids.length ? `${open} Rollläden offen` : `${open} von ${ids.length} Rollläden offen`;
+      if (ids.length === 1) return tr(open ? "Rollladen offen" : "Rollladen zu");
+      return !open ? tr("Rollläden zu") : open === ids.length ? tr("{0} Rollläden offen", open) : tr("{0} von {1} Rollläden offen", open, ids.length);
     }
     _windowSummary(ids) {
       const open = ids.filter((id) => this._on(id)), word = ids.every((id) => this._s(id).attributes.device_class === "window") ? "Fenster" : "Fenster/Türen";
-      return open.length ? `${open.length} ${word} offen` : `${word} zu`;
+      return open.length ? tr(`{0} ${word} offen`, open.length) : tr(`${word} zu`);
     }
     _lowest(ids) { const v = ids.map((id) => Number(this._s(id)?.state)).filter((n) => !Number.isNaN(n)); return v.length ? Math.min(...v) : null; }
 
@@ -512,22 +689,22 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _light(id, room) {
       const s = this._s(id), on = this._on(id), small = this._name(id, room);
-      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "bulb"), small, big: "Nicht erreichbar", id, act: "info", off: true });
+      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "bulb"), small, big: tr("Nicht erreichbar"), id, act: "info", off: true });
       const modes = s.attributes.supported_color_modes || [];
       const dim = modes.some((m) => m !== "onoff");
-      if (!dim) return this._pill({ tone: on ? "amber" : "", ic: this._ic(id, "bulb"), small, big: on ? "An" : "Aus", id, act: "toggle" });
+      if (!dim) return this._pill({ tone: on ? "amber" : "", ic: this._ic(id, "bulb"), small, big: tr(on ? "An" : "Aus"), id, act: "toggle" });
       // Gerade eingeschaltet, aber noch nicht bestätigt: erwartete Helligkeit zeigen.
       const level = s.state === "on" ? s.attributes.brightness ?? 255 : this._want.get(id)?.level || this._levels.get(id)?.level;
       const pct = this._pending.get(id) ?? (on ? Math.max(1, Math.round((level || 255) / 2.55)) : 0);
-      return this._pill({ ic: this._ic(id, "bulb"), icTone: pct ? "amber" : "mute", small, big: !pct ? "Aus" : level || this._pending.has(id) ? `${pct} %` : "An", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="transform:translateX(${pct - 100}%)"></i></i>` })
+      return this._pill({ ic: this._ic(id, "bulb"), icTone: pct ? "amber" : "mute", small, big: !pct ? tr("Aus") : level || this._pending.has(id) ? percent(pct) : tr("An"), id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="transform:translateX(${pct - 100}%)"></i></i>` })
         .replace("<button ", `<button data-dim="${pct}" `);
     }
     _switch(id, room) {
       const d = domain(id), small = this._name(id, room);
-      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "plug"), small, big: "Nicht erreichbar", id, act: "info", off: true });
-      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: armed ? "Nochmal tippen" : "Starten", id, act: "press" }); }
+      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "plug"), small, big: tr("Nicht erreichbar"), id, act: "info", off: true });
+      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? "Nochmal tippen" : "Starten"), id, act: "press" }); }
       const on = this._on(id);
-      return this._pill({ tone: on ? "green" : "", ic: this._ic(id, "plug"), small, big: on ? "An" : "Aus", id, act: "toggle" });
+      return this._pill({ tone: on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(on ? "An" : "Aus"), id, act: "toggle" });
     }
     _ctl(id, tone, ic, small, big, buttons) {
       return `<div class="pill ctl ${tone} ${this._ok(id) ? "" : "off"}" data-k="${esc(id)}">${this._ic(id) ? icon(this._ic(id)) : ""}<button class="x" data-a="info" data-v="${esc(id)}"><span>${esc(small)}</span><b>${esc(big)}</b></button>${buttons}</div>`;
@@ -536,18 +713,18 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const name = this._name(id, room), armed = this._armed === id, off = this._ok(id) ? "" : "disabled";
       const b = (svc, ic, label) => `<button class="round" data-a="cover" data-v="${esc(id)}" data-x="${svc}" aria-label="${esc(name)} ${label}" ${off}>${icon(ic)}</button>`;
       const bare = name.replace(/^Roll?l?laden\s+(?=\S)/i, ""), short = bare.charAt(0).toUpperCase() + bare.slice(1);
-      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? "Nochmal tippen" : this._coverText(id), b("open_cover", "up", "öffnen") + b("stop_cover", "stop", "anhalten") + b("close_cover", "down", "schließen"));
+      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr("Nochmal tippen") : this._coverText(id), b("open_cover", "up", tr("öffnen")) + b("stop_cover", "stop", tr("anhalten")) + b("close_cover", "down", tr("schließen")));
     }
     _climate(id, room, label) {
       const s = this._s(id), a = s.attributes, name = label || this._name(id, room), target = this._pending.get(id) ?? a.temperature;
-      const now = a.current_temperature == null ? "kein Messwert" : `${this._num(a.current_temperature)}${target != null ? "" : "\u00a0°C"}`;
+      const now = a.current_temperature == null ? tr("kein Messwert") : `${this._num(a.current_temperature)}${target != null ? "" : this._deg()}`;
       const b = (x, ic, l) => `<button class="round" data-a="temp" data-v="${esc(id)}" data-x="${x}" aria-label="${esc(name)} ${l}" ${this._ok(id) ? "" : "disabled"}>${icon(ic)}</button>`;
-      return this._ctl(id, "orange", "thermo", name, this._ok(id) ? now + (target != null ? `\u00a0→\u00a0${this._num(target)}\u00a0°C` : "") : "Nicht erreichbar", b(-1, "minus", "kälter") + b(1, "plus", "wärmer"));
+      return this._ctl(id, "orange", "thermo", name, this._ok(id) ? now + (target != null ? `\u00a0→\u00a0${this._num(target)}${this._deg()}` : "") : tr("Nicht erreichbar"), b(-1, "minus", tr("kälter")) + b(1, "plus", tr("wärmer")));
     }
     _detector(id, room) {
       const dc = this._s(id).attributes.device_class, on = this._on(id), opening = OPENINGS.has(dc);
       const alarm = ["smoke", "gas", "moisture", "carbon_monoxide"].includes(dc);
-      return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: this._ic(id, dc === "window" ? "window" : opening ? "door" : "air"), icTone: on ? undefined : "green", small: this._name(id, room), big: !this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig", id, act: "info", off: !this._ok(id) });
+      return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: this._ic(id, dc === "window" ? "window" : opening ? "door" : "air"), icTone: on ? undefined : "green", small: this._name(id, room), big: tr(!this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig"), id, act: "info", off: !this._ok(id) });
     }
     _more(id, room) { return this._pill({ ic: this._ic(id, "dots"), icTone: "blue", small: this._name(id, room), big: this._val(id), id, act: "info", off: !this._ok(id) }); }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
@@ -566,7 +743,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _fitnessVal(s) {
       const u = s.attributes.unit_of_measurement, v = Number(s.state);
-      if (["unknown", "unavailable", ""].includes(s.state)) return "kein Messwert";
+      if (["unknown", "unavailable", ""].includes(s.state)) return tr("kein Messwert");
       if (s.attributes.device_class === "timestamp") {
         const d = new Date(s.state), far = Math.abs(d - Date.now()) > 864e5;
         return d.toLocaleString(this._hass.locale?.language || "de", { hour: "2-digit", minute: "2-digit", ...(far && { day: "numeric", month: "numeric" }) });
@@ -578,13 +755,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _airPill(id, room) {
       const dc = this._s(id).attributes.device_class;
-      const label = { carbon_dioxide: "CO₂", humidity: "Luftfeuchte", pm25: "Feinstaub" }[dc] || this._name(id, room);
+      const label = { carbon_dioxide: "CO₂", humidity: tr("Luftfeuchte"), pm25: tr("Feinstaub") }[dc] || this._name(id, room);
       const bad = dc === "carbon_dioxide" && Number(this._s(id).state) > 1000;
-      return this._pill({ tone: bad ? "red" : dc === "humidity" ? "blue" : "", ic: this._ic(id, dc === "humidity" ? "drop" : dc === "temperature" ? "thermo" : "air", true), small: label, big: this._val(id, dc === "humidity" ? 0 : 1) + (bad ? " · lüften" : ""), id, act: "info" });
+      return this._pill({ tone: bad ? "red" : dc === "humidity" ? "blue" : "", ic: this._ic(id, dc === "humidity" ? "drop" : dc === "temperature" ? "thermo" : "air", true), small: label, big: this._val(id, dc === "humidity" ? 0 : 1) + (bad ? tr(" · lüften") : ""), id, act: "info" });
     }
     _battery(id, room) {
       const v = Number(this._s(id).state);
-      return this._pill({ tone: v <= 15 ? "red" : v <= 40 ? "orange" : "", ic: this._ic(id, "battery", true), icTone: v > 40 ? "green" : undefined, small: this._name(id, room).replace(/\s*(Batterie|Battery level)$/i, ""), big: this._val(id, 0), id, act: "info" });
+      return this._pill({ tone: v <= 15 ? "red" : v <= 40 ? "orange" : "", ic: this._ic(id, "battery", true), icTone: v > 40 ? "green" : undefined, small: this._name(id, room).replace(/\s*(Batterie|Battery level|Battery)$/i, ""), big: this._val(id, 0), id, act: "info" });
     }
     _item(kind, id, room) { return this[DRAW[kind]](id, room); }
     _quick(scope, room) {
@@ -593,32 +770,32 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const blinds = rooms.flatMap((r) => r.covers);
       let h = "";
       const key = room?.id ?? "*", armed = this._armed === "*" && key === "*" && !on;
-      if (scope !== "covers" && lights.length) h += `<button class="act ${on ? "amber" : armed ? "orange" : ""}" data-k="light" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(key)}">${icon("power", on ? "" : "amber")}${on ? `Alle Lichter aus (${on})` : armed ? "Nochmal tippen" : "Lichter wieder an"}</button>`;
-      if (scope !== "lights" && blinds.length) h += ["open", "close"].map((x) => `<button class="act blue" data-k="${x}" data-a="covers" data-v="${esc(room?.id ?? "*")}" data-x="${x}">${icon(x === "open" ? "up" : "down")}${blinds.length > 1 ? "Rollläden" : "Rollladen"} ${x === "open" ? "auf" : "zu"}</button>`).join("");
+      if (scope !== "covers" && lights.length) h += `<button class="act ${on ? "amber" : armed ? "orange" : ""}" data-k="light" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(key)}">${icon("power", on ? "" : "amber")}${on ? tr("Alle Lichter aus ({0})", on) : tr(armed ? "Nochmal tippen" : "Lichter wieder an")}</button>`;
+      if (scope !== "lights" && blinds.length) h += ["open", "close"].map((x) => `<button class="act blue" data-k="${x}" data-a="covers" data-v="${esc(room?.id ?? "*")}" data-x="${x}">${icon(x === "open" ? "up" : "down")}${tr(blinds.length > 1 ? (x === "open" ? "Rollläden auf" : "Rollläden zu|Knopf") : x === "open" ? "Rollladen auf" : "Rollladen zu|Knopf")}</button>`).join("");
       return h && `<div class="acts">${h}</div>`;
     }
 
     // --- Ansicht: Raum
     _viewRoom(r, back) {
       const t = this._temp(r), co2 = r.air.find((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id));
-      const sub = [t != null && `${this._num(t)} °C`, r.humidity && this._ok(r.humidity) && `${this._val(r.humidity, 0)} Feuchte`, co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
-      const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${SECTION[kind][0]}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
+      const sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0)), co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
+      const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
       for (const kind of ["lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
         const bad = co2 && Number(this._s(co2).state) > 1000, main = co2 || r.humidity || r.air[0];
-        cl.push(["air", this._pill({ tone: bad ? "red" : "", ic: "air", icTone: bad ? "red" : "blue", small: "Raumluft", big: co2 ? `CO₂ ${this._val(co2, 0)}` : this._val(main), act: "popup", id: "air", x: r.id })]);
+        cl.push(["air", this._pill({ tone: bad ? "red" : "", ic: "air", icTone: bad ? "red" : "blue", small: tr("Raumluft"), big: co2 ? `CO₂ ${this._val(co2, 0)}` : this._val(main), act: "popup", id: "air", x: r.id })]);
       }
       const low = this._lowest(r.batteries);
-      if (low != null) cl.push(["batteries", this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: "Akkus", big: r.batteries.length > 1 ? `Niedrigster ${this._num(low, 0)} %` : `${this._num(low, 0)} %`, act: "popup", id: "batteries", x: r.id })]);
-      if (r.sensors.length) cl.push(["sensors", this._pill({ ic: "list", small: "Weitere Sensoren", big: plural(r.sensors.length, "Wert", "Werte"), act: "popup", id: "sensors", x: r.id })]);
+      if (low != null) cl.push(["batteries", this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: tr("Akkus"), big: r.batteries.length > 1 ? tr("Niedrigster {0}", percent(this._num(low, 0))) : percent(this._num(low, 0)), act: "popup", id: "batteries", x: r.id })]);
+      if (r.sensors.length) cl.push(["sensors", this._pill({ ic: "list", small: tr("Weitere Sensoren"), big: lang === "de" ? plural(r.sensors.length, "Wert", "Werte") : tr("{0} Werte", r.sensors.length), act: "popup", id: "sensors", x: r.id })]);
       if (cl.length) box("climate", this._arrange(`items:${r.id}:climate`, cl));
       for (const kind of ["windows", "detectors", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
       if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
       const h = this._arrange(`room:${r.id}`, boxes);
-      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? HINT : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
-        <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.</p>`}</div>`;
+      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="${tr("Zurück zur Hausübersicht")}">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? tr(HINT) : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
+        <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
     }
 
     // --- Ansicht: Haus
@@ -626,71 +803,71 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const v = list(ids).map((id) => { const s = this._s(id); return s && !Number.isNaN(parseFloat(s.state)) ? parseFloat(s.state) * (s.attributes.unit_of_measurement === "kW" ? 1000 : 1) : null; }).filter((x) => x != null);
       return v.length ? v.reduce((a, b) => a + b, 0) : null;
     }
-    _power(w) { return w == null ? "kein Messwert" : Math.abs(w) >= 1000 ? `${this._num(w / 1000, 2)} kW` : `${this._num(w, 0)} W`; }
+    _power(w) { return w == null ? tr("kein Messwert") : Math.abs(w) >= 1000 ? `${this._num(w / 1000, 2)} kW` : `${this._num(w, 0)} W`; }
     _pvIds(key) { return PV[key][3].flatMap((k) => list(this._config[k]).filter((id) => this._s(id)).map((id) => [k, id])); }
     _viewHouse() {
       const c = this._config, { all, groups } = this._index;
-      const panel = (key, title, parts) => { const body = this._arrange(`panel:${key}`, parts); if (body) top.push([key, `<section class="mini ${body.split('class="pill').length <= 3 ? "few" : ""}" data-k="${key}" aria-label="${title}" data-list="panel:${key}">${body}</section>`]); };
+      const panel = (key, title, parts) => { const body = this._arrange(`panel:${key}`, parts); if (body) top.push([key, `<section class="mini ${body.split('class="pill').length <= 3 ? "few" : ""}" data-k="${key}" aria-label="${tr(title)}" data-list="panel:${key}">${body}</section>`]); };
       const top = [];
       const solar = this._watts(c.solar), imp = this._watts(c.grid_import), exp = this._watts(c.grid_export) || 0, chg = this._watts(c.battery_charge) || 0, dis = this._watts(c.battery_discharge) || 0;
       // Ein Sensor: direkt zum Diagramm. Mehrere: erst zur Auswahl.
       const go = (key) => { const ids = this._pvIds(key).map(([, id]) => id); return ids.length > 1 ? { act: "popup", id: "pv", x: key } : ids.length ? { act: "info", id: ids[0] } : {}; };
       const pv = [], add = (to, k, o) => to.push([k, this._pill({ ...o, k })]);
-      if (list(c.solar).length) add(pv, "solar", { tone: "amber", ic: "sun", small: "Solar jetzt", big: this._power(solar), ...go("solar") });
-      if (c.grid_import) add(pv, "grid", exp > (imp || 0) ? { tone: "green", ic: "grid", small: "Einspeisung", big: this._power(exp), ...go("grid") } : { tone: "red", ic: "grid", small: "Netzbezug", big: this._power(imp), ...go("grid") });
-      if (solar != null && imp != null) add(pv, "home", { tone: "blue", ic: "home", small: "Hausverbrauch ca.", big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
-      if (c.battery_soc) add(pv, "battery", { tone: "orange", ic: "battery", small: "Speicher", big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
+      if (list(c.solar).length) add(pv, "solar", { tone: "amber", ic: "sun", small: tr("Solar jetzt"), big: this._power(solar), ...go("solar") });
+      if (c.grid_import) add(pv, "grid", exp > (imp || 0) ? { tone: "green", ic: "grid", small: tr("Einspeisung"), big: this._power(exp), ...go("grid") } : { tone: "red", ic: "grid", small: tr("Netzbezug"), big: this._power(imp), ...go("grid") });
+      if (solar != null && imp != null) add(pv, "home", { tone: "blue", ic: "home", small: tr("Hausverbrauch ca."), big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
+      if (c.battery_soc) add(pv, "battery", { tone: "orange", ic: "battery", small: tr("Speicher"), big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
       panel("pv", "PV-Anlage", pv);
 
       const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.")), wa = wid ? this._s(wid).attributes : {};
-      const we = [], w = (k, ic, small, id, v, unit, digits = 1) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small, big: id ? this._val(id, digits) : `${this._num(v, digits)} ${unit}`, id: id || wid, act: "info" }); };
-      w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, "°C"); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain);
+      const we = [], w = (k, ic, small, id, v, unit, digits = 1) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small: tr(small), big: id ? this._val(id, digits) : (unit === "%" ? percent(this._num(v, digits)) : `${this._num(v, digits)} ${unit}`), id: id || wid, act: "info" }); };
+      w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, wa.temperature_unit || this._deg().trim()); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain);
       panel("weather", "Wetter", we);
 
       const st = [];
       const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
       for (const id of flat("gates")) add(st, id, { ic: this._ic(id, "door"), icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
-      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: "Fenster", big: winOpen.length ? `${winOpen.length} offen` : "Alle zu", act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
+      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
       panel("status", "Status", st);
 
       const on = flat("lights").filter((id) => this._on(id)).length, blinds = flat("covers"), open = blinds.filter((id) => this._isOpen(id)).length;
       const sw = flat("switches").filter((id) => this._on(id)).length, low = this._lowest(flat("batteries"));
       const cats = [], cat = (id, tone, ic, small, big, n) => { if (n) add(cats, id, { tone, ic, small, big, act: "popup", id }); };
-      cat("lights", "amber", "bulb", on ? `${on} an` : "Alle aus", "Lichter", flat("lights").length);
-      cat("covers", "blue", "blind", open === blinds.length ? "Alle offen" : open ? `${open} von ${blinds.length} offen` : "Alle zu", "Rollläden", blinds.length);
-      cat("switches", "green", "plug", sw ? `${sw} an` : "Alle aus", "Schalter", flat("switches").length);
-      cat("climate", "red", "thermo", plural(flat("climate").length, "Raum", "Räume"), "Heizung", flat("climate").length);
-      cat("batteries", "orange", "battery", `Niedrigste ${this._num(low ?? 0, 0)} %`, "Batterien", flat("batteries").length);
+      cat("lights", "amber", "bulb", on ? tr("{0} an", on) : tr("Alle aus"), tr("Lichter"), flat("lights").length);
+      cat("covers", "blue", "blind", open === blinds.length ? tr("Alle offen") : open ? tr("{0} von {1} offen", open, blinds.length) : tr("Alle zu"), tr("Rollläden"), blinds.length);
+      cat("switches", "green", "plug", sw ? tr("{0} an", sw) : tr("Alle aus"), tr("Schalter"), flat("switches").length);
+      cat("climate", "red", "thermo", lang === "de" ? plural(flat("climate").length, "Raum", "Räume") : tr("{0} Räume", flat("climate").length), tr("Heizung"), flat("climate").length);
+      cat("batteries", "orange", "battery", tr("Niedrigste {0}", percent(this._num(low ?? 0, 0))), tr("Batterien"), flat("batteries").length);
       const parts = [], part = (k, title, body, show = true) => { if (body) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
-      part("top", "Überblick", wrapped("top", "top", this._arrange("top", top)), false);
-      part("cats", "Kategorien", wrapped("cats", "cats", this._arrange("cats", cats)), false);
-      part("fitness", "Fitness", wrapped("cats", "fitness", fit));
+      part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
+      part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
+      part("fitness", tr("Fitness"), wrapped("cats", "fitness", fit));
       for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
-      return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || "Unser Haus")}</h1>${this._edit ? `<p class="sub">${HINT}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
+      return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || tr("Unser Haus"))}</h1>${this._edit ? `<p class="sub">${tr(HINT)}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
         <div class="flow" data-k="flow" data-list="house">${this._arrange("house", parts)}</div>`;
     }
     _roomCard(r) {
       const t = this._temp(r), on = r.lights.filter((id) => this._on(id)).length, facts = [];
-      if (r.lights.length) facts.push([on ? "amber" : "mute", "bulb", on ? plural(on, "Licht an", "Lichter an") : "Licht aus"]);
+      if (r.lights.length) facts.push([on ? "amber" : "mute", "bulb", on ? (lang === "de" ? plural(on, "Licht an", "Lichter an") : tr("{0} Lichter an", on)) : tr("Licht aus")]);
       if (r.covers.length) facts.push([r.covers.some((id) => this._isOpen(id)) ? "blue" : "mute", "blind", this._coverSummary(r.covers)]);
-      for (const id of r.gates) facts.push([this._isOpen(id) ? "orange" : "mute", "door", `${this._name(id, r)} ${this._isOpen(id) ? "offen" : "zu"}`]);
+      for (const id of r.gates) facts.push([this._isOpen(id) ? "orange" : "mute", "door", tr(this._isOpen(id) ? "{0} offen" : "{0} zu", this._name(id, r))]);
       if (r.windows.length) facts.push([r.windows.some((id) => this._on(id)) ? "orange" : "mute", "window", this._windowSummary(r.windows)]);
       const sw = r.switches.filter((id) => this._on(id)).length;
-      if (facts.length < 3 && r.switches.some((id) => !PRESS.has(domain(id)))) facts.push([sw ? "green" : "mute", "plug", sw ? `${sw} Schalter an` : "Schalter aus"]);
+      if (facts.length < 3 && r.switches.some((id) => !PRESS.has(domain(id)))) facts.push([sw ? "green" : "mute", "plug", sw ? tr("{0} Schalter an", sw) : tr("Schalter aus")]);
       if (!facts.length && r.climate.length) facts.push(["red", "thermo", this._name(r.climate[0], r)]);
-      return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(r.name)} öffnen"></button>
+      return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(tr("{0} öffnen", r.name))}"></button>
         <div class="r1"><span class="n">${esc(r.name)}</span>${t != null ? `<span class="temp">${this._num(t)}°</span>` : ""}</div>
-        <div class="r2"><div class="facts">${facts.map(([tone, ic, x]) => `<div>${icon(ic, tone)}<span>${esc(x)}</span></div>`).join("")}</div>${r.lights.length ? `<button class="round" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(r.id)}" aria-label="${on ? "Alle Lichter aus" : "Lichter wieder an"}: ${esc(r.name)}" title="${on ? "Alle Lichter aus" : "Lichter wieder an"}">${icon("power", on ? "amber" : "mute")}</button>` : ""}</div></article>`;
+        <div class="r2"><div class="facts">${facts.map(([tone, ic, x]) => `<div>${icon(ic, tone)}<span>${esc(x)}</span></div>`).join("")}</div>${r.lights.length ? `<button class="round" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(r.id)}" aria-label="${tr(on ? "Alle Lichter aus" : "Lichter wieder an")}: ${esc(r.name)}" title="${tr(on ? "Alle Lichter aus" : "Lichter wieder an")}">${icon("power", on ? "amber" : "mute")}</button>` : ""}</div></article>`;
     }
 
     // --- Fenster mit Details
-    _sheet(key, [title, ic, tone], body) { return `<div class="sheet" data-k="${esc(key)}"><div class="bar">${icon(ic, tone)}<h2>${title}</h2><button class="round" data-a="close" aria-label="Schließen">${icon("close")}</button></div>${body}</div>`; }
+    _sheet(key, [title, ic, tone], body) { return `<div class="sheet" data-k="${esc(key)}"><div class="bar">${icon(ic, tone)}<h2>${tr(title)}</h2><button class="round" data-a="close" aria-label="${tr("Schließen")}">${icon("close")}</button></div>${body}</div>`; }
     _viewPv(key) {
       const ids = this._pvIds(key), keys = [...new Set(ids.map(([k]) => k))];
-      return this._sheet(`pv-${key}`, PV[key], `<p class="sub">Wähle einen Sensor, um sein Diagramm zu sehen.</p>${keys.map((k) => `<section data-k="${k}"><h3>${PV_LABEL[k]}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
+      return this._sheet(`pv-${key}`, PV[key], `<p class="sub">${tr("Wähle einen Sensor, um sein Diagramm zu sehen.")}</p>${keys.map((k) => `<section data-k="${k}"><h3>${tr(PV_LABEL[k])}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
     }
     _viewPopup() {
       if (this._popup.kind === "pv") return this._viewPv(this._popup.room);
@@ -715,7 +892,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._background();
       if (!this._index) this._build();
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
-      const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus."}</p>`;
+      const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
       if (this._popup) {
         this._put(this._dlg, this._viewPopup());
@@ -908,11 +1085,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _arrange(key, parts) { return this._sorted(key, parts, ([k]) => k).map(([, html]) => html).join(""); }
     // Begrüßt, wer gerade in Home Assistant angemeldet ist.
-    _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">Hallo ${esc(name)}</p>` : ""; }
+    _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">${esc(tr("Hallo {0}", name))}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools"><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${armed ? "Nochmal tippen" : "Zurücksetzen"}</button><button class="act blue" data-k="done" data-a="done">Fertig</button></div>`; }
-      return (any && this._mayEdit() ? `<button class="round" data-k="edit" data-a="edit" aria-label="Anordnen" title="Anordnen">${icon("move")}</button>` : "") + quick();
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools"><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
+      return (any && this._mayEdit() ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
     _useLayout(v) { this._layout = v || {}; this._index = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
@@ -932,7 +1109,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       // Nacheinander senden, damit nie ein älterer Stand zuletzt ankommt.
       this._saving = (this._saving || Promise.resolve()).then(() => this._ws({ type: `frontend/set_${this._shared ? "system" : "user"}_data`, key: "raum-dashboard-anordnung", value: next })).catch(() => {
         if (this._layout === next) { this._useLayout(old); this._render(); }
-        this._toast("Die Anordnung konnte nicht gespeichert werden.");
+        this._toast(tr("Die Anordnung konnte nicht gespeichert werden."));
       });
     }
     _resetLayout() {
@@ -947,7 +1124,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         const g = document.createElement("span");
         const name = el.querySelector(":scope>h2,:scope>h3,.n,.x>span")?.textContent || el.getAttribute("aria-label") || "";
         g.className = "grip"; g.tabIndex = 0; g.innerHTML = icon("grip");
-        g.setAttribute("role", "button"); g.setAttribute("aria-label", `${name} verschieben, mit Pfeiltasten`);
+        g.setAttribute("role", "button"); g.setAttribute("aria-label", tr("{0} verschieben, mit Pfeiltasten", name));
         el.append(g);
       }
     }
@@ -1076,7 +1253,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         if (!Object.keys(l).length && snap) l = snap.l;
         const byLevel = new Map();
         for (const id of off) if (id in l) byLevel.set(l[id], [...(byLevel.get(l[id]) || []), id]);
-        if (!byLevel.size) return this._toast("Noch kein letzter Lichtzustand bekannt.");
+        if (!byLevel.size) return this._toast(tr("Noch kein letzter Lichtzustand bekannt."));
         for (const [level, ids] of byLevel) this._expect(ids, true, level);
         this._render();
         for (const [level, ids] of byLevel) this._call("light", "turn_on", { entity_id: ids, ...(level && { brightness: level }) });
@@ -1210,7 +1387,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); } // ohne Sprung loslaufen
         pct = Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100)));
         p.querySelector(".fill").style.transform = `translateX(${pct - 100}%)`;
-        p.querySelector("b").textContent = pct ? `${pct} %` : "Aus";
+        p.querySelector("b").textContent = pct ? percent(pct) : tr("Aus");
       };
       const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); this._dim(id, v); } };
       const cancel = () => { done(); this._render(); };
@@ -1221,5 +1398,5 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 
   if (!customElements.get("raum-dashboard-card")) customElements.define("raum-dashboard-card", RaumDashboardCard);
   window.customCards = window.customCards || [];
-  if (!window.customCards.some((c) => c.type === "raum-dashboard-card")) window.customCards.push({ type: "raum-dashboard-card", name: "Raum-Dashboard", description: "Baut das Dashboard für einen Raum oder das ganze Haus automatisch.", preview: false });
+  if (!window.customCards.some((c) => c.type === "raum-dashboard-card")) window.customCards.push({ type: "raum-dashboard-card", name: "Nordlicht", get description() { useLang(document.querySelector("home-assistant")?.hass); return tr("Baut das Dashboard für einen Raum oder das ganze Haus automatisch."); }, preview: false });
 })();

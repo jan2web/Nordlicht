@@ -1,125 +1,197 @@
-# Raum-Dashboard
+<p align="center"><img src="https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/logo.svg" width="120" alt="Logo"></p>
 
-Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze Haus selbst zusammenstellt. Du wählst nur den Raum aus. Neue Geräte erscheinen von allein in der passenden Kategorie, sobald sie dem Raum zugewiesen sind.
+# Nordlicht
 
-> [!IMPORTANT]
-> **Privates Projekt, mit KI erstellt.** Ich habe diese Karte für mein eigenes Zuhause gemacht. Der Code und diese Beschreibung wurden mit Claude, einer KI von Anthropic, geschrieben. Öffentlich ist das Repository vor allem, weil HACS nur öffentliche Repositorys laden kann.
->
-> - Getestet ist die Karte nur in meinem eigenen Home Assistant. Bei dir kann sie sich anders verhalten.
-> - Es gibt keine Garantie und keinen Support. Änderungen können jederzeit und ohne Ankündigung kommen.
-> - Die Karte schaltet echte Geräte, auch Rollläden, Heizungen und Tore. Prüfe nach dem Einrichten, ob alles richtig einsortiert ist. Du benutzt sie auf eigene Gefahr.
+**English** · [Deutsch](https://github.com/jan2web/raum-dashboard/blob/main/README.de.md)
 
-*English: This is a private hobby project, written with AI (Claude by Anthropic) for my own home. It is provided as is, without warranty or support. The card's interface is in German only.*
+A Home Assistant card that builds your dashboard for you. Pick a room and it finds the lights, switches, blinds, heating and sensors in it. Assign a new device to the room and it shows up by itself.
 
-## Was sie kann
+![House view with all rooms](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/house.png)
 
-- **Raumansicht:** Lichter, Schalter, Rollläden, Tore, Klima, Fenster und Melder eines Raums, automatisch sortiert.
-- **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Dazu auf Wunsch PV-Anlage und Wetter. Ein Tipp auf einen Wert öffnet sein Diagramm.
-- **Fitness:** eigener Bereich für Werte von Uhr oder Waage, auf der Hausübersicht oder in einem Raum.
-- **Begrüßung:** Oben steht „Hallo“ mit dem Namen des angemeldeten Benutzers.
-- **Weihnachtslook:** verschneite Winternacht als Hintergrund und Schnee auf Karten und Knöpfen.
-- **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
-- **Lampen:** Einmal tippen schaltet aus oder mit der letzten Helligkeit wieder ein. Zweimal tippen stellt dimmbare Lampen auf 100 %. Wischen dimmt.
-- **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
-- **Glasoptik:** Die Kacheln sind durchscheinend und zeichnen den Hintergrund weich.
-- **Hintergrund:** eigenes Bild, eigener Farbverlauf oder ein bewegter Hintergrund.
-- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
+The card follows the language set in Home Assistant: German for German users, English for everyone else.
 
-## Installieren
+## Features
 
-[![Dieses Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=raum-dashboard&category=plugin)
+- **Room view:** every device in a room, sorted into lights, switches, blinds, gates, climate, windows and detectors.
+- **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
+- **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
+- **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
+- **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
+- **Your look:** use your own picture, a gradient or an animated background. Icons you chose in Home Assistant are used too.
+- **Protection against slips:** gates and start buttons need a second tap.
 
-Der Button öffnet das Repository direkt in deinem Home Assistant. HACS muss dafür schon eingerichtet sein. Danach „Raum-Dashboard“ installieren und die Seite neu laden.
+| Room view | On the phone |
+|---|---|
+| ![Room view](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/room.png) | ![Phone view](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/phone.png) |
 
-Oder von Hand:
+The pictures show a made-up home.
 
-1. Im Marketplace (HACS) auf „Über einen GitHub-Link hinzufügen“ gehen. In älteren Versionen heißt das ⋮ → „Benutzerdefinierte Repositories“, Typ „Dashboard“.
-2. `https://github.com/jan2web/raum-dashboard` eintragen und hinzufügen.
-3. „Raum-Dashboard“ suchen, installieren und die Seite neu laden.
+## Installation
 
-Findet Home Assistant die Karte danach nicht, trage unter Einstellungen → Dashboards → ⋮ → Ressourcen `/hacsfiles/raum-dashboard/raum-dashboard.js` als JavaScript-Modul ein.
+You need [HACS](https://hacs.xyz).
 
-## Einrichten
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=raum-dashboard&category=plugin)
 
-Lege eine Ansicht vom Typ „Panel (einzelne Karte)“ an und füge die Karte „Raum-Dashboard“ hinzu. Alles Weitere stellst du im Karteneditor ein.
+1. Click the button, then install "Nordlicht".
+2. Reload the page in your browser.
+
+<details>
+<summary>Without the button</summary>
+
+1. In HACS, open ⋮ → "Custom repositories".
+2. Add `https://github.com/jan2web/raum-dashboard` with the type "Dashboard".
+3. Search for "Nordlicht", install it and reload the page.
+
+If Home Assistant doesn't find the card, go to Settings → Dashboards → ⋮ → Resources and add `/hacsfiles/raum-dashboard/raum-dashboard.js` as a JavaScript module.
+
+</details>
+
+## Setup, step by step
+
+**1. Assign your devices to rooms.** The card only shows what has an area in Home Assistant. Go to Settings → Devices & services, open a device, tap the pencil and choose its area. You manage the rooms themselves under Settings → Areas.
+
+**2. Sort the rooms into floors** (optional). The house view groups the rooms by floor. You set the floors on the same page as the areas.
+
+**3. Create a dashboard.** Go to Settings → Dashboards, add a new empty dashboard and open it.
+
+**4. Make the view full width.** Tap the pencil at the top right, edit the view and choose "Panel (single card)" as its type.
+
+**5. Add the card.** Tap "Add card", search for "Nordlicht" and choose "Whole house" or "One room" with the room you want.
+
+**6. Check the result.** Look whether everything landed in the right place before you use it every day. The card controls real devices, including blinds, heating and gates.
+
+That is all you need. Solar, weather, fitness and the background are optional and can be found in the same card editor.
+
+> [!TIP]
+> Start with the house view. It opens every room with one tap, so you don't need a separate dashboard for each room.
+
+<details>
+<summary>Prefer YAML?</summary>
 
 ```yaml
 type: custom:raum-dashboard-card
-view: room        # oder house für das ganze Haus
-area: wohnzimmer
+view: house
 ```
 
-| Option | Bedeutung |
-|---|---|
-| `view` | `room` für einen Raum, `house` für das ganze Haus |
-| `area` | Der Raum, nur bei `room` |
-| `title` | Eigener Titel |
-| `hide_greeting` | `true` blendet die Begrüßung aus |
-| `soft_look` | `true` macht Karten durchsichtiger und Farben blasser, dafür mit weniger Kontrast |
-
-Eigene Symbole: Hast du einem Gerät in Home Assistant ein anderes Symbol gegeben, zeigt die Karte dieses, als Linie gezeichnet wie ihre übrigen Symbole.
-| `hide` | Geräte, die nie erscheinen sollen (Liste) |
-| `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
-| `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |
-| `fitness_place`, `fitness_area` | Nur Hausansicht: `house` (Standard), `room` oder `both`, dazu der Raum |
-| `solar` | Sensoren für die Solarleistung (Liste) |
-| `grid_import`, `grid_export` | Netzbezug und Einspeisung |
-| `battery_soc`, `battery_charge`, `battery_discharge` | Ladestand, Laden und Entladen des Speichers |
-| `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Wetterwerte. Ohne Angabe nimmt die Karte die Wettervorhersage aus Home Assistant, außer beim Regen. |
-| `status` | Weitere Geräte für den Statusbereich (Liste) |
-
-Die Optionen ab `solar` gelten nur für die Hausansicht.
-
-## Hintergrund
-
-Im Karteneditor unter „Hintergrund“ oder in YAML:
+For a single room:
 
 ```yaml
-background: gradient              # default, image, gradient, aurora oder points
-background_color_1: "#1b3a6b"     # zwei oder drei Farben
-background_color_2: "#5b2d6e"
-background_angle: 145             # Richtung in Grad, bei gradient und silk
+type: custom:raum-dashboard-card
+view: room
+area: living_room # the ID of your area
 ```
 
-| Option | Bedeutung |
+</details>
+
+## How to use it
+
+| What you want | What you do |
 |---|---|
-| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` wehendes Polarlicht, `silk` fließende Seide, `rays` Lichtstrahlen, `waves` Wellenlinien und `points` Lichtpunkte, die beide Maus und Finger ausweichen, `christmas` Weihnachtslook mit Winternacht, Schneefall und Schnee auf Karten und Knöpfen |
-| `background_image` | Bild hochladen oder Adresse angeben, zum Beispiel `/local/bild.jpg` |
-| `background_color_1` bis `background_color_3` | Farben für den Farbverlauf und alle bewegten Hintergründe außer `christmas` |
-| `background_speed` | Tempo der Bewegung in Prozent, 0 bis 300. Normal sind 100. |
-| `background_strength` | Leuchtkraft von `aurora`, `silk`, `rays` und `waves` in Prozent, 20 bis 200 |
-| `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
+| Open a room | Tap its tile in the house view |
+| Turn a light on or off | Tap it. Dimmable lights come back at their last brightness. |
+| Full brightness | Double-tap a dimmable light |
+| Dim | Swipe left or right on the light |
+| All lights off | Tap "All lights off", or the round button on a room tile for just that room |
+| Same lights back on | Tap the same button again. For the whole house, a second tap confirms. |
+| Move blinds | Use the arrows, the square stops them |
+| Change the heating | Tap plus or minus |
+| Open a gate, start a script | Tap twice: the first tap asks, the second one confirms |
+| See all lights, blinds or batteries at once | Tap the coloured button in the house view |
+| See details or a chart | Tap a sensor or value, or hold down a light or switch |
 
-Bewegte Hintergründe brauchen zusammen mit der Glasoptik mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.
+### Changing the order
 
-## Anordnen
+1. Tap the cross with the arrows at the top.
+2. Drag the tiles by their handles. With a keyboard, use the arrow keys on a handle.
+3. Tap "Done". "Reset" restores the automatic order.
 
-Oben auf dem Dashboard auf das Kreuz mit den Pfeilen tippen, Kacheln am Griff an die gewünschte Stelle ziehen und „Fertig“ tippen. Mit der Tastatur geht es am Griff mit den Pfeiltasten. „Zurücksetzen“ stellt für die geöffnete Ansicht die automatische Reihenfolge wieder her.
+The order applies to all users, and only administrators can change it. Older versions of Home Assistant can only save it per user. Rooms stay on their floor and devices in their category. Other open devices show the new order after a reload.
 
-- Die Anordnung gilt für alle Benutzer und Geräte. Ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern.
-- Andere geöffnete Geräte zeigen die neue Anordnung nach dem Neuladen.
-- Räume bleiben in ihrem Stockwerk und Geräte in ihrer Kategorie. Die Zuordnung änderst du in Home Assistant.
-- Neue Geräte und Räume kommen ans Ende.
+### Something missing?
 
-## So wird einsortiert
-
-| Gerätetyp in Home Assistant | Kategorie |
+| Problem | Solution |
 |---|---|
-| Licht | Lichter |
-| Schalter, Steckdose, Ventilator, Taste, Skript, Szene | Steckdosen und Schalter |
-| Rollladen, Jalousie | Rollläden |
-| Garagentor, Hoftor | Tor |
-| Heizung, Raumluft, Akkus | Klima |
-| Fenster- und Türsensor | Fenster und Türen |
-| Bewegung, Rauch, Wasser | Melder |
-| Mediaplayer, Schloss, Kamera, Saugroboter, Ventil | Weitere Geräte |
+| A device doesn't appear | Check that it has an area and isn't hidden in Home Assistant. Settings and diagnostic values are left out on purpose. |
+| A device is in the wrong category | The category follows the [device type](#how-devices-are-sorted). |
+| An unwanted device appears | Add it in the card editor under "Never show these devices" |
+| The arrange button is missing | Only administrators see it |
+| An update doesn't show up | Reload with Ctrl + F5, or close the app completely and open it again |
+| It stutters on an old tablet | Choose a picture or gradient instead of an animated background |
 
-Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
+## Options
 
-## Daten
+### General
 
-Gesundheitswerte im Fitness-Bereich sieht jeder, der das Dashboard öffnen kann.
+| Option | Meaning |
+|---|---|
+| `view` | `room` for one room, `house` for the whole house |
+| `area` | The room, only for `room` |
+| `title` | Your own title |
+| `hide` | Devices that should never appear (list) |
+| `hide_areas` | Rooms to leave out of the house view (list). Their devices still count in the summaries and for "all lights off". |
+| `hide_greeting` | `true` hides the greeting with the user's name |
+| `soft_look` | `true` makes cards more transparent and colours paler, with less contrast |
 
-Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Ausnahme: Gibst du als Hintergrund die Internetadresse eines Bildes an, lädt der Browser es von dort. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser, die Anordnung in Home Assistant und im Browser.
+### House view
 
-Wenn du ein Problem meldest, entferne vorher private Angaben wie Raumnamen, Entitätsnamen und Adressen aus Texten und Screenshots.
+| Option | Meaning |
+|---|---|
+| `solar` | Solar power sensors (list) |
+| `grid_import`, `grid_export` | Power from and to the grid |
+| `battery_soc`, `battery_charge`, `battery_discharge` | Home battery level, charging and discharging |
+| `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Weather sensors. If not set, the card uses the Home Assistant weather forecast, except for rain. |
+| `status` | More devices for the status area (list) |
+
+### Fitness
+
+| Option | Meaning |
+|---|---|
+| `fitness` | Fitness sensors (list). They may be hidden in Home Assistant. |
+| `fitness_place`, `fitness_area` | House view only: `house` (default), `room` or `both`, and the room |
+
+Anyone who can open the dashboard can see these values.
+
+### Background
+
+| Option | Meaning |
+|---|---|
+| `background` | `default`, `image`, `gradient`, `aurora`, `silk`, `rays`, `waves`, `points` or `christmas` |
+| `background_image` | Upload a picture or give its address, for example `/local/picture.jpg` |
+| `background_color_1` to `background_color_3` | Two or three colours for the gradient and all animated backgrounds except `christmas` |
+| `background_angle` | Direction in degrees, for `gradient` and `silk` |
+| `background_speed` | Speed in percent, 0 to 300 |
+| `background_strength` | Brightness of `aurora`, `silk`, `rays` and `waves` in percent, 20 to 200 |
+| `background_dim` | Dimming in percent. If not set, the card picks a value that keeps text readable. |
+
+Animated backgrounds need more computing power. On older wall tablets, a picture or gradient is the better choice.
+
+## How devices are sorted
+
+| Device type in Home Assistant | Category |
+|---|---|
+| Light | Lights |
+| Switch, outlet, fan, button, script, scene | Outlets and switches |
+| Shutter, blind | Blinds |
+| Garage door, gate | Gate |
+| Heating, indoor air, batteries | Climate |
+| Window and door sensor | Windows and doors |
+| Motion, smoke, water | Detectors |
+| Media player, lock, camera, vacuum, valve | More devices |
+
+A blind counts as a gate because of its device type or because its name ends in "gate" or the German "tor". Hidden devices, settings and diagnostic values are left out.
+
+## Privacy
+
+The card only talks to your Home Assistant. The one exception: if you use an internet address for the background picture, your browser loads it from there. The order and the last light states are stored in Home Assistant and in your browser.
+
+## About this project
+
+This is a hobby project that started in my own home. **The code and this description were written with AI** (Claude by Anthropic). I decide what goes in and use the card at home myself.
+
+So far it has only been tested in my own Home Assistant (version 2026.12), so yours may behave differently. It comes without a warranty.
+
+Found a bug or have an idea? [Open an issue](https://github.com/jan2web/raum-dashboard/issues). Please remove private details such as names and addresses from texts and screenshots first. I look after this in my spare time, so a reply can take a while.
+
+## License
+
+[MIT](https://github.com/jan2web/raum-dashboard/blob/main/LICENSE): you may use, change and share the card freely.
