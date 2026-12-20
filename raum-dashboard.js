@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.6
+/* Raum-Dashboard für Home Assistant – Version 0.7
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -53,6 +53,8 @@
     moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500Z"/>',
     flame: '<path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.5 1.500 1.500 2 1.500 2C10.500 8 11 5 12 3Z"/>',
     walk: '<circle cx="13" cy="4.500" r="1.800"/><path d="M9 21l2.500-6-2-3L11 8l3 1 2 3h2.500M11.500 15l3 2 1 4M11 8l-3.500 2L7 13"/>',
+    move: '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
+    grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/>',
     dots: '<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     power: '<path d="M12 3v8M6.500 7a8 8 0 1 0 11 0"/>',
@@ -67,6 +69,7 @@
   };
   const PV = { solar: ["Solar", "sun", "amber", ["solar"]], grid: ["Netz", "grid", "red", ["grid_import", "grid_export"]], home: ["Hausverbrauch", "home", "blue", ["solar", "grid_import", "grid_export", "battery_discharge", "battery_charge"]], battery: ["Speicher", "battery", "orange", ["battery_soc", "battery_charge", "battery_discharge"]] };
   const PV_LABEL = { solar: "Solar", grid_import: "Netzbezug", grid_export: "Einspeisung", battery_soc: "Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt" };
+  const HINT = "Am Griff ziehen, um etwas zu verschieben.";
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
   const icon = (n, tone = "") => `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
@@ -74,6 +77,13 @@
   const domain = (id) => id.slice(0, id.indexOf("."));
   const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  // Neue Reihenfolge übernehmen, ohne zu vergessen, wo gerade fehlende Einträge standen.
+  function mergeOrder(old, now) {
+    const out = [...now];
+    old.forEach((k, i) => { if (!out.includes(k)) out.splice(i ? out.indexOf(old[i - 1]) + 1 : 0, 0, k); });
+    return out;
+  }
 
   // Gleicht bestehendes DOM an, statt es zu ersetzen: Fokus und Übergänge bleiben.
   function morph(from, to) {
@@ -133,7 +143,8 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .pill.ctl{padding-right:8px;min-height:72px;border-radius:36px;gap:6px}
 .pill.ctl .x{padding-left:4px}.pill.ctl .round{width:44px;height:44px}
 .pill.ctl{padding-left:14px;gap:5px}
-.top{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px}
+.flow>section+section>div:first-child{margin-top:14px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;align-content:start;border:1px solid var(--line);border-radius:26px;padding:8px;background:rgba(255,255,255,.045);min-width:0}
 .mini{flex:1 1 290px}.mini.few{flex:.5 1 170px;grid-template-columns:1fr}
 .mini .pill[class]{min-height:46px;padding:3px 10px;gap:10px;border:0;border-radius:18px;background:none}
@@ -161,6 +172,22 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .sheet .bar h2{flex:1;font-size:22px}
 .sheet .pair{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
 .sheet .pair.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+.grip{display:none}
+.edit [data-sort]{position:relative;cursor:grab;user-select:none;-webkit-user-select:none}
+.edit .grip{display:grid;place-items:center;position:absolute;z-index:3;right:8px;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);cursor:grab;touch-action:none}
+.edit .grip:focus-visible{outline:3px solid #9fd0ff}
+.edit .pill[data-sort]{padding-right:56px;border-style:dashed}
+.edit .pill .round,.edit .room .round{display:none}
+.edit .room[data-sort]{border-style:dashed}.edit .room>.grip{top:auto;bottom:16px;right:16px}
+.edit .box>.grip{top:10px;right:14px}.edit .box>h2{padding-right:48px}
+.edit .flow>section>.grip{top:-8px;right:4px}.edit .flow>section>h3{margin-top:0}.edit .flow>section{margin-top:28px}
+.edit .mini[data-sort]{padding-top:50px;border-style:dashed}.edit .mini>.grip{top:4px;right:6px}
+.edit .mini::before{content:attr(aria-label);position:absolute;top:14px;left:18px;font-weight:600}
+.edit .mini .pill[data-sort]{padding-right:40px}.edit .mini .pill>.grip{width:34px;height:40px;right:2px;top:calc(50% - 20px)}
+.edit .rooms{min-height:72px;border-radius:38px}.edit .rooms:empty{border:1px dashed var(--line)}
+.lift{opacity:.3}
+.ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+.ghost>*{width:100%;height:100%;margin:0!important;background-color:#34353b}
 @media(max-width:600px){
   .wrap{padding:20px 14px 32px}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:34px 34px 0 0;border-width:1px 0 0}
@@ -185,7 +212,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._room = null; this._popup = null; this._armed = null;
       this._pending = new Map();
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
-      this._onPop = () => { this._room = this._fromHash(); this._closePopup(); this._render(); };
+      this._edit = false; this._layout = this._cachedLayout(); this._shared = null;
+      this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
       this.shadowRoot.addEventListener("pointerdown", (e) => this._down(e));
       this.shadowRoot.addEventListener("keydown", (e) => this._key(e));
@@ -231,6 +259,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const old = this._hass;
       this._hass = hass;
       const registry = !old || old.entities !== hass.entities || old.devices !== hass.devices || old.areas !== hass.areas || old.floors !== hass.floors;
+      if (!old) this._loadLayout();
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
@@ -242,7 +271,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
     connectedCallback() { window.addEventListener("popstate", this._onPop); this._schedule(); }
-    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); }
+    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; }
 
     // --- Geräte einsortieren
     _build() {
@@ -275,6 +304,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         // Ein Tor meldet sich oft doppelt: als Rollladen/Tor und als Kontakt. Das Tor gewinnt.
         if (r.gates.length) r.windows = r.windows.filter((id) => states[id].attributes.device_class !== "garage_door");
         for (const k of [...KINDS, "sensors"]) r[k].sort((a, b) => this._name(a, r).localeCompare(this._name(b, r), "de", { numeric: true }));
+        for (const k of KINDS) r[k] = this._sorted(`items:${r.id}:${k}`, r[k]);
         r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0;
         r.temp = this._tempSource(r);
         r.humidity = r.area?.humidity_entity_id || this._outdoorFirst(r.air.filter((id) => states[id].attributes.device_class === "humidity"))[0];
@@ -286,12 +316,16 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const groups = [], singles = [];
       for (const f of order) {
         const rs = shown.filter((r) => r.area.floor_id === f.floor_id);
-        if (rs.length > 1) groups.push({ name: f.name, rooms: rs });
+        if (rs.length > 1) groups.push({ key: f.floor_id, name: f.name, rooms: rs });
         else if (rs.length) singles.push({ name: f.name, rooms: rs });
       }
-      if (singles.length) groups.push({ name: singles.map((s) => s.name).join(", "), rooms: singles.flatMap((s) => s.rooms) });
+      if (singles.length) groups.push({ key: "*einzeln", name: singles.map((s) => s.name).join(", "), rooms: singles.flatMap((s) => s.rooms) });
       const loose = shown.filter((r) => !floors[r.area.floor_id]);
-      if (loose.length) groups.push({ name: groups.length ? "Weitere Räume" : "Räume", rooms: loose });
+      if (loose.length) groups.push({ key: "*ohne", name: groups.length ? "Weitere Räume" : "Räume", rooms: loose });
+      // Selbst verschobene Räume: auch in ein anderes Stockwerk.
+      const home = new Map(groups.flatMap((g) => list(this._layout[`rooms:${g.key}`]).map((id) => [id, g.key])));
+      const placed = groups.flatMap((g) => g.rooms.map((r) => [home.get(r.id) ?? g.key, r]));
+      for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, placed.filter(([k]) => k === g.key).map(([, r]) => r), (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
       const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
@@ -353,9 +387,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _lowest(ids) { const v = ids.map((id) => Number(this._s(id)?.state)).filter((n) => !Number.isNaN(n)); return v.length ? Math.min(...v) : null; }
 
     // --- Bausteine
-    _pill({ tone = "", ic, icTone, small, big, act, id, x = "", off, extra = "", cls = "" }) {
+    _pill({ tone = "", ic, icTone, small, big, act, id, k, x = "", off, extra = "", cls = "" }) {
       const body = `${extra}${icon(ic, icTone ?? (tone || "mute"))}<span class="x"><span>${esc(small)}</span><b>${esc(big)}</b></span>`;
-      const attrs = `class="pill ${tone} ${cls} ${off ? "off" : ""}" data-k="${esc(id || small)}"`;
+      const attrs = `class="pill ${tone} ${cls} ${off ? "off" : ""}" data-k="${esc(k || id || small)}"`;
       return act ? `<button ${attrs} data-a="${act}" data-v="${esc(id || "")}" data-x="${esc(x)}" ${id && id.includes(".") ? `data-e="${esc(id)}"` : ""}>${body}</button>` : `<div ${attrs}>${body}</div>`;
     }
     _light(id, room) {
@@ -400,7 +434,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _fitness(place, areaId) {
       const c = this._config, where = c.fitness_place || "house";
       if (c.view === "house" && (place === "house" ? where === "room" : where === "house" || c.fitness_area !== areaId)) return "";
-      return list(c.fitness).filter((id) => this._s(id)).map((id) => {
+      return this._sorted("fitness", list(c.fitness).filter((id) => this._s(id))).map((id) => {
         const s = this._s(id), u = s.attributes.unit_of_measurement, name = this._fitnessName(id), n = `${id} ${name}`.toLowerCase();
         const [ic, tone] = /schlaf|sleep/.test(n) ? ["moon", "blue"] : u === "bpm" || /hrv/.test(n) ? ["heart", "red"] : /kcal|cal/i.test(u || "") ? ["flame", "orange"] : u === "steps" || s.attributes.device_class === "distance" ? ["walk", "green"] : /battery/.test(n) ? ["battery", "green"] : ["pulse", "amber"];
         return this._pill({ ic, icTone: tone, small: name, big: this._fitnessVal(s), id, act: "info", off: !this._ok(id) });
@@ -448,23 +482,23 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _viewRoom(r, back) {
       const t = this._temp(r), co2 = r.air.find((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id));
       const sub = [t != null && `${this._num(t)} °C`, r.humidity && this._ok(r.humidity) && `${this._val(r.humidity, 0)} Feuchte`, co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
-      const box = (kind, inner) => `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${SECTION[kind][0]}</h2><div class="stack">${inner}</div></section>`;
-      let h = "";
-      for (const kind of ["lights", "switches", "covers", "gates"]) if (r[kind].length) h += box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
-      let cl = r.climate.map((id) => this._climate(id, r)).join("");
+      const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${SECTION[kind][0]}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
+      for (const kind of ["lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
         const bad = co2 && Number(this._s(co2).state) > 1000, main = co2 || r.humidity || r.air[0];
-        cl += this._pill({ tone: bad ? "red" : "", ic: "air", icTone: bad ? "red" : "blue", small: "Raumluft", big: co2 ? `CO₂ ${this._val(co2, 0)}` : this._val(main), act: "popup", id: "air", x: r.id });
+        cl.push(["air", this._pill({ tone: bad ? "red" : "", ic: "air", icTone: bad ? "red" : "blue", small: "Raumluft", big: co2 ? `CO₂ ${this._val(co2, 0)}` : this._val(main), act: "popup", id: "air", x: r.id })]);
       }
       const low = this._lowest(r.batteries);
-      if (low != null) cl += this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: "Akkus", big: r.batteries.length > 1 ? `Niedrigster ${this._num(low, 0)} %` : `${this._num(low, 0)} %`, act: "popup", id: "batteries", x: r.id });
-      if (r.sensors.length) cl += this._pill({ ic: "list", small: "Weitere Sensoren", big: plural(r.sensors.length, "Wert", "Werte"), act: "popup", id: "sensors", x: r.id });
-      if (cl) h += box("climate", cl);
-      for (const kind of ["windows", "detectors", "more"]) if (r[kind].length) h += box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      if (low != null) cl.push(["batteries", this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: "Akkus", big: r.batteries.length > 1 ? `Niedrigster ${this._num(low, 0)} %` : `${this._num(low, 0)} %`, act: "popup", id: "batteries", x: r.id })]);
+      if (r.sensors.length) cl.push(["sensors", this._pill({ ic: "list", small: "Weitere Sensoren", big: plural(r.sensors.length, "Wert", "Werte"), act: "popup", id: "sensors", x: r.id })]);
+      if (cl.length) box("climate", this._arrange(`items:${r.id}:climate`, cl));
+      for (const kind of ["windows", "detectors", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
-      if (fit) h += `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack">${fit}</div></section>`;
-      return `<header class="head" data-k="h-${esc(r.id)}">${back ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t"><h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${esc(sub)}</p></div>${this._quick("all", r)}</header>
-        <div class="cols" data-k="c-${esc(r.id)}">${h || `<p class="empty">Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.</p>`}</div>`;
+      if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
+      const h = this._arrange(`room:${r.id}`, boxes);
+      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t"><h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? HINT : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
+        <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.</p>`}</div>`;
     }
 
     // --- Ansicht: Haus
@@ -476,41 +510,47 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _pvIds(key) { return PV[key][3].flatMap((k) => list(this._config[k]).filter((id) => this._s(id)).map((id) => [k, id])); }
     _viewHouse() {
       const c = this._config, { all, groups } = this._index;
-      const panel = (key, title, body) => body && `<section class="mini ${body.split('class="pill').length <= 3 ? "few" : ""}" data-k="${key}" aria-label="${title}">${body}</section>`;
-      let top = "";
+      const panel = (key, title, parts) => { const body = this._arrange(`panel:${key}`, parts); if (body) top.push([key, `<section class="mini ${body.split('class="pill').length <= 3 ? "few" : ""}" data-k="${key}" aria-label="${title}" data-list="panel:${key}">${body}</section>`]); };
+      const top = [];
       const solar = this._watts(c.solar), imp = this._watts(c.grid_import), exp = this._watts(c.grid_export) || 0, chg = this._watts(c.battery_charge) || 0, dis = this._watts(c.battery_discharge) || 0;
       // Ein Sensor: direkt zum Diagramm. Mehrere: erst zur Auswahl.
       const go = (key) => { const ids = this._pvIds(key).map(([, id]) => id); return ids.length > 1 ? { act: "popup", id: "pv", x: key } : ids.length ? { act: "info", id: ids[0] } : {}; };
-      let pv = "";
-      if (list(c.solar).length) pv += this._pill({ tone: "amber", ic: "sun", small: "Solar jetzt", big: this._power(solar), ...go("solar") });
-      if (c.grid_import) pv += exp > (imp || 0) ? this._pill({ tone: "green", ic: "grid", small: "Einspeisung", big: this._power(exp), ...go("grid") }) : this._pill({ tone: "red", ic: "grid", small: "Netzbezug", big: this._power(imp), ...go("grid") });
-      if (solar != null && imp != null) pv += this._pill({ tone: "blue", ic: "home", small: "Hausverbrauch ca.", big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
-      if (c.battery_soc) pv += this._pill({ tone: "orange", ic: "battery", small: "Speicher", big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
-      top += panel("pv", "PV-Anlage", pv);
+      const pv = [], add = (to, k, o) => to.push([k, this._pill({ ...o, k })]);
+      if (list(c.solar).length) add(pv, "solar", { tone: "amber", ic: "sun", small: "Solar jetzt", big: this._power(solar), ...go("solar") });
+      if (c.grid_import) add(pv, "grid", exp > (imp || 0) ? { tone: "green", ic: "grid", small: "Einspeisung", big: this._power(exp), ...go("grid") } : { tone: "red", ic: "grid", small: "Netzbezug", big: this._power(imp), ...go("grid") });
+      if (solar != null && imp != null) add(pv, "home", { tone: "blue", ic: "home", small: "Hausverbrauch ca.", big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
+      if (c.battery_soc) add(pv, "battery", { tone: "orange", ic: "battery", small: "Speicher", big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
+      panel("pv", "PV-Anlage", pv);
 
       const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.")), wa = wid ? this._s(wid).attributes : {};
-      const w = (ic, small, id, v, unit, digits = 1) => id || v != null ? this._pill({ ic, icTone: "blue", small, big: id ? this._val(id, digits) : `${this._num(v, digits)} ${unit}`, id: id || wid, act: "info" }) : "";
-      top += panel("weather", "Wetter", w("thermo", "Außen", c.outdoor_temperature, wa.temperature, "°C") + w("cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0) + w("air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h") + w("drop", "Regen heute", c.rain));
+      const we = [], w = (k, ic, small, id, v, unit, digits = 1) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small, big: id ? this._val(id, digits) : `${this._num(v, digits)} ${unit}`, id: id || wid, act: "info" }); };
+      w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, "°C"); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain);
+      panel("weather", "Wetter", we);
 
-      let st = "";
+      const st = [];
       const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
-      for (const id of flat("gates")) st += this._pill({ ic: "door", icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
+      for (const id of flat("gates")) add(st, id, { ic: "door", icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
-      if (win.length) st += this._pill({ ic: "window", icTone: winOpen.length ? "orange" : "green", small: "Fenster", big: winOpen.length ? `${winOpen.length} offen` : "Alle zu", act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
-      for (const id of list(c.status)) if (this._s(id)) st += domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id);
-      top += panel("status", "Status", st);
+      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: "Fenster", big: winOpen.length ? `${winOpen.length} offen` : "Alle zu", act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
+      for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
+      panel("status", "Status", st);
 
       const on = flat("lights").filter((id) => this._on(id)).length, blinds = flat("covers"), open = blinds.filter((id) => this._isOpen(id)).length;
       const sw = flat("switches").filter((id) => this._on(id)).length, low = this._lowest(flat("batteries"));
-      const cat = (id, tone, ic, small, big, n) => n ? this._pill({ tone, ic, small, big, act: "popup", id }) : "";
-      const cats = cat("lights", "amber", "bulb", on ? `${on} an` : "Alle aus", "Lichter", flat("lights").length)
-        + cat("covers", "blue", "blind", open === blinds.length ? "Alle offen" : open ? `${open} von ${blinds.length} offen` : "Alle zu", "Rollläden", blinds.length)
-        + cat("switches", "green", "plug", sw ? `${sw} an` : "Alle aus", "Schalter", flat("switches").length)
-        + cat("climate", "red", "thermo", plural(flat("climate").length, "Raum", "Räume"), "Heizung", flat("climate").length)
-        + cat("batteries", "orange", "battery", `Niedrigste ${this._num(low ?? 0, 0)} %`, "Batterien", flat("batteries").length);
-      return `<header class="head" data-k="house"><div class="t"><h1>${esc(c.title || "Unser Haus")}</h1></div>${this._quick("lights")}</header>
-        <div class="top" data-k="top">${top}</div><div class="cats" data-k="cats">${cats}</div>${fit && `<section data-k="fitness"><h3>Fitness</h3><div class="cats">${fit}</div></section>`}
-        ${groups.map((g) => `<section data-k="g-${esc(g.name)}"><h3>${esc(g.name)}</h3><div class="rooms">${g.rooms.map((r) => this._roomCard(r)).join("")}</div></section>`).join("")}`;
+      const cats = [], cat = (id, tone, ic, small, big, n) => { if (n) add(cats, id, { tone, ic, small, big, act: "popup", id }); };
+      cat("lights", "amber", "bulb", on ? `${on} an` : "Alle aus", "Lichter", flat("lights").length);
+      cat("covers", "blue", "blind", open === blinds.length ? "Alle offen" : open ? `${open} von ${blinds.length} offen` : "Alle zu", "Rollläden", blinds.length);
+      cat("switches", "green", "plug", sw ? `${sw} an` : "Alle aus", "Schalter", flat("switches").length);
+      cat("climate", "red", "thermo", plural(flat("climate").length, "Raum", "Räume"), "Heizung", flat("climate").length);
+      cat("batteries", "orange", "battery", `Niedrigste ${this._num(low ?? 0, 0)} %`, "Batterien", flat("batteries").length);
+      const parts = [], part = (k, title, body, show = true) => { if (body || this._edit && k.startsWith("g-")) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
+      const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
+      part("top", "Überblick", wrapped("top", "top", this._arrange("top", top)), false);
+      part("cats", "Kategorien", wrapped("cats", "cats", this._arrange("cats", cats)), false);
+      part("fitness", "Fitness", wrapped("cats", "fitness", fit));
+      for (const g of groups) if (g.rooms.length || this._edit) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
+      return `<header class="head" data-k="house"><div class="t"><h1>${esc(c.title || "Unser Haus")}</h1>${this._edit ? `<p class="sub">${HINT}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
+        <div class="flow" data-k="flow" data-list="house">${this._arrange("house", parts)}</div>`;
     }
     _roomCard(r) {
       const t = this._temp(r), on = r.lights.filter((id) => this._on(id)).length, facts = [];
@@ -561,7 +601,131 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         if (!this._dlg.open && this.isConnected) this._dlg.showModal();
       }
     }
-    _put(el, html) { const t = document.createElement("template"); t.innerHTML = html; morph(el, t.content); }
+    _put(el, html) {
+      const t = document.createElement("template"); t.innerHTML = html;
+      if (el === this._root) { el.classList.toggle("edit", this._edit); if (this._edit) this._addGrips(t.content); }
+      morph(el, t.content);
+    }
+
+    // --- Anordnen
+    // Gespeichert wird je Liste die Reihenfolge der Schlüssel. Was dort fehlt
+    // (neue Geräte), kommt ans Ende. Gilt für alle Benutzer dieses Home Assistant.
+    _sorted(key, items, id = (x) => x) {
+      const o = this._layout[key];
+      if (!o) return items;
+      const at = (x) => { const i = o.indexOf(id(x)); return i < 0 ? o.length : i; };
+      return [...items].sort((a, b) => at(a) - at(b));
+    }
+    _arrange(key, parts) { return this._sorted(key, parts, ([k]) => k).map(([, html]) => html).join(""); }
+    _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
+    _tools(quick, any) {
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools"><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${armed ? "Nochmal tippen" : "Zurücksetzen"}</button><button class="act blue" data-k="done" data-a="done">Fertig</button></div>`; }
+      return (any && this._mayEdit() ? `<button class="round" data-k="edit" data-a="edit" aria-label="Anordnen" title="Anordnen">${icon("move")}</button>` : "") + quick();
+    }
+    _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
+    _useLayout(v) { this._layout = v || {}; this._index = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
+    async _loadLayout() {
+      const get = async (type) => (await this._ws({ type, key: "raum-dashboard-anordnung" }))?.value;
+      try { this._useLayout(await get("frontend/get_system_data")); this._shared = true; }
+      catch (e) {
+        if (e?.code !== "unknown_command") return; // nur nicht erreichbar: zuletzt bekannte Anordnung behalten
+        // Älteres Home Assistant: nur je Benutzer speicherbar
+        try { this._useLayout(await get("frontend/get_user_data")); this._shared = false; } catch { return; }
+      }
+      this._schedule();
+    }
+    async _saveLayout(next) {
+      const old = this._layout;
+      this._useLayout(next); this._render();
+      // Nacheinander senden, damit nie ein älterer Stand zuletzt ankommt.
+      this._saving = (this._saving || Promise.resolve()).then(() => this._ws({ type: `frontend/set_${this._shared ? "system" : "user"}_data`, key: "raum-dashboard-anordnung", value: next })).catch(() => {
+        if (this._layout === next) { this._useLayout(old); this._render(); }
+        this._toast("Die Anordnung konnte nicht gespeichert werden.");
+      });
+    }
+    _resetLayout() {
+      const r = this._config.view === "house" ? this._room : this._config.area;
+      const mine = r ? (k) => k === `room:${r}` || k.startsWith(`items:${r}:`) || (k === "fitness" && this._fitness("room", r)) : (k) => !/^(room|items):/.test(k);
+      this._saveLayout(Object.fromEntries(Object.entries(this._layout).filter(([k]) => !mine(k))));
+    }
+    _addGrips(root) {
+      for (const l of root.querySelectorAll("[data-list]")) for (const el of l.children) {
+        if (!el.dataset.k) continue;
+        el.dataset.sort = "";
+        const g = document.createElement("span");
+        const name = el.querySelector(":scope>h2,:scope>h3,.n,.x>span")?.textContent || el.getAttribute("aria-label") || "";
+        g.className = "grip"; g.tabIndex = 0; g.innerHTML = icon("grip");
+        g.setAttribute("role", "button"); g.setAttribute("aria-label", `${name} verschieben, mit Pfeiltasten`);
+        el.append(g);
+      }
+    }
+    // Räume dürfen in jedes Stockwerk, alles andere bleibt in seiner Liste.
+    _targets(l) { return l.dataset.list.startsWith("rooms:") ? [...this._root.querySelectorAll('[data-list^="rooms:"]')] : [l]; }
+    _commit(el, from) {
+      const next = { ...this._layout }, to = el.parentElement, moved = el.dataset.k;
+      for (const l of new Set([from, to])) next[l.dataset.list] = mergeOrder(next[l.dataset.list] || [], [...l.children].map((c) => c.dataset.k).filter(Boolean));
+      if (to.dataset.list.startsWith("rooms:")) for (const k of Object.keys(next)) if (k.startsWith("rooms:") && k !== to.dataset.list) next[k] = next[k].filter((x) => x !== moved);
+      this._saveLayout(next);
+    }
+    _nudge(el, dir) {
+      const from = el.parentElement, sib = dir < 0 ? el.previousElementSibling : el.nextElementSibling, all = this._targets(from), key = el.dataset.k;
+      if (sib) sib[dir < 0 ? "before" : "after"](el);
+      else { const l = all[all.indexOf(from) + dir]; if (!l) return; l[dir < 0 ? "append" : "prepend"](el); }
+      const listKey = el.parentElement.dataset.list;
+      this._commit(el, from);
+      const l = [...this._root.querySelectorAll("[data-list]")].find((x) => x.dataset.list === listKey);
+      [...(l?.children || [])].find((c) => c.dataset.k === key)?.querySelector(":scope>.grip")?.focus();
+    }
+    _startMove(e) {
+      // Mit der Maus geht es überall auf der Kachel, mit dem Finger nur am Griff: sonst ließe sich nicht scrollen.
+      const el = (e.pointerType === "mouse" || e.target.closest(".grip")) && e.target.closest("[data-sort]");
+      if (!el || e.button || this._drag) return;
+      e.preventDefault();
+      const from = el.parentElement, next = el.nextSibling, lists = this._targets(from), box = el.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
+      let x = e.clientX, y = e.clientY, ghost = null, gx = 0, gy = 0, raf = 0;
+      const inside = (r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      const place = () => {
+        for (const l of lists) {
+          const lr = l.getBoundingClientRect();
+          if (!inside(lr)) continue;
+          const t = [...l.children].find((c) => c !== el && c.dataset.k && inside(c.getBoundingClientRect()));
+          if (t) {
+            const r = t.getBoundingClientRect(), before = r.width > lr.width * 0.7 ? y < r.top + r.height / 2 : x < r.left + r.width / 2;
+            if (before ? t.previousElementSibling !== el : t.nextElementSibling !== el) t[before ? "before" : "after"](el);
+          } else if (l !== el.parentElement) l.append(el);
+          return;
+        }
+      };
+      const tick = () => {
+        const v = y < 90 ? y - 90 : y > innerHeight - 70 ? y - innerHeight + 70 : 0;
+        if (v) window.scrollBy(0, Math.max(-16, Math.min(16, v / 4)));
+        ghost.style.transform = `translate(${x - dx - gx}px,${y - dy - gy}px)`;
+        place();
+        raf = requestAnimationFrame(tick);
+      };
+      const move = (m) => {
+        if (m.pointerId !== e.pointerId) return;
+        x = m.clientX; y = m.clientY;
+        if (ghost || Math.hypot(x - e.clientX, y - e.clientY) < 5) return;
+        this._drag = true;
+        ghost = document.createElement("div"); ghost.className = "ghost edit";
+        ghost.style.cssText = `width:${box.width}px;height:${box.height}px`;
+        ghost.append(el.cloneNode(true)); this.shadowRoot.append(ghost);
+        const g = ghost.getBoundingClientRect(); gx = g.left; gy = g.top;
+        el.classList.add("lift"); tick();
+      };
+      const end = (ok) => {
+        this._stopMove = null; cancelAnimationFrame(raf);
+        window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", stop);
+        if (!ghost) return;
+        ghost.remove(); el.classList.remove("lift"); this._drag = false;
+        if (!ok) { from.insertBefore(el, next); this._schedule(); return; }
+        if (el.parentElement === from && el.nextSibling === next) this._schedule(); else this._commit(el, from);
+      };
+      const up = (m) => { if (m.pointerId === e.pointerId) end(true); }, stop = (m) => { if (m.pointerId === e.pointerId) end(false); };
+      this._stopMove = () => end(false);
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", stop);
+    }
 
     // --- Letzte Helligkeit dimmbarer Lampen
     // Viele Lampen melden beim Ausschalten kurz abfallende Werte. Es zählt deshalb
@@ -674,6 +838,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
+      if (this._edit && !["done", "reset"].includes(b.dataset.a)) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -685,6 +850,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           if (this._pushed) { this._pushed = false; history.back(); }
           else { this._room = null; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* Vorschau */ } this._render(); }
           break;
+        case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
+        case "done": this._armed = null; this._edit = false; this._render(); break;
+        case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "close": this._closePopup(); break;
         case "info": this._info(v); break;
@@ -716,6 +884,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._hold(id, pct, delay, () => this._call("light", pct ? "turn_on" : "turn_off", pct ? { entity_id: id, brightness_pct: pct } : { entity_id: id }));
     }
     _key(e) {
+      if (this._edit) {
+        const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir); }
+        return;
+      }
       const p = e.target.closest?.("[data-dim]");
       if (!p || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
       e.preventDefault();
@@ -723,6 +896,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _down(e) {
       this._swallow = false;
+      if (this._edit) return this._startMove(e);
       const p = e.target.closest("[data-e]");
       if (!p || e.button) return;
       const id = p.dataset.e, dim = p.dataset.dim != null, x0 = e.clientX, y0 = e.clientY, start = Number(p.dataset.dim), box = p.getBoundingClientRect();

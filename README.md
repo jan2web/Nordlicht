@@ -18,6 +18,7 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Fitness:** eigener Bereich für Werte von Uhr oder Waage, auf der Hausübersicht oder in einem Raum.
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
+- **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard, Räume auch in ein anderes Stockwerk.
 - **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
 
 ## Installieren
@@ -61,6 +62,15 @@ area: wohnzimmer
 
 Die Optionen ab `solar` gelten nur für die Hausansicht.
 
+## Anordnen
+
+Oben auf dem Dashboard auf das Kreuz mit den Pfeilen tippen, Kacheln am Griff an die gewünschte Stelle ziehen und „Fertig“ tippen. Mit der Tastatur geht es am Griff mit den Pfeiltasten. „Zurücksetzen“ stellt für die geöffnete Ansicht die automatische Reihenfolge wieder her.
+
+- Die Anordnung gilt für alle Benutzer und Geräte. Ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern.
+- Andere geöffnete Geräte zeigen die neue Anordnung nach dem Neuladen.
+- Geräte bleiben in ihrer Kategorie. Den Raum eines Geräts änderst du in Home Assistant.
+- Neue Geräte und Räume kommen ans Ende.
+
 ## So wird einsortiert
 
 | Gerätetyp in Home Assistant | Kategorie |
@@ -80,6 +90,6 @@ Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ 
 
 Gesundheitswerte im Fitness-Bereich sieht jeder, der das Dashboard öffnen kann.
 
-Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser.
+Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser, die Anordnung in Home Assistant und im Browser.
 
 Wenn du ein Problem meldest, entferne vorher private Angaben wie Raumnamen, Entitätsnamen und Adressen aus Texten und Screenshots.
