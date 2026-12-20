@@ -19,7 +19,7 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Begrüßung:** Oben steht „Hallo“ mit dem Namen des angemeldeten Benutzers.
 - **Weihnachtslook:** verschneite Winternacht als Hintergrund und Schnee auf Karten und Knöpfen.
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
-- **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
+- **Lampen:** Einmal tippen schaltet aus oder mit der letzten Helligkeit wieder ein. Zweimal tippen stellt dimmbare Lampen auf 100 %. Wischen dimmt.
 - **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
 - **Glasoptik:** Die Kacheln sind durchscheinend und zeichnen den Hintergrund weich.
 - **Hintergrund:** eigenes Bild, eigener Farbverlauf oder ein bewegter Hintergrund.

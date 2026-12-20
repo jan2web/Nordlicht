@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.11
+/* Raum-Dashboard für Home Assistant – Version 0.12
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -78,6 +78,7 @@
   const SNOW = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="30"><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#f1f6fc"/><stop offset="1" stop-color="#c6d8ec"/></linearGradient><path fill="url(#g)" d="M9 23C12 14 24 3 40 3C50 3 58 0 72 1S96 6 112 5S146 3 160 3C176 3 188 14 191 23C187 24 184 19 178 20S170 15 160 15C150 15 148 22 140 22S132 14 122 14S108 27 99 27S90 15 80 15S66 20 60 20S50 15 40 15C30 15 28 20 22 19S13 24 9 23Z"/></svg>');
   const SNOWBALL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 20"><path fill="#f4f8fd" d="M5 17C9 7 16 1 25 1S40 7 43 17C39 18 38 13 34 13S29 17 25 17S20 11 16 12S10 19 5 17Z"/></svg>');
   const SCENE = `<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#071226"/><stop offset=".6" stop-color="#15294a"/><stop offset="1" stop-color="#34507a"/></linearGradient><radialGradient id="w"><stop stop-color="#ffc56a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#n)"/><g fill="#dfeaff">${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 487) % 1600}" cy="${(i * 211) % 600}" r="${1 + (i % 3) * 0.6}" opacity="${0.35 + (i % 4) * 0.15}"/>`).join("")}</g><path d="M1335.6 96.300A54 54 0 1 1 1287.800 183.700A50 50 0 0 0 1335.600 96.300Z" fill="#f3efdc"/><path d="M0 790q260-150 560-40t560-50 480 30v270H0Z" fill="#4a6690"/><g fill="#16304a">${[[90, 800, 1], [170, 790, 0.8], [300, 765, 1.1], [620, 780, 0.9], [980, 770, 1], [1060, 760, 0.8], [1440, 745, 1.1], [1540, 760, 0.9]].map((a) => fir(...a)).join("")}</g><path d="M0 880q380-110 800-30t800-50v200H0Z" fill="#8fa8c8"/><circle cx="800" cy="850" r="120" fill="url(#w)"/><g><path d="M745 820h110v56H745Z" fill="#4b2f25"/><path d="m728 824 72-54 72 54Z" fill="#eef4fb"/><path d="M762 838h22v20h-22ZM816 838h22v20h-22Z" fill="#ffcf73"/></g>${xtree(985, 870, 1.5)}${xtree(250, 905, 1.9)}${xtree(1400, 890, 1.7)}<path d="M0 940q420-70 860-18t740-32v110H0Z" fill="#c7d6e8"/></svg>`;
+  const DOUBLE = 300; // So schnell muss das zweite Tippen folgen (Millisekunden)
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
@@ -119,7 +120,7 @@
   font-family:var(--ha-font-family-body,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif);line-height:1.3;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}
 button:disabled{cursor:default}
 .bg{position:absolute;inset:0;overflow:clip;border-radius:var(--ha-card-border-radius,12px);pointer-events:none;background:#101012}
@@ -153,9 +154,10 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .box>h2{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;margin:0 4px 14px}
 .stack{display:grid;gap:10px}
 .pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.pill{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .2s,transform .1s}
+.pill{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .12s,transform .1s}
 .pill>*{position:relative}
-.pill .track{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.pill .fill{position:absolute;inset:0 auto 0 0;background:var(--amber);transition:width .2s}
+.pill .track{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.pill .fill{position:absolute;inset:0;background:var(--amber);transition:transform .22s ease-out}
+.pill.drag .fill{transition:none;will-change:transform}.bg.still .blob{animation-play-state:paused}
 .pill[data-dim]{touch-action:pan-y}
 .pill.amber{background:var(--amber)}.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.red{background:var(--red)}.pill.orange{background:var(--orange)}
 .pill.dimmed{background:var(--dim)}
@@ -254,7 +256,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._room = null; this._popup = null; this._armed = null;
-      this._pending = new Map();
+      this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
       this._edit = false; this._layout = this._cachedLayout(); this._shared = null;
       this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
@@ -317,6 +319,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!old) this._loadLayout();
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
+      if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
       if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) this._schedule();
     }
@@ -397,7 +400,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // --- Werte
     _s(id) { return this._hass.states[id]; }
     _ok(id) { const s = this._s(id)?.state; return s != null && s !== "unavailable"; }
-    _on(id) { return this._s(id)?.state === "on"; }
+    _on(id) { return this._want.get(id)?.on ?? this._s(id)?.state === "on"; }
+    // Zeigt den neuen Zustand sofort. Kommt keine Bestätigung, gilt nach 4 Sekunden wieder der echte.
+    _expect(ids, on, level) {
+      for (const id of ids) {
+        clearTimeout(this._want.get(id)?.timer);
+        this._want.set(id, { on, level, timer: setTimeout(() => { this._want.delete(id); this._schedule(); }, 4000) });
+      }
+    }
+    _forget(id) { clearTimeout(this._want.get(id)?.timer); this._want.delete(id); }
     _num(v, digits = 1) { return Number(v).toLocaleString(this._hass.locale?.language || "de", { maximumFractionDigits: digits }); }
     _val(id, digits = 1) {
       const s = this._s(id);
@@ -450,8 +461,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const modes = s.attributes.supported_color_modes || [];
       const dim = modes.some((m) => m !== "onoff");
       if (!dim) return this._pill({ tone: on ? "amber" : "", ic: "bulb", small, big: on ? "An" : "Aus", id, act: "toggle" });
-      const pct = this._pending.get(id) ?? (on ? Math.max(1, Math.round((s.attributes.brightness ?? 255) / 2.55)) : 0);
-      return this._pill({ ic: "bulb", icTone: pct ? "amber" : "mute", small, big: pct ? `${pct} %` : "Aus", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="width:${pct}%"></i></i>` })
+      // Gerade eingeschaltet, aber noch nicht bestätigt: erwartete Helligkeit zeigen.
+      const level = s.state === "on" ? s.attributes.brightness ?? 255 : this._want.get(id)?.level || this._levels.get(id)?.level;
+      const pct = this._pending.get(id) ?? (on ? Math.max(1, Math.round((level || 255) / 2.55)) : 0);
+      return this._pill({ ic: "bulb", icTone: pct ? "amber" : "mute", small, big: !pct ? "Aus" : level || this._pending.has(id) ? `${pct} %` : "An", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="transform:translateX(${pct - 100}%)"></i></i>` })
         .replace("<button ", `<button data-dim="${pct}" `);
     }
     _switch(id, room) {
@@ -718,7 +731,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         paint(0);
       });
       size.observe(cv);
-      const tick = (t) => { raf = requestAnimationFrame(tick); if (t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (w) paint(step); };
+      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (w) paint(step); };
       const move = (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, leave = () => { mouse.x = mouse.y = -1e4; };
       const on = [["pointermove", move], ["pointerdown", move], ["pointerleave", leave], ["pointerup", leave], ["pointercancel", leave]];
       if (!still) { raf = requestAnimationFrame(tick); for (const [n, f] of on) this.addEventListener(n, f); }
@@ -926,6 +939,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const ids = Object.keys(all);
       if (!ids.length) return;
       if (key === "*") this._snaps["*"] = { t, l: all };
+      for (const id of ids) { clearTimeout(this._timers?.get(id)); this._pending.delete(id); this._runs.set(id, {}); }
+      this._expect(ids, false); this._render();
       this._call("light", "turn_off", { entity_id: ids });
       this._saveSnaps();
     }
@@ -934,7 +949,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._turningOn.add(key);
       try {
         await this._loadSnaps();
-        const off = rooms.flatMap((r) => r.lights).filter((id) => this._s(id)?.state === "off");
+        const off = rooms.flatMap((r) => r.lights).filter((id) => this._s(id) && (this._want.get(id)?.on === false || (this._s(id).state === "off" && !this._want.has(id))));
         const snap = this._snaps[key];
         // Im Raum zählt das letzte Ausschalten, auch einzeln oder am Wandtaster.
         // Im Haus zählt der letzte Druck auf „Alle Lichter aus“.
@@ -944,6 +959,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         const byLevel = new Map();
         for (const id of off) if (id in l) byLevel.set(l[id], [...(byLevel.get(l[id]) || []), id]);
         if (!byLevel.size) return this._toast("Noch kein letzter Lichtzustand bekannt.");
+        for (const [level, ids] of byLevel) this._expect(ids, true, level);
+        this._render();
         for (const [level, ids] of byLevel) this._call("light", "turn_on", { entity_id: ids, ...(level && { brightness: level }) });
       } finally { this._turningOn.delete(key); }
     }
@@ -960,14 +977,26 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return l;
     }
     _toast(message) { this.dispatchEvent(new CustomEvent("hass-notification", { bubbles: true, composed: true, detail: { message } })); }
+    // Einmal tippen: aus, oder an wie zuletzt. Zweimal tippen: volle Helligkeit.
+    // Die Anzeige reagiert sofort. Nur das Ausschalten wartet kurz auf ein zweites Tippen, damit die Lampe nicht flackert.
     async _toggleLight(id) {
-      if (this._turningOn.has(id)) return;
+      const s = this._s(id), on = this._on(id), run = {}, now = Date.now();
+      const dimmable = (s.attributes.supported_color_modes || []).some((m) => m !== "onoff");
+      this._runs.set(id, run);
+      if (!dimmable) { this._expect([id], !on); this._render(); return this._call("light", on ? "turn_off" : "turn_on", { entity_id: id }); }
+      if (this._tap?.id === id && now - this._tap.t < DOUBLE) { this._tap = null; return this._dim(id, 100); }
+      this._tap = { id, t: now };
+      if (on) {
+        const p = this._pending.get(id);
+        this._before.set(id, p ? Math.round(p * 2.55) : s.attributes.brightness);
+        this._expect([id], false);
+        return this._hold(id, 0, DOUBLE, () => this._call("light", "turn_off", { entity_id: id }));
+      }
       clearTimeout(this._timers?.get(id)); this._pending.delete(id);
-      const dimmable = (this._s(id).attributes.supported_color_modes || []).some((m) => m !== "onoff");
-      if (this._on(id) || !dimmable) { this._call("light", this._on(id) ? "turn_off" : "turn_on", { entity_id: id }); this._render(); return; }
-      this._turningOn.add(id);
-      const level = await this._lastLevel(id);
-      this._turningOn.delete(id);
+      this._expect([id], true); this._render();
+      // Das Ausschalten ist noch nicht angekommen: die Helligkeit von eben gilt weiter.
+      const level = s.state === "on" ? this._before.get(id) || s.attributes.brightness : await this._lastLevel(id);
+      if (this._runs.get(id) !== run) return;
       if (!level) return this._call("light", "turn_on", { entity_id: id });
       this._hold(id, Math.max(1, Math.round(level / 2.55)), 0, () => this._call("light", "turn_on", { entity_id: id, brightness: level }));
     }
@@ -975,7 +1004,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // --- Bedienung
     _fromHash() { const m = /^#raum-(.+)$/.exec(location.hash); try { return m && this._config?.view === "house" ? decodeURIComponent(m[1]) : null; } catch { return null; } }
     _closePopup() { this._popup = null; if (this._dlg.open) this._dlg.close(); }
-    _call(d, s, data) { Promise.resolve(this._hass.callService(d, s, data)).catch(() => {}); } // HA zeigt Fehler selbst an
+    // HA zeigt Fehler selbst an. Hier springt nur die Anzeige auf den echten Zustand zurück.
+    _call(d, s, data) { Promise.resolve(this._hass.callService(d, s, data)).catch(() => { for (const id of list(data.entity_id)) { this._forget(id); this._pending.delete(id); } this._schedule(); }); }
     _info(entityId) { this._closePopup(); this.dispatchEvent(new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId } })); }
     // Tore und Startknöpfe lassen sich nicht zurücknehmen: zweites Tippen bestätigt.
     _confirmed(id) {
@@ -1007,7 +1037,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "close": this._closePopup(); break;
         case "info": this._info(v); break;
-        case "toggle": if (domain(v) === "light") this._toggleLight(v); else this._call(domain(v), this._on(v) ? "turn_off" : "turn_on", { entity_id: v }); break;
+        case "toggle": if (domain(v) === "light") this._toggleLight(v); else { const on = !this._on(v); this._expect([v], on); this._render(); this._call(domain(v), on ? "turn_on" : "turn_off", { entity_id: v }); } break;
         case "press": if (this._confirmed(v)) this._call(domain(v), PRESS.has(domain(v)) && domain(v).endsWith("button") ? "press" : "turn_on", { entity_id: v }); break;
         case "cover": if (x === "stop_cover" || !this._isGate(v) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
         case "temp": this._setTemp(v, Number(x)); break;
@@ -1031,6 +1061,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._timers.set(id, setTimeout(() => { send(); this._timers.set(id, setTimeout(() => { this._pending.delete(id); this._render(); }, 2000)); }, delay));
     }
     _dim(id, pct, delay = 0) {
+      this._runs.set(id, {}); this._expect([id], pct > 0);
       if (pct) { const level = Math.round(pct * 2.55); this._levels.set(id, { ...this._levels.get(id), level, since: Date.now() }); }
       this._hold(id, pct, delay, () => this._call("light", pct ? "turn_on" : "turn_off", pct ? { entity_id: id, brightness_pct: pct } : { entity_id: id }));
     }
@@ -1050,21 +1081,22 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (this._edit) return this._startMove(e);
       const p = e.target.closest("[data-e]");
       if (!p || e.button) return;
-      const id = p.dataset.e, dim = p.dataset.dim != null, x0 = e.clientX, y0 = e.clientY, start = Number(p.dataset.dim), box = p.getBoundingClientRect();
+      let x0 = e.clientX;
+      const id = p.dataset.e, dim = p.dataset.dim != null, y0 = e.clientY, start = Number(p.dataset.dim), box = p.getBoundingClientRect();
       let pct = null;
       const hold = setTimeout(() => { done(); this._swallow = true; this._info(id); }, 550);
       const move = (m) => {
-        const dx = m.clientX - x0;
+        let dx = m.clientX - x0;
         if (Math.hypot(dx, m.clientY - y0) > 8) clearTimeout(hold);
         if (!dim || (pct == null && Math.abs(dx) < 8)) return;
-        this._drag = true;
+        if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); this._bg.classList.add("still"); } // ohne Sprung loslaufen
         pct = Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100)));
-        p.querySelector(".fill").style.width = `${pct}%`;
+        p.querySelector(".fill").style.transform = `translateX(${pct - 100}%)`;
         p.querySelector("b").textContent = pct ? `${pct} %` : "Aus";
       };
       const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); this._dim(id, v); } };
       const cancel = () => { done(); this._render(); };
-      const done = () => { clearTimeout(hold); this._drag = false; window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); };
+      const done = () => { clearTimeout(hold); this._drag = false; p.classList.remove("drag"); this._bg.classList.remove("still"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); };
       window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
     }
   }
