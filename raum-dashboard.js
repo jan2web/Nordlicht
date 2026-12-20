@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.7
+/* Raum-Dashboard für Home Assistant – Version 0.7.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -184,7 +184,6 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .edit .mini[data-sort]{padding-top:50px;border-style:dashed}.edit .mini>.grip{top:4px;right:6px}
 .edit .mini::before{content:attr(aria-label);position:absolute;top:14px;left:18px;font-weight:600}
 .edit .mini .pill[data-sort]{padding-right:40px}.edit .mini .pill>.grip{width:34px;height:40px;right:2px;top:calc(50% - 20px)}
-.edit .rooms{min-height:72px;border-radius:38px}.edit .rooms:empty{border:1px dashed var(--line)}
 .lift{opacity:.3}
 .ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .ghost>*{width:100%;height:100%;margin:0!important;background-color:#34353b}
@@ -322,10 +321,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (singles.length) groups.push({ key: "*einzeln", name: singles.map((s) => s.name).join(", "), rooms: singles.flatMap((s) => s.rooms) });
       const loose = shown.filter((r) => !floors[r.area.floor_id]);
       if (loose.length) groups.push({ key: "*ohne", name: groups.length ? "Weitere Räume" : "Räume", rooms: loose });
-      // Selbst verschobene Räume: auch in ein anderes Stockwerk.
-      const home = new Map(groups.flatMap((g) => list(this._layout[`rooms:${g.key}`]).map((id) => [id, g.key])));
-      const placed = groups.flatMap((g) => g.rooms.map((r) => [home.get(r.id) ?? g.key, r]));
-      for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, placed.filter(([k]) => k === g.key).map(([, r]) => r), (r) => r.id);
+      for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
       const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
@@ -543,12 +539,12 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       cat("switches", "green", "plug", sw ? `${sw} an` : "Alle aus", "Schalter", flat("switches").length);
       cat("climate", "red", "thermo", plural(flat("climate").length, "Raum", "Räume"), "Heizung", flat("climate").length);
       cat("batteries", "orange", "battery", `Niedrigste ${this._num(low ?? 0, 0)} %`, "Batterien", flat("batteries").length);
-      const parts = [], part = (k, title, body, show = true) => { if (body || this._edit && k.startsWith("g-")) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
+      const parts = [], part = (k, title, body, show = true) => { if (body) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
       part("top", "Überblick", wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", "Kategorien", wrapped("cats", "cats", this._arrange("cats", cats)), false);
       part("fitness", "Fitness", wrapped("cats", "fitness", fit));
-      for (const g of groups) if (g.rooms.length || this._edit) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
+      for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
       return `<header class="head" data-k="house"><div class="t"><h1>${esc(c.title || "Unser Haus")}</h1>${this._edit ? `<p class="sub">${HINT}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
         <div class="flow" data-k="flow" data-list="house">${this._arrange("house", parts)}</div>`;
     }
@@ -659,20 +655,16 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         el.append(g);
       }
     }
-    // Räume dürfen in jedes Stockwerk, alles andere bleibt in seiner Liste.
-    _targets(l) { return l.dataset.list.startsWith("rooms:") ? [...this._root.querySelectorAll('[data-list^="rooms:"]')] : [l]; }
-    _commit(el, from) {
-      const next = { ...this._layout }, to = el.parentElement, moved = el.dataset.k;
-      for (const l of new Set([from, to])) next[l.dataset.list] = mergeOrder(next[l.dataset.list] || [], [...l.children].map((c) => c.dataset.k).filter(Boolean));
-      if (to.dataset.list.startsWith("rooms:")) for (const k of Object.keys(next)) if (k.startsWith("rooms:") && k !== to.dataset.list) next[k] = next[k].filter((x) => x !== moved);
-      this._saveLayout(next);
+    // Alles bleibt in seiner Liste, ein Raum also in seinem Stockwerk.
+    _commit(l) {
+      const key = l.dataset.list;
+      this._saveLayout({ ...this._layout, [key]: mergeOrder(this._layout[key] || [], [...l.children].map((c) => c.dataset.k).filter(Boolean)) });
     }
     _nudge(el, dir) {
-      const from = el.parentElement, sib = dir < 0 ? el.previousElementSibling : el.nextElementSibling, all = this._targets(from), key = el.dataset.k;
-      if (sib) sib[dir < 0 ? "before" : "after"](el);
-      else { const l = all[all.indexOf(from) + dir]; if (!l) return; l[dir < 0 ? "append" : "prepend"](el); }
-      const listKey = el.parentElement.dataset.list;
-      this._commit(el, from);
+      const from = el.parentElement, sib = dir < 0 ? el.previousElementSibling : el.nextElementSibling, key = el.dataset.k, listKey = from.dataset.list;
+      if (!sib?.dataset.k) return;
+      sib[dir < 0 ? "before" : "after"](el);
+      this._commit(from);
       const l = [...this._root.querySelectorAll("[data-list]")].find((x) => x.dataset.list === listKey);
       [...(l?.children || [])].find((c) => c.dataset.k === key)?.querySelector(":scope>.grip")?.focus();
     }
@@ -681,20 +673,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const el = (e.pointerType === "mouse" || e.target.closest(".grip")) && e.target.closest("[data-sort]");
       if (!el || e.button || this._drag) return;
       e.preventDefault();
-      const from = el.parentElement, next = el.nextSibling, lists = this._targets(from), box = el.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
+      const from = el.parentElement, next = el.nextSibling, box = el.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
       let x = e.clientX, y = e.clientY, ghost = null, gx = 0, gy = 0, raf = 0;
       const inside = (r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
       const place = () => {
-        for (const l of lists) {
-          const lr = l.getBoundingClientRect();
-          if (!inside(lr)) continue;
-          const t = [...l.children].find((c) => c !== el && c.dataset.k && inside(c.getBoundingClientRect()));
-          if (t) {
-            const r = t.getBoundingClientRect(), before = r.width > lr.width * 0.7 ? y < r.top + r.height / 2 : x < r.left + r.width / 2;
-            if (before ? t.previousElementSibling !== el : t.nextElementSibling !== el) t[before ? "before" : "after"](el);
-          } else if (l !== el.parentElement) l.append(el);
-          return;
-        }
+        const t = [...from.children].find((c) => c !== el && c.dataset.k && inside(c.getBoundingClientRect()));
+        if (!t) return;
+        const r = t.getBoundingClientRect(), before = r.width > from.getBoundingClientRect().width * 0.7 ? y < r.top + r.height / 2 : x < r.left + r.width / 2;
+        if (before ? t.previousElementSibling !== el : t.nextElementSibling !== el) t[before ? "before" : "after"](el);
       };
       const tick = () => {
         const v = y < 90 ? y - 90 : y > innerHeight - 70 ? y - innerHeight + 70 : 0;
@@ -720,7 +706,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         if (!ghost) return;
         ghost.remove(); el.classList.remove("lift"); this._drag = false;
         if (!ok) { from.insertBefore(el, next); this._schedule(); return; }
-        if (el.parentElement === from && el.nextSibling === next) this._schedule(); else this._commit(el, from);
+        if (el.nextSibling === next) this._schedule(); else this._commit(from);
       };
       const up = (m) => { if (m.pointerId === e.pointerId) end(true); }, stop = (m) => { if (m.pointerId === e.pointerId) end(false); };
       this._stopMove = () => end(false);

@@ -18,7 +18,7 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Fitness:** eigener Bereich für Werte von Uhr oder Waage, auf der Hausübersicht oder in einem Raum.
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
-- **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard, Räume auch in ein anderes Stockwerk.
+- **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
 - **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
 
 ## Installieren
@@ -68,7 +68,7 @@ Oben auf dem Dashboard auf das Kreuz mit den Pfeilen tippen, Kacheln am Griff an
 
 - Die Anordnung gilt für alle Benutzer und Geräte. Ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern.
 - Andere geöffnete Geräte zeigen die neue Anordnung nach dem Neuladen.
-- Geräte bleiben in ihrer Kategorie. Den Raum eines Geräts änderst du in Home Assistant.
+- Räume bleiben in ihrem Stockwerk und Geräte in ihrer Kategorie. Die Zuordnung änderst du in Home Assistant.
 - Neue Geräte und Räume kommen ans Ende.
 
 ## So wird einsortiert
