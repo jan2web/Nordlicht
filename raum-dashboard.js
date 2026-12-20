@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.8
+/* Raum-Dashboard für Home Assistant – Version 0.8.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
