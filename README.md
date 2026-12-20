@@ -1,12 +1,12 @@
-<p align="center"><img src="https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/logo.svg" width="120" alt="Logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/logo.svg" width="120" alt="Logo"></p>
 
 # Nordlicht
 
-**English** · [Deutsch](https://github.com/jan2web/raum-dashboard/blob/main/README.de.md)
+**English** · [Deutsch](https://github.com/jan2web/Nordlicht/blob/main/README.de.md)
 
 A Home Assistant card that builds your dashboard for you. Pick a room and it finds the lights, switches, blinds, heating and sensors in it. Assign a new device to the room and it shows up by itself.
 
-![House view with all rooms](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/house.png)
+![House view with all rooms](https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/house.png)
 
 The card follows the language set in Home Assistant: German for German users, English for everyone else.
 
@@ -22,7 +22,7 @@ The card follows the language set in Home Assistant: German for German users, En
 
 | Room view | On the phone |
 |---|---|
-| ![Room view](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/room.png) | ![Phone view](https://raw.githubusercontent.com/jan2web/raum-dashboard/main/images/phone.png) |
+| ![Room view](https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/room.png) | ![Phone view](https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/phone.png) |
 
 The pictures show a made-up home.
 
@@ -30,7 +30,7 @@ The pictures show a made-up home.
 
 You need [HACS](https://hacs.xyz).
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=raum-dashboard&category=plugin)
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=Nordlicht&category=plugin)
 
 1. Click the button, then install "Nordlicht".
 2. Reload the page in your browser.
@@ -39,10 +39,10 @@ You need [HACS](https://hacs.xyz).
 <summary>Without the button</summary>
 
 1. In HACS, open ⋮ → "Custom repositories".
-2. Add `https://github.com/jan2web/raum-dashboard` with the type "Dashboard".
+2. Add `https://github.com/jan2web/Nordlicht` with the type "Dashboard".
 3. Search for "Nordlicht", install it and reload the page.
 
-If Home Assistant doesn't find the card, go to Settings → Dashboards → ⋮ → Resources and add `/hacsfiles/raum-dashboard/raum-dashboard.js` as a JavaScript module.
+If Home Assistant doesn't find the card, go to Settings → Dashboards → ⋮ → Resources and add `/hacsfiles/Nordlicht/raum-dashboard.js` as a JavaScript module.
 
 </details>
 
@@ -190,8 +190,8 @@ This is a hobby project that started in my own home. **The code and this descrip
 
 So far it has only been tested in my own Home Assistant (version 2026.12), so yours may behave differently. It comes without a warranty.
 
-Found a bug or have an idea? [Open an issue](https://github.com/jan2web/raum-dashboard/issues). Please remove private details such as names and addresses from texts and screenshots first. I look after this in my spare time, so a reply can take a while.
+Found a bug or have an idea? [Open an issue](https://github.com/jan2web/Nordlicht/issues). Please remove private details such as names and addresses from texts and screenshots first. I look after this in my spare time, so a reply can take a while.
 
 ## License
 
-[MIT](https://github.com/jan2web/raum-dashboard/blob/main/LICENSE): you may use, change and share the card freely.
+[MIT](https://github.com/jan2web/Nordlicht/blob/main/LICENSE): you may use, change and share the card freely.
