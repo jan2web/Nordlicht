@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.12
+/* Raum-Dashboard für Home Assistant – Version 0.13.0
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -79,6 +79,29 @@
   const SNOWBALL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 20"><path fill="#f4f8fd" d="M5 17C9 7 16 1 25 1S40 7 43 17C39 18 38 13 34 13S29 17 25 17S20 11 16 12S10 19 5 17Z"/></svg>');
   const SCENE = `<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#071226"/><stop offset=".6" stop-color="#15294a"/><stop offset="1" stop-color="#34507a"/></linearGradient><radialGradient id="w"><stop stop-color="#ffc56a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc56a" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="1000" fill="url(#n)"/><g fill="#dfeaff">${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 487) % 1600}" cy="${(i * 211) % 600}" r="${1 + (i % 3) * 0.6}" opacity="${0.35 + (i % 4) * 0.15}"/>`).join("")}</g><path d="M1335.6 96.300A54 54 0 1 1 1287.800 183.700A50 50 0 0 0 1335.600 96.300Z" fill="#f3efdc"/><path d="M0 790q260-150 560-40t560-50 480 30v270H0Z" fill="#4a6690"/><g fill="#16304a">${[[90, 800, 1], [170, 790, 0.8], [300, 765, 1.1], [620, 780, 0.9], [980, 770, 1], [1060, 760, 0.8], [1440, 745, 1.1], [1540, 760, 0.9]].map((a) => fir(...a)).join("")}</g><path d="M0 880q380-110 800-30t800-50v200H0Z" fill="#8fa8c8"/><circle cx="800" cy="850" r="120" fill="url(#w)"/><g><path d="M745 820h110v56H745Z" fill="#4b2f25"/><path d="m728 824 72-54 72 54Z" fill="#eef4fb"/><path d="M762 838h22v20h-22ZM816 838h22v20h-22Z" fill="#ffcf73"/></g>${xtree(985, 870, 1.5)}${xtree(250, 905, 1.9)}${xtree(1400, 890, 1.7)}<path d="M0 940q420-70 860-18t740-32v110H0Z" fill="#c7d6e8"/></svg>`;
   const DOUBLE = 300; // So schnell muss das zweite Tippen folgen (Millisekunden)
+  // Weiche Hintergründe rechnet die Grafikkarte. r Größe, t Zeit, a b c Farben, k Stärke, g Richtung.
+  const GLSL = `precision highp float;uniform vec2 r;uniform float t,k,g;uniform vec3 a,b,c;
+float h(vec2 p){p=fract(p*vec2(.1731,.3217));p+=dot(p,p.yx+27.31);return fract(p.x*p.y*91.7);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float m(vec2 p){return .6*n(p)+.3*n(p*2.1+7.3)+.1*n(p*4.3+1.9);}
+vec3 three(float x){return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.);}
+vec3 scene(vec2 u,float q);
+void main(){vec2 u=gl_FragCoord.xy/r;gl_FragColor=vec4(scene(u,r.x/r.y)+(h(gl_FragCoord.xy+fract(t))-.5)*.012,1.);}`;
+  const SHADER = {
+    // Schleier mit weicher Unterkante, die nach oben auslaufen und seitlich wehen
+    aurora: `vec3 scene(vec2 u,float q){vec3 o=mix(vec3(.012,.03,.07),vec3(.02,.02,.05),u.y)+a*.05;
+for(int i=0;i<3;i++){float f=float(i),x=u.x*q;float e=.30+.17*f+.30*(m(vec2(x*.9+f*5.3+t*.06,t*.11+f*3.))-.5);float d=u.y-e;
+float v=smoothstep(-.07,.05,d)*exp(-max(d,0.)*(3.6-.5*f));float s=.25+1.05*n(vec2(x*12.+f*11.+t*.35+3.*n(vec2(x*2.,t*.2)),t*.25+u.y*.6));
+vec3 w=i==0?a:(i==1?b:c);o+=w*v*s*(.35+.75*n(vec2(x*1.1-t*.13+f*9.,t*.09)))*.62*k;}return o;}`,
+    // Stoffbahnen: gefaltete Wellen mit Glanz auf den Kanten
+    silk: `vec3 scene(vec2 u,float q){vec2 p=(u-.5)*vec2(q,1.);p=mat2(cos(g),-sin(g),sin(g),cos(g))*p*1.5;
+float w=p.x+.38*sin(p.y*1.9+t*.32)+.5*(m(p*.9+vec2(t*.07,-t*.05))-.5);float f=.5+.5*sin(w*7.+3.*m(p*1.1-t*.06)+t*.35);float e=.5+.5*sin(w*21.+6.*m(p*1.5+t*.05)+t*.4);
+vec3 o=mix(three(clamp(.5+.55*p.y+.5*(m(p*.6+t*.04)-.5),0.,1.)),vec3(0.),.8-.8*pow(f,1.2)*(.72+.28*e));return o*(.6+.5*k)+(three(f)*.5+.08)*pow(f,7.)*(.35+.65*e)*.6*k;}`,
+    // Strahlen von oben, die langsam wandern und nach unten ausklingen
+    rays: `vec3 scene(vec2 u,float q){vec2 p=vec2((u.x-.5)*q,1.25-u.y);p.x-=.25*sin(t*.11);float w=atan(p.x,p.y)+g,l=length(p);
+float s=n(vec2(w*7.+t*.22,t*.10))*.75+n(vec2(w*15.-t*.30,t*.13+4.))*.45;s=pow(clamp(s,0.,1.),2.2);
+vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smoothstep(.25,.8,l))*1.75*k;}`,
+  };
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
@@ -128,9 +151,6 @@ button:disabled{cursor:default}
 .bg[hidden]{display:none}
 .bg .view{position:sticky;top:var(--header-height,0px);height:min(100%,100vh);overflow:hidden;background-size:cover;background-position:center}
 .bg .view>*{position:absolute}.bg .shade,.bg canvas{inset:0;width:100%;height:100%}.bg .shade{background:#000}
-.blob{width:max(70%,420px);aspect-ratio:1;border-radius:50%;opacity:.75;will-change:transform;animation:drift 32s ease-in-out infinite alternate}
-.blob:nth-child(1){left:-18%;top:-25%}.blob:nth-child(2){right:-20%;top:5%;animation-duration:41s;animation-direction:alternate-reverse}.blob:nth-child(3){left:12%;bottom:-45%;animation-duration:49s}
-@keyframes drift{from{transform:translate(-8%,-6%) scale(.9)}50%{transform:translate(14%,10%) scale(1.15)}to{transform:translate(-4%,18%) scale(1)}}
 .bg:not([hidden])+.wrap{position:relative;background:none;--line:rgba(255,255,255,.14);--card:rgba(34,35,42,.24);--tile:rgba(44,45,53,.27);--dim:rgba(44,45,53,.27);--rm:rgba(34,35,42,.24);
   --amber:rgba(156,119,32,.47);--blue:rgba(48,98,160,.44);--green:rgba(40,118,78,.44);--red:rgba(156,60,78,.44);--orange:rgba(158,92,40,.47)}
 .bg:not([hidden])+.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.07)}
@@ -157,7 +177,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .pill{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .12s,transform .1s}
 .pill>*{position:relative}
 .pill .track{position:absolute;inset:0;border-radius:inherit;overflow:hidden}.pill .fill{position:absolute;inset:0;background:var(--amber);transition:transform .22s ease-out}
-.pill.drag .fill{transition:none;will-change:transform}.bg.still .blob{animation-play-state:paused}
+.pill.drag .fill{transition:none;will-change:transform}
 .pill[data-dim]{touch-action:pan-y}
 .pill.amber{background:var(--amber)}.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.red{background:var(--red)}.pill.orange{background:var(--orange)}
 .pill.dimmed{background:var(--dim)}
@@ -280,7 +300,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         status: "Zusätzlich im Status anzeigen",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
-        background_angle: "Richtung des Farbverlaufs", background_dim: "Abdunkeln",
+        background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
       };
       return {
         schema: [
@@ -291,9 +311,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
           { type: "expandable", name: "", title: "Hintergrund", flatten: true, schema: [
-            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "points", label: "Bewegt: Lichtpunkte" }, { value: "christmas", label: "Weihnachten: Winternacht und Schnee" }] } } },
+            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "silk", label: "Bewegt: Seide" }, { value: "rays", label: "Bewegt: Lichtstrahlen" }, { value: "waves", label: "Bewegt: Wellenlinien" }, { value: "points", label: "Bewegt: Lichtpunkte" }, { value: "christmas", label: "Weihnachten: Winternacht und Schnee" }] } } },
             { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
             { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
+            { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
+            { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
             { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
             { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
           ] },
@@ -302,7 +324,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
         computeLabel: (s) => labels[s.name] || s.title || s.name,
-        computeHelper: (s) => ({ background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für Farbverlauf, Polarlicht und Lichtpunkte.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
+        computeHelper: (s) => ({ background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
       };
     }
     setConfig(config) {
@@ -678,11 +700,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     async _background() {
       const c = this._config, mode = c.background || "default", image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
       const own = [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
-      const key = JSON.stringify([mode, image, own, angle, c.background_dim]);
+      const num = (v, d, lo, hi) => (v == null || v === "" || isNaN(v) ? d : Math.min(hi, Math.max(lo, Number(v)))) / 100;
+      const speed = num(c.background_speed, 100, 0, 300), power = num(c.background_strength, 100, 20, 200);
+      const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power]);
       if (key === this._bgKey || !this.isConnected) return;
       this._bgKey = key;
       this._bgStop?.(); this._bgStop = null;
-      const on = ["gradient", "aurora", "points", "christmas"].includes(mode) || (mode === "image" && !!image);
+      const on = ["gradient", "aurora", "silk", "rays", "waves", "points", "christmas"].includes(mode) || (mode === "image" && !!image);
       this._bg.hidden = !on;
       this._bg.classList.toggle("xmas", mode === "christmas");
       this._bg.replaceChildren();
@@ -694,14 +718,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       view.className = "view"; shade.className = "shade";
       // Weiße Schrift braucht einen dunklen Grund: helle Farben werden von selbst passend abgedunkelt.
       const light = Math.max(...col.map(([r, g, b]) => 0.2126 * (r / 255) ** 2.2 + 0.7152 * (g / 255) ** 2.2 + 0.0722 * (b / 255) ** 2.2));
-      const auto = mode === "image" ? 50 : !["points", "christmas"].includes(mode) && light > 0.17 ? Math.ceil((1 - (0.17 / light) ** (1 / 2.2)) * 100) : 0;
+      const auto = mode === "image" ? 50 : ["gradient", "silk"].includes(mode) && light > 0.17 ? Math.ceil((1 - (0.17 / light) ** (1 / 2.2)) * 100) : 0;
       const dim = c.background_dim == null || c.background_dim === "" ? auto : Number(c.background_dim) || 0;
       shade.style.opacity = Math.min(90, Math.max(0, dim)) / 100;
       if (mode === "gradient") view.style.backgroundImage = `linear-gradient(${angle}deg,${css.join()})`;
-      if (mode === "aurora") for (let i = 0; i < 3; i++) { const b = document.createElement("i"); b.className = "blob"; b.style.background = `radial-gradient(closest-side,${css[i % css.length]},transparent)`; view.append(b); }
-      // Kleine Punkte brauchen kräftige Farben: dunkle werden aufgehellt.
-      if (mode === "points") this._bgStop = this._points(view, col.map((x) => { const k = Math.max(1, 235 / Math.max(1, ...x)); return `rgb(${x.map((v) => Math.round(v * k)).join()})`; }));
-      if (mode === "christmas") { view.innerHTML = SCENE; this._bgStop = this._snow(view); }
+      // Leuchtendes auf dunklem Grund braucht kräftige Farben: dunkle werden aufgehellt.
+      const vivid = col.map((x) => { const k = Math.max(1, 235 / Math.max(1, ...x)); return x.map((v) => Math.round(v * k)); }), tint = vivid.map((x) => `rgb(${x.join()})`);
+      if (mode === "points") this._bgStop = this._points(view, tint, speed);
+      if (mode === "waves") this._bgStop = this._waves(view, tint, speed, power);
+      if (SHADER[mode]) {
+        view.style.backgroundImage = `linear-gradient(160deg,${css.join()})`; // falls das Gerät kein WebGL kann
+        this._bgStop = this._shader(view, SHADER[mode], mode === "silk" ? col : vivid, speed, power, mode === "silk" ? ((angle - 145) * Math.PI) / 180 : 0);
+      }
+      if (mode === "christmas") { view.innerHTML = SCENE; this._bgStop = this._snow(view, speed); }
       view.append(shade);
       this._bg.append(view);
       if (mode === "image") {
@@ -715,27 +744,56 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(v ?? "").trim());
       return m && m.slice(1).map((x) => parseInt(x, 16));
     }
-    // Bewegte Zeichenfläche. Höchstens 30 Bilder je Sekunde; steht das Dashboard im
-    // Hintergrund, hält der Browser die Bewegung an. Gibt die Funktion zum Abbauen zurück.
-    _canvas(view, seed, draw) {
-      const cv = document.createElement("canvas"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-      view.append(cv);
-      let w = 0, h = 0, raf = 0, last = 0;
-      const items = [], mouse = { x: -1e4, y: -1e4 };
-      const paint = (step) => { g.clearRect(0, 0, w, h); draw(g, items, w, h, step, mouse); };
-      const size = new ResizeObserver(() => {
-        const r = cv.getBoundingClientRect(), q = Math.min(1.5, devicePixelRatio || 1);
-        if (!r.width || !r.height) return;
-        w = r.width; h = r.height; cv.width = Math.round(w * q); cv.height = Math.round(h * q); g.setTransform(q, 0, 0, q, 0, 0);
-        seed(items, w, h);
-        paint(0);
-      });
+    // Takt für bewegte Hintergründe. Höchstens 30 Bilder je Sekunde, Pause beim Wischen; steht das
+    // Dashboard im Hintergrund, hält der Browser die Bewegung an. Gibt die Funktion zum Abbauen zurück.
+    _animate(cv, speed, resize, paint) {
+      const still = !speed || matchMedia("(prefers-reduced-motion:reduce)").matches;
+      let ready = false, raf = 0, last = 0;
+      const size = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (r.width && r.height) { resize(r.width, r.height); ready = true; paint(0); } });
       size.observe(cv);
-      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (w) paint(step); };
+      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (ready) paint(step * speed); };
+      if (!still) raf = requestAnimationFrame(tick);
+      return () => { cancelAnimationFrame(raf); size.disconnect(); };
+    }
+    _canvas(view, speed, seed, draw) {
+      const cv = document.createElement("canvas"), g = cv.getContext("2d"), items = [], mouse = { x: -1e4, y: -1e4 };
+      view.append(cv);
+      let w = 0, h = 0;
+      const stop = this._animate(cv, speed, (W, H) => {
+        const q = Math.min(1.5, devicePixelRatio || 1);
+        w = W; h = H; cv.width = Math.round(w * q); cv.height = Math.round(h * q); g.setTransform(q, 0, 0, q, 0, 0);
+        seed(items, w, h);
+      }, (step) => { g.clearRect(0, 0, w, h); draw(g, items, w, h, step, mouse); });
       const move = (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }, leave = () => { mouse.x = mouse.y = -1e4; };
       const on = [["pointermove", move], ["pointerdown", move], ["pointerleave", leave], ["pointerup", leave], ["pointercancel", leave]];
-      if (!still) { raf = requestAnimationFrame(tick); for (const [n, f] of on) this.addEventListener(n, f); }
-      return () => { cancelAnimationFrame(raf); size.disconnect(); for (const [n, f] of on) this.removeEventListener(n, f); };
+      for (const [n, f] of on) this.addEventListener(n, f);
+      return () => { stop(); for (const [n, f] of on) this.removeEventListener(n, f); };
+    }
+    // Rechnet klein und zieht groß: die Motive sind weich, das spart auf Handy und Tablet viel Leistung.
+    _shader(view, scene, col, speed, power, angle) {
+      const cv = document.createElement("canvas"), gl = cv.getContext("webgl", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
+      if (!gl) return null;
+      const prog = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, GLSL + scene]]) { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh); }
+      gl.bindAttribLocation(prog, 0, "p"); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn("Raum-Dashboard: Hintergrund nicht möglich", gl.getAttachedShaders(prog).map((x) => gl.getShaderInfoLog(x)).join(" ")); return null; }
+      view.append(cv);
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const at = (n) => gl.getUniformLocation(prog, n), time = at("t");
+      ["a", "b", "c"].forEach((n, i) => gl.uniform3fv(at(n), (col[i] || col[i % col.length]).map((v) => v / 255)));
+      gl.uniform1f(at("k"), power); gl.uniform1f(at("g"), angle);
+      // Die Zeit läuft eine Stunde vor und dann zurück: so bleibt die Bewegung auch nach Wochen am Wandtablet weich.
+      let t = 40;
+      const stop = this._animate(cv, speed, (w, h) => {
+        const q = Math.min(0.6, 720 / Math.max(w, h));
+        cv.width = Math.max(1, Math.round(w * q)); cv.height = Math.max(1, Math.round(h * q));
+        gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(at("r"), cv.width, cv.height);
+      }, (step) => { t = (t + step / 30) % 7200; gl.uniform1f(time, t < 3600 ? t : 7200 - t); gl.drawArrays(gl.TRIANGLES, 0, 3); });
+      const lost = (e) => { e.preventDefault(); stop(); }, back = () => { this._bgKey = null; this._schedule(); };
+      cv.addEventListener("webglcontextlost", lost); cv.addEventListener("webglcontextrestored", back);
+      return () => { stop(); cv.removeEventListener("webglcontextlost", lost); cv.removeEventListener("webglcontextrestored", back); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
     }
     // Schiebt ein Teilchen von Maus oder Finger weg.
     _dodge(p, mouse, reach, step) {
@@ -743,9 +801,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (d < reach && d > 0) { p.x += (dx / d) * (reach - d) * 0.05 * step; p.y += (dy / d) * (reach - d) * 0.05 * step; }
     }
     // Punkte, die ziehen, sich verbinden und ausweichen.
-    _points(view, css) {
+    _points(view, css, speed) {
       const v = () => (Math.random() - 0.5) * 0.7;
-      return this._canvas(view, (dots, w, h) => {
+      return this._canvas(view, speed, (dots, w, h) => {
         const n = Math.round(Math.min(80, Math.max(24, (w * h) / 14000)));
         while (dots.length < n) dots.push({ x: Math.random() * w, y: Math.random() * h, vx: v(), vy: v(), r: 1.5 + Math.random() * 2, c: css[dots.length % css.length] });
         dots.length = n;
@@ -763,8 +821,35 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         }
       });
     }
-    _snow(view) {
-      return this._canvas(view, (flakes, w, h) => {
+    // Linien, die wie Wasser schwingen und Maus oder Finger ausweichen.
+    _waves(view, css, speed, power) {
+      let t = 0, paint = null;
+      return this._canvas(view, speed, (lines, w, h) => {
+        lines.length = Math.round(Math.min(34, Math.max(16, h / 28)));
+        paint = null;
+      }, (g, lines, w, h, step, mouse) => {
+        t += step / 30;
+        if (!paint) { paint = g.createLinearGradient(0, 0, w, 0); css.forEach((x, i) => paint.addColorStop(i / Math.max(1, css.length - 1), x)); }
+        g.strokeStyle = paint; g.lineWidth = 1.3;
+        const n = lines.length, dx = Math.max(12, w / 90);
+        for (let i = 0; i < n; i++) {
+          const f = i / (n - 1), base = h * (0.06 + 0.88 * f);
+          g.globalAlpha = Math.min(1, (0.24 + 0.46 * (0.5 + 0.5 * Math.sin(f * 9 + t * 0.5))) * power);
+          g.beginPath();
+          for (let x = -dx; x <= w + dx; x += dx) {
+            const u = x / 260;
+            let y = base + h * 0.05 * (Math.sin(u * 1.1 + t * 0.45 + f * 4) + 0.6 * Math.sin(u * 2.3 - t * 0.6 + f * 7) + 0.35 * Math.sin(u * 0.6 + t * 0.25 - f * 3));
+            const d = Math.hypot(x - mouse.x, y - mouse.y);
+            if (d < 150) y += Math.sign(y - mouse.y || 1) * (1 - d / 150) ** 2 * 46;
+            g.lineTo(x, y);
+          }
+          g.stroke();
+        }
+        g.globalAlpha = 1;
+      });
+    }
+    _snow(view, speed) {
+      return this._canvas(view, speed, (flakes, w, h) => {
         const n = Math.round(Math.min(150, Math.max(40, (w * h) / 8000)));
         while (flakes.length < n) { const r = 1 + Math.random() * 2.6; flakes.push({ x: Math.random() * w, y: Math.random() * h, r, v: 0.4 + r * 0.45, a: Math.random() * 7 }); }
         flakes.length = n;
@@ -1089,14 +1174,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         let dx = m.clientX - x0;
         if (Math.hypot(dx, m.clientY - y0) > 8) clearTimeout(hold);
         if (!dim || (pct == null && Math.abs(dx) < 8)) return;
-        if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); this._bg.classList.add("still"); } // ohne Sprung loslaufen
+        if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); } // ohne Sprung loslaufen
         pct = Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100)));
         p.querySelector(".fill").style.transform = `translateX(${pct - 100}%)`;
         p.querySelector("b").textContent = pct ? `${pct} %` : "Aus";
       };
       const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); this._dim(id, v); } };
       const cancel = () => { done(); this._render(); };
-      const done = () => { clearTimeout(hold); this._drag = false; p.classList.remove("drag"); this._bg.classList.remove("still"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); };
+      const done = () => { clearTimeout(hold); this._drag = false; p.classList.remove("drag"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); };
       window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
     }
   }

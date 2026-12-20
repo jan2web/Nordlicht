@@ -75,14 +75,16 @@ Im Karteneditor unter „Hintergrund“ oder in YAML:
 background: gradient              # default, image, gradient, aurora oder points
 background_color_1: "#1b3a6b"     # zwei oder drei Farben
 background_color_2: "#5b2d6e"
-background_angle: 145             # Richtung in Grad, nur bei gradient
+background_angle: 145             # Richtung in Grad, bei gradient und silk
 ```
 
 | Option | Bedeutung |
 |---|---|
-| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` langsam ziehende Farbwolken, `points` Lichtpunkte, die Maus und Finger ausweichen, `christmas` Weihnachtslook mit Winternacht, Schneefall und Schnee auf Karten und Knöpfen |
+| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` wehendes Polarlicht, `silk` fließende Seide, `rays` Lichtstrahlen, `waves` Wellenlinien und `points` Lichtpunkte, die beide Maus und Finger ausweichen, `christmas` Weihnachtslook mit Winternacht, Schneefall und Schnee auf Karten und Knöpfen |
 | `background_image` | Bild hochladen oder Adresse angeben, zum Beispiel `/local/bild.jpg` |
-| `background_color_1` bis `background_color_3` | Farben für Farbverlauf, Farbwolken und Lichtpunkte |
+| `background_color_1` bis `background_color_3` | Farben für den Farbverlauf und alle bewegten Hintergründe außer `christmas` |
+| `background_speed` | Tempo der Bewegung in Prozent, 0 bis 300. Normal sind 100. |
+| `background_strength` | Leuchtkraft von `aurora`, `silk`, `rays` und `waves` in Prozent, 20 bis 200 |
 | `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
 
 Bewegte Hintergründe brauchen zusammen mit der Glasoptik mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.

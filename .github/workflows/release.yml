@@ -1,0 +1,17 @@
+# Legt zu jeder Versionsmarke (z. B. v0.13.0) eine Veröffentlichung an. HACS zeigt dann diese Nummer.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes "$(printf '%s' "$MESSAGE" | head -n 1)"
