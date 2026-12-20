@@ -19,6 +19,7 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
 - **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
+- **Hintergrund:** eigenes Bild, eigener Farbverlauf oder ein bewegter Hintergrund.
 - **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
 
 ## Installieren
@@ -62,6 +63,26 @@ area: wohnzimmer
 
 Die Optionen ab `solar` gelten nur für die Hausansicht.
 
+## Hintergrund
+
+Im Karteneditor unter „Hintergrund“ oder in YAML:
+
+```yaml
+background: gradient              # default, image, gradient, aurora oder points
+background_color_1: "#1b3a6b"     # zwei oder drei Farben
+background_color_2: "#5b2d6e"
+background_angle: 145             # Richtung in Grad, nur bei gradient
+```
+
+| Option | Bedeutung |
+|---|---|
+| `background` | `image` eigenes Bild, `gradient` Farbverlauf, `aurora` langsam ziehende Farbwolken, `points` Lichtpunkte, die Maus und Finger ausweichen |
+| `background_image` | Bild hochladen oder Adresse angeben, zum Beispiel `/local/bild.jpg` |
+| `background_color_1` bis `background_color_3` | Farben für Farbverlauf, Farbwolken und Lichtpunkte |
+| `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
+
+Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.
+
 ## Anordnen
 
 Oben auf dem Dashboard auf das Kreuz mit den Pfeilen tippen, Kacheln am Griff an die gewünschte Stelle ziehen und „Fertig“ tippen. Mit der Tastatur geht es am Griff mit den Pfeiltasten. „Zurücksetzen“ stellt für die geöffnete Ansicht die automatische Reihenfolge wieder her.
@@ -90,6 +111,6 @@ Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ 
 
 Gesundheitswerte im Fitness-Bereich sieht jeder, der das Dashboard öffnen kann.
 
-Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser, die Anordnung in Home Assistant und im Browser.
+Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Ausnahme: Gibst du als Hintergrund die Internetadresse eines Bildes an, lädt der Browser es von dort. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser, die Anordnung in Home Assistant und im Browser.
 
 Wenn du ein Problem meldest, entferne vorher private Angaben wie Raumnamen, Entitätsnamen und Adressen aus Texten und Screenshots.

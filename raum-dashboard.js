@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.7.1
+/* Raum-Dashboard für Home Assistant – Version 0.8
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -102,7 +102,7 @@
 
   // ---------------------------------------------------------------- Stil
   const CSS = `
-:host{display:block;scroll-margin-top:var(--header-height,0px);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35;
+:host{display:block;position:relative;--card:rgba(255,255,255,.045);--tile:rgba(255,255,255,.13);--dim:rgba(255,255,255,.1);--rm:rgba(255,255,255,.07);scroll-margin-top:var(--header-height,0px);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35;
   --c-amber:#f5c04e;--c-blue:#6cb2f7;--c-green:#6fdc8f;--c-red:#ff7f76;--c-orange:#ffa148;
   --line:rgba(255,255,255,.16);--soft:#d3d4d9;color:#f6f6f8;
   font-family:var(--ha-font-family-body,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif);line-height:1.3;-webkit-font-smoothing:antialiased}
@@ -111,6 +111,16 @@ h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #9fd0ff;outline-offset:2px}
 button:disabled{cursor:default}
+.bg{position:absolute;inset:0;overflow:clip;border-radius:var(--ha-card-border-radius,12px);pointer-events:none;background:#101012}
+.bg:has(+.panel){border-radius:0}
+.bg[hidden]{display:none}
+.bg .view{position:sticky;top:var(--header-height,0px);height:min(100%,100vh);overflow:hidden;background-size:cover;background-position:center}
+.bg .view>*{position:absolute}.bg .shade,.bg canvas{inset:0;width:100%;height:100%}.bg .shade{background:#000}
+.blob{width:max(70%,420px);aspect-ratio:1;border-radius:50%;opacity:.75;will-change:transform;animation:drift 32s ease-in-out infinite alternate}
+.blob:nth-child(1){left:-18%;top:-25%}.blob:nth-child(2){right:-20%;top:5%;animation-duration:41s;animation-direction:alternate-reverse}.blob:nth-child(3){left:12%;bottom:-45%;animation-duration:49s}
+@keyframes drift{from{transform:translate(-8%,-6%) scale(.9)}50%{transform:translate(14%,10%) scale(1.15)}to{transform:translate(-4%,18%) scale(1)}}
+.bg:not([hidden])+.wrap{position:relative;background:none;--card:rgba(18,18,22,.5);--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82);--rm:rgba(34,35,40,.74)}
+.bg:not([hidden])+.wrap :is(h1,h2,h3,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .wrap{container-type:inline-size;padding:24px 20px 40px;border-radius:var(--ha-card-border-radius,12px);
   background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
@@ -126,16 +136,16 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .act:disabled{opacity:.55}.act:not(:disabled):active,.round:active,.pill:active{transform:scale(.98)}
 .round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.13);transition:background .15s}
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;align-items:start}
-.box{border:1px solid var(--line);border-radius:38px;padding:20px 18px;background:rgba(255,255,255,.045);min-width:0}
+.box{border:1px solid var(--line);border-radius:38px;padding:20px 18px;background:var(--card);min-width:0}
 .box>h2{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;margin:0 4px 14px}
 .stack{display:grid;gap:10px}
 .pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.pill{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:rgba(255,255,255,.13);transition:background .2s,transform .1s}
+.pill{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .2s,transform .1s}
 .pill>*{position:relative}
 .pill .fill{position:absolute;inset:0 auto 0 0;background:var(--amber);transition:width .2s}
 .pill[data-dim]{touch-action:pan-y}
 .pill.amber{background:var(--amber)}.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.red{background:var(--red)}.pill.orange{background:var(--orange)}
-.pill.dimmed{background:rgba(255,255,255,.1)}
+.pill.dimmed{background:var(--dim)}
 .pill.off{opacity:.55}
 .pill .x{flex:1;min-width:0}
 .x span{display:block;hyphens:auto;font-size:14px;color:#e4e4e8;overflow-wrap:anywhere}
@@ -145,7 +155,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .pill.ctl{padding-left:14px;gap:5px}
 .top{display:flex;flex-wrap:wrap;gap:12px}
 .flow>section+section>div:first-child{margin-top:14px}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;align-content:start;border:1px solid var(--line);border-radius:26px;padding:8px;background:rgba(255,255,255,.045);min-width:0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;align-content:start;border:1px solid var(--line);border-radius:26px;padding:8px;background:var(--card);min-width:0}
 .mini{flex:1 1 290px}.mini.few{flex:.5 1 170px;grid-template-columns:1fr}
 .mini .pill[class]{min-height:46px;padding:3px 10px;gap:10px;border:0;border-radius:18px;background:none}
 .mini .pill.warn[class]{background:var(--orange)}
@@ -153,7 +163,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
 h3{font-size:18px;font-weight:700;margin:28px 2px 12px}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
-.room{position:relative;min-height:164px;border:1px solid var(--line);border-radius:38px;padding:20px;background:rgba(255,255,255,.07);display:flex;flex-direction:column;transition:background .25s}
+.room{position:relative;min-height:164px;border:1px solid var(--line);border-radius:38px;padding:20px;background:var(--rm);display:flex;flex-direction:column;transition:background .25s}
 .room.lit{background:var(--amber)}
 .room .open{position:absolute;inset:0;border-radius:inherit}
 .room .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -199,14 +209,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
   .acts{flex:1 1 100%}.act{flex:1 1 40%;justify-content:center;padding:0 12px}.act[data-k=light]{flex-basis:100%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}`;
 
   // ---------------------------------------------------------------- Karte
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="wrap"></div><dialog aria-label="Details"></dialog>`;
+      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog>`;
       this._root = this.shadowRoot.querySelector(".wrap");
+      this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._room = null; this._popup = null; this._armed = null;
       this._pending = new Map();
@@ -232,6 +243,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
+        background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
+        background_angle: "Richtung des Farbverlaufs", background_dim: "Abdunkeln",
       };
       return {
         schema: [
@@ -240,11 +253,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { name: "title", selector: { text: {} } },
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
+          { type: "expandable", name: "", title: "Hintergrund", flatten: true, schema: [
+            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: "Standard" }, { value: "image", label: "Eigenes Bild" }, { value: "gradient", label: "Eigener Farbverlauf" }, { value: "aurora", label: "Bewegt: Polarlicht" }, { value: "points", label: "Bewegt: Lichtpunkte" }] } } },
+            { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
+            { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
+            { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
+            { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+          ] },
           { type: "expandable", name: "", title: "Fitness", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Auf der Hausübersicht" }, { value: "room", label: "In einem Raum" }, { value: "both", label: "Beides" }] } } }, { name: "fitness_area", selector: { area: {} } }] },
           { type: "expandable", name: "", title: "PV-Anlage (nur Hausansicht)", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
           { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
         computeLabel: (s) => labels[s.name] || s.title || s.name,
+        computeHelper: (s) => ({ background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für Farbverlauf, Polarlicht und Lichtpunkte.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
       };
     }
     setConfig(config) {
@@ -269,8 +290,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); this._schedule(); }
-    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; }
+    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule(); }
+    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -588,6 +609,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _render() {
       if (!this._hass || !this._config || this._drag) return;
       if (!this._hass.entities || !this._hass.areas) return;
+      this._background();
       if (!this._index) this._build();
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus."}</p>`;
@@ -601,6 +623,86 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const t = document.createElement("template"); t.innerHTML = html;
       if (el === this._root) { el.classList.toggle("edit", this._edit); if (this._edit) this._addGrips(t.content); }
       morph(el, t.content);
+    }
+
+    // --- Hintergrund
+    // Liegt in einer eigenen Ebene hinter der Karte und wird nur neu gebaut, wenn sich die Einstellung ändert.
+    async _background() {
+      const c = this._config, mode = c.background || "default", image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
+      const own = [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
+      const key = JSON.stringify([mode, image, own, angle, c.background_dim]);
+      if (key === this._bgKey || !this.isConnected) return;
+      this._bgKey = key;
+      this._bgStop?.(); this._bgStop = null;
+      const on = ["gradient", "aurora", "points"].includes(mode) || (mode === "image" && !!image);
+      this._bg.hidden = !on;
+      this._bg.replaceChildren();
+      if (!on) return;
+      const base = [[27, 58, 107], [91, 45, 110], [20, 92, 88]];
+      const col = own.some(Boolean) ? own.filter(Boolean) : base;
+      if (col.length === 1) col.push(col[0].map((v) => Math.round(v * 0.35)));
+      const css = col.map((x) => `rgb(${x.join()})`), view = document.createElement("div"), shade = document.createElement("div");
+      view.className = "view"; shade.className = "shade";
+      // Weiße Schrift braucht einen dunklen Grund: helle Farben werden von selbst passend abgedunkelt.
+      const light = Math.max(...col.map(([r, g, b]) => 0.2126 * (r / 255) ** 2.2 + 0.7152 * (g / 255) ** 2.2 + 0.0722 * (b / 255) ** 2.2));
+      const auto = mode === "image" ? 50 : mode !== "points" && light > 0.17 ? Math.ceil((1 - (0.17 / light) ** (1 / 2.2)) * 100) : 0;
+      const dim = c.background_dim == null || c.background_dim === "" ? auto : Number(c.background_dim) || 0;
+      shade.style.opacity = Math.min(90, Math.max(0, dim)) / 100;
+      if (mode === "gradient") view.style.backgroundImage = `linear-gradient(${angle}deg,${css.join()})`;
+      if (mode === "aurora") for (let i = 0; i < 3; i++) { const b = document.createElement("i"); b.className = "blob"; b.style.background = `radial-gradient(closest-side,${css[i % css.length]},transparent)`; view.append(b); }
+      // Kleine Punkte brauchen kräftige Farben: dunkle werden aufgehellt.
+      if (mode === "points") this._bgStop = this._points(view, col.map((x) => { const k = Math.max(1, 235 / Math.max(1, ...x)); return `rgb(${x.map((v) => Math.round(v * k)).join()})`; }));
+      view.append(shade);
+      this._bg.append(view);
+      if (mode === "image") {
+        let url = image;
+        if (url.startsWith("media-source://")) try { url = (await this._ws({ type: "media_source/resolve_media", media_content_id: url })).url; } catch { this._toast("Das Hintergrundbild wurde nicht gefunden."); return; }
+        if (this._bgKey === key) view.style.backgroundImage = `url(${JSON.stringify(url)})`;
+      }
+    }
+    _rgb(v) {
+      if (Array.isArray(v) && v.length === 3) return v.map((x) => Math.min(255, Math.max(0, Math.round(Number(x)) || 0)));
+      const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(v ?? "").trim());
+      return m && m.slice(1).map((x) => parseInt(x, 16));
+    }
+    // Punkte, die ziehen, sich verbinden und Maus oder Finger ausweichen. Höchstens 30 Bilder je
+    // Sekunde; steht das Dashboard im Hintergrund, hält der Browser die Bewegung an.
+    _points(view, css) {
+      const cv = document.createElement("canvas"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      view.append(cv);
+      let w = 0, h = 0, dots = [], raf = 0, last = 0, mx = -1e4, my = -1e4;
+      const draw = (step) => {
+        g.clearRect(0, 0, w, h);
+        for (const p of dots) {
+          const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+          if (d < 130 && d > 0) { p.x += (dx / d) * (130 - d) * 0.05 * step; p.y += (dy / d) * (130 - d) * 0.05 * step; }
+          p.x = (p.x + p.vx * step + w) % w; p.y = (p.y + p.vy * step + h) % h;
+        }
+        g.lineWidth = 1;
+        for (let i = 0; i < dots.length; i++) {
+          const p = dots[i];
+          g.strokeStyle = g.fillStyle = p.c;
+          for (let j = i + 1; j < dots.length; j++) {
+            const d = Math.hypot(p.x - dots[j].x, p.y - dots[j].y);
+            if (d < 130) { g.globalAlpha = (1 - d / 130) * 0.6; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(dots[j].x, dots[j].y); g.stroke(); }
+          }
+          g.globalAlpha = 1; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+        }
+      };
+      const size = new ResizeObserver(() => {
+        const r = cv.getBoundingClientRect(), q = Math.min(1.5, devicePixelRatio || 1);
+        if (!r.width || !r.height) return;
+        w = r.width; h = r.height; cv.width = Math.round(w * q); cv.height = Math.round(h * q); g.setTransform(q, 0, 0, q, 0, 0);
+        const n = Math.round(Math.min(80, Math.max(24, (w * h) / 14000))), v = () => (Math.random() - 0.5) * 0.7;
+        while (dots.length < n) dots.push({ x: Math.random() * w, y: Math.random() * h, vx: v(), vy: v(), r: 1.5 + Math.random() * 2, c: css[dots.length % css.length] });
+        dots.length = n;
+        draw(0);
+      });
+      size.observe(cv);
+      const tick = (t) => { raf = requestAnimationFrame(tick); if (t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (w) draw(step); };
+      const move = (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, leave = () => { mx = my = -1e4; };
+      if (!still) { raf = requestAnimationFrame(tick); this.addEventListener("pointermove", move); this.addEventListener("pointerdown", move); for (const n of ["pointerleave", "pointerup", "pointercancel"]) this.addEventListener(n, leave); }
+      return () => { cancelAnimationFrame(raf); size.disconnect(); this.removeEventListener("pointermove", move); this.removeEventListener("pointerdown", move); for (const n of ["pointerleave", "pointerup", "pointercancel"]) this.removeEventListener(n, leave); };
     }
 
     // --- Anordnen
