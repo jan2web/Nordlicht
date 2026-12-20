@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.14.0
+/* Raum-Dashboard für Home Assistant – Version 0.15.0
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -105,7 +105,8 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
-  const icon = (n, tone = "") => `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
+  // Namen mit Doppelpunkt (mdi:sofa) sind in Home Assistant gewählte Symbole. Gefüllte werden als Linie gezeichnet.
+  const icon = (n, tone = "") => n.includes(":") ? `<ha-icon class="i ${tone} ${n.startsWith("mdi:") && !n.includes("outline") ? "line" : ""}" icon="${esc(n)}" aria-hidden="true"></ha-icon>` : `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const domain = (id) => id.slice(0, id.indexOf("."));
   const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
@@ -159,6 +160,7 @@ button:disabled{cursor:default}
   background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ha-icon.i{display:inline-flex;stroke:none;--mdc-icon-size:24px}ha-icon.i.line{--icon-primary-color:transparent;stroke:currentColor;stroke-width:1.2}.ctl>.i{margin-left:5px}.mini ha-icon.i{--mdc-icon-size:22px}
 .i.amber{color:var(--c-amber)}.i.blue{color:var(--c-blue)}.i.green{color:var(--c-green)}.i.red{color:var(--c-red)}.i.orange{color:var(--c-orange)}.i.mute{color:#a9aab1}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-bottom:20px}
 .head .t{flex:1 1 200px;min-width:0}
@@ -468,6 +470,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (room?.name && n.toLowerCase().startsWith(room.name.toLowerCase() + " ")) n = n.slice(room.name.length + 1);
       return n;
     }
+    // Eigenes Symbol aus Home Assistant, sonst das der Karte. strict: nur von Hand am Gerät gewählte,
+    // nicht die, die eine Integration mitbringt (etwa wechselnde Batteriesymbole).
+    _ic(id, own, strict) {
+      const n = this._hass.entities[id]?.icon || (!strict && this._s(id)?.attributes.icon);
+      // Gesichter sind als Linie zu kleinteilig, Home Assistant hat dafür eigene Linienfassungen.
+      return /^[\w-]+:[\w-]+$/.test(n || "") ? n.replace(/^mdi:emoticon(?!.*outline).*$/, "$&-outline") : own;
+    }
     _temp(r) {
       const s = r.temp && this._s(r.temp);
       const v = s && (domain(r.temp) === "climate" ? s.attributes.current_temperature : s.state);
@@ -503,25 +512,25 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _light(id, room) {
       const s = this._s(id), on = this._on(id), small = this._name(id, room);
-      if (!this._ok(id)) return this._pill({ ic: "bulb", small, big: "Nicht erreichbar", id, act: "info", off: true });
+      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "bulb"), small, big: "Nicht erreichbar", id, act: "info", off: true });
       const modes = s.attributes.supported_color_modes || [];
       const dim = modes.some((m) => m !== "onoff");
-      if (!dim) return this._pill({ tone: on ? "amber" : "", ic: "bulb", small, big: on ? "An" : "Aus", id, act: "toggle" });
+      if (!dim) return this._pill({ tone: on ? "amber" : "", ic: this._ic(id, "bulb"), small, big: on ? "An" : "Aus", id, act: "toggle" });
       // Gerade eingeschaltet, aber noch nicht bestätigt: erwartete Helligkeit zeigen.
       const level = s.state === "on" ? s.attributes.brightness ?? 255 : this._want.get(id)?.level || this._levels.get(id)?.level;
       const pct = this._pending.get(id) ?? (on ? Math.max(1, Math.round((level || 255) / 2.55)) : 0);
-      return this._pill({ ic: "bulb", icTone: pct ? "amber" : "mute", small, big: !pct ? "Aus" : level || this._pending.has(id) ? `${pct} %` : "An", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="transform:translateX(${pct - 100}%)"></i></i>` })
+      return this._pill({ ic: this._ic(id, "bulb"), icTone: pct ? "amber" : "mute", small, big: !pct ? "Aus" : level || this._pending.has(id) ? `${pct} %` : "An", id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill" style="transform:translateX(${pct - 100}%)"></i></i>` })
         .replace("<button ", `<button data-dim="${pct}" `);
     }
     _switch(id, room) {
       const d = domain(id), small = this._name(id, room);
-      if (!this._ok(id)) return this._pill({ ic: "plug", small, big: "Nicht erreichbar", id, act: "info", off: true });
-      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: "play", small, big: armed ? "Nochmal tippen" : "Starten", id, act: "press" }); }
+      if (!this._ok(id)) return this._pill({ ic: this._ic(id, "plug"), small, big: "Nicht erreichbar", id, act: "info", off: true });
+      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: armed ? "Nochmal tippen" : "Starten", id, act: "press" }); }
       const on = this._on(id);
-      return this._pill({ tone: on ? "green" : "", ic: "plug", small, big: on ? "An" : "Aus", id, act: "toggle" });
+      return this._pill({ tone: on ? "green" : "", ic: this._ic(id, "plug"), small, big: on ? "An" : "Aus", id, act: "toggle" });
     }
     _ctl(id, tone, ic, small, big, buttons) {
-      return `<div class="pill ctl ${tone} ${this._ok(id) ? "" : "off"}" data-k="${esc(id)}"><button class="x" data-a="info" data-v="${esc(id)}"><span>${esc(small)}</span><b>${esc(big)}</b></button>${buttons}</div>`;
+      return `<div class="pill ctl ${tone} ${this._ok(id) ? "" : "off"}" data-k="${esc(id)}">${this._ic(id) ? icon(this._ic(id)) : ""}<button class="x" data-a="info" data-v="${esc(id)}"><span>${esc(small)}</span><b>${esc(big)}</b></button>${buttons}</div>`;
     }
     _cover(id, room) {
       const name = this._name(id, room), armed = this._armed === id, off = this._ok(id) ? "" : "disabled";
@@ -538,9 +547,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _detector(id, room) {
       const dc = this._s(id).attributes.device_class, on = this._on(id), opening = OPENINGS.has(dc);
       const alarm = ["smoke", "gas", "moisture", "carbon_monoxide"].includes(dc);
-      return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: dc === "window" ? "window" : opening ? "door" : "air", icTone: on ? undefined : "green", small: this._name(id, room), big: !this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig", id, act: "info", off: !this._ok(id) });
+      return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: this._ic(id, dc === "window" ? "window" : opening ? "door" : "air"), icTone: on ? undefined : "green", small: this._name(id, room), big: !this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig", id, act: "info", off: !this._ok(id) });
     }
-    _more(id, room) { return this._pill({ ic: "dots", icTone: "blue", small: this._name(id, room), big: this._val(id), id, act: "info", off: !this._ok(id) }); }
+    _more(id, room) { return this._pill({ ic: this._ic(id, "dots"), icTone: "blue", small: this._name(id, room), big: this._val(id), id, act: "info", off: !this._ok(id) }); }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
     _fitness(place, areaId) {
       const c = this._config, where = c.fitness_place || "house";
@@ -548,7 +557,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return this._sorted("fitness", list(c.fitness).filter((id) => this._s(id))).map((id) => {
         const s = this._s(id), u = s.attributes.unit_of_measurement, name = this._fitnessName(id), n = `${id} ${name}`.toLowerCase();
         const [ic, tone] = /schlaf|sleep/.test(n) ? ["moon", "blue"] : u === "bpm" || /hrv/.test(n) ? ["heart", "red"] : /kcal|cal/i.test(u || "") ? ["flame", "orange"] : u === "steps" || s.attributes.device_class === "distance" ? ["walk", "green"] : /battery/.test(n) ? ["battery", "green"] : ["pulse", "amber"];
-        return this._pill({ ic, icTone: tone, small: name, big: this._fitnessVal(s), id, act: "info", off: !this._ok(id) });
+        return this._pill({ ic: this._ic(id, ic, true), icTone: tone, small: name, big: this._fitnessVal(s), id, act: "info", off: !this._ok(id) });
       }).join("");
     }
     _fitnessName(id) {
@@ -571,11 +580,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const dc = this._s(id).attributes.device_class;
       const label = { carbon_dioxide: "CO₂", humidity: "Luftfeuchte", pm25: "Feinstaub" }[dc] || this._name(id, room);
       const bad = dc === "carbon_dioxide" && Number(this._s(id).state) > 1000;
-      return this._pill({ tone: bad ? "red" : dc === "humidity" ? "blue" : "", ic: dc === "humidity" ? "drop" : dc === "temperature" ? "thermo" : "air", small: label, big: this._val(id, dc === "humidity" ? 0 : 1) + (bad ? " · lüften" : ""), id, act: "info" });
+      return this._pill({ tone: bad ? "red" : dc === "humidity" ? "blue" : "", ic: this._ic(id, dc === "humidity" ? "drop" : dc === "temperature" ? "thermo" : "air", true), small: label, big: this._val(id, dc === "humidity" ? 0 : 1) + (bad ? " · lüften" : ""), id, act: "info" });
     }
     _battery(id, room) {
       const v = Number(this._s(id).state);
-      return this._pill({ tone: v <= 15 ? "red" : v <= 40 ? "orange" : "", ic: "battery", icTone: v > 40 ? "green" : undefined, small: this._name(id, room).replace(/\s*(Batterie|Battery level)$/i, ""), big: this._val(id, 0), id, act: "info" });
+      return this._pill({ tone: v <= 15 ? "red" : v <= 40 ? "orange" : "", ic: this._ic(id, "battery", true), icTone: v > 40 ? "green" : undefined, small: this._name(id, room).replace(/\s*(Batterie|Battery level)$/i, ""), big: this._val(id, 0), id, act: "info" });
     }
     _item(kind, id, room) { return this[DRAW[kind]](id, room); }
     _quick(scope, room) {
@@ -640,7 +649,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 
       const st = [];
       const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
-      for (const id of flat("gates")) add(st, id, { ic: "door", icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
+      for (const id of flat("gates")) add(st, id, { ic: this._ic(id, "door"), icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
       if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: "Fenster", big: winOpen.length ? `${winOpen.length} offen` : "Alle zu", act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);

@@ -56,6 +56,8 @@ area: wohnzimmer
 | `title` | Eigener Titel |
 | `hide_greeting` | `true` blendet die Begrüßung aus |
 | `soft_look` | `true` macht Karten durchsichtiger und Farben blasser, dafür mit weniger Kontrast |
+
+Eigene Symbole: Hast du einem Gerät in Home Assistant ein anderes Symbol gegeben, zeigt die Karte dieses, als Linie gezeichnet wie ihre übrigen Symbole.
 | `hide` | Geräte, die nie erscheinen sollen (Liste) |
 | `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
 | `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |
