@@ -55,6 +55,7 @@ area: wohnzimmer
 | `area` | Der Raum, nur bei `room` |
 | `title` | Eigener Titel |
 | `hide_greeting` | `true` blendet die Begrüßung aus |
+| `soft_look` | `true` macht Karten durchsichtiger und Farben blasser, dafür mit weniger Kontrast |
 | `hide` | Geräte, die nie erscheinen sollen (Liste) |
 | `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
 | `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |

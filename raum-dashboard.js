@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.13.1
+/* Raum-Dashboard für Home Assistant – Version 0.14.0
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -135,7 +135,7 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
 
   // ---------------------------------------------------------------- Stil
   // Ohne Weichzeichner (alte Browser, „Transparenz reduzieren“) deckende Flächen.
-  const SOLID = ".bg:not([hidden])+.wrap{--card:rgba(18,18,22,.6);--tile:rgba(58,59,66,.88);--dim:rgba(50,51,58,.88);--rm:rgba(34,35,40,.82);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35}.bg:not([hidden])+.wrap .box{--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82)}";
+  const SOLID = ".bg:not([hidden])+.wrap{--card:rgba(18,18,22,.6);--tile:rgba(58,59,66,.88);--dim:rgba(50,51,58,.88);--rm:rgba(34,35,40,.82);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35}.bg:not([hidden])+.wrap .box{--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82)}.bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.86);--rm:rgba(13,14,19,.86);--tile:rgba(38,40,48,.92);--dim:rgba(38,40,48,.92)}.bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(44,46,54,.94);--dim:rgba(38,40,48,.94)}";
   const CSS = `
 :host{display:block;position:relative;--card:rgba(255,255,255,.045);--tile:rgba(255,255,255,.13);--dim:rgba(255,255,255,.1);--rm:rgba(255,255,255,.07);scroll-margin-top:var(--header-height,0px);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35;
   --c-amber:#f5c04e;--c-blue:#6cb2f7;--c-green:#6fdc8f;--c-red:#ff7f76;--c-orange:#ffa148;
@@ -241,10 +241,17 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .bg.xmas+.wrap.wrap :is(.box,.room)::after{top:-9px;height:25px;border-width:0 40px;border-image-width:0 40px}
 .bg.xmas+.wrap :is(.room,.pill,.act,.mini):nth-child(even)::after{transform:scaleX(-1)}
 .bg.xmas+.wrap .head .round::after{content:"";position:absolute;pointer-events:none;left:2px;right:2px;top:-5px;height:18px;background:url("${SNOWBALL}") center/100% 100% no-repeat}
+/* Einheitlicher Look bei jedem Hintergrund und in den Fenstern: klare Farben für alles, was an ist, und
+   dunkle neutrale Flächen. Mit soft_look: true gelten stattdessen die durchsichtigeren Farben von oben. */
+.bg.strong+.wrap.wrap,.bg.strong~dialog{--amber:rgba(148,99,4,.92);--blue:rgba(34,84,150,.82);--green:rgba(22,104,66,.82);--red:rgba(146,40,62,.82);--orange:rgba(158,70,22,.86)}
+.bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.62);--rm:rgba(13,14,19,.62);--tile:rgba(26,28,35,.66);--dim:rgba(26,28,35,.66)}
+.bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.08)}
+.bg.strong+.wrap :is(.pill.amber,.act.amber,.room.lit),.bg.strong~dialog :is(.pill.amber,.act.amber){border-color:rgba(255,208,92,.6)}
 /* Fenster offen: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
 .bg.calm+.wrap.wrap{--blur:none}
 .bg.calm:not([hidden])+.wrap.wrap{--card:rgba(34,35,42,.68);--rm:rgba(34,35,42,.68);--tile:rgba(44,45,53,.68);--dim:rgba(44,45,53,.68)}
 .bg.calm.xmas+.wrap.wrap{--card:rgba(18,30,54,.8);--rm:rgba(18,30,54,.8);--tile:rgba(24,38,66,.8);--dim:rgba(24,38,66,.8)}
+.bg.calm.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.8);--rm:rgba(13,14,19,.8);--tile:rgba(26,28,35,.8);--dim:rgba(26,28,35,.8)}
 /* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
 .wrap{--amber:rgba(150,114,28,.56);--blue:rgba(44,92,152,.52);--green:rgba(36,112,72,.52);--red:rgba(150,56,72,.52);--orange:rgba(152,88,36,.56);
   --blur:blur(24px) saturate(1.35) brightness(.86);
@@ -262,6 +269,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   .bg.xmas+.wrap.wrap.wrap .box::after{content:none}
   .box .pill{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift)}
   .bg:not([hidden])+.wrap .box{--tile:rgba(44,45,53,.27);--dim:rgba(44,45,53,.27)}
+  .bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(20,22,28,.66);--dim:rgba(20,22,28,.66)}
   .cats,.box .pair{grid-template-columns:1fr 1fr}
   .cats .pill{padding:8px 12px;gap:9px}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
@@ -297,7 +305,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     static getConfigForm() {
       const ent = (name, d, multiple) => ({ name, selector: { entity: { filter: { domain: d }, ...(multiple && { multiple: true }) } } });
       const labels = {
-        view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)", hide_greeting: "Begrüßung „Hallo …“ ausblenden",
+        view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)", hide_greeting: "Begrüßung „Hallo …“ ausblenden", soft_look: "Weicher Look",
         solar: "Solarleistung (mehrere möglich)", grid_import: "Netzbezug", grid_export: "Einspeisung",
         battery_soc: "Speicher-Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt",
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
@@ -312,6 +320,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { name: "area", selector: { area: {} } },
           { name: "title", selector: { text: {} } },
           { name: "hide_greeting", selector: { boolean: {} } },
+          { name: "soft_look", selector: { boolean: {} } },
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
           { type: "expandable", name: "", title: "Hintergrund", flatten: true, schema: [
@@ -328,7 +337,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
         computeLabel: (s) => labels[s.name] || s.title || s.name,
-        computeHelper: (s) => ({ background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
+        computeHelper: (s) => ({ soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name],
       };
     }
     setConfig(config) {
@@ -717,13 +726,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const own = [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
       const num = (v, d, lo, hi) => (v == null || v === "" || isNaN(v) ? d : Math.min(hi, Math.max(lo, Number(v)))) / 100;
       const speed = num(c.background_speed, 100, 0, 300), power = num(c.background_strength, 100, 20, 200);
-      const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power]);
+      const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power, !!c.soft_look]);
       if (key === this._bgKey || !this.isConnected) return;
       this._bgKey = key;
       this._bgStop?.(); this._bgStop = null;
       const on = ["gradient", "aurora", "silk", "rays", "waves", "points", "christmas"].includes(mode) || (mode === "image" && !!image);
       this._bg.hidden = !on;
-      this._bg.classList.toggle("xmas", mode === "christmas");
+      this._bg.classList.toggle("xmas", mode === "christmas"); this._bg.classList.toggle("strong", !c.soft_look);
       this._bg.replaceChildren();
       if (!on) return;
       const base = [[27, 58, 107], [91, 45, 110], [20, 92, 88]];
