@@ -14,7 +14,8 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 ## Was sie kann
 
 - **Raumansicht:** Lichter, Schalter, Rollläden, Tore, Klima, Fenster und Melder eines Raums, automatisch sortiert.
-- **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Dazu auf Wunsch PV-Anlage und Wetter.
+- **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Dazu auf Wunsch PV-Anlage und Wetter. Ein Tipp auf einen Wert öffnet sein Diagramm.
+- **Fitness:** eigener Bereich für Werte von Uhr oder Waage, auf der Hausübersicht oder in einem Raum.
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
 - **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
@@ -44,6 +45,8 @@ area: wohnzimmer
 | `title` | Eigener Titel |
 | `hide` | Geräte, die nie erscheinen sollen (Liste) |
 | `hide_areas` | Räume, die in der Hausansicht fehlen sollen (Liste). Ihre Geräte zählen in den Übersichten und bei „Alle Lichter aus“ weiter mit. |
+| `fitness` | Fitnesswerte (Liste). Dürfen in Home Assistant ausgeblendet sein. |
+| `fitness_place`, `fitness_area` | Nur Hausansicht: `house` (Standard), `room` oder `both`, dazu der Raum |
 | `solar` | Sensoren für die Solarleistung (Liste) |
 | `grid_import`, `grid_export` | Netzbezug und Einspeisung |
 | `battery_soc`, `battery_charge`, `battery_discharge` | Ladestand, Laden und Entladen des Speichers |
@@ -68,6 +71,8 @@ Die Optionen ab `solar` gelten nur für die Hausansicht.
 Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
 
 ## Daten
+
+Gesundheitswerte im Fitness-Bereich sieht jeder, der das Dashboard öffnen kann.
 
 Die Karte selbst schickt nichts ins Internet und spricht nur mit deinem Home Assistant. Die letzten Lichtzustände speichert sie bei deinem Home-Assistant-Benutzer und im Browser.
 

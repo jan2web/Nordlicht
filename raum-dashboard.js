@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Entwurf 0.5
+/* Raum-Dashboard für Home Assistant – Version 0.6
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -48,6 +48,11 @@
     home: '<path d="M4 11 12 4l8 7v9H4Z"/>',
     air: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
     drop: '<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11Z"/>',
+    pulse: '<path d="M3 12h4l2.500-6 4 12 2.500-6h5"/>',
+    heart: '<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7.500 4.300 4.300 0 0 1 20 9.500C20 15 12 20 12 20Z"/>',
+    moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500Z"/>',
+    flame: '<path d="M12 3c1 4 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.5 1.500 1.500 2 1.500 2C10.500 8 11 5 12 3Z"/>',
+    walk: '<circle cx="13" cy="4.500" r="1.800"/><path d="M9 21l2.500-6-2-3L11 8l3 1 2 3h2.500M11.500 15l3 2 1 4M11 8l-3.500 2L7 13"/>',
     dots: '<rect x="4" y="4" width="6" height="6" rx="1.500"/><rect x="14" y="4" width="6" height="6" rx="1.500"/><rect x="4" y="14" width="6" height="6" rx="1.500"/><rect x="14" y="14" width="6" height="6" rx="1.500"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     power: '<path d="M12 3v8M6.500 7a8 8 0 1 0 11 0"/>',
@@ -60,6 +65,8 @@
     plus: '<path d="M12 6v12M6 12h12"/>',
     minus: '<path d="M6 12h12"/>',
   };
+  const PV = { solar: ["Solar", "sun", "amber", ["solar"]], grid: ["Netz", "grid", "red", ["grid_import", "grid_export"]], home: ["Hausverbrauch", "home", "blue", ["solar", "grid_import", "grid_export", "battery_discharge", "battery_charge"]], battery: ["Speicher", "battery", "orange", ["battery_soc", "battery_charge", "battery_discharge"]] };
+  const PV_LABEL = { solar: "Solar", grid_import: "Netzbezug", grid_export: "Einspeisung", battery_soc: "Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt" };
   const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
   const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
   const icon = (n, tone = "") => `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
@@ -121,7 +128,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .pill.dimmed{background:rgba(255,255,255,.1)}
 .pill.off{opacity:.55}
 .pill .x{flex:1;min-width:0}
-.x span{display:block;font-size:14px;color:#e4e4e8;overflow-wrap:anywhere}
+.x span{display:block;hyphens:auto;font-size:14px;color:#e4e4e8;overflow-wrap:anywhere}
 .x b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 .pill.ctl{padding-right:8px;min-height:72px;border-radius:36px;gap:6px}
 .pill.ctl .x{padding-left:4px}.pill.ctl .round{width:44px;height:44px}
@@ -197,6 +204,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         battery_soc: "Speicher-Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt",
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
+        fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
       };
       return {
         schema: [
@@ -205,6 +213,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           { name: "title", selector: { text: {} } },
           { name: "hide_areas", selector: { area: { multiple: true } } },
           { name: "hide", selector: { entity: { multiple: true } } },
+          { type: "expandable", name: "", title: "Fitness", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: "Auf der Hausübersicht" }, { value: "room", label: "In einem Raum" }, { value: "both", label: "Beides" }] } } }, { name: "fitness_area", selector: { area: {} } }] },
           { type: "expandable", name: "", title: "PV-Anlage (nur Hausansicht)", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
           { type: "expandable", name: "", title: "Wetter und Status (nur Hausansicht)", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
@@ -285,7 +294,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (loose.length) groups.push({ name: groups.length ? "Weitere Räume" : "Räume", rooms: loose });
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
       this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...weather, ...cfg])].filter(Boolean);
     }
     _outdoorFirst(ids) {
@@ -387,6 +396,32 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: dc === "window" ? "window" : opening ? "door" : "air", icTone: on ? undefined : "green", small: this._name(id, room), big: !this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig", id, act: "info", off: !this._ok(id) });
     }
     _more(id, room) { return this._pill({ ic: "dots", icTone: "blue", small: this._name(id, room), big: this._val(id), id, act: "info", off: !this._ok(id) }); }
+    // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
+    _fitness(place, areaId) {
+      const c = this._config, where = c.fitness_place || "house";
+      if (c.view === "house" && (place === "house" ? where === "room" : where === "house" || c.fitness_area !== areaId)) return "";
+      return list(c.fitness).filter((id) => this._s(id)).map((id) => {
+        const s = this._s(id), u = s.attributes.unit_of_measurement, name = this._fitnessName(id), n = `${id} ${name}`.toLowerCase();
+        const [ic, tone] = /schlaf|sleep/.test(n) ? ["moon", "blue"] : u === "bpm" || /hrv/.test(n) ? ["heart", "red"] : /kcal|cal/i.test(u || "") ? ["flame", "orange"] : u === "steps" || s.attributes.device_class === "distance" ? ["walk", "green"] : /battery/.test(n) ? ["battery", "green"] : ["pulse", "amber"];
+        return this._pill({ ic, icTone: tone, small: name, big: this._fitnessVal(s), id, act: "info", off: !this._ok(id) });
+      }).join("");
+    }
+    _fitnessName(id) {
+      const n = this._name(id), d = this._hass.devices[this._hass.entities[id]?.device_id], dev = (d?.name_by_user || d?.name || "").trim();
+      return dev && n.toLowerCase().startsWith(dev.toLowerCase() + " ") ? n.slice(dev.length + 1) : n;
+    }
+    _fitnessVal(s) {
+      const u = s.attributes.unit_of_measurement, v = Number(s.state);
+      if (["unknown", "unavailable", ""].includes(s.state)) return "kein Messwert";
+      if (s.attributes.device_class === "timestamp") {
+        const d = new Date(s.state), far = Math.abs(d - Date.now()) > 864e5;
+        return d.toLocaleString(this._hass.locale?.language || "de", { hour: "2-digit", minute: "2-digit", ...(far && { day: "numeric", month: "numeric" }) });
+      }
+      if (Number.isNaN(v)) return this._val(s.entity_id);
+      if (u === "min" && v >= 60) return `${Math.floor(Math.round(v) / 60)} h ${Math.round(v) % 60} min`;
+      if (u === "m" && v >= 1000) return `${this._num(v / 1000)} km`;
+      return u === "steps" ? this._num(v, 0) : this._val(s.entity_id);
+    }
     _airPill(id, room) {
       const dc = this._s(id).attributes.device_class;
       const label = { carbon_dioxide: "CO₂", humidity: "Luftfeuchte", pm25: "Feinstaub" }[dc] || this._name(id, room);
@@ -426,6 +461,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (r.sensors.length) cl += this._pill({ ic: "list", small: "Weitere Sensoren", big: plural(r.sensors.length, "Wert", "Werte"), act: "popup", id: "sensors", x: r.id });
       if (cl) h += box("climate", cl);
       for (const kind of ["windows", "detectors", "more"]) if (r[kind].length) h += box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      const fit = this._fitness("room", r.id);
+      if (fit) h += `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack">${fit}</div></section>`;
       return `<header class="head" data-k="h-${esc(r.id)}">${back ? `<button class="round" data-a="back" aria-label="Zurück zur Hausübersicht">${icon("back")}</button>` : ""}<div class="t"><h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${esc(sub)}</p></div>${this._quick("all", r)}</header>
         <div class="cols" data-k="c-${esc(r.id)}">${h || `<p class="empty">Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.</p>`}</div>`;
     }
@@ -436,16 +473,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return v.length ? v.reduce((a, b) => a + b, 0) : null;
     }
     _power(w) { return w == null ? "kein Messwert" : Math.abs(w) >= 1000 ? `${this._num(w / 1000, 2)} kW` : `${this._num(w, 0)} W`; }
+    _pvIds(key) { return PV[key][3].flatMap((k) => list(this._config[k]).filter((id) => this._s(id)).map((id) => [k, id])); }
     _viewHouse() {
       const c = this._config, { all, groups } = this._index;
       const panel = (key, title, body) => body && `<section class="mini ${body.split('class="pill').length <= 3 ? "few" : ""}" data-k="${key}" aria-label="${title}">${body}</section>`;
       let top = "";
       const solar = this._watts(c.solar), imp = this._watts(c.grid_import), exp = this._watts(c.grid_export) || 0, chg = this._watts(c.battery_charge) || 0, dis = this._watts(c.battery_discharge) || 0;
+      // Ein Sensor: direkt zum Diagramm. Mehrere: erst zur Auswahl.
+      const go = (key) => { const ids = this._pvIds(key).map(([, id]) => id); return ids.length > 1 ? { act: "popup", id: "pv", x: key } : ids.length ? { act: "info", id: ids[0] } : {}; };
       let pv = "";
-      if (list(c.solar).length) pv += this._pill({ tone: "amber", ic: "sun", small: "Solar jetzt", big: this._power(solar) });
-      if (c.grid_import) pv += exp > (imp || 0) ? this._pill({ tone: "green", ic: "grid", small: "Einspeisung", big: this._power(exp) }) : this._pill({ tone: "red", ic: "grid", small: "Netzbezug", big: this._power(imp) });
-      if (solar != null && imp != null) pv += this._pill({ tone: "blue", ic: "home", small: "Hausverbrauch ca.", big: this._power(Math.max(0, solar + imp - exp + dis - chg)) });
-      if (c.battery_soc) pv += this._pill({ tone: "orange", ic: "battery", small: "Speicher", big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}` });
+      if (list(c.solar).length) pv += this._pill({ tone: "amber", ic: "sun", small: "Solar jetzt", big: this._power(solar), ...go("solar") });
+      if (c.grid_import) pv += exp > (imp || 0) ? this._pill({ tone: "green", ic: "grid", small: "Einspeisung", big: this._power(exp), ...go("grid") }) : this._pill({ tone: "red", ic: "grid", small: "Netzbezug", big: this._power(imp), ...go("grid") });
+      if (solar != null && imp != null) pv += this._pill({ tone: "blue", ic: "home", small: "Hausverbrauch ca.", big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
+      if (c.battery_soc) pv += this._pill({ tone: "orange", ic: "battery", small: "Speicher", big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
       top += panel("pv", "PV-Anlage", pv);
 
       const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.")), wa = wid ? this._s(wid).attributes : {};
@@ -453,7 +493,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       top += panel("weather", "Wetter", w("thermo", "Außen", c.outdoor_temperature, wa.temperature, "°C") + w("cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0) + w("air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h") + w("drop", "Regen heute", c.rain));
 
       let st = "";
-      const flat = (k) => all.flatMap((r) => r[k]);
+      const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
       for (const id of flat("gates")) st += this._pill({ ic: "door", icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
       if (win.length) st += this._pill({ ic: "window", icTone: winOpen.length ? "orange" : "green", small: "Fenster", big: winOpen.length ? `${winOpen.length} offen` : "Alle zu", act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
@@ -469,7 +509,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         + cat("climate", "red", "thermo", plural(flat("climate").length, "Raum", "Räume"), "Heizung", flat("climate").length)
         + cat("batteries", "orange", "battery", `Niedrigste ${this._num(low ?? 0, 0)} %`, "Batterien", flat("batteries").length);
       return `<header class="head" data-k="house"><div class="t"><h1>${esc(c.title || "Unser Haus")}</h1></div>${this._quick("lights")}</header>
-        <div class="top" data-k="top">${top}</div><div class="cats" data-k="cats">${cats}</div>
+        <div class="top" data-k="top">${top}</div><div class="cats" data-k="cats">${cats}</div>${fit && `<section data-k="fitness"><h3>Fitness</h3><div class="cats">${fit}</div></section>`}
         ${groups.map((g) => `<section data-k="g-${esc(g.name)}"><h3>${esc(g.name)}</h3><div class="rooms">${g.rooms.map((r) => this._roomCard(r)).join("")}</div></section>`).join("")}`;
     }
     _roomCard(r) {
@@ -487,7 +527,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
 
     // --- Fenster mit Details
+    _sheet(key, [title, ic, tone], body) { return `<div class="sheet" data-k="${esc(key)}"><div class="bar">${icon(ic, tone)}<h2>${title}</h2><button class="round" data-a="close" aria-label="Schließen">${icon("close")}</button></div>${body}</div>`; }
+    _viewPv(key) {
+      const ids = this._pvIds(key), keys = [...new Set(ids.map(([k]) => k))];
+      return this._sheet(`pv-${key}`, PV[key], `<p class="sub">Wähle einen Sensor, um sein Diagramm zu sehen.</p>${keys.map((k) => `<section data-k="${k}"><h3>${PV_LABEL[k]}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
+    }
     _viewPopup() {
+      if (this._popup.kind === "pv") return this._viewPv(this._popup.room);
       const { kind, room: rid } = this._popup, room = rid != null && rid !== "" ? this._index.rooms.get(rid) : null;
       const cards = this._index.groups.flatMap((g) => g.rooms);
       const rooms = room ? [room] : cards.concat(this._index.all.filter((r) => !cards.includes(r)));
@@ -496,7 +542,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         const ids = kind === "batteries" ? [...r[kind]].sort((a, b) => Number(this._s(a).state) - Number(this._s(b).state)) : r[kind];
         return `<section data-k="${esc(r.id)}">${room ? "" : `<h3>${esc(r.name)}</h3>`}<div class="pair ${["covers", "gates", "climate"].includes(kind) ? "wide" : ""}">${ids.map((id) => this._item(kind, id, r)).join("")}</div></section>`;
       }).join("");
-      return `<div class="sheet" data-k="${kind}-${esc(rid || "")}"><div class="bar">${icon(meta[1], meta[2])}<h2>${meta[0]}</h2><button class="round" data-a="close" aria-label="Schließen">${icon("close")}</button></div>${!room && ["lights", "covers"].includes(kind) ? this._quick(kind) : ""}${body}</div>`;
+      return this._sheet(`${kind}-${rid || ""}`, meta, (!room && ["lights", "covers"].includes(kind) ? this._quick(kind) : "") + body);
     }
 
     _schedule() {
