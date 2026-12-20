@@ -19,6 +19,7 @@ Eine Karte für Home Assistant, die das Dashboard für einen Raum oder das ganze
 - **Alle Lichter aus und wieder an:** Die Karte merkt sich, welche Lichter wie hell an waren, und stellt das beim nächsten Druck wieder her.
 - **Dimmen:** Über eine Lampe wischen. Dimmbare Lampen gehen mit ihrer letzten Helligkeit wieder an, wenn sie über die Karte eingeschaltet werden.
 - **Frei anordnen:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
+- **Glasoptik:** Die Kacheln sind durchscheinend und zeichnen den Hintergrund weich.
 - **Hintergrund:** eigenes Bild, eigener Farbverlauf oder ein bewegter Hintergrund.
 - **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. „Rollläden auf/zu“ bewegt keine erkannten Tore.
 
@@ -81,7 +82,7 @@ background_angle: 145             # Richtung in Grad, nur bei gradient
 | `background_color_1` bis `background_color_3` | Farben für Farbverlauf, Farbwolken und Lichtpunkte |
 | `background_dim` | Abdunkeln in Prozent. Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt. |
 
-Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.
+Bewegte Hintergründe brauchen zusammen mit der Glasoptik mehr Leistung. Für ältere Wandtablets ist ein Bild oder Farbverlauf die bessere Wahl. Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht sie als Standbild.
 
 ## Anordnen
 

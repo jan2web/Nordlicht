@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.8.1
+/* Raum-Dashboard für Home Assistant – Version 0.9
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -101,6 +101,8 @@
   }
 
   // ---------------------------------------------------------------- Stil
+  // Ohne Weichzeichner (alte Browser, „Transparenz reduzieren“) deckende Flächen.
+  const SOLID = ".bg:not([hidden])+.wrap{--card:rgba(18,18,22,.6);--tile:rgba(58,59,66,.88);--dim:rgba(50,51,58,.88);--rm:rgba(34,35,40,.82);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35}.bg:not([hidden])+.wrap .box{--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82)}";
   const CSS = `
 :host{display:block;position:relative;--card:rgba(255,255,255,.045);--tile:rgba(255,255,255,.13);--dim:rgba(255,255,255,.1);--rm:rgba(255,255,255,.07);scroll-margin-top:var(--header-height,0px);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35;
   --c-amber:#f5c04e;--c-blue:#6cb2f7;--c-green:#6fdc8f;--c-red:#ff7f76;--c-orange:#ffa148;
@@ -119,7 +121,8 @@ button:disabled{cursor:default}
 .blob{width:max(70%,420px);aspect-ratio:1;border-radius:50%;opacity:.75;will-change:transform;animation:drift 32s ease-in-out infinite alternate}
 .blob:nth-child(1){left:-18%;top:-25%}.blob:nth-child(2){right:-20%;top:5%;animation-duration:41s;animation-direction:alternate-reverse}.blob:nth-child(3){left:12%;bottom:-45%;animation-duration:49s}
 @keyframes drift{from{transform:translate(-8%,-6%) scale(.9)}50%{transform:translate(14%,10%) scale(1.15)}to{transform:translate(-4%,18%) scale(1)}}
-.bg:not([hidden])+.wrap{position:relative;background:none;--card:rgba(18,18,22,.5);--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82);--rm:rgba(34,35,40,.74)}
+.bg:not([hidden])+.wrap{position:relative;background:none;--line:rgba(255,255,255,.22);--card:rgba(22,22,28,.3);--tile:rgba(34,35,42,.34);--dim:rgba(34,35,42,.34);--rm:rgba(22,22,28,.3)}
+.bg:not([hidden])+.wrap .box{--tile:rgba(255,255,255,.12);--dim:rgba(255,255,255,.08)}
 .bg:not([hidden])+.wrap :is(h1,h2,h3,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .wrap{container-type:inline-size;padding:24px 20px 40px;border-radius:var(--ha-card-border-radius,12px);
   background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
@@ -197,6 +200,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .lift{opacity:.3}
 .ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .ghost>*{width:100%;height:100%;margin:0!important;background-color:#34353b}
+/* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
+.wrap{--amber:rgba(150,114,28,.56);--blue:rgba(44,92,152,.52);--green:rgba(36,112,72,.52);--red:rgba(150,56,72,.52);--orange:rgba(152,88,36,.56);
+  --blur:blur(16px) saturate(1.7) brightness(.82);
+  --shine:inset 0 1px 0 rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 14px 22px -16px rgba(255,255,255,.42),0 8px 24px rgba(0,0,0,.2)}
+.box,.mini,.room,.cats .pill,.act,.head .round{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shine)}
+.box .pill{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 10px 16px -13px rgba(255,255,255,.35)}
+.act:not(.amber,.orange,.blue){background:var(--tile)}
 @media(max-width:600px){
   .wrap{padding:20px 14px 32px}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:34px 34px 0 0;border-width:1px 0 0}
@@ -204,12 +214,17 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 }
 @container(max-width:560px){
   .box{padding:0;border:0;background:none;border-radius:0;margin-bottom:10px}
+  .box[class]{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  .box .pill{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shine)}
+  .bg:not([hidden])+.wrap .box{--tile:rgba(34,35,42,.34);--dim:rgba(34,35,42,.34)}
   .cats,.box .pair{grid-template-columns:1fr 1fr}
   .cats .pill{padding:8px 12px;gap:9px}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
   .acts{flex:1 1 100%}.act{flex:1 1 40%;justify-content:center;padding:0 12px}.act[data-k=light]{flex-basis:100%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}`;
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){${SOLID}}
+@media(prefers-reduced-transparency:reduce){${SOLID}}`;
 
   // ---------------------------------------------------------------- Karte
   class RaumDashboardCard extends HTMLElement {
