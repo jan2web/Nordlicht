@@ -1,4 +1,4 @@
-/* Raum-Dashboard für Home Assistant – Version 0.13.0
+/* Raum-Dashboard für Home Assistant – Version 0.13.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -241,6 +241,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .bg.xmas+.wrap.wrap :is(.box,.room)::after{top:-9px;height:25px;border-width:0 40px;border-image-width:0 40px}
 .bg.xmas+.wrap :is(.room,.pill,.act,.mini):nth-child(even)::after{transform:scaleX(-1)}
 .bg.xmas+.wrap .head .round::after{content:"";position:absolute;pointer-events:none;left:2px;right:2px;top:-5px;height:18px;background:url("${SNOWBALL}") center/100% 100% no-repeat}
+/* Fenster offen: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
+.bg.calm+.wrap.wrap{--blur:none}
+.bg.calm:not([hidden])+.wrap.wrap{--card:rgba(34,35,42,.68);--rm:rgba(34,35,42,.68);--tile:rgba(44,45,53,.68);--dim:rgba(44,45,53,.68)}
+.bg.calm.xmas+.wrap.wrap{--card:rgba(18,30,54,.8);--rm:rgba(18,30,54,.8);--tile:rgba(24,38,66,.8);--dim:rgba(24,38,66,.8)}
 /* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
 .wrap{--amber:rgba(150,114,28,.56);--blue:rgba(44,92,152,.52);--green:rgba(36,112,72,.52);--red:rgba(150,56,72,.52);--orange:rgba(152,88,36,.56);
   --blur:blur(24px) saturate(1.35) brightness(.86);
@@ -284,7 +288,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this.shadowRoot.addEventListener("pointerdown", (e) => this._down(e));
       this.shadowRoot.addEventListener("keydown", (e) => this._key(e));
       this.shadowRoot.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-e]")) e.preventDefault(); });
-      this._dlg.addEventListener("close", () => { this._popup = null; });
+      this._dlg.addEventListener("close", () => { this._popup = null; this._calmCheck(); });
       this._dlg.addEventListener("click", (e) => { if (e.target === this._dlg) this._closePopup(); });
     }
 
@@ -350,8 +354,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule(); }
-    disconnectedCallback() { window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule();
+      this._lock ??= new MutationObserver(() => this._calmCheck());
+      this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      this._calmCheck();
+    }
+    // Home Assistant legt über die ganze Seite einen Filter, solange ein Fenster offen ist (Klasse wa-scroll-lock).
+    // Zusammen mit bewegtem Hintergrund und Weichzeichnern müsste der Browser jedes Bild mehrfach
+    // berechnen und flackert. Solange ruht beides.
+    _calmCheck() {
+      this._calm = this._dlg.open || document.documentElement.classList.contains("wa-scroll-lock");
+      this._bg.classList.toggle("calm", this._calm);
+    }
+    disconnectedCallback() { this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -686,7 +701,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._put(this._root, html);
       if (this._popup) {
         this._put(this._dlg, this._viewPopup());
-        if (!this._dlg.open && this.isConnected) this._dlg.showModal();
+        if (!this._dlg.open && this.isConnected) { this._dlg.showModal(); this._calmCheck(); }
       }
     }
     _put(el, html) {
@@ -751,7 +766,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       let ready = false, raf = 0, last = 0;
       const size = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (r.width && r.height) { resize(r.width, r.height); ready = true; paint(0); } });
       size.observe(cv);
-      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (ready) paint(step * speed); };
+      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || this._calm || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (ready) paint(step * speed); };
       if (!still) raf = requestAnimationFrame(tick);
       return () => { cancelAnimationFrame(raf); size.disconnect(); };
     }
