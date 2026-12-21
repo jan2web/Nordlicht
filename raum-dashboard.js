@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0
+/* Nordlicht für Home Assistant – Version 1.1.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -609,8 +609,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._ringDlg = this.shadowRoot.querySelector(".ring"); this._ring = null; this._bells = null;
       try { this._bell = localStorage.getItem("raum-dashboard:klingel"); } catch { this._bell = null; }
-      this._ringDlg.addEventListener("close", () => this._ringEnd());
-      this._ringDlg.addEventListener("click", (e) => { if (e.target === this._ringDlg) this._ringDlg.close(); });
+      for (const ev of ["cancel", "close"]) this._ringDlg.addEventListener(ev, () => this._ringClose());
+      this._ringDlg.addEventListener("click", (e) => { if (e.target === this._ringDlg) this._ringClose(); });
       this._room = null; this._popup = null; this._armed = null;
       this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
@@ -733,7 +733,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._calm = this._dlg.open || this._ringDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); if (this._ringDlg.open) this._ringDlg.close(); this._ringEnd(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); this._ringClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -1108,7 +1108,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const cam = this._ringCam(id), pic = cam && this._ok(cam) && this._s(cam).attributes.entity_picture;
       // Die Adresse bleibt fest, sonst würde das Livebild bei jedem Zeichnen neu starten.
       this._ring = { id, cam, test, at: new Date(), src: pic && this._ringUrl(pic.replace("/api/camera_proxy/", "/api/camera_proxy_stream/")) };
-      this._ringTimer = setTimeout(() => this._ringDlg.close(), RING_FOR);
+      this._ringTimer = setTimeout(() => this._ringClose(), RING_FOR);
       this._schedule();
     }
     _ringUrl(u) { return this._hass.hassUrl?.(u) ?? u; }
@@ -1119,6 +1119,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (g.still) { clearInterval(this._ringStill); g.src = null; this._schedule(); }
       else { g.still = true; still(); this._ringStill = setInterval(still, 2000); }
     }
+    // Erst den Zustand löschen, dann schließen: Sonst öffnet ein Zeichnen genau dazwischen das Fenster leer wieder.
+    _ringClose() { this._ringEnd(); if (this._ringDlg.open) this._ringDlg.close(); this._calmCheck(); }
     _ringEnd() {
       clearTimeout(this._ringTimer); clearInterval(this._ringStill);
       if (!this._ring) return;
@@ -1824,8 +1826,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
         case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._render(); break;
         case "belltest": this._ringStart(this._bells[0], true); break;
-        case "ringclose": this._ringDlg.close(); break;
-        case "ringcam": { const cam = this._ring?.cam; this._ringDlg.close(); if (cam) this._info(cam); break; }
+        case "ringclose": this._ringClose(); break;
+        case "ringcam": { const cam = this._ring?.cam; this._ringClose(); if (cam) this._info(cam); break; }
         case "fx": this._fxOpen = true; this._render(); break;
         case "done": this._armed = null; this._fxOpen = false; this._edit = false; this._render(); break;
         case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
