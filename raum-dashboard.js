@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0-beta.2
+/* Nordlicht für Home Assistant – Version 1.1.0-beta.3
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -22,6 +22,9 @@
       "Weitere Geräte": "More devices",
       "Kameras": "Cameras",
       "Roboter": "Robots",
+      "Szenen": "Scenes",
+      "{0} Szenen": ["{0} scene", "{0} scenes"],
+      "alle {0} Szenen": ["{0} scene", "all {0} scenes"],
       "Saugt": "Cleaning",
       "Mäht": "Mowing",
       "In der Station": "Docked",
@@ -221,7 +224,7 @@
   const CATEGORY = {
     light: "lights",
     switch: "switches", input_boolean: "switches", fan: "switches", humidifier: "switches",
-    button: "switches", input_button: "switches", script: "switches", scene: "switches",
+    button: "switches", input_button: "switches", script: "switches", scene: "scenes",
     cover: "covers",
     climate: "climate", water_heater: "climate",
     media_player: "more", lock: "more", vacuum: "robots", lawn_mower: "robots", camera: "cameras",
@@ -240,6 +243,7 @@
   const NOT_ROOM_AIR = new Set(["synology_dsm", "systemmonitor", "mobile_app", "qnap", "glances", "proxmoxve"]);
 
   const SECTION = {
+    scenes: ["Szenen", "spark", "blue"],
     lights: ["Lichter", "bulb", "amber"],
     switches: ["Steckdosen und Schalter", "plug", "green"],
     covers: ["Rollläden", "blind", "blue"],
@@ -280,6 +284,7 @@
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="M9 5l7 7-7 7"/>',
+    spark: '<path d="M11 4c.8 4.500 2.500 6.200 7 7-4.500.8-6.200 2.500-7 7-.8-4.500-2.500-6.200-7-7 4.500-.8 6.200-2.500 7-7Z"/><path d="M19 16v4M17 18h4"/>',
     robot: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.500"/><path d="M5.500 16.500h13"/>',
     mower: '<path d="M3 15.500V13a6 6 0 0 1 6-6h6.500a5 5 0 0 1 5 5v3.500h-2M3 15.500h9.500"/><circle cx="15.500" cy="15.500" r="3"/><path d="M12 7V4.500M4 21v-2M8 21v-2M12 21v-1M19 21v-1"/>',
     pause: '<path d="M9 7v10M15 7v10" stroke-width="3"/>',
@@ -326,9 +331,9 @@ float s=n(vec2(w*7.+t*.22,t*.10))*.75+n(vec2(w*15.-t*.30,t*.13+4.))*.45;s=pow(cl
 vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smoothstep(.25,.8,l))*1.75*k;}`,
   };
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
-  const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "robots", "cameras", "more"];
+  const KINDS = ["scenes", "lights", "switches", "covers", "gates", "climate", "windows", "detectors", "robots", "cameras", "more"];
   const CAM_EVERY = 30000; // So oft erneuern sich die kleinen Kamerabilder (Millisekunden)
-  const DRAW = { robots: "_robot", cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
+  const DRAW = { scenes: "_scene", robots: "_robot", cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
   // Namen mit Doppelpunkt (mdi:sofa) sind in Home Assistant gewählte Symbole. Gefüllte werden als Linie gezeichnet.
   const icon = (n, tone = "") => n.includes(":") ? `<ha-icon class="i ${tone} ${n.startsWith("mdi:") && !n.includes("outline") ? "line" : ""}" icon="${esc(n)}" aria-hidden="true"></ha-icon>` : `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -384,6 +389,7 @@ button:disabled{cursor:default}
   background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.box[data-k=scenes] .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 ha-icon.i{display:inline-flex;stroke:none;--mdc-icon-size:24px}ha-icon.i.line{--icon-primary-color:transparent;stroke:currentColor;stroke-width:1.2}.ctl>.i{margin-left:5px}.mini ha-icon.i{--mdc-icon-size:22px}
 .i.amber{color:var(--c-amber)}.i.blue{color:var(--c-blue)}.i.green{color:var(--c-green)}.i.red{color:var(--c-red)}.i.orange{color:var(--c-orange)}.i.mute{color:#a9aab1}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-bottom:20px}
@@ -641,7 +647,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const own = new Set(["solar", "grid_import", "grid_export", "battery_soc", "battery_charge", "battery_discharge"].flatMap((k) => list(this._config[k])));
       const powerDevices = new Set();
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
-      const blank = (id, name) => ({ id, name, lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], more: [], air: [], batteries: [], sensors: [] });
+      const blank = (id, name) => ({ id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], more: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
@@ -785,6 +791,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const on = this._on(id);
       return this._pill({ tone: on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(on ? "An" : "Aus"), id, act: "toggle" });
     }
+    _scene(id, room) { return this._switch(id, room, !!this._config.buttons_direct); }
     _ctl(id, tone, ic, small, big, buttons, show) {
       return `<div class="pill ctl ${tone} ${this._ok(id) ? "" : "off"}" data-k="${esc(id)}">${this._ic(id) || show ? icon(this._ic(id, ic)) : ""}<button class="x" data-a="info" data-v="${esc(id)}"><span>${esc(small)}</span><b>${esc(big)}</b></button>${buttons}</div>`;
     }
@@ -841,6 +848,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _quickAccess() {
       const c = this._config;
       return this._sorted("quick", [...new Set(list(c.buttons))].filter((id) => this._s(id))).map((id) => domain(id) === "light" ? this._light(id) : this._switch(id, null, !!c.buttons_direct)).join("");
+    }
+    // Alle Szenen des Hauses bleiben einen Tipp entfernt, auch wenn keine ausgewählt ist.
+    _quickSection(n) {
+      const body = this._quickAccess(), title = tr(body ? "Schnellzugriff" : "Szenen");
+      if (!body && !n) return "";
+      const all = lang === "de" ? (n === 1 ? "1 Szene" : tr("alle {0} Szenen", n)) : tr("alle {0} Szenen", n);
+      return `<section data-k="quick">${this._edit || !n ? `<h3>${title}</h3>` : `<h3 class="go"><button data-a="popup" data-v="scenes" data-x="">${title}${icon("next")}<span>${all}</span></button></h3>`}${body && `<div class="cats" data-list="quick">${body}</div>`}</section>`;
     }
     // --- Kameras: kleine Standbilder. Das Livebild öffnet erst das Antippen, das schont Akku und Netz.
     _camUrl(id) {
@@ -926,7 +940,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const t = this._temp(r), co2 = r.air.find((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id));
       const sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0)), co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
       const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
-      for (const kind of ["lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      for (const kind of ["scenes", "lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
         const bad = co2 && Number(this._s(co2).state) > 1000, main = co2 || r.humidity || r.air[0];
@@ -939,8 +953,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const kind of ["windows", "detectors", "robots", "cameras", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
       if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
-      const h = this._arrange(`room:${r.id}`, boxes);
-      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="${tr("Zurück zur Hausübersicht")}">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? tr(HINT) : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length)}</header>
+      // Wer den Raum schon selbst angeordnet hat, findet die Szenen trotzdem oben.
+      const mine = this._layout[`room:${r.id}`], fresh = mine && !mine.includes("scenes") && boxes[0]?.[0] === "scenes" ? boxes.shift()[1] : "";
+      const h = fresh + this._arrange(`room:${r.id}`, boxes);
+      return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="${tr("Zurück zur Hausübersicht")}">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? tr(HINT) : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length || fresh)}</header>
         <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
     }
 
@@ -994,7 +1010,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
       const cams = this._camSection(flat("cameras"));
       if (cams) parts.push(["cameras", cams]);
-      part("quick", tr("Schnellzugriff"), wrapped("cats", "quick", this._quickAccess()));
+      const quick = this._quickSection(flat("scenes").length);
+      if (quick) parts.push(["quick", quick]);
       part("fitness", tr("Fitness"), wrapped("cats", "fitness", fit));
       for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
       return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || tr("Unser Haus"))}</h1>${this._edit ? `<p class="sub">${tr(HINT)}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
@@ -1019,6 +1036,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const sw = r.switches.filter((id) => this._on(id)).length;
       if (facts.length < 3 && r.switches.some((id) => !PRESS.has(domain(id)))) facts.push([sw ? "green" : "mute", "plug", sw ? tr("{0} Schalter an", sw) : tr("Schalter aus")]);
       for (const id of r.robots) if (facts.length < 4 && (this._robotRuns(id) || this._s(id).state === "error")) facts.push([this._s(id).state === "error" ? "red" : "green", ROBOT[domain(id)].ic, `${this._name(id, r)}: ${this._robotText(id)}`]);
+      if (!facts.length && r.scenes.length && !r.climate.length) facts.push(["blue", "spark", lang === "de" ? plural(r.scenes.length, "Szene", "Szenen") : tr("{0} Szenen", r.scenes.length)]);
       if (facts.length < 3 && r.cameras.length) facts.push(["blue", "camera", lang === "de" ? plural(r.cameras.length, "Kamera", "Kameras") : tr("{0} Kameras", r.cameras.length)]);
       if (!facts.length && r.climate.length) facts.push(["red", "thermo", this._name(r.climate[0], r)]);
       return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(tr("{0} öffnen", r.name))}"></button>

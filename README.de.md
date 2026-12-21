@@ -16,6 +16,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
+- **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
 - **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
@@ -191,12 +192,13 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Gerätetyp in Home Assistant | Kategorie |
 |---|---|
 | Licht | Lichter |
-| Schalter, Steckdose, Ventilator, Taste, Skript, Szene | Steckdosen und Schalter |
+| Schalter, Steckdose, Ventilator, Taste, Skript | Steckdosen und Schalter |
 | Rollladen, Jalousie | Rollläden |
 | Garagentor, Hoftor | Tor |
 | Heizung, Raumluft, Akkus | Klima |
 | Fenster- und Türsensor | Fenster und Türen |
 | Bewegung, Rauch, Wasser | Melder |
+| Szene | Szenen |
 | Kamera | Kameras |
 | Saugroboter, Mähroboter | Roboter |
 | Mediaplayer, Schloss, Ventil | Weitere Geräte |

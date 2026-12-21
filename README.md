@@ -16,6 +16,7 @@ The card follows the language set in Home Assistant: German for German users, En
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
+- **Scenes:** every room shows its scenes in a section of its own.
 - **Quick access:** your own buttons for scenes, scripts and devices.
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
@@ -191,12 +192,13 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Device type in Home Assistant | Category |
 |---|---|
 | Light | Lights |
-| Switch, outlet, fan, button, script, scene | Outlets and switches |
+| Switch, outlet, fan, button, script | Outlets and switches |
 | Shutter, blind | Blinds |
 | Garage door, gate | Gate |
 | Heating, indoor air, batteries | Climate |
 | Window and door sensor | Windows and doors |
 | Motion, smoke, water | Detectors |
+| Scene | Scenes |
 | Camera | Cameras |
 | Robot vacuum, lawn mower | Robots |
 | Media player, lock, valve | More devices |
