@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.3
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.4
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -707,10 +707,12 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .vol.pill{position:relative;min-height:52px;background:rgba(0,0,0,.3)}.vol .fill{background:rgba(255,255,255,.22)}
 .guard .acts{position:relative;gap:8px}.guard .act{flex:1 1 40%;justify-content:center;padding:0 10px}.guard .act:not(.orange){background:rgba(0,0,0,.3)}
 .note2{flex:1 1 100%;font-size:14px}
+@container(min-width:561px){.head .acts:has(.note2){margin-left:auto;flex-direction:row-reverse}.head .acts [data-k=done]{order:-1}.head .note2{flex:none;width:0;min-width:100%;text-align:right}}
+@media(min-width:900px){.tips.tips{margin:0 22px 0 auto}}
 .sheet>.sub+.pair{margin-top:14px}
 /* Pop-ups auf Dashboard-Geräten: unten am Rand, ohne den Rest zu sperren */
-.tips{position:fixed;z-index:8;inset:auto 0 max(18px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
-.tip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#25262c;box-shadow:0 14px 40px rgba(0,0,0,.55)}.tip>.i{width:32px;height:32px}.tip>div:not(.acts){flex:1 1 200px;min-width:0;display:grid}.tip b{font-size:18px}.tip span{font-size:14px;color:#d6d6dc}.tip .acts{margin:0;flex:0 0 auto}.tip .act{flex:0 0 auto;padding:0 18px}
+.tips{position:fixed;z-index:8;inset:auto 0 max(18px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(560px,calc(100vw - 28px));overflow:visible;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
+.tip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#25262c;box-shadow:0 8px 24px rgba(0,0,0,.4)}.tip>.i{width:32px;height:32px}.tip>div:not(.acts){flex:1 1 200px;min-width:0;display:grid}.tip b{font-size:18px}.tip span{font-size:14px;color:#d6d6dc}.tip .acts{margin:0;flex:0 0 auto}.tip .act{flex:0 0 auto;padding:0 18px}
 /* Warnung: wie die Klingel, aber rot */
 .ring.alarm{width:min(640px,calc(100vw - 32px));border:3px solid var(--c-red);background:#3a1218}.alarm .rb{background:#b3263a}.alarm .rb::after{border-color:var(--c-red)}.alarm .rh p{color:#ffe3e3}.wl{display:grid;gap:10px;overflow:auto}
 /* Klingel: großes Fenster mitten im Bild, die Glocke wackelt */
@@ -1127,7 +1129,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _upName(id) { const a = this._s(id).attributes; return a.title || this._name(id); }
     _tipPut() {
       const el = this._tipBox;
-      morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
+      morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].slice(-3).map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
       if (!el.showPopover) return;
       const open = el.matches(":popover-open");
       if (this._tips.size && this.isConnected ? !open : false) el.showPopover(); else if (!this._tips.size && open) el.hidePopover();
