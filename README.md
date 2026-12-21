@@ -19,6 +19,9 @@ The card follows the language set in Home Assistant: German for German users, En
 - **Music and TV:** speakers and TVs with picture, title, playback, volume and source. What is playing also appears in the house view.
 - **Locks and alarm system:** lock with one tap; unlocking, arming and disarming need a second tap. If a code is needed, Home Assistant asks for it in its own window.
 - **Alert window:** smoke, gas, carbon monoxide, water or a triggered alarm system opens a large red window, which you can turn off for each detector. Rain sensors of weather stations are left out. It only appears on an open dashboard and does not replace a smoke alarm.
+- **Notices:** the status area shows devices that have been completely unavailable for at least 15 minutes, and available updates.
+- **Appliances:** washing machine, dryer and dishwasher with remaining time (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
+- **Dashboard device:** turn this on for a wall tablet, for example. Only there do the doorbell window and small pop-ups appear, for a finished washing machine or an unavailable device. Phones and computers stay quiet.
 - **People:** shows who is at home, if you want it to.
 - **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
@@ -122,7 +125,7 @@ area: living_room # the ID of your area
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
 | See all cameras | Tap "Cameras" in the house view |
 | Start a mower | Tap start twice, the second tap confirms |
-| Turn on the doorbell window on this device | Tap the move icon (or the sliders icon without administrator rights), then "Doorbell: Off". "Test doorbell" shows the window as a trial. If Home Assistant reports kiosk mode, it is on by itself |
+| Make this device a dashboard device (doorbell window and pop-ups) | Tap the move icon (or the sliders icon without administrator rights), then "Dashboard device: Off". "Test doorbell" and "Test pop-up" show both as a trial. If Home Assistant reports kiosk mode, it is on by itself |
 | Unlock a car | Tap "Unlock" twice, the second tap confirms |
 | Change the effects on this device | Tap the move icon (or the sliders icon without administrator rights), then "Effects": Automatic, Reduced or Full |
 | See live video | Tap the camera picture |
@@ -176,6 +179,11 @@ The order applies to all users, and only administrators can change it. Older ver
 | `warn_off` | Detectors or alarm systems that should not open an alert window |
 | `warn_more` | More detectors with an alert window (`binary_sensor` entities) |
 | `hide_warnings` | `true` turns the alert window off completely |
+| `no_popup_done` | `true`: no pop-up when an appliance is done |
+| `no_popup_offline` | `true`: no pop-up for unavailable devices |
+| `popup_updates` | `true`: pop-up for new updates (off by default) |
+| `offline_off` | Devices that are never reported as unavailable, such as a printer that is usually off (list of device IDs) |
+| `hide_offline`, `hide_updates`, `hide_machines` | `true` hides unavailable devices, updates or appliances |
 | `show_people` | `true` shows who is at home |
 | `people` | Show only these people (empty: everyone) |
 | `calendars` | Calendars whose events are shown |
@@ -227,6 +235,7 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Car (all its values) | Cars |
 | Camera | Cameras |
 | Robot vacuum, lawn mower | Robots |
+| Washing machine, dryer, dishwasher, oven | Appliances |
 | Media player (TV, speaker, receiver) | Music and TV |
 | Door lock | Locks |
 | Alarm control panel | Alarm system |

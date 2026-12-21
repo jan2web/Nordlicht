@@ -19,6 +19,9 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Musik und TV:** Lautsprecher und Fernseher mit Bild, Titel, Wiedergabe, Lautstärke und Quelle. Was gerade läuft, steht auch in der Hausansicht.
 - **Schlösser und Alarmanlage:** Verriegeln mit einem Tipp; Entriegeln, Scharfschalten und Entschärfen brauchen einen zweiten. Ist ein Code nötig, fragt ihn Home Assistant in seinem eigenen Fenster ab.
 - **Warnfenster:** Bei Rauch, Gas, Kohlenmonoxid, Wasser oder ausgelöster Alarmanlage erscheint ein großes rotes Fenster, abschaltbar für jeden Melder. Regenmelder von Wetterstationen sind ausgenommen. Es erscheint nur auf einem geöffneten Dashboard und ersetzt keinen Rauchmelder.
+- **Hinweise:** Im Statusbereich stehen Geräte, die seit mindestens 15 Minuten ganz ohne Verbindung sind, und verfügbare Updates.
+- **Haushaltsgeräte:** Waschmaschine, Trockner und Spülmaschine mit Restzeit (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
+- **Dashboard-Gerät:** Schalte es zum Beispiel für ein Tablet an der Wand ein. Nur dort erscheinen das Klingel-Fenster und kleine Pop-ups, etwa wenn die Waschmaschine fertig oder ein Gerät nicht erreichbar ist. Handy und PC bleiben ruhig.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
@@ -122,7 +125,7 @@ area: wohnzimmer # die ID deines Bereichs
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
 | Alle Kameras sehen | In der Hausansicht auf „Kameras“ tippen |
 | Einen Mäher starten | Start zweimal tippen, der zweite Tipp bestätigt |
-| Klingel-Fenster auf diesem Gerät einschalten | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Klingel: Aus“. „Klingel testen“ zeigt das Fenster zur Probe. Meldet Home Assistant den Kiosk-Modus, ist es von selbst an |
+| Dieses Gerät zum Dashboard-Gerät machen (Klingel-Fenster und Pop-ups) | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Dashboard-Gerät: Aus“. „Klingel testen“ und „Pop-up testen“ zeigen beides zur Probe. Meldet Home Assistant den Kiosk-Modus, ist es von selbst an |
 | Ein Auto entriegeln | „Entriegeln“ zweimal tippen, der zweite Tipp bestätigt |
 | Effekte auf diesem Gerät ändern | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Effekte“: Automatisch, Sparsam oder Voll |
 | Ein Livebild sehen | Auf das Kamerabild tippen |
@@ -176,6 +179,11 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `warn_off` | Melder oder Alarmanlagen, die kein Warnfenster auslösen sollen |
 | `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |
 | `hide_warnings` | `true` schaltet das Warnfenster ganz ab |
+| `no_popup_done` | `true`: kein Pop-up, wenn ein Haushaltsgerät fertig ist |
+| `no_popup_offline` | `true`: kein Pop-up bei nicht erreichbaren Geräten |
+| `popup_updates` | `true`: Pop-up bei neuen Updates (sonst aus) |
+| `offline_off` | Geräte, die nie als Ausfall gemeldet werden, etwa ein Drucker, der meistens aus ist (Liste von Geräte-IDs) |
+| `hide_offline`, `hide_updates`, `hide_machines` | `true` blendet nicht erreichbare Geräte, Updates oder Haushaltsgeräte aus |
 | `show_people` | `true` zeigt, wer zu Hause ist |
 | `people` | Nur diese Personen zeigen (leer: alle) |
 | `calendars` | Kalender, deren Termine erscheinen |
@@ -227,6 +235,7 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Auto (alle seine Werte) | Autos |
 | Kamera | Kameras |
 | Saugroboter, Mähroboter | Roboter |
+| Waschmaschine, Trockner, Spülmaschine, Backofen | Haushaltsgeräte |
 | Mediaplayer (Fernseher, Lautsprecher, Receiver) | Musik und TV |
 | Türschloss | Schlösser |
 | Alarmanlage | Alarmanlage |

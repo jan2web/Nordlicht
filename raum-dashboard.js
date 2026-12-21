@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.2
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.3
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -120,8 +120,44 @@
       "Nur die Anzahl (kompakt)": "Only the count (compact)",
       "Musik und Fernseher (nur Hausansicht)": "Music and TV (house view only)",
       "Laufende Geräte nicht in der Hausansicht zeigen": "Don't show playing devices in the house view",
+      "Haushaltsgeräte": "Appliances",
+      "Läuft": "Running",
+      "noch {0}": "{0} left",
+      "{0} ist fertig": "{0} is done",
+      "Hinweise": "Notices",
+      "Hinweise und Pop-ups": "Notices and pop-ups",
+      "1 Gerät": "1 device",
+      "{0} Geräte": "{0} devices",
+      "1 verfügbar": "1 available",
+      "{0} verfügbar": "{0} available",
+      "Updates": "Updates",
+      "Nicht erreichbare Geräte": "Unavailable devices",
+      "Update verfügbar": "Update available",
+      "{0} Updates verfügbar": "{0} updates available",
+      "1 Gerät ist nicht erreichbar": "1 device is unavailable",
+      "{0} Geräte sind nicht erreichbar": "{0} devices are unavailable",
+      "und {0} weitere": "and {0} more",
+      "Ansehen": "View",
+      "Seit mindestens 15 Minuten ohne Verbindung.": "Without a connection for at least 15 minutes.",
+      "Alle Geräte sind erreichbar.": "All devices are available.",
+      "Alles ist aktuell.": "Everything is up to date.",
+      "Dashboard-Gerät": "Dashboard device",
+      "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up.": "Dashboard device on: doorbell and notices open here as pop-ups by themselves.",
+      "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.": "Dashboard device off: no pop-ups for doorbell and notices here. Meant for a wall tablet, for example.",
+      "Pop-up testen": "Test pop-up",
+      "Die Waschmaschine": "The washing machine",
+      "Pop-ups erscheinen nur auf Dashboard-Geräten": "Pop-ups only appear on dashboard devices",
+      "Nicht erreichbare Geräte nicht zeigen": "Don't show unavailable devices",
+      "Diese Geräte nie als Ausfall melden": "Never report these devices as unavailable",
+      "Updates nicht zeigen": "Don't show updates",
+      "Restzeit von Haushaltsgeräten nicht zeigen": "Don't show remaining time of appliances",
+      "Kein Pop-up, wenn ein Haushaltsgerät fertig ist": "No pop-up when an appliance is done",
+      "Kein Pop-up bei nicht erreichbaren Geräten": "No pop-up for unavailable devices",
+      "Pop-up bei neuen Updates": "Pop-up for new updates",
+      "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "Pop-ups only appear on devices you turn on as a dashboard device, next to \"Effects\".",
+      "Zum Beispiel ein Drucker, der meistens aus ist.": "For example a printer that is usually off.",
+      "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "The card usually finds doorbells by itself. The window appears on devices you turn on as a dashboard device, next to \"Effects\".",
       "Es klingelt": "Someone's at the door",
-      "Klingel": "Doorbell",
       "Klingel testen": "Test doorbell",
       "Kamera öffnen": "Open camera",
       "Nur ein Test": "Just a test",
@@ -129,7 +165,6 @@
       "Türklingel": "Doorbell",
       "Weitere Klingeln": "More doorbells",
       "Kamera zur Klingel": "Doorbell camera",
-      "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.": "The card usually finds doorbells by itself. Turn the window on separately on each device, next to \"Effects\".",
       "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.": "Only needed if the camera is not part of the same device as the doorbell.",
       "Autos": "Cars",
       "Auto": "Car",
@@ -172,6 +207,7 @@
       "zur Station schicken": "send to dock",
       "{0} unterwegs": "{0} running",
       "{0} braucht Hilfe": ["{0} needs help", "{0} need help"],
+      "{0} braucht Hilfe|Gerät": "{0} needs help",
       "Alle in der Station": "All docked",
       "Keiner unterwegs": "None running",
       "Gestartet": "Started",
@@ -386,6 +422,13 @@
   };
   const NOT_BODY = /charg|cable|kabel|speed|port|latch|plug|lade/; // Ladeklappe und Kabel sind keine Türen
   // Zuletzt gesehener Stand jeder Klingel. Gilt für die ganze Seite, damit ein Klingeln nur einmal erscheint.
+  // Haushaltsgeräte: Sensoren für Restzeit und Zustand, je nach Hersteller anders benannt
+  const WASH = { time: /^(program_finish_time|finish|remaining_time|remain|completion_time|end_time|time_left)$/, state: /^(operation_state|status|current_state|(washer|dryer|dishwasher|oven)_(machine_)?state|appliance_state)$/ };
+  const WASH_BY = new Set(["home_connect", "miele", "lg_thinq", "smartthings", "whirlpool", "electrolux"]);
+  const PHASE = [["bad", /^(error|failure|alarm|actionrequired|program_interrupted|hard_stop_or_error|power_fail(ure)?|exception)$/], ["done", /^(finished|program_ended|end_of_cycle|complete|completed|done|end|cook_complete)$/], ["pause", /^(paused?|rinse_hold)$/],
+    ["idle", /^(off|idle|inactive|ready|ready_to_start|stop|standby|not_connected|power_o(n|ff)|initial|initializing|on|sleep|aborting|cancel|programmed|reserved|reservation|waiting_to_start|delay.*|smart_delay|setting|setdate|preference|firmware|fota|lock|demo_mode|life_test|service.*|factory.*|smart_grid_pause)$/]];
+  const MACH = new Map(), READY = new Map(); // letzter Stand je Gerät, und wann es fertig wurde
+  const OUT_FOR = 9e5; // so lange muss ein Gerät weg sein, bis es als Ausfall gilt
   const RANG = new Map(), RING_FOR = 60000;
   // Melder, die ein Warnfenster auslösen. Kohlendioxid gehört nicht dazu: Das ist ein Messwert für die Luft, kein Alarm.
   const DANGER = { smoke: ["Rauch erkannt", "flame"], gas: ["Gas erkannt", "warn"], carbon_monoxide: ["Kohlenmonoxid erkannt", "warn"], moisture: ["Wasser erkannt", "drop"] };
@@ -407,6 +450,7 @@
     windows: ["Fenster und Türen", "door", "green"],
     detectors: ["Melder", "air", "green"],
     robots: ["Roboter", "robot", "green"],
+    machines: ["Haushaltsgeräte", "washer", "blue"],
     cars: ["Autos", "car", "blue"],
     cameras: ["Kameras", "camera", "blue"],
     media: ["Musik und TV", "music", "blue"],
@@ -451,6 +495,9 @@
     lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     unlock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.600-1.800"/>',
     road: '<path d="M8 4 4 20M16 4l4 16M12 5v2.500M12 10.500v3M12 16.500V20"/>',
+    update: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>',
+    unplug: '<path d="M3 3l18 18M9 3.500V7M15 3.500V8M7 8.500V11a5 5 0 0 0 7.800 4.100M17 12V8h-5M12 16v5"/>',
+    washer: '<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.500" r="4.500"/><path d="M7.500 6.200h2M15.500 6.200h1"/>',
     warn: '<path d="M12 4 2.500 20h19ZM12 10v4.500M12 17.300v.2"/>',
     calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
     cart: '<path d="M3 4.500h2.500l2.200 10.500h10l2-7.500H6.300"/><circle cx="9" cy="19" r="1.400"/><circle cx="16.500" cy="19" r="1.400"/>',
@@ -659,6 +706,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .now .round{position:relative;width:46px;height:46px;flex:none;margin-left:auto}.keys{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}.keys>*{pointer-events:auto}.keys>span{flex:1;pointer-events:none}.keys .round{width:46px;height:46px;flex:none}.keys .round.big{width:54px;height:54px;background:rgba(255,255,255,.2)}.keys .act{padding:0 16px;min-height:46px;background:rgba(0,0,0,.3)}
 .vol.pill{position:relative;min-height:52px;background:rgba(0,0,0,.3)}.vol .fill{background:rgba(255,255,255,.22)}
 .guard .acts{position:relative;gap:8px}.guard .act{flex:1 1 40%;justify-content:center;padding:0 10px}.guard .act:not(.orange){background:rgba(0,0,0,.3)}
+.note2{flex:1 1 100%;font-size:14px}
+.sheet>.sub+.pair{margin-top:14px}
+/* Pop-ups auf Dashboard-Geräten: unten am Rand, ohne den Rest zu sperren */
+.tips{position:fixed;z-index:8;inset:auto 0 max(18px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
+.tip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#25262c;box-shadow:0 14px 40px rgba(0,0,0,.55)}.tip>.i{width:32px;height:32px}.tip>div:not(.acts){flex:1 1 200px;min-width:0;display:grid}.tip b{font-size:18px}.tip span{font-size:14px;color:#d6d6dc}.tip .acts{margin:0;flex:0 0 auto}.tip .act{flex:0 0 auto;padding:0 18px}
 /* Warnung: wie die Klingel, aber rot */
 .ring.alarm{width:min(640px,calc(100vw - 32px));border:3px solid var(--c-red);background:#3a1218}.alarm .rb{background:#b3263a}.alarm .rb::after{border-color:var(--c-red)}.alarm .rh p{color:#ffe3e3}.wl{display:grid;gap:10px;overflow:auto}
 /* Klingel: großes Fenster mitten im Bild, die Glocke wackelt */
@@ -736,7 +788,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   .cams{width:100%;grid-template-columns:1fr 1fr}.cams .cam{aspect-ratio:4/3}
   .cams.n1{grid-template-columns:1fr}.cams.n1 .cam{aspect-ratio:16/9}.cams.n2 .cam{aspect-ratio:8/9}
   .cams.n3 .cam:first-child{grid-column:1/-1;aspect-ratio:2/1}
-  .cats,.box .pair{grid-template-columns:1fr 1fr}
+  .cats,.box .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cats .pill{padding:8px 12px;gap:9px}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
   .acts{flex:1 1 100%}.act{flex:1 1 40%;justify-content:center;padding:0 12px}.act[data-k=light]{flex-basis:100%}
@@ -749,12 +801,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog><dialog class="ring alarm" role="alertdialog" aria-label="Warnung"></dialog>`;
+      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog><dialog class="ring alarm" role="alertdialog" aria-label="Warnung"></dialog><div class="tips" role="status"></div>`;
       this._root = this.shadowRoot.querySelector(".wrap");
       this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._warnDlg = this.shadowRoot.querySelector(".alarm"); this._alarms = null; this._warn = [];
       for (const ev of ["cancel", "close"]) this._warnDlg.addEventListener(ev, () => this._warnClose());
+      this._tipBox = this.shadowRoot.querySelector(".tips"); this._tips = new Map(); this._outAt = 0; this._out = []; this._ups = [];
+      try { this._tipBox.popover = "manual"; } catch { /* alter Browser */ }
+      try { this._seen = JSON.parse(localStorage.getItem("raum-dashboard:gesehen")) || {}; } catch { this._seen = {}; }
       this._lists = new Map(); this._events = null; this._monthEv = null; this._month = 0; this._artBad = new Set();
       this._ringDlg = this.shadowRoot.querySelector(".ring"); this._ring = null; this._bells = null;
       try { this._bell = localStorage.getItem("raum-dashboard:klingel"); } catch { this._bell = null; }
@@ -792,7 +847,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -827,6 +882,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
               { name: "warn_more", selector: { entity: { filter: { domain: "binary_sensor" }, multiple: true } } },
               { name: "hide_warnings", selector: { boolean: {} } },
             ] },
+            { type: "expandable", name: "", title: tr("Hinweise und Pop-ups"), icon: "mdi:bell-badge", flatten: true, schema: [
+              { name: "no_popup_done", selector: { boolean: {} } },
+              { name: "no_popup_offline", selector: { boolean: {} } },
+              { name: "popup_updates", selector: { boolean: {} } },
+              { name: "offline_off", selector: { device: { multiple: true } } },
+              { name: "hide_offline", selector: { boolean: {} } },
+              { name: "hide_updates", selector: { boolean: {} } },
+              { name: "hide_machines", selector: { boolean: {} } },
+            ] },
             { type: "expandable", name: "", title: tr("Personen (nur Hausansicht)"), icon: "mdi:account-group", flatten: true, schema: [
               { name: "show_people", selector: { boolean: {} } },
               { name: "people", selector: { entity: { filter: { domain: "person" }, multiple: true, reorder: true } } },
@@ -858,7 +922,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -877,7 +941,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
-      if (this._bells && !registry) { this._ringCheck(); this._warnCheck(); }
+      if (this._bells && !registry) { this._ringCheck(); this._warnCheck(); this._tipCheck(); }
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
       if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) {
         // Im Sparmodus werden Messwerte gesammelt gezeichnet statt bei jeder einzelnen Änderung.
@@ -890,7 +954,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
+    connectedCallback() { clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -902,7 +966,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -913,7 +977,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
       this._cars = this._findCars(hide);
       const inCar = new Set([...this._cars.values()].flatMap((c) => c.ids));
-      const blank = (id, name) => ({ cars: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], media: [], locks: [], alarms: [], more: [], air: [], batteries: [], sensors: [] });
+      const blank = (id, name) => ({ cars: [], machines: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], media: [], locks: [], alarms: [], more: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
@@ -933,13 +997,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         }
       }
       for (const [id] of this._cars) (rooms.get(devices[id].area_id) || none).cars.push(id);
+      this._machines = this._findMachines(hide);
+      for (const [id] of this._machines) (rooms.get(devices[id].area_id) || none).machines.push(id);
       const all = [...rooms.values(), none];
       for (const r of all) {
         // Ein Tor meldet sich oft doppelt: als Rollladen/Tor und als Kontakt. Das Tor gewinnt.
         if (r.gates.length) r.windows = r.windows.filter((id) => states[id].attributes.device_class !== "garage_door");
         for (const k of [...KINDS, "sensors"]) r[k].sort((a, b) => this._name(a, r).localeCompare(this._name(b, r), "de", { numeric: true }));
         for (const k of KINDS) r[k] = this._sorted(`items:${r.id}:${k}`, r[k]);
-        r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0 || r.cars.length > 0;
+        r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0 || r.cars.length > 0 || r.machines.length > 0;
         r.temp = this._tempSource(r);
         r.humidity = r.area?.humidity_entity_id || this._outdoorFirst(r.air.filter((id) => states[id].attributes.device_class === "humidity"))[0];
       }
@@ -959,8 +1025,123 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
-      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...weather, ...cfg, ...(this._config.show_people ? this._people() : [])])].filter(Boolean);
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...[...this._machines.values()].flatMap((m) => [m.time, m.state]), ...weather, ...cfg, ...(this._config.show_people ? this._people() : [])])].filter(Boolean);
+    }
+    // Ein Haushaltsgerät hat einen Sensor für die Restzeit und einen für den Zustand.
+    _findMachines(hide) {
+      const { entities, devices, states } = this._hass, by = new Map(), out = new Map();
+      if (this._config.hide_machines) return out;
+      for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id] && !hide.has(e.entity_id)) (by.get(e.device_id) || by.set(e.device_id, []).get(e.device_id)).push(e);
+      for (const [dev, es] of by) {
+        if (!devices[dev] || es.some((e) => /^(vacuum|lawn_mower|media_player)\./.test(e.entity_id))) continue;
+        const sensors = es.filter((e) => domain(e.entity_id) === "sensor"), dc = (e) => states[e.entity_id].attributes.device_class;
+        const known = sensors.some((e) => WASH_BY.has(e.platform)), clock = (e) => ["timestamp", "duration"].includes(dc(e));
+        const time = sensors.filter((e) => known ? WASH.time.test(e.translation_key) : clock(e) && /remain|rest_?zeit|finish_time|completion_time|time_to_end|end_time/.test(e.entity_id)).sort((a, b) => (dc(b) === "timestamp") - (dc(a) === "timestamp"))[0];
+        const state = sensors.find((e) => known ? WASH.state.test(e.translation_key) : list(states[e.entity_id].attributes.options).some((o) => /^(run|running|washing)$/i.test(o)));
+        if (time && state) out.set(dev, { id: dev, time: time.entity_id, state: state.entity_id, name: devices[dev].name_by_user || devices[dev].name || this._name(state.entity_id) });
+      }
+      return out;
+    }
+    _phase(m) {
+      const v = this._s(m.state)?.state.toLowerCase();
+      if (!v || v === "unavailable" || v === "unknown") return "";
+      return PHASE.find(([, x]) => x.test(v))?.[0] || "run";
+    }
+    _left(m) { // Restzeit in Minuten
+      const s = this._s(m.time); if (!s || !this._ok(m.time)) return null;
+      const u = s.attributes.unit_of_measurement, n = u ? parseFloat(s.state) * ({ s: 1 / 60, h: 60, d: 1440 }[u] || 1) : (Date.parse(s.state) - Date.now()) / 60000;
+      return n > 0 && n < 2880 ? Math.ceil(n) : null;
+    }
+    _mins(n) { return n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ""}`; }
+    // Fertige Geräte bleiben drei Stunden stehen, auch wenn sie sich inzwischen abgeschaltet haben.
+    _machState(id) {
+      const m = this._machines.get(id), p = this._phase(m), at = READY.get(id) ?? (p === "done" ? Date.parse(this._s(m.state).last_changed) : 0);
+      return ["done", "idle", ""].includes(p) ? (Date.now() - at < 108e5 ? "done" : "idle") : p;
+    }
+    _machine(id) {
+      const m = this._machines.get(id), p = this._machState(id), left = p === "run" || p === "pause" ? this._left(m) : null, rest = left && tr("noch {0}", this._mins(left));
+      const big = p === "bad" ? tr("Braucht Hilfe") : p === "done" ? tr("Fertig") : p === "pause" ? tr("Pausiert") : p === "run" ? rest || tr("Läuft") : tr(this._phase(m) ? "Aus" : "Nicht erreichbar");
+      return this._pill({ tone: { run: "blue", done: "green", pause: "orange", bad: "red" }[p] || "", ic: "washer", small: p === "pause" && rest ? `${m.name}, ${rest}` : m.name, big, id: m.state, k: id, act: "info" });
+    }
+    // --- Hinweise: Ausfälle, Updates und fertige Geräte
+    // Einzelne fehlende Werte sind normal. Ein Ausfall ist nur, wenn vom ganzen Gerät nichts mehr kommt.
+    _findOut() {
+      const { entities, devices, states } = this._hass, c = this._config, off = new Set([...list(c.hide), ...list(c.offline_off)]), by = new Map();
+      for (const e of Object.values(entities)) {
+        const s = states[e.entity_id];
+        if (!s || !e.device_id || e.platform === "mobile_app" || off.has(e.entity_id) || off.has(e.device_id) || /^(update|button|event|scene)\./.test(e.entity_id)) continue;
+        const d = by.get(e.device_id) || by.set(e.device_id, { id: e.device_id, first: e.entity_id, area: e.area_id, at: 0, gone: true }).get(e.device_id);
+        if (s.state !== "unavailable") d.gone = false;
+        d.at = Math.max(d.at, Date.parse(s.last_changed));
+      }
+      const gone = [...by.values()].filter((d) => d.gone && devices[d.id] && devices[d.id].entry_type !== "service");
+      this._gone = new Set(gone.map((d) => d.id));
+      return gone.filter((d) => Date.now() - d.at >= OUT_FOR).map((d) => ({ ...d, name: (devices[d.id].name_by_user || devices[d.id].name || this._name(d.first)).trim(), room: this._hass.areas[devices[d.id].area_id || d.area]?.name || "" })).sort((a, b) => a.name.localeCompare(b.name, lang));
+    }
+    _findUps() {
+      const { entities, states } = this._hass, off = new Set(list(this._config.hide));
+      return Object.keys(states).filter((id) => domain(id) === "update" && states[id].state === "on" && !entities[id]?.hidden && !off.has(id));
+    }
+    _mark(key, ids) {
+      const old = this._seen[key] || [], next = [...new Set(ids)];
+      if (old.length === next.length && next.every((x) => old.includes(x))) return;
+      this._seen[key] = next;
+      try { localStorage.setItem("raum-dashboard:gesehen", JSON.stringify(this._seen)); } catch { /* Speicher gesperrt */ }
+    }
+    _upKey(id) { return `${id}|${this._s(id)?.attributes.latest_version || ""}`; }
+    _tipCheck(force) {
+      if (!this._index || !this.isConnected) return;
+      const c = this._config, show = this._bellOn(), before = [...this._tips.keys()].join();
+      for (const [id, m] of this._machines) {
+        const p = this._phase(m), was = MACH.get(id); if (!p) continue;
+        // Manche Geräte melden kein „fertig“, sondern halten einfach an, wenn die Zeit um ist.
+        const over = p === "done" || (p === "idle" && !/^(aborting|cancel)$/.test(this._s(m.state).state) && (was?.left == null || was.left <= 10));
+        if (p === "run" || p === "pause" || p === "bad") READY.delete(id);
+        if (p === "run" || p === "pause") { this._tips.delete(`done:${id}`); this._tips.delete(`bad:${id}`); }
+        if (["run", "pause"].includes(was?.p) && over) {
+          READY.set(id, Date.now()); this._tips.delete(`bad:${id}`);
+          if (show && !c.no_popup_done) this._tips.set(`done:${id}`, { ic: "washer", tone: "green", title: tr("{0} ist fertig", m.name), text: this._now() });
+          this._schedule();
+        } else if (p === "bad" && was && was.p !== "bad" && show && !c.no_popup_done) this._tips.set(`bad:${id}`, { ic: "warn", tone: "red", title: tr("{0} braucht Hilfe|Gerät", m.name), text: this._now() });
+        MACH.set(id, { p, left: p === "run" || p === "pause" ? this._left(m) ?? was?.left : null });
+      }
+      const now = Date.now();
+      if (force || now - this._outAt > 20000) {
+        this._outAt = now;
+        const old = `${this._out.map((d) => d.id)}|${this._ups}`;
+        this._out = c.hide_offline ? [] : this._findOut(); this._ups = c.hide_updates ? [] : this._findUps();
+        if (!c.hide_offline) this._mark("offline", (this._seen.offline || []).filter((id) => this._gone.has(id)));
+        if (!c.hide_updates) this._mark("updates", (this._seen.updates || []).filter((k) => this._ups.some((id) => this._upKey(id) === k)));
+        const lost = this._out.filter((d) => !(this._seen.offline || []).includes(d.id)), ups = this._ups.filter((id) => !(this._seen.updates || []).includes(this._upKey(id)));
+        const some = (names) => names.slice(0, 3).join(", ") + (names.length > 3 ? ` ${tr("und {0} weitere", names.length - 3)}` : "");
+        const put = (key, on, tip) => { if (on) this._tips.set(key, tip()); else this._tips.delete(key); };
+        put("offline", show && !c.no_popup_offline && lost.length, () => ({ ic: "unplug", tone: "orange", title: lost.length === 1 ? tr("1 Gerät ist nicht erreichbar") : tr("{0} Geräte sind nicht erreichbar", lost.length), text: some(lost.map((d) => d.name)), go: "offline" }));
+        put("updates", show && c.popup_updates && ups.length, () => ({ ic: "update", tone: "blue", title: ups.length === 1 ? tr("Update verfügbar") : tr("{0} Updates verfügbar", ups.length), text: some(ups.map((id) => this._upName(id))), go: "updates" }));
+        if (old !== `${this._out.map((d) => d.id)}|${this._ups}`) this._schedule();
+      }
+      if (!show) for (const k of [...this._tips.keys()]) if (k !== "test") this._tips.delete(k);
+      if (force || before !== [...this._tips.keys()].join()) this._tipPut();
+    }
+    _now() { return this._time(new Date()); }
+    _upName(id) { const a = this._s(id).attributes; return a.title || this._name(id); }
+    _tipPut() {
+      const el = this._tipBox;
+      morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
+      if (!el.showPopover) return;
+      const open = el.matches(":popover-open");
+      if (this._tips.size && this.isConnected ? !open : false) el.showPopover(); else if (!this._tips.size && open) el.hidePopover();
+    }
+    _tipOk(k) {
+      if (k === "offline") this._mark("offline", [...(this._seen.offline || []), ...this._out.map((d) => d.id)]);
+      if (k === "updates") this._mark("updates", [...(this._seen.updates || []), ...this._ups.map((id) => this._upKey(id))]);
+      this._tips.delete(k); this._tipPut();
+    }
+    _viewHints(kind) {
+      const rows = kind === "offline" ? this._out.map((d) => this._pill({ ic: "unplug", icTone: "orange", small: d.room || tr("Ohne Raum"), big: d.name, id: d.first, act: "info" }))
+        : this._ups.map((id) => { const a = this._s(id).attributes; return this._pill({ ic: "update", icTone: "blue", small: [a.installed_version, a.latest_version].filter(Boolean).join(" → "), big: this._upName(id), id, act: "info" }); });
+      const text = rows.length ? (kind === "offline" ? "Seit mindestens 15 Minuten ohne Verbindung." : "") : kind === "offline" ? "Alle Geräte sind erreichbar." : "Alles ist aktuell.";
+      return this._sheet(kind, kind === "offline" ? ["Nicht erreichbare Geräte", "unplug", "orange"] : ["Updates", "update", "blue"], `${text ? `<p class="sub">${tr(text)}</p>` : ""}<div class="pair wide">${rows.join("")}</div>`);
     }
     // Ein Auto ist ein Gerät einer Auto-Integration mit Reichweite, Tank oder Ladestand samt Schloss.
     // Ihre Hausspeicher und Wallboxen gehören nicht dazu. Von Hand gewählte Geräte gelten immer.
@@ -1614,6 +1795,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
       for (const kind of ["scenes", "lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       if (r.cars.length) box("cars", this._sorted("cars", r.cars).map((id) => this._car(id)).join(""));
+      if (r.machines.length) box("machines", this._sorted("machines", r.machines).map((id) => this._machine(id)).join(""));
       const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
         const bad = co2 && Number(this._s(co2).state) > 1000, main = co2 || r.humidity || r.air[0];
@@ -1666,6 +1848,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
 
+      if (this._out.length) add(st, "offline", { ic: "unplug", icTone: "orange", small: tr("Nicht erreichbar"), big: this._out.length === 1 ? tr("1 Gerät") : tr("{0} Geräte", this._out.length), act: "popup", id: "offline" });
+      if (this._ups.length) add(st, "updates", { ic: "update", icTone: "blue", small: tr("Updates"), big: this._ups.length === 1 ? tr("1 verfügbar") : tr("{0} verfügbar", this._ups.length), act: "popup", id: "updates" });
       const on = flat("lights").filter((id) => this._on(id)).length, blinds = flat("covers"), open = blinds.filter((id) => this._isOpen(id)).length;
       const sw = flat("switches").filter((id) => this._on(id)).length, low = this._lowest(flat("batteries"));
       const cats = [], cat = (id, tone, ic, small, big, n) => { if (n) add(cats, id, { tone, ic, small, big, act: "popup", id }); };
@@ -1688,6 +1872,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (c.show_people) part("people", tr("Personen"), wrapped("crowd", "people", this._sorted("people", this._people()).map((id) => this._person(id)).join("")), false);
       part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
+      part("machines", tr("Haushaltsgeräte"), wrapped("cats", "machines", this._sorted("machines", [...this._machines.keys()].filter((id) => this._machState(id) !== "idle")).map((id) => this._machine(id)).join("")));
       if (!c.hide_media) part("media", tr("Musik und TV"), wrapped("rooms", "media", this._sorted("media", med.filter((id) => this._busyMedia(id))).map((id) => this._media(id)).join("")));
       const [cards, small] = this._notes();
       part("today", tr("Termine und Listen"), wrapped("cats", "today-small", small) + wrapped("rooms", "today", cards));
@@ -1704,7 +1889,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Wer schon selbst angeordnet hat, findet neue Bereiche trotzdem oben statt ganz unten.
     _sortHouse(parts) {
       const out = this._sorted("house", parts, ([k]) => k), at = (k) => out.findIndex(([x]) => x === k);
-      for (const [k, after] of [["people", []], ["media", ["cats", "top"]], ["today", ["media", "cats", "top"]], ["cameras", ["today", "media", "cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
+      for (const [k, after] of [["people", []], ["machines", ["cats", "top"]], ["media", ["machines", "cats", "top"]], ["today", ["media", "cats", "top"]], ["cameras", ["today", "media", "cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
         if (at(k) < 0 || !this._layout.house || this._layout.house.includes(k)) continue;
         const [p] = out.splice(at(k), 1);
         out.splice(at(after.find((x) => at(x) >= 0)) + 1, 0, p);
@@ -1722,6 +1907,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const id of r.alarms) if (this._s(id).state === "triggered") facts.unshift(["red", "shield", tr("Alarm!")]);
       for (const id of r.locks) if (facts.length < 4 && this._ok(id)) { const k = this._s(id).state === "locked"; facts.push([k ? "green" : "orange", k ? "lock" : "unlock", `${this._name(id, r)}: ${tr(k ? "Verriegelt" : this._s(id).state === "jammed" ? "Klemmt" : "Nicht verriegelt")}`]); }
       for (const id of r.media) if (facts.length < 4 && this._plays(id)) facts.push(["blue", this._s(id).attributes.device_class === "tv" ? "tv" : "music", this._s(id).attributes.media_title || `${this._name(id, r)}: ${tr("An")}`]);
+      for (const id of r.machines) { const p = this._machState(id), m = this._machines.get(id), left = this._left(m); if (facts.length < 4 && p !== "idle") facts.push([{ done: "green", bad: "red", pause: "orange" }[p] || "blue", "washer", `${m.name}: ${p === "run" && left ? tr("noch {0}", this._mins(left)) : tr({ run: "Läuft", done: "Fertig", bad: "Braucht Hilfe", pause: "Pausiert" }[p])}`]); }
       for (const id of r.robots) if (facts.length < 4 && (this._robotRuns(id) || this._s(id).state === "error")) facts.push([this._s(id).state === "error" ? "red" : "green", ROBOT[domain(id)].ic, `${this._name(id, r)}: ${this._robotText(id)}`]);
       if (!facts.length && r.scenes.length && !r.climate.length) facts.push(["blue", "spark", lang === "de" ? plural(r.scenes.length, "Szene", "Szenen") : tr("{0} Szenen", r.scenes.length)]);
       for (const id of r.cars) if (facts.length < 4) { const k = this._cars.get(id), m = [k.soc, k.fuel, k.range].find((x) => this._has(x)); facts.push([this._carCharges(k) ? "green" : "blue", "car", k.name + (m ? `: ${this._val(m, 0)}` : "")]); }
@@ -1739,6 +1925,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return this._sheet(`pv-${key}`, PV[key], `<p class="sub">${tr("Wähle einen Sensor, um sein Diagramm zu sehen.")}</p>${keys.map((k) => `<section data-k="${k}"><h3>${tr(PV_LABEL[k])}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
     }
     _viewPopup() {
+      if (this._popup.kind === "offline" || this._popup.kind === "updates") return this._viewHints(this._popup.kind);
       if (this._popup.kind === "car") return this._viewCar(this._popup.room);
       if (this._popup.kind === "source") return this._viewSource(this._popup.room);
       if (this._popup.kind === "events" && this._popup.room) return this._viewDay(this._popup.room);
@@ -1764,7 +1951,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._hass || !this._config || this._drag) return;
       if (!this._hass.entities || !this._hass.areas) return;
       this._background();
-      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._alarms = this._findAlarms(); this._warnCheck(); }
+      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
@@ -2019,15 +2206,16 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Begrüßt, wer gerade in Home Assistant angemeldet ist.
     _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">${esc(tr("Hallo {0}", name))}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
+    // Dashboard-Gerät: Auf diesem Gerät dürfen Klingel und Hinweise von selbst aufgehen.
     _bellButton() {
-      if (!this._bells?.length) return "";
       const on = this._bellOn();
-      return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Klingel")}: ${tr(on ? "An" : "Aus")}</button>${on ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}`;
+      return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Dashboard-Gerät")}: ${tr(on ? "An" : "Aus")}</button>${on ? `${this._bells?.length ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}<button class="act" data-k="tiptest" data-a="tiptest">${tr("Pop-up testen")}</button>` : ""}`;
     }
+    _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}</p>`; }
     _fxButton() { return this._bellButton() + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
-      if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`;
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
+      if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`;
       // Wer nicht anordnen darf, kann wenigstens die Effekte für sein Gerät einstellen.
       if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Einstellungen für dieses Gerät")}" title="${tr("Einstellungen für dieses Gerät")}">${icon("tune")}</button>` + quick();
       return (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
@@ -2256,7 +2444,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a)) return;
+      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "tiptest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a)) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -2279,7 +2467,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         case "todoadd": this._todoAdd(v); break;
         case "warnok": this._warnClose(); break;
         case "warninfo": this._warnClose(); this._info(v); break;
-        case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._ringWarm(); this._render(); break;
+        case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._ringWarm(); this._tipCheck(true); this._render(); break;
+        case "tiptest": this._tips.set("test", { ic: "washer", tone: "green", title: tr("{0} ist fertig", tr("Die Waschmaschine")), text: tr("Nur ein Test") }); this._tipPut(); break;
+        case "tipok": this._tipOk(v); break;
+        case "tipgo": { const go = this._tips.get(v)?.go; this._tipOk(v); if (go) { this._edit = false; this._popup = { kind: go }; this._dlg.replaceChildren(); this._render(); } break; }
         case "belltest": this._ringStart(this._bells[0], true); break;
         case "ringclose": this._ringClose(); break;
         case "ringcam": { const cam = this._ring?.cam; this._ringClose(); if (cam) this._info(cam); break; }
