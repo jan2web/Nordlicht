@@ -24,7 +24,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Dashboard-Gerät:** Schalte es zum Beispiel für ein Tablet an der Wand ein. Nur dort erscheinen das Klingel-Fenster und kleine Pop-ups, etwa wenn die Waschmaschine fertig oder ein Gerät nicht erreichbar ist. Handy und PC bleiben ruhig.
 - **Ruhebildschirm:** Tippt auf einem Dashboard-Gerät 5 Minuten lang niemand, zeigt es eine große Uhr mit Datum, Wetter, dem nächsten Termin und laufenden Haushaltsgeräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor. Die Zeit lässt sich ändern oder die Uhr ganz abschalten. Temperatur und Luftfeuchtigkeit können von eigenen Sensoren kommen, und nachts wird die Uhr auf Wunsch dunkler oder rot.
 - **Töne:** Dashboard-Geräte spielen auf Wunsch einen Ton, wenn es klingelt, eine Warnung kommt, ein Haushaltsgerät fertig ist oder ein anderer Hinweis erscheint. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde. Kiosk-Apps haben dafür oft eine Einstellung wie „Autoplay“.
-- **Türöffner:** Im Klingel-Fenster erscheint auf Wunsch ein Knopf „Tür öffnen“, das zweite Tippen bestätigt. Am besten eignet sich eine Taste, ein Skript oder ein Schloss. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus. Fällt das Gerät genau dann aus, bleibt er an. Begrenze die Zeit deshalb möglichst auch am Relais selbst.
+- **Türöffner:** Im Klingel-Fenster erscheint auf Wunsch ein Knopf „Tür öffnen“, das zweite Tippen bestätigt. Ein schnelles Doppeltippen öffnet nicht. Am besten eignet sich eine Taste, ein Skript oder ein Schloss. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus. Fällt das Gerät genau dann aus, bleibt er an. Begrenze die Zeit deshalb möglichst auch am Relais selbst.
 - **Klima:** Heizung, Temperatur, Luftfeuchte, CO₂ und Feinstaub aller Räume in einer Übersicht.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
@@ -37,7 +37,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
 - **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
 - **Dein Aussehen:** eigenes Bild, Farbverlauf oder bewegter Hintergrund. Auch Symbole, die du in Home Assistant gewählt hast, werden übernommen.
-- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen.
+- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. Schnelles Doppeltippen zählt nicht. Weitere Geräte, die immer nachfragen sollen, kannst du auswählen.
 
 | Raumansicht | Am Handy |
 |---|---|
@@ -179,6 +179,7 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `cameras` | Angepinnte Kameras (Liste, bis zu 4). Die kleinen Bilder erneuern sich etwa alle 30 Sekunden, solange sie zu sehen sind. |
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
+| `always_ask` | Geräte, die immer ein zweites Tippen verlangen (Liste), zum Beispiel ein Tor, das als Schalter eingebunden ist |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
 | `warn_off` | Melder oder Alarmanlagen, die kein Warnfenster auslösen sollen |
 | `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |

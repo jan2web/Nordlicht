@@ -37,7 +37,7 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
 - **Your look:** use your own picture, a gradient or an animated background. Icons you chose in Home Assistant are used too.
-- **Protection against slips:** gates and start buttons need a second tap.
+- **Protection against slips:** gates and start buttons need a second tap. A quick double tap does not count. You can choose more devices that always ask.
 
 | Room view | On the phone |
 |---|---|
@@ -179,6 +179,7 @@ The order applies to all users, and only administrators can change it. Older ver
 | `cameras` | Pinned cameras (list, up to 4). The small pictures refresh about every 30 seconds while they are visible. |
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
+| `always_ask` | Devices that always need a second tap (list), for example a gate set up as a switch |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
 | `warn_off` | Detectors or alarm systems that should not open an alert window |
 | `warn_more` | More detectors with an alert window (`binary_sensor` entities) |

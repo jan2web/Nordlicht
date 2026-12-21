@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.6
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.7
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,8 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Vor dem Schalten immer nachfragen": "Always ask before switching",
+      "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.": "For devices nobody should trigger by accident, for example a gate set up as a switch. “All shutters” leaves them out.",
       "Töne": "Sounds",
       "Klingel": "Doorbell",
       "Eigener Ton für die Klingel": "Own sound for the doorbell",
@@ -431,6 +433,8 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Vor dem Schalten immer nachfragen": "Toujours demander avant d'actionner",
+      "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.": "Pour les appareils que personne ne doit actionner par erreur, par exemple un portail configuré comme interrupteur. « Tous les volets » les ignore.",
       "Töne": "Sons",
       "Klingel": "Sonnette",
       "Eigener Ton für die Klingel": "Son personnalisé pour la sonnette",
@@ -850,6 +854,8 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Vor dem Schalten immer nachfragen": "Altijd vragen voor het schakelen",
+      "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.": "Voor apparaten die niemand per ongeluk mag bedienen, bijvoorbeeld een poort die als schakelaar is ingesteld. \"Alle rolluiken\" slaat ze over.",
       "Töne": "Geluiden",
       "Klingel": "Deurbel",
       "Eigener Ton für die Klingel": "Eigen geluid voor de deurbel",
@@ -1764,7 +1770,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
         sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_volume: "Lautstärke", sound_quiet: "Nachts nur bei Warnungen",
-        door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        always_ask: "Vor dem Schalten immer nachfragen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -1842,6 +1848,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
             { type: "expandable", name: "", title: tr("Schnellzugriff (nur Hausansicht)"), icon: "mdi:gesture-tap-button", flatten: true, schema: [
               { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan"] }, multiple: true, reorder: true } } },
               { name: "buttons_direct", selector: { boolean: {} } },
+              { name: "always_ask", selector: { entity: { filter: { domain: ["switch", "input_boolean", "cover", "button", "input_button", "script", "scene"] }, multiple: true } } },
             ] },
             { type: "expandable", name: "", title: tr("Autos (nur Hausansicht)"), icon: "mdi:car", flatten: true, schema: [
               { name: "cars", selector: { device: { multiple: true } } },
@@ -1857,7 +1864,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -2052,7 +2059,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _openers() { return [...new Set(list(this._config.door_openers))].filter((id) => this._s(id)); }
     _doorText(id) {
       const st = this._doors.get(id);
-      return !this._ok(id) ? tr("Nicht erreichbar") : this._armed === `door:${id}` ? tr("Nochmal tippen") : st ? tr({ busy: "Wird geöffnet …", done: "Geöffnet", bad: "Hat nicht geklappt" }[st]) : this._openers().length > 1 ? tr("{0} öffnen", this._name(id)) : tr("Tür öffnen");
+      return !this._ok(id) ? tr("Nicht erreichbar") : this._armed === `door:${id}` ? tr(this._again()) : st ? tr({ busy: "Wird geöffnet …", done: "Geöffnet", bad: "Hat nicht geklappt" }[st]) : this._openers().length > 1 ? tr("{0} öffnen", this._name(id)) : tr("Tür öffnen");
     }
     _doorTone(id) { return this._armed === `door:${id}` ? "orange" : { done: "green", bad: "red" }[this._doors.get(id)] || ""; }
     async _openDoor(id) {
@@ -2332,9 +2339,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _switch(id, room, direct) {
       const d = domain(id), small = this._name(id, room);
       if (!this._ok(id)) return this._pill({ ic: this._ic(id, "plug"), small, big: tr("Nicht erreichbar"), id, act: "info", off: true });
-      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? "Nochmal tippen" : this._ran === id ? "Gestartet" : "Starten"), id, act: "press", x: direct ? "direct" : "" }); }
-      const on = this._on(id);
-      return this._pill({ tone: on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(on ? "An" : "Aus"), id, act: "toggle" });
+      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? this._again() : this._ran === id ? "Gestartet" : "Starten"), id, act: "press", x: direct ? "direct" : "" }); }
+      const on = this._on(id), armed = this._armed === id;
+      return this._pill({ tone: armed ? "orange" : on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(armed ? this._again() : on ? "An" : "Aus"), id, act: "toggle" });
     }
     _scene(id, room) { return this._switch(id, room, !!this._config.buttons_direct); }
     _ctl(id, tone, ic, small, big, buttons, show) {
@@ -2344,7 +2351,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const name = this._name(id, room), armed = this._armed === id, off = this._ok(id) ? "" : "disabled";
       const b = (svc, ic, label) => `<button class="round" data-a="cover" data-v="${esc(id)}" data-x="${svc}" aria-label="${esc(name)} ${label}" ${off}>${icon(ic)}</button>`;
       const bare = name.replace(/^Roll?l?laden\s+(?=\S)/i, ""), short = bare.charAt(0).toUpperCase() + bare.slice(1);
-      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr("Nochmal tippen") : this._coverText(id), b("open_cover", "up", tr("öffnen")) + b("stop_cover", "stop", tr("anhalten")) + b("close_cover", "down", tr("schließen")));
+      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr(this._again()) : this._coverText(id), b("open_cover", "up", tr("öffnen")) + b("stop_cover", "stop", tr("anhalten")) + b("close_cover", "down", tr("schließen")));
     }
     _climate(id, room, label) {
       const s = this._s(id), a = s.attributes, name = label || this._name(id, room), target = this._pending.get(id) ?? a.temperature;
@@ -2378,7 +2385,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const go = runs ? (can("pause") ? b("pause", "pause", "pausieren") : can("stop") ? b("stop", "stop", "anhalten") : "") : can("start") ? b("start", "play", "starten") : "";
       const home = can("home") && !["docked", "returning"].includes(s.state) ? b("home", "home", "zur Station schicken") : "";
       const tone = armed || s.state === "paused" ? "orange" : s.state === "error" ? "red" : runs ? "green" : s.state === "returning" ? "blue" : "";
-      return this._ctl(id, tone, def.ic, name + (this._ok(id) ? this._robotAkku(id) : ""), armed ? tr("Nochmal tippen") : this._robotText(id), go + home, true);
+      return this._ctl(id, tone, def.ic, name + (this._ok(id) ? this._robotAkku(id) : ""), armed ? tr(this._again()) : this._robotText(id), go + home, true);
     }
     _robotDo(id, k) {
       // Ein Mäher hat Messer, und vielleicht ist gerade jemand im Garten: zweites Tippen bestätigt.
@@ -2418,14 +2425,14 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     // --- Türschlösser. Entriegeln braucht wie beim Auto einen zweiten Tipp.
     _bolt(id, room) {
       const s = this._s(id), w = this._busy.get(id), name = this._name(id, room), armed = this._armed === id, locked = s.state === "locked", moving = (!!w && w.at === s.last_changed) || ["locking", "unlocking", "opening"].includes(s.state);
-      const text = !this._ok(id) ? "Nicht erreichbar" : armed ? "Nochmal tippen" : s.state === "locking" ? "Wird verriegelt …" : s.state === "unlocking" ? "Wird entriegelt …" : moving ? "Moment …" : { locked: "Verriegelt", unlocked: "Nicht verriegelt", open: "Offen", jammed: "Klemmt" }[s.state] || "Unbekannt";
+      const text = !this._ok(id) ? "Nicht erreichbar" : armed ? this._again() : s.state === "locking" ? "Wird verriegelt …" : s.state === "unlocking" ? "Wird entriegelt …" : moving ? "Moment …" : { locked: "Verriegelt", unlocked: "Nicht verriegelt", open: "Offen", jammed: "Klemmt" }[s.state] || "Unbekannt";
       const tone = !this._ok(id) ? "" : armed ? "orange" : s.state === "jammed" ? "red" : locked ? "green" : "orange", x = locked ? "unlock" : "lock", label = tr(locked ? "Entriegeln" : "Verriegeln");
       return this._ctl(id, tone, locked ? "lock" : "unlock", name, tr(text), `<button class="round" data-a="car" data-v="${esc(id)}" data-x="${x}" aria-label="${esc(name)}: ${label}" title="${label}" ${this._ok(id) && !moving ? "" : "disabled"}>${icon(x)}</button>`, true);
     }
     // --- Alarmanlage
     _alarm(id, room) {
       const s = this._s(id), [text, tone] = this._ok(id) ? ALARM[s.state] || ["Unbekannt", ""] : ["Nicht erreichbar", ""];
-      const b = (x, label, ic) => { const armed = this._armed === `${id}|${x}`; return `<button class="act ${armed ? "orange" : ""}" data-k="${x}" data-a="alarm" data-v="${esc(id)}" data-x="${x}">${icon(ic)}${tr(armed ? "Nochmal tippen" : label)}</button>`; };
+      const b = (x, label, ic) => { const armed = this._armed === `${id}|${x}`; return `<button class="act ${armed ? "orange" : ""}" data-k="${x}" data-a="alarm" data-v="${esc(id)}" data-x="${x}">${icon(ic)}${tr(armed ? this._again() : label)}</button>`; };
       const keys = !this._ok(id) || !ALARM[s.state] || s.state === "disarming" ? "" : s.state === "disarmed" ? ARM.filter(([bit]) => this._can(id, bit)).map(([, x, label, ic]) => b(x, label, ic)).join("") : b("alarm_disarm", "Entschärfen", "unlock");
       return `<article class="room guard ${tone}" data-k="${esc(id)}"><button class="open" data-a="info" data-v="${esc(id)}" aria-label="${esc(tr("{0} öffnen", this._name(id, room)))}"></button><div class="now"><span class="art">${icon("shield")}</span><div><span>${esc(this._name(id, room))}</span><b>${tr(text)}</b></div></div>${keys ? `<div class="acts">${keys}</div>` : ""}</article>`;
     }
@@ -2466,7 +2473,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _carActs(c) {
       let h = "";
       const waits = (id) => { const w = this._busy.get(id); return (w && w.at === this._s(id).last_changed) || ["locking", "unlocking", "opening"].includes(this._s(id).state); };
-      const b = (id, x, ic, label) => `<button class="act ${this._armed === id ? "orange" : ""}" data-k="${esc(id)}" data-a="car" data-v="${esc(id)}" data-x="${x}" ${waits(id) ? "disabled" : ""}>${icon(ic)}${tr(waits(id) ? "Moment …" : this._armed === id ? "Nochmal tippen" : label)}</button>`;
+      const b = (id, x, ic, label) => `<button class="act ${this._armed === id ? "orange" : ""}" data-k="${esc(id)}" data-a="car" data-v="${esc(id)}" data-x="${x}" ${waits(id) ? "disabled" : ""}>${icon(ic)}${tr(waits(id) ? "Moment …" : this._armed === id ? this._again() : label)}</button>`;
       if (this._has(c.lock)) { const locked = this._s(c.lock).state === "locked"; h += b(c.lock, locked ? "unlock" : "lock", locked ? "unlock" : "lock", locked ? "Entriegeln" : "Verriegeln"); }
       if (this._has(c.climate)) { const on = this._s(c.climate).state !== "off"; if (Number(this._s(c.climate).attributes.supported_features) & (on ? 128 : 256)) h += b(c.climate, on ? "turn_off" : "turn_on", "air", on ? "Klima aus" : "Klima an"); }
       return h && `<div class="acts">${h}</div>`;
@@ -2859,7 +2866,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const blinds = rooms.flatMap((r) => r.covers);
       let h = "";
       const key = room?.id ?? "*", armed = this._armed === "*" && key === "*" && !on;
-      if (scope !== "covers" && lights.length) h += `<button class="act ${on ? "amber" : armed ? "orange" : ""}" data-k="light" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(key)}">${icon("power", on ? "" : "amber")}${on ? tr("Alle Lichter aus ({0})", on) : tr(armed ? "Nochmal tippen" : "Lichter wieder an")}</button>`;
+      if (scope !== "covers" && lights.length) h += `<button class="act ${on ? "amber" : armed ? "orange" : ""}" data-k="light" data-a="${on ? "lightsoff" : "lightson"}" data-v="${esc(key)}">${icon("power", on ? "" : "amber")}${on ? tr("Alle Lichter aus ({0})", on) : tr(armed ? this._again() : "Lichter wieder an")}</button>`;
       if (scope !== "lights" && blinds.length) h += ["open", "close"].map((x) => `<button class="act blue" data-k="${x}" data-a="covers" data-v="${esc(room?.id ?? "*")}" data-x="${x}">${icon(x === "open" ? "up" : "down")}${tr(blinds.length > 1 ? (x === "open" ? "Rollläden auf" : "Rollläden zu|Knopf") : x === "open" ? "Rollladen auf" : "Rollladen zu|Knopf")}</button>`).join("");
       return h && `<div class="acts">${h}</div>`;
     }
@@ -3293,7 +3300,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}${this._idleAfter() ? ` ${tr("Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.", this._idleAfter())}` : ""}</p>`; }
     _fxButton() { return this._bellButton() + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? this._again() : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
       if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`;
       // Wer nicht anordnen darf, kann wenigstens die Effekte für sein Gerät einstellen.
       if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Einstellungen für dieses Gerät")}" title="${tr("Einstellungen für dieses Gerät")}">${icon("tune")}</button>` + quick();
@@ -3514,11 +3521,16 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     // Tore und Startknöpfe lassen sich nicht zurücknehmen: zweites Tippen bestätigt.
     _confirmed(id) {
       clearTimeout(this._armTimer);
-      if (this._armed === id) { this._armed = null; this._render(); return true; }
-      this._armed = id; this._render();
-      this._armTimer = setTimeout(() => { this._armed = null; this._render(); }, 4000);
+      const now = Date.now(), again = this._armed === id;
+      if (again && now >= this._armFrom) { this._armed = null; this._render(); return true; }
+      // Schnelles Doppeltippen soll nichts auslösen: Erst nach einer Pause ohne Tippen zählt die Bestätigung.
+      this._armed = id; this._armFrom = now + 1000; this._render();
+      this._armTimer = setTimeout(() => { this._render(); this._armTimer = setTimeout(() => { this._armed = null; this._render(); }, 4000); }, 1000);
       return false;
     }
+    _again() { return Date.now() < this._armFrom ? "Moment …" : "Nochmal tippen"; }
+    // Vom Benutzer gewählt: Diese Geräte fragen immer nach.
+    _asks(id) { return list(this._config.always_ask).includes(id); }
     _click(e) {
       const b = e.target.closest("[data-a]");
       if (!b) return;
@@ -3548,7 +3560,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         case "warninfo": this._warnClose(); this._info(v); break;
         case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._ringWarm(); this._tipCheck(true); this._render(); break;
         case "tiptest": this._tips.set("test", { ic: "washer", tone: "green", title: tr("{0} ist fertig", tr("Die Waschmaschine")), text: tr("Nur ein Test") }); this._tipPut(); this._ping("done"); break;
-        case "door": if (this._ok(v) && this._doors.get(v) !== "busy" && (this._config.door_direct || this._confirmed(`door:${v}`))) this._openDoor(v); break;
+        case "door": if (this._ok(v) && this._doors.get(v) !== "busy" && ((this._config.door_direct && !this._asks(v)) || this._confirmed(`door:${v}`))) this._openDoor(v); break;
         case "tipok": this._tipOk(v); break;
         case "tipgo": { const go = this._tips.get(v)?.go; this._tipOk(v); if (go) { this._edit = false; this._popup = { kind: go }; this._dlg.replaceChildren(); this._render(); } break; }
         case "belltest": this._ringStart(this._bells[0], true); break;
@@ -3560,21 +3572,21 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "close": this._closePopup(); break;
         case "info": this._info(v); break;
-        case "toggle": if (domain(v) === "light") this._toggleLight(v); else { const on = !this._on(v); this._expect([v], on); this._render(); this._call(domain(v), on ? "turn_on" : "turn_off", { entity_id: v }); } break;
+        case "toggle": if (domain(v) === "light") this._toggleLight(v); else if (!this._asks(v) || this._confirmed(v)) { const on = !this._on(v); this._expect([v], on); this._render(); this._call(domain(v), on ? "turn_on" : "turn_off", { entity_id: v }); } break;
         case "press":
-          if (x !== "direct" && !this._confirmed(v)) break;
+          if ((x !== "direct" || this._asks(v)) && !this._confirmed(v)) break;
           this._call(domain(v), domain(v).endsWith("button") ? "press" : "turn_on", { entity_id: v });
           this._ran = v; this._render(); clearTimeout(this._ranTimer);
           this._ranTimer = setTimeout(() => { this._ran = null; this._schedule(); }, 2500);
           break;
         case "robot": this._robotDo(v, x); break;
         case "car": this._carDo(v, x); break;
-        case "cover": if (x === "stop_cover" || !this._isGate(v) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
+        case "cover": if (x === "stop_cover" || !(this._isGate(v) || this._asks(v)) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
         case "temp": this._setTemp(v, Number(x)); break;
         case "lightsoff": this._lightsOff(v, scope); break;
         // Im ganzen Haus könnte jemand schlafen: zweites Tippen bestätigt.
         case "lightson": if (v !== "*" || this._confirmed("*")) this._lightsOn(v, scope); break;
-        case "covers": { const ids = scope.flatMap((r) => r.covers).filter((id) => this._ok(id)); if (ids.length) this._call("cover", `${x}_cover`, { entity_id: ids }); break; }
+        case "covers": { const ids = scope.flatMap((r) => r.covers).filter((id) => this._ok(id) && !this._asks(id)); if (ids.length) this._call("cover", `${x}_cover`, { entity_id: ids }); break; }
       }
     }
     _setTemp(id, dir) {
