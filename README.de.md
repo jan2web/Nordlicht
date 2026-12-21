@@ -23,9 +23,11 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Haushaltsgeräte:** Waschmaschine, Trockner und Spülmaschine mit Restzeit (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard-Gerät:** Schalte es zum Beispiel für ein Tablet an der Wand ein. Nur dort erscheinen das Klingel-Fenster und kleine Pop-ups, etwa wenn die Waschmaschine fertig oder ein Gerät nicht erreichbar ist. Handy und PC bleiben ruhig.
 - **Ruhebildschirm:** Tippt auf einem Dashboard-Gerät 5 Minuten lang niemand, zeigt es eine große Uhr mit Datum, Wetter, dem nächsten Termin und laufenden Haushaltsgeräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor. Die Zeit lässt sich ändern oder die Uhr ganz abschalten. Temperatur und Luftfeuchtigkeit können von eigenen Sensoren kommen, und nachts wird die Uhr auf Wunsch dunkler oder rot.
-- **Töne:** Dashboard-Geräte spielen auf Wunsch einen Ton, wenn es klingelt, eine Warnung kommt, ein Haushaltsgerät fertig ist oder ein anderer Hinweis erscheint. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde. Kiosk-Apps haben dafür oft eine Einstellung wie „Autoplay“.
+- **Töne:** Dashboard-Geräte spielen auf Wunsch einen Ton, wenn es klingelt, eine Warnung kommt, ein Haushaltsgerät fertig ist oder ein anderer Hinweis erscheint. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde. Kiosk-Apps haben dafür oft eine Einstellung wie „Autoplay“. Klingel, Warnungen und die übrigen Töne haben je eine eigene Lautstärke. **Tipp:** Stelle das Tablet selbst auf volle Lautstärke und regle den Rest in der Karte. Dann sind Warnungen laut und alles andere so leise, wie du magst.
 - **Türöffner:** Im Klingel-Fenster erscheint auf Wunsch ein Knopf „Tür öffnen“, das zweite Tippen bestätigt. Ein schnelles Doppeltippen öffnet nicht. Am besten eignet sich eine Taste, ein Skript oder ein Schloss. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus. Fällt das Gerät genau dann aus, bleibt er an. Begrenze die Zeit deshalb möglichst auch am Relais selbst.
-- **Klima:** Heizung, Temperatur, Luftfeuchte, CO₂ und Feinstaub aller Räume in einer Übersicht.
+- **Klima:** Heizung, Temperatur, Luftfeuchte, CO₂ und Feinstaub aller Räume in einer Übersicht. Betriebsart, Voreinstellung und Lüfterstufe stellst du direkt in der Karte um.
+- **Lampenfarbe:** Lampen mit Farbe oder einstellbarem Weiß haben im Raum einen Knopf mit Farbpalette. Du wählst im Farbkreis oder gibst einen Farbwert wie `#FF8800` ein. Sechs Favoriten gelten für alle Geräte im Haus, ändern können sie nur Administratoren.
+- **Verlaufskurven:** Temperatur und Luftwerte zeigen in der Raumansicht eine feine Kurve der letzten 24 Stunden. Du bestimmst, welche Geräte eine bekommen.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
@@ -143,6 +145,46 @@ area: wohnzimmer # die ID deines Bereichs
 
 Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern. Räume bleiben in ihrem Stockwerk und Geräte in ihrer Kategorie. Andere geöffnete Geräte zeigen die neue Reihenfolge nach dem Neuladen.
 
+### Töne auf Lautsprechern
+
+Die Karte spielt Töne nur auf dem Dashboard-Gerät selbst. Für Lautsprecher im Haus nimm eine Automation in Home Assistant. Sie läuft auch, wenn kein Dashboard offen ist. Lege die Tondatei unter „Medien“ in „Meine Medien“ ab und passe die Namen an:
+
+```yaml
+alias: Klingel auf Lautsprechern
+triggers:
+  - trigger: state
+    entity_id: event.haustuer_klingel
+    not_from: ["unavailable", "unknown"]
+    not_to: ["unavailable", "unknown"]
+actions:
+  - action: media_player.play_media
+    target:
+      entity_id: [media_player.kueche, media_player.flur]
+    data:
+      media_content_id: media-source://media_source/local/klingel.mp3
+      media_content_type: music
+      announce: true
+```
+
+Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions:` und wiederhole ihn für jeden Raum mit Anwesenheitsmelder:
+
+```yaml
+  - if:
+      - condition: state
+        entity_id: binary_sensor.kueche_anwesenheit
+        state: "on"
+    then:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.kueche
+        data:
+          media_content_id: media-source://media_source/local/klingel.mp3
+          media_content_type: music
+          announce: true
+```
+
+`announce` unterbricht laufende Musik nur kurz. Nicht jeder Lautsprecher kann das, lass die Zeile sonst weg.
+
 ### Etwas fehlt oder klappt nicht?
 
 | Problem | Lösung |
@@ -179,6 +221,12 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `cameras` | Angepinnte Kameras (Liste, bis zu 4). Die kleinen Bilder erneuern sich etwa alle 30 Sekunden, solange sie zu sehen sind. |
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
+| `hide_light_color` | `true` blendet den Knopf für die Lampenfarbe aus |
+| `hide_climate_mode` | `true` blendet den Knopf für den Klima-Modus aus |
+| `charts` | Verlaufskurven in der Raumansicht: `air` (Temperatur und Luftwerte, Standard), `all` (alle Messwerte), `pick` (nur `charts_on`) oder `off` |
+| `charts_hours` | Zeitraum der Kurven in Stunden: 6, 24 (Standard) oder 72 |
+| `charts_on` | Diese Geräte immer mit Kurve zeigen (Liste). Sie bekommen in ihrem Raum eine eigene Kachel. |
+| `charts_off` | Diese Geräte nie mit Kurve zeigen (Liste) |
 | `always_ask` | Geräte, die immer ein zweites Tippen verlangen (Liste), zum Beispiel ein Tor, das als Schalter eingebunden ist |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
 | `warn_off` | Melder oder Alarmanlagen, die kein Warnfenster auslösen sollen |
@@ -193,7 +241,9 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `night_switch` | Freiwillig: ein Schalter oder Helfer, der die Nacht steuert, statt der Uhrzeiten |
 | `sound_bell`, `sound_warn`, `sound_done`, `sound_notice` | Ton für Klingel, Warnungen, fertige Haushaltsgeräte und andere Hinweise: `off` (Standard), `ding`, `gong`, `melody`, `soft` oder `alarm`, für die Klingel auch `own` |
 | `sound_bell_file` | Eigener Ton, wenn `sound_bell` auf `own` steht |
-| `sound_volume` | Lautstärke in Prozent, Standard 70 |
+| `sound_bell_volume` | Lautstärke der Klingel in Prozent, ohne Angabe wie `sound_volume` |
+| `sound_warn_volume` | Lautstärke der Warnungen in Prozent, Standard 100 |
+| `sound_volume` | Lautstärke der anderen Töne in Prozent, Standard 70 |
 | `sound_quiet` | `true`: nachts nur bei Warnungen Töne |
 | `idle_after` | Minuten ohne Berührung, bis auf Dashboard-Geräten die Uhr erscheint: `"1"`, `"2"`, `"5"` (Standard), `"10"`, `"30"` oder `"0"` für nie |
 | `offline_off` | Geräte, die nie als Ausfall gemeldet werden, etwa ein Drucker, der meistens aus ist (Liste von Geräte-IDs) |

@@ -23,9 +23,11 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Appliances:** washing machine, dryer and dishwasher with remaining time (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard device:** turn this on for a wall tablet, for example. Only there do the doorbell window and small pop-ups appear, for a finished washing machine or an unavailable device. Phones and computers stay quiet.
 - **Idle screen:** if nobody touches a dashboard device for 5 minutes, it shows a large clock with date, weather, the next event and running appliances. A tap brings the dashboard back. Doorbell and alerts always come first. You can change the time or turn it off. Temperature and humidity can come from your own sensors, and at night the clock can turn dimmer or red.
-- **Sounds:** dashboard devices can play a sound when the doorbell rings, an alert appears, an appliance is done or another notice appears. Browsers allow sounds only after the page has been tapped once. Kiosk apps often have a setting such as "autoplay" for this.
+- **Sounds:** dashboard devices can play a sound when the doorbell rings, an alert appears, an appliance is done or another notice appears. Browsers allow sounds only after the page has been tapped once. Kiosk apps often have a setting such as "autoplay" for this. The doorbell, alerts and the other sounds each have their own volume. **Tip:** set the tablet itself to full volume and adjust the rest in the card. Alerts are then loud and everything else is as quiet as you like.
 - **Door opener:** the doorbell window can show an "Open door" button, the second tap confirms. A button, a script or a lock works best. The card turns a switch off again after a short time. If the device fails at that very moment, the switch stays on, so limit the time at the relay itself if you can.
-- **Climate:** heating, temperature, humidity, CO₂ and particulates of all rooms in one overview.
+- **Climate:** heating, temperature, humidity, CO₂ and particulates of all rooms in one overview. Change mode, preset and fan speed right in the card.
+- **Lamp colour:** lamps with colour or adjustable white have a palette button in the room view. Pick from the colour wheel or enter a value such as `#FF8800`. Six favourites apply to all devices in the house, only administrators can change them.
+- **History curves:** temperature and air values show a fine curve of the last 24 hours in the room view. You decide which devices get one.
 - **People:** shows who is at home, if you want it to.
 - **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
@@ -143,6 +145,46 @@ area: living_room # the ID of your area
 
 The order applies to all users, and only administrators can change it. Older versions of Home Assistant can only save it per user. Rooms stay on their floor and devices in their category. Other open devices show the new order after a reload.
 
+### Sounds on speakers
+
+The card plays sounds only on the dashboard device itself. For speakers in the house, use an automation in Home Assistant. It also runs when no dashboard is open. Put the sound file into "My media" under "Media" and adjust the names:
+
+```yaml
+alias: Doorbell on speakers
+triggers:
+  - trigger: state
+    entity_id: event.front_door_bell
+    not_from: ["unavailable", "unknown"]
+    not_to: ["unavailable", "unknown"]
+actions:
+  - action: media_player.play_media
+    target:
+      entity_id: [media_player.kitchen, media_player.hallway]
+    data:
+      media_content_id: media-source://media_source/local/doorbell.mp3
+      media_content_type: music
+      announce: true
+```
+
+To ring only where someone is, replace the part under `actions:` and repeat it for every room with a presence sensor:
+
+```yaml
+  - if:
+      - condition: state
+        entity_id: binary_sensor.kitchen_presence
+        state: "on"
+    then:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.kitchen
+        data:
+          media_content_id: media-source://media_source/local/doorbell.mp3
+          media_content_type: music
+          announce: true
+```
+
+`announce` interrupts playing music only briefly. Not every speaker supports it; leave the line out if yours doesn't.
+
 ### Something missing?
 
 | Problem | Solution |
@@ -179,6 +221,12 @@ The order applies to all users, and only administrators can change it. Older ver
 | `cameras` | Pinned cameras (list, up to 4). The small pictures refresh about every 30 seconds while they are visible. |
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
+| `hide_light_color` | `true` hides the lamp colour button |
+| `hide_climate_mode` | `true` hides the climate mode button |
+| `charts` | History curves in the room view: `air` (temperature and air values, default), `all` (all readings), `pick` (only `charts_on`) or `off` |
+| `charts_hours` | Period of the curves in hours: 6, 24 (default) or 72 |
+| `charts_on` | Always show these devices with a curve (list). They get their own tile in their room. |
+| `charts_off` | Never show these devices with a curve (list) |
 | `always_ask` | Devices that always need a second tap (list), for example a gate set up as a switch |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
 | `warn_off` | Detectors or alarm systems that should not open an alert window |
@@ -193,7 +241,9 @@ The order applies to all users, and only administrators can change it. Older ver
 | `night_switch` | Optional: a switch or helper that controls the night instead of the times |
 | `sound_bell`, `sound_warn`, `sound_done`, `sound_notice` | Sound for doorbell, alerts, finished appliances and other notices: `off` (default), `ding`, `gong`, `melody`, `soft` or `alarm`, for the doorbell also `own` |
 | `sound_bell_file` | Own sound if `sound_bell` is `own` |
-| `sound_volume` | Volume in percent, default 70 |
+| `sound_bell_volume` | Doorbell volume in percent, same as `sound_volume` if not set |
+| `sound_warn_volume` | Alert volume in percent, default 100 |
+| `sound_volume` | Volume of the other sounds in percent, default 70 |
 | `sound_quiet` | `true`: at night only alerts make a sound |
 | `idle_after` | Minutes without a touch until the clock appears on dashboard devices: `"1"`, `"2"`, `"5"` (default), `"10"`, `"30"`, or `"0"` for never |
 | `offline_off` | Devices that are never reported as unavailable, such as a printer that is usually off (list of device IDs) |
