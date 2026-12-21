@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.9
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.10
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,10 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Details zu {0}": "Details for {0}",
+      "Details, z. B. 2 Packungen": "Details, e.g. 2 packs",
+      "Speichern": "Save",
+      "Dieser Eintrag steht nicht mehr auf der Liste.": "This item is no longer on the list.",
       "Favoriten": "Favourites",
       "Aus Favoriten entfernen": "Remove from favourites",
       "Als Favorit merken": "Save as favourite",
@@ -321,7 +325,7 @@
       "Eigene Knöpfe (mehrere möglich)": "Your buttons (several possible)",
       "Ohne Nachfrage starten": "Start without asking",
       "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.": "For example scenes, scripts, lights or outlets.",
-      "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.": "Scenes, scripts and buttons then start with the first tap.",
+      "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.": "Scripts and buttons then start with the first tap. Scenes always do, unless they contain gates, doors or locks.",
       "alle {0}": "all {0}",
       "{0} Kameras": ["{0} camera", "{0} cameras"],
       "Kein Bild": "No picture",
@@ -493,6 +497,10 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Details zu {0}": "Détails pour {0}",
+      "Details, z. B. 2 Packungen": "Détails, p. ex. 2 paquets",
+      "Speichern": "Enregistrer",
+      "Dieser Eintrag steht nicht mehr auf der Liste.": "Cet article n'est plus sur la liste.",
       "Favoriten": "Favoris",
       "Aus Favoriten entfernen": "Retirer des favoris",
       "Als Favorit merken": "Ajouter aux favoris",
@@ -802,7 +810,7 @@
       "Eigene Knöpfe (mehrere möglich)": "Vos boutons (plusieurs possibles)",
       "Ohne Nachfrage starten": "Démarrer sans confirmation",
       "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.": "Par exemple des scènes, scripts, lampes ou prises.",
-      "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.": "Les scènes, scripts et boutons démarrent alors dès le premier appui.",
+      "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.": "Les scripts et les boutons démarrent alors dès le premier appui. Les scènes le font toujours, sauf si elles contiennent des portails, des portes ou des serrures.",
       "alle {0}": "les {0}",
       "{0} Kameras": ["{0} caméra","{0} caméras"],
       "Kein Bild": "Pas d'image",
@@ -974,6 +982,10 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Details zu {0}": "Details voor {0}",
+      "Details, z. B. 2 Packungen": "Details, bijv. 2 pakken",
+      "Speichern": "Opslaan",
+      "Dieser Eintrag steht nicht mehr auf der Liste.": "Dit item staat niet meer op de lijst.",
       "Favoriten": "Favorieten",
       "Aus Favoriten entfernen": "Uit favorieten verwijderen",
       "Als Favorit merken": "Als favoriet bewaren",
@@ -1283,7 +1295,7 @@
       "Eigene Knöpfe (mehrere möglich)": "Eigen knoppen (meerdere mogelijk)",
       "Ohne Nachfrage starten": "Starten zonder bevestiging",
       "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.": "Bijvoorbeeld scènes, scripts, lampen of stopcontacten.",
-      "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.": "Scènes, scripts en knoppen starten dan al bij de eerste tik.",
+      "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.": "Scripts en knoppen starten dan al bij de eerste tik. Scènes doen dat altijd, behalve als er poorten, deuren of sloten in zitten.",
       "alle {0}": "alle {0}",
       "{0} Kameras": ["{0} camera","{0} camera's"],
       "Kein Bild": "Geen beeld",
@@ -1591,6 +1603,7 @@
     up: '<path d="M12 7l6 9H6Z" fill="currentColor"/>',
     down: '<path d="M12 17 6 8h12Z" fill="currentColor"/>',
     stop: '<path d="M8 8h8v8H8Z" fill="currentColor"/>',
+    pencil: '<path d="M5 19l1-4L16 5l3 3L9 18Z"/><path d="M14 7l3 3"/>',
     plus: '<path d="M12 6v12M6 12h12"/>',
     minus: '<path d="M6 12h12"/>',
   };
@@ -1735,7 +1748,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .lamp{position:relative}.lamp .pill{padding-right:64px}.lamp>.round{position:absolute;right:8px;top:calc(50% - 22px);width:44px;height:44px}.lamp>.round>i{position:absolute;right:3px;bottom:3px;width:13px;height:13px;border-radius:50%;border:2px solid #1c1c20}
 .swatches{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.swatch{display:grid;justify-items:center;gap:7px;padding:12px 6px;border-radius:20px;border:2px solid transparent;background:rgba(255,255,255,.07);font-size:14px}.swatch i{width:40px;height:40px;border-radius:50%}.swatch[aria-pressed=true]{border-color:#fff}.swatch:disabled{opacity:.5}.swatch span{font-size:13px}
 .wheel{position:relative;width:min(260px,72vw);aspect-ratio:1;margin:6px auto 0;border-radius:50%;touch-action:none;cursor:crosshair;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0)),conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)}.wheel:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}.wheel i{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 1px #0006,0 2px 8px #0009;pointer-events:none}.wheel[aria-disabled]{opacity:.4}
-.dots{display:flex;flex-wrap:wrap;gap:16px;padding:6px}.dot{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff3}.dot[aria-pressed=true]{box-shadow:0 0 0 3px #1c1c20,0 0 0 6px #fff}.swap .dot{box-shadow:0 0 0 3px #1c1c20,0 0 0 5px var(--c-amber)}.dot:disabled{opacity:.5}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,48px));gap:14px;padding:6px}.dot{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #fff3}.dot[aria-pressed=true]{box-shadow:0 0 0 3px #1c1c20,0 0 0 6px #fff}.swap .dot{box-shadow:0 0 0 3px #1c1c20,0 0 0 5px var(--c-amber)}.dot:disabled{opacity:.5}
 .keep:not(:first-child){margin-top:12px}.slide{display:grid;gap:8px;margin:16px 2px 0;font-size:14px;color:var(--soft)}.slide input{font:inherit;color:#f6f6f8;width:100%;margin:0;min-height:44px;border-radius:22px;border:1px solid var(--line)}.slide input[type=text]{padding:0 16px;background:rgba(255,255,255,.07);max-width:260px}.slide input[type=range]{-webkit-appearance:none;appearance:none;min-height:0;height:30px;border-radius:15px;touch-action:pan-y;cursor:pointer}
 .slide input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);border:4px solid #fff;box-shadow:0 0 0 1px #0006,0 2px 6px #0008}.slide input::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);border:4px solid #fff;box-shadow:0 0 0 1px #0006,0 2px 6px #0008}
 .pill.ctl{padding-right:8px;min-height:72px;border-radius:36px;gap:6px}
@@ -1789,7 +1802,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .todo{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border-radius:16px;font-size:15px}.todo:active{background:rgba(255,255,255,.1)}.wide .todo{min-height:52px;padding:6px 14px;background:var(--tile)}
 .todo i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}.todo i .i{width:16px;height:16px;opacity:0}.todo.done i{background:var(--green);border-color:var(--c-green)}.todo.done i .i{opacity:1}
 .todo b{display:block;font-weight:600;overflow-wrap:anywhere}.todo span span{font-size:13px;color:var(--soft)}.todo.done b{text-decoration:line-through;color:var(--soft)}
-.new{display:flex;gap:10px;margin:8px 0 4px}.new input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:16px}.new input::placeholder{color:var(--soft)}.new input:focus{outline:2px solid #9fd0ff}
+.todo-row{display:flex;align-items:center;gap:6px;background:var(--tile);border-radius:16px;padding-right:6px}.todo-row .todo{flex:1;min-width:0;background:none}.todo-row .round{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--soft)}.todo-row .round .i{width:20px;height:20px}.new [data-more]{flex:1 0 100%;height:44px}
+.new{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}.new input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:16px}.new input::placeholder{color:var(--soft)}.new input:focus{outline:2px solid #9fd0ff}
 .cats+.rooms{margin-top:14px}
 .month .round{position:relative;width:40px;height:40px;flex:none}.month .r1{gap:8px}.month .n{hyphens:none}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 -8px}.wd{text-align:center;font-size:12px;color:var(--soft);padding-bottom:2px}
 .day{display:grid;justify-items:center;align-content:center;gap:2px;height:42px;border-radius:14px;font-size:15px;font-variant-numeric:tabular-nums}.day.out{opacity:.45}.day.today{background:var(--blue);font-weight:700}.day i{display:flex;gap:3px;height:5px}.day i b{width:5px;height:5px;border-radius:50%;background:var(--c-amber)}
@@ -2082,7 +2096,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -2680,11 +2694,21 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (!this._ok(id)) return this._pill({ ic: this._ic(id, "plug"), small, big: tr("Nicht erreichbar"), id, act: "info", off: true });
       // Ein Türrelais darf nirgends dauerhaft eingeschaltet bleiben: Es verhält sich überall wie der Türöffner.
       if (this._openers().includes(id)) return this._pill({ tone: this._doorTone(id), ic: this._ic(id, "door"), small, big: this._doorText(id), id, act: "door" });
-      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? "Nochmal tippen" : this._ran === id ? "Gestartet" : "Starten"), id, act: "press", x: direct ? "direct" : "" }); }
+      if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? "Nochmal tippen" : this._ran === id ? "Gestartet" : "Starten"), id, act: "press", x: (d === "scene" ? !this._sceneAsks(id) : direct) ? "direct" : "" }); }
       const on = this._on(id), armed = this._armed === id;
       return this._pill({ tone: armed ? "orange" : on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(armed ? "Nochmal tippen" : on ? "An" : "Aus"), id, act: "toggle" });
     }
-    _scene(id, room) { return this._switch(id, room, !!this._config.buttons_direct); }
+    _scene(id, room) { return this._switch(id, room); }
+    // Szenen starten sofort. Nur wenn Tore, Türen, Schlösser oder eine Alarmanlage darin stecken, wird nachgefragt.
+    // Home Assistant nennt die Geräte einer Szene in „entity_id“. Szenen von Lampenherstellern haben das nicht, sie schalten nur Licht.
+    _sceneAsks(id, seen = new Set()) {
+      return list(this._s(id)?.attributes.entity_id).some((x) => {
+        if (seen.has(x)) return false;
+        seen.add(x);
+        const d = domain(x);
+        return ["lock", "alarm_control_panel", "valve", "script", "automation"].includes(d) || (d === "cover" && this._isGate(x)) || this._asks(x) || this._openers().includes(x) || this._sceneAsks(x, seen); // auch Gruppen
+      });
+    }
     _ctl(id, tone, ic, small, big, buttons, show, extra = "") {
       return `<div class="pill ctl ${tone} ${this._ok(id) ? "" : "off"}" data-k="${esc(id)}">${extra}${this._ic(id) || show ? icon(this._ic(id, ic)) : ""}<button class="x" data-a="info" data-v="${esc(id)}"><span>${esc(small)}</span><b>${esc(big)}</b></button>${buttons}</div>`;
     }
@@ -3009,7 +3033,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _viewRing() {
       const g = this._ring, d = this._hass.devices[this._hass.entities[g.id]?.device_id], name = d?.name_by_user || d?.name || this._name(g.id);
-      const time = g.at.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
+      const time = this._time(g.at);
       return `<div class="rh"><span class="rb">${icon("bell")}</span><div><h2>${tr("Es klingelt")}</h2><p>${esc(name)} · ${g.test ? tr("Nur ein Test") : time}</p></div></div>
         <div class="rp ${g.live}" style="--ar:${(g.ratio || 16 / 9).toFixed(4)}">${g.live ? `<div class="lv" data-k="lv" data-keep></div><span class="lt" data-k="lt">${tr(g.live === "on" ? "Live" : "Livebild wird geladen …")}</span>` : ""}${g.live === "on" ? "" : g.src ? `<img data-ring data-k="still" src="${esc(g.src)}" alt="">` : `<span class="none">${icon("camera", "mute")}${tr("Kein Bild")}</span>`}</div>
         <div class="acts">${this._openers().map((id) => `<button class="act go ${this._doorTone(id)}" data-k="d-${esc(id)}" data-a="door" data-v="${esc(id)}" ${this._ok(id) ? "" : "disabled"}>${icon("door")}<span>${esc(this._doorText(id))}</span></button>`).join("")}${g.cam ? `<button class="act" data-k="cam" data-a="ringcam">${icon("camera")}${tr("Kamera öffnen")}</button>` : ""}<button class="act blue" data-k="close" data-a="ringclose" autofocus>${tr("Schließen")}</button></div>`;
@@ -3043,7 +3067,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _viewWarn() {
       const ids = this._warn, one = ids.length === 1, flee = ids.some((id) => ["smoke", "gas", "carbon_monoxide"].includes(this._s(id).attributes.device_class));
-      const since = (id) => tr("seit {0}", new Date(this._s(id).last_changed || Date.now()).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }));
+      const since = (id) => tr("seit {0}", this._time(new Date(this._s(id).last_changed || Date.now())));
       return `<div class="rh"><span class="rb">${icon(one ? this._danger(ids[0])[1] : "warn")}</span><div><h2>${one ? tr("Achtung: {0}", tr(this._danger(ids[0])[0])) : tr("Achtung, {0} Warnungen", ids.length)}</h2>${flee ? `<p>${tr("Bring dich und andere zuerst in Sicherheit.")}</p>` : ""}</div></div>
         <div class="wl">${ids.map((id) => this._pill({ tone: "red", ic: this._danger(id)[1], small: `${tr(this._danger(id)[0])}, ${since(id)}`, big: this._name(id), id, act: "warninfo" })).join("")}</div>
         <div class="acts"><button class="act blue" data-a="warnok" autofocus>${tr("Verstanden")}</button></div>`;
@@ -3153,10 +3177,27 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       return this._sheet(`day-${iso}`, [d.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }), "calendar", "blue"], `<div class="evs">${ev.map(row).join("") || `<p class="sub">${tr("Keine Termine an diesem Tag.")}</p>`}</div>`);
     }
     _viewList(id) {
-      const l = this._lists.get(id), all = l?.items || [], open = all.filter((i) => i.status !== "completed"), done = all.filter((i) => i.status === "completed").slice(0, 12), add = Number(this._s(id)?.attributes.supported_features) & 1;
-      const part = (k, title, items) => items.length ? `<section data-k="${k}"><h3>${tr(title)}</h3><div class="todos wide">${items.map((i) => this._todo(id, i)).join("")}</div></section>` : "";
-      return this._sheet(`list-${id}`, [this._name(id), "cart", "green"], (add ? `<div class="new" data-k="new"><input type="text" data-new="${esc(id)}" placeholder="${tr("Was fehlt?")}" aria-label="${tr("Hinzufügen")}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="todoadd" data-v="${esc(id)}">${tr("Hinzufügen")}</button></div>` : "")
+      const l = this._lists.get(id), all = l?.items || [], open = all.filter((i) => i.status !== "completed"), done = all.filter((i) => i.status === "completed").slice(0, 12), add = Number(this._s(id)?.attributes.supported_features) & 1, edit = Number(this._s(id)?.attributes.supported_features) & 4;
+      // Details wie Menge oder Sorte gibt es nur bei Listen, die sie kennen, zum Beispiel Bring.
+      const notes = Number(this._s(id)?.attributes.supported_features) & 64, pen = (i) => `<div class="todo-row" data-k="${esc(i.uid)}">${this._todo(id, i)}<button class="round" data-a="item" data-v="${esc(id)}" data-x="${esc(i.uid)}" aria-label="${esc(tr("Details zu {0}", i.summary))}">${icon("pencil")}</button></div>`;
+      const part = (k, title, items) => items.length ? `<section data-k="${k}"><h3>${tr(title)}</h3><div class="todos wide">${items.map((i) => (notes && edit && k === "open" ? pen(i) : this._todo(id, i))).join("")}</div></section>` : "";
+      return this._sheet(`list-${id}`, [this._name(id), "cart", "green"], (add ? `<div class="new" data-k="new"><input type="text" data-new="${esc(id)}" placeholder="${tr("Was fehlt?")}" aria-label="${tr("Hinzufügen")}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="todoadd" data-v="${esc(id)}">${tr("Hinzufügen")}</button>${notes ? `<input type="text" data-new="${esc(id)}" data-more placeholder="${tr("Details, z. B. 2 Packungen")}" aria-label="${tr("Details, z. B. 2 Packungen")}" autocomplete="off" enterkeyhint="done">` : ""}</div>` : "")
         + (l?.items ? part("open", "Noch offen", open) || `<p class="sub" data-k="open">${tr("Alles erledigt")}</p>` : `<p class="sub" data-k="open">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : "Lädt …")}</p>`) + part("done", "Zuletzt erledigt", done));
+    }
+    _viewItem(id, uid) {
+      const it = this._lists.get(id)?.items?.find((i) => i.uid === uid);
+      return this._sheet(`item-${uid}`, [it?.summary || this._name(id), "cart", "green"], it ? `<div class="new" data-k="note"><input type="text" data-note="${esc(id)}" data-x="${esc(uid)}" value="${esc(it.description || "")}" placeholder="${tr("Details, z. B. 2 Packungen")}" aria-label="${esc(tr("Details zu {0}", it.summary))}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="itemsave">${tr("Speichern")}</button></div>` : `<p class="sub">${tr("Dieser Eintrag steht nicht mehr auf der Liste.")}</p>`);
+    }
+    _itemSave() {
+      const box = this._dlg.querySelector("[data-note]"); if (!box) return;
+      const { note: id, x: uid } = box.dataset, it = this._lists.get(id)?.items?.find((i) => i.uid === uid), text = box.value.trim();
+      if (it && text !== (it.description || "")) { it.description = text; this._todoCall(id, "update_item", { item: uid, description: text || null }); }
+      this._back();
+    }
+    _back() {
+      const back = this._popup?.back;
+      if (!back) return this._closePopup();
+      this._popup = back; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = back.top || 0;
     }
     _todoCall(id, service, data) {
       const again = () => this._loadList(id);
@@ -3169,9 +3210,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._todoCall(id, "update_item", { item: uid, status });
     }
     _todoAdd(id) {
-      const box = this._dlg.querySelector("[data-new]"), item = box?.value.trim(); if (!item) return;
-      box.value = ""; box.focus();
-      this._todoCall(id, "add_item", { item });
+      const box = this._dlg.querySelector("[data-new]"), more = this._dlg.querySelector("[data-more]"), item = box?.value.trim(), description = more?.value.trim(); if (!item) return box?.focus();
+      box.value = ""; if (more) more.value = ""; box.focus();
+      this._todoCall(id, "add_item", { item, ...(description && { description }) });
     }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
     _fitness(place, areaId) {
@@ -3409,6 +3450,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (this._popup.kind === "heat") return this._viewHeat(this._popup.room);
       if (this._popup.kind === "source") return this._viewSource(this._popup.room);
       if (this._popup.kind === "events" && this._popup.room) return this._viewDay(this._popup.room);
+      if (this._popup.kind === "item") return this._viewItem(this._popup.room, this._popup.uid);
       if (this._popup.kind === "list") return this._viewList(this._popup.room);
       if (this._popup.kind === "events") return this._sheet("events", ["Termine", "calendar", "blue"], `<div class="evs">${this._eventRows(60)}</div>`);
       if (this._popup.kind === "pv") return this._viewPv(this._popup.room);
@@ -3968,7 +4010,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         case "done": this._armed = null; this._fxOpen = false; this._edit = false; this._render(); break;
         case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
-        case "close": if (this._popup?.back) { this._popup = this._popup.back; this._dlg.replaceChildren(); this._render(); } else this._closePopup(); break;
+        case "close": this._back(); break;
+        case "item": this._popup = { kind: "item", room: v, uid: x, back: { ...this._popup, top: this._dlg.scrollTop } }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; { const box = this._dlg.querySelector("[data-note]"); box?.focus(); box?.setSelectionRange(99, 99); } break;
+        case "itemsave": this._itemSave(); break;
         case "keeptint": this._keepTint(x); break;
         case "untint": this._keepTint(null, x); break;
         case "slot": this._keepTint(this._swap, x); break;
@@ -4015,6 +4059,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _key(e) {
       if (e.target.dataset?.new && e.key === "Enter") { e.preventDefault(); return this._todoAdd(e.target.dataset.new); }
+      if (e.target.dataset?.note && e.key === "Enter") { e.preventDefault(); return this._itemSave(); }
       if (this._edit) {
         const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
         if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir); }

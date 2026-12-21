@@ -29,17 +29,17 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Lampenfarbe:** Lampen mit Farbe oder einstellbarem Weiß haben im Raum einen Knopf mit Farbpalette. Du wählst im Farbkreis oder gibst einen Farbwert wie `#FF8800` ein. Sechs Favoriten gelten für alle Geräte im Haus, ändern können sie nur Administratoren.
 - **Verlaufskurven:** Temperatur und Luftwerte zeigen in der Raumansicht eine feine Kurve der letzten 24 Stunden. Du bestimmst, welche Geräte eine bekommen.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
-- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
+- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Listen, die Details kennen, zeigen sie an, und du kannst sie ändern, etwa die Menge. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
 - **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
-- **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
+- **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich. Ein Tipp startet sie. Nur wenn Tore, Türen, Schlösser oder die Alarmanlage dazugehören, fragt die Karte nach.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
 - **Sparmodus:** Kommt ein Gerät nicht mit, schaltet die Karte dort von selbst Effekte ab.
 - **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
 - **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
 - **Dein Aussehen:** eigenes Bild, Farbverlauf oder bewegter Hintergrund. Auch Symbole, die du in Home Assistant gewählt hast, werden übernommen.
-- **Schutz vor Versehen:** Tore und Starttasten brauchen ein zweites Tippen. Schnelles Doppeltippen zählt nicht. Weitere Geräte, die immer nachfragen sollen, kannst du auswählen.
+- **Schutz vor Versehen:** Tore, Skripte und Starttasten brauchen ein zweites Tippen. Schnelles Doppeltippen zählt nicht. Weitere Geräte, die immer nachfragen sollen, kannst du auswählen.
 
 | Raumansicht | Am Handy |
 |---|---|
@@ -228,7 +228,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `charts_on` | Diese Geräte immer mit Kurve zeigen (Liste). Sie bekommen in ihrem Raum eine eigene Kachel. |
 | `charts_off` | Diese Geräte nie mit Kurve zeigen (Liste) |
 | `always_ask` | Geräte, die immer ein zweites Tippen verlangen (Liste), zum Beispiel ein Tor, das als Schalter eingebunden ist |
-| `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
+| `buttons_direct` | `true` startet auch Skripte und Tasten ohne Nachfrage. Szenen fragen nur, wenn Tore, Türen, Schlösser oder die Alarmanlage dazugehören. |
 | `warn_off` | Melder oder Alarmanlagen, die kein Warnfenster auslösen sollen |
 | `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |
 | `hide_warnings` | `true` schaltet das Warnfenster ganz ab |

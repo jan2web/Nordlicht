@@ -29,17 +29,17 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Lamp colour:** lamps with colour or adjustable white have a palette button in the room view. Pick from the colour wheel or enter a value such as `#FF8800`. Six favourites apply to all devices in the house, only administrators can change them.
 - **History curves:** temperature and air values show a fine curve of the last 24 hours in the room view. You decide which devices get one.
 - **People:** shows who is at home, if you want it to.
-- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
+- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. Lists that support details show them, and you can edit them, such as the quantity. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
 - **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
-- **Scenes:** every room shows its scenes in a section of its own.
+- **Scenes:** every room shows its scenes in a section of its own. One tap starts them. The card only asks if gates, doors, locks or the alarm system are part of the scene.
 - **Quick access:** your own buttons for scenes, scripts and devices.
 - **Reduced effects:** if a device cannot keep up, the card turns off effects there by itself.
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
 - **Your look:** use your own picture, a gradient or an animated background. Icons you chose in Home Assistant are used too.
-- **Protection against slips:** gates and start buttons need a second tap. A quick double tap does not count. You can choose more devices that always ask.
+- **Protection against slips:** gates, scripts and start buttons need a second tap. A quick double tap does not count. You can choose more devices that always ask.
 
 | Room view | On the phone |
 |---|---|
@@ -228,7 +228,7 @@ To ring only where someone is, replace the part under `actions:` and repeat it f
 | `charts_on` | Always show these devices with a curve (list). They get their own tile in their room. |
 | `charts_off` | Never show these devices with a curve (list) |
 | `always_ask` | Devices that always need a second tap (list), for example a gate set up as a switch |
-| `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
+| `buttons_direct` | `true` starts scripts and buttons without asking too. Scenes only ask if they contain gates, doors, locks or the alarm system. |
 | `warn_off` | Detectors or alarm systems that should not open an alert window |
 | `warn_more` | More detectors with an alert window (`binary_sensor` entities) |
 | `hide_warnings` | `true` turns the alert window off completely |
