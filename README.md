@@ -15,6 +15,8 @@ The card follows the language set in Home Assistant: German for German users, En
 - **Room view:** every device in a room, sorted into lights, switches, blinds, gates, climate, windows and detectors.
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
+- **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
+- **Quick access:** your own buttons for scenes, scripts and devices.
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
@@ -72,7 +74,7 @@ I have only tested the card with Home Assistant 2026.12.
 
 **6. Check the result.** Look whether everything landed in the right place before you use it every day. The card controls real devices, including blinds, heating and gates.
 
-That is all you need. Cameras, solar, weather, fitness and the background are optional. You find them in the card editor under "Personalise".
+That is all you need. Cameras, quick access, solar, weather, fitness and the background are optional. You find them in the card editor under "Personalise".
 
 > [!TIP]
 > Start with the house view. It opens every room with one tap, so you don't need a separate dashboard for each room.
@@ -110,6 +112,7 @@ area: living_room # the ID of your area
 | Open a gate, start a script | Tap twice: the first tap asks, the second one confirms |
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
 | See all cameras | Tap "Cameras" in the house view |
+| Start a mower | Tap start twice, the second tap confirms |
 | See live video | Tap the camera picture |
 | See details or a chart | Tap a sensor or value, or hold down a light or switch |
 
@@ -156,6 +159,8 @@ The order applies to all users, and only administrators can change it. Older ver
 | `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Weather sensors. If not set, the card uses the Home Assistant weather forecast, except for rain. |
 | `cameras` | Pinned cameras (list, up to 4). The small pictures refresh about every 30 seconds while they are visible. |
 | `hide_cameras` | `true` hides the cameras in the house view |
+| `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
+| `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
 | `status` | More devices for the status area (list) |
 
 ### Fitness
@@ -193,7 +198,8 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Window and door sensor | Windows and doors |
 | Motion, smoke, water | Detectors |
 | Camera | Cameras |
-| Media player, lock, vacuum, valve | More devices |
+| Robot vacuum, lawn mower | Robots |
+| Media player, lock, valve | More devices |
 
 A blind counts as a gate because of its device type or because its name ends in "gate" or the German "tor". Hidden devices, settings and diagnostic values are left out.
 

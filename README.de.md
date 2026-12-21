@@ -15,6 +15,8 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Raumansicht:** alle Geräte eines Raums, sortiert nach Lichtern, Schaltern, Rollläden, Toren, Klima, Fenstern und Meldern.
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
+- **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
+- **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
 - **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
 - **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
@@ -72,7 +74,7 @@ Getestet habe ich die Karte nur mit Home Assistant 2026.12.
 
 **6. Prüfe das Ergebnis.** Schau nach, ob alles richtig einsortiert ist, bevor du die Karte im Alltag benutzt. Sie schaltet echte Geräte, auch Rollläden, Heizungen und Tore.
 
-Mehr brauchst du nicht. Kameras, PV-Anlage, Wetter, Fitness und Hintergrund sind freiwillig. Du findest sie im Karteneditor unter „Personalisieren“.
+Mehr brauchst du nicht. Kameras, Schnellzugriff, PV-Anlage, Wetter, Fitness und Hintergrund sind freiwillig. Du findest sie im Karteneditor unter „Personalisieren“.
 
 > [!TIP]
 > Fang mit der Hausansicht an. Von dort öffnest du jeden Raum mit einem Tipp und brauchst kein eigenes Dashboard pro Raum.
@@ -110,6 +112,7 @@ area: wohnzimmer # die ID deines Bereichs
 | Ein Tor öffnen, ein Skript starten | Zweimal tippen: Das erste fragt nach, das zweite bestätigt |
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
 | Alle Kameras sehen | In der Hausansicht auf „Kameras“ tippen |
+| Einen Mäher starten | Start zweimal tippen, der zweite Tipp bestätigt |
 | Ein Livebild sehen | Auf das Kamerabild tippen |
 | Details oder ein Diagramm sehen | Sensor oder Wert antippen, Lampe oder Schalter gedrückt halten |
 
@@ -156,6 +159,8 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Wetterwerte. Ohne Angabe nimmt die Karte die Wettervorhersage aus Home Assistant, außer beim Regen. |
 | `cameras` | Angepinnte Kameras (Liste, bis zu 4). Die kleinen Bilder erneuern sich etwa alle 30 Sekunden, solange sie zu sehen sind. |
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
+| `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
+| `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
 | `status` | Weitere Geräte für den Statusbereich (Liste) |
 
 ### Fitness
@@ -193,7 +198,8 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Fenster- und Türsensor | Fenster und Türen |
 | Bewegung, Rauch, Wasser | Melder |
 | Kamera | Kameras |
-| Mediaplayer, Schloss, Saugroboter, Ventil | Weitere Geräte |
+| Saugroboter, Mähroboter | Roboter |
+| Mediaplayer, Schloss, Ventil | Weitere Geräte |
 
 Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ oder „gate“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
 
