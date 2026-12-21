@@ -8,7 +8,7 @@ Eine Karte für Home Assistant, die dein Dashboard selbst zusammenstellt. Du wä
 
 ![Hausansicht mit allen Räumen](https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/house-de.png)
 
-Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher Einstellung, sonst Englisch.
+Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Französisch und Niederländisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ## Was sie kann
 
@@ -22,6 +22,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hinweise:** Im Statusbereich stehen Geräte, die seit mindestens 15 Minuten ganz ohne Verbindung sind, und verfügbare Updates.
 - **Haushaltsgeräte:** Waschmaschine, Trockner und Spülmaschine mit Restzeit (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard-Gerät:** Schalte es zum Beispiel für ein Tablet an der Wand ein. Nur dort erscheinen das Klingel-Fenster und kleine Pop-ups, etwa wenn die Waschmaschine fertig oder ein Gerät nicht erreichbar ist. Handy und PC bleiben ruhig.
+- **Ruhebildschirm:** Tippt auf einem Dashboard-Gerät 5 Minuten lang niemand, zeigt es eine große Uhr mit Datum, Wetter, dem nächsten Termin und laufenden Haushaltsgeräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor. Die Zeit lässt sich ändern oder die Uhr ganz abschalten.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
@@ -182,6 +183,7 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `no_popup_done` | `true`: kein Pop-up, wenn ein Haushaltsgerät fertig ist |
 | `no_popup_offline` | `true`: kein Pop-up bei nicht erreichbaren Geräten |
 | `popup_updates` | `true`: Pop-up bei neuen Updates (sonst aus) |
+| `idle_after` | Minuten ohne Berührung, bis auf Dashboard-Geräten die Uhr erscheint: `"1"`, `"2"`, `"5"` (Standard), `"10"`, `"30"` oder `"0"` für nie |
 | `offline_off` | Geräte, die nie als Ausfall gemeldet werden, etwa ein Drucker, der meistens aus ist (Liste von Geräte-IDs) |
 | `hide_offline`, `hide_updates`, `hide_machines` | `true` blendet nicht erreichbare Geräte, Updates oder Haushaltsgeräte aus |
 | `show_people` | `true` zeigt, wer zu Hause ist |

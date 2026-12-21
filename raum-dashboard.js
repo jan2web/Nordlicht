@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.4
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.5
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -120,6 +120,12 @@
       "Nur die Anzahl (kompakt)": "Only the count (compact)",
       "Musik und Fernseher (nur Hausansicht)": "Music and TV (house view only)",
       "Laufende Geräte nicht in der Hausansicht zeigen": "Don't show playing devices in the house view",
+      "Ruhebildschirm": "Idle screen",
+      "Nie": "Never",
+      "nach {0} min": "after {0} min",
+      "Uhr und Wetter anzeigen, wenn niemand tippt": "Show clock and weather when nobody taps",
+      "Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.": "After {0} min without a touch, a clock with the weather appears.",
+      "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.": "Only appears on dashboard devices. A tap brings the dashboard back. Doorbell and alerts always come first.",
       "Haushaltsgeräte": "Appliances",
       "Läuft": "Running",
       "noch {0}": "{0} left",
@@ -260,6 +266,8 @@
       "Zu": "Closed",
       "Offen": "Open",
       "{0} offen": "{0} open",
+      "{0} offen|Fenster": "{0} open",
+      "{0} offen|Liste": "{0} open",
       "{0} zu": "{0} closed",
       "Rollladen offen": "Blind open",
       "Rollladen zu": "Blind closed",
@@ -385,6 +393,770 @@
       "Für Farbverlauf und Seide.": "For the gradient and silk.",
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
+    fr: {
+      "Lichter": "Lumières",
+      "Steckdosen und Schalter": "Prises et interrupteurs",
+      "Rollläden": "Volets",
+      "Tor": "Portail",
+      "Klima": "Climat",
+      "Fenster und Türen": "Fenêtres et portes",
+      "Melder": "Détecteurs",
+      "Weitere Geräte": "Autres appareils",
+      "Kameras": "Caméras",
+      "Roboter": "Robots",
+      "Achtung: {0}": "Attention : {0}",
+      "Achtung, {0} Warnungen": "Attention : {0} alertes",
+      "Rauch erkannt": "Fumée détectée",
+      "Gas erkannt": "Gaz détecté",
+      "Kohlenmonoxid erkannt": "Monoxyde de carbone détecté",
+      "Wasser erkannt": "Eau détectée",
+      "Alarm ausgelöst": "Alarme déclenchée",
+      "Bring dich und andere zuerst in Sicherheit.": "Mettez-vous d'abord en sécurité, ainsi que les autres.",
+      "Verstanden": "Compris",
+      "Warnung": "Alerte",
+      "seit {0}": "depuis {0}",
+      "Personen": "Personnes",
+      "Unbekannt": "Inconnu",
+      "Termine und Listen": "Agenda et listes",
+      "Termine": "Agenda",
+      "Heute": "Aujourd'hui",
+      "Morgen": "Demain",
+      "ganztägig": "toute la journée",
+      "läuft bis {0}": "jusqu'à {0}",
+      "Keine Termine in den nächsten 14 Tagen.": "Aucun événement dans les 14 prochains jours.",
+      "Lädt …": "Chargement …",
+      "Die Termine sind gerade nicht erreichbar.": "L'agenda est actuellement inaccessible.",
+      "Die Liste ist gerade nicht erreichbar.": "La liste est actuellement inaccessible.",
+      "Alles erledigt": "Tout est fait",
+      "+ {0} mehr": "+ {0} de plus",
+      "Hinzufügen": "Ajouter",
+      "Was fehlt?": "Que manque-t-il ?",
+      "Zuletzt erledigt": "Faits récemment",
+      "Noch offen": "À faire",
+      "{0} abhaken": "Cocher {0}",
+      "{0} wieder auf die Liste": "Remettre {0} sur la liste",
+      "{0} öffnen (Liste)": "Ouvrir {0}",
+      "Warnungen": "Alertes",
+      "Kein Warnfenster zeigen": "Ne pas afficher la fenêtre d'alerte",
+      "Für diese Melder kein Warnfenster": "Pas de fenêtre d'alerte pour ces détecteurs",
+      "Weitere Melder mit Warnfenster": "Autres détecteurs avec fenêtre d'alerte",
+      "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.": "La fumée, le gaz, le monoxyde de carbone et l'eau ouvrent d'eux-mêmes une fenêtre d'alerte.",
+      "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.": "Les détecteurs de pluie des stations météo sont déjà exclus. Vous pouvez quand même les ajouter ici.",
+      "Personen (nur Hausansicht)": "Personnes (vue maison uniquement)",
+      "Zeigen, wer zu Hause ist": "Montrer qui est à la maison",
+      "Nur diese Personen": "Uniquement ces personnes",
+      "Leer lassen, um alle zu zeigen.": "Laisser vide pour afficher tout le monde.",
+      "Termine und Listen (nur Hausansicht)": "Agenda et listes (vue maison uniquement)",
+      "Kalender": "Calendriers",
+      "Einkaufs- und Aufgabenlisten": "Listes de courses et de tâches",
+      "Zum Beispiel Listen aus Bring.": "Par exemple des listes de Bring.",
+      "Musik und TV": "Musique et TV",
+      "Schlösser": "Serrures",
+      "Schloss": "Serrure",
+      "Alarmanlage": "Système d'alarme",
+      "{0} spielt": "{0} en lecture",
+      "{0} spielen": "{0} en lecture",
+      "Nichts läuft": "Rien en lecture",
+      "Spielt": "Lecture en cours",
+      "Lautstärke": "Volume",
+      "Stumm": "Muet",
+      "Quelle": "Source",
+      "ausschalten": "éteindre",
+      "einschalten": "allumer",
+      "nächster Titel": "titre suivant",
+      "voriger Titel": "titre précédent",
+      "abspielen": "lire",
+      "lauter": "plus fort",
+      "leiser": "moins fort",
+      "Klemmt": "Bloquée",
+      "Alle verriegelt": "Toutes verrouillées",
+      "{0} nicht verriegelt": ["{0} non verrouillée","{0} non verrouillées"],
+      "{0} klemmt": ["{0} bloquée","{0} bloquées"],
+      "Wird verriegelt …": "Verrouillage …",
+      "Wird entriegelt …": "Déverrouillage …",
+      "Unscharf": "Désarmé",
+      "Scharf": "Armé",
+      "Scharf: zu Hause": "Armé : présence",
+      "Scharf: abwesend": "Armé : absence",
+      "Scharf: Nacht": "Armé : nuit",
+      "Scharf: Urlaub": "Armé : vacances",
+      "Wird scharf …": "Armement …",
+      "Wird unscharf …": "Désarmement …",
+      "Gleich Alarm: jetzt entschärfen": "Alarme imminente : désarmez maintenant",
+      "Alarm!": "Alarme !",
+      "Abwesend": "Absent",
+      "Nacht": "Nuit",
+      "Urlaub": "Vacances",
+      "Entschärfen": "Désarmer",
+      "Nächster Termin": "Prochain événement",
+      "Kein Termin": "Aucun événement",
+      "voriger Monat": "mois précédent",
+      "nächster Monat": "mois suivant",
+      "Keine Termine an diesem Tag.": "Aucun événement ce jour-là.",
+      "Kalender anzeigen als": "Afficher les calendriers",
+      "Die nächsten fünf Termine": "Les cinq prochains événements",
+      "Nur der nächste Termin (kompakt)": "Seulement le prochain événement (compact)",
+      "Ganzer Monat": "Mois entier",
+      "Listen anzeigen als": "Afficher les listes",
+      "Mit Einträgen": "Avec les éléments",
+      "Nur die Anzahl (kompakt)": "Seulement le nombre (compact)",
+      "Musik und Fernseher (nur Hausansicht)": "Musique et téléviseur (vue maison uniquement)",
+      "Laufende Geräte nicht in der Hausansicht zeigen": "Ne pas afficher les appareils en lecture dans la vue maison",
+      "Ruhebildschirm": "Écran de veille",
+      "Nie": "Jamais",
+      "nach {0} min": "après {0} min",
+      "Uhr und Wetter anzeigen, wenn niemand tippt": "Afficher l'heure et la météo quand personne ne touche l'écran",
+      "Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.": "Après {0} min sans contact, une horloge avec la météo apparaît.",
+      "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.": "N'apparaît que sur les appareils tableau de bord. Touchez l'écran pour revenir au tableau de bord. La sonnette et les alertes passent toujours en premier.",
+      "Haushaltsgeräte": "Électroménager",
+      "Läuft": "En marche",
+      "noch {0}": "encore {0}",
+      "{0} ist fertig": "{0} : terminé",
+      "Hinweise": "Avis",
+      "Hinweise und Pop-ups": "Avis et pop-ups",
+      "1 Gerät": "1 appareil",
+      "{0} Geräte": "{0} appareils",
+      "1 verfügbar": "1 disponible",
+      "{0} verfügbar": "{0} disponibles",
+      "Updates": "Mises à jour",
+      "Nicht erreichbare Geräte": "Appareils inaccessibles",
+      "Update verfügbar": "Mise à jour disponible",
+      "{0} Updates verfügbar": "{0} mises à jour disponibles",
+      "1 Gerät ist nicht erreichbar": "1 appareil est inaccessible",
+      "{0} Geräte sind nicht erreichbar": "{0} appareils sont inaccessibles",
+      "und {0} weitere": "et {0} de plus",
+      "Ansehen": "Voir",
+      "Seit mindestens 15 Minuten ohne Verbindung.": "Sans connexion depuis au moins 15 minutes.",
+      "Alle Geräte sind erreichbar.": "Tous les appareils sont accessibles.",
+      "Alles ist aktuell.": "Tout est à jour.",
+      "Dashboard-Gerät": "Appareil tableau de bord",
+      "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up.": "Appareil tableau de bord activé : la sonnette et les avis s'ouvrent ici d'eux-mêmes en pop-up.",
+      "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.": "Appareil tableau de bord désactivé : aucun pop-up pour la sonnette et les avis ici. Prévu par exemple pour une tablette murale.",
+      "Pop-up testen": "Tester le pop-up",
+      "Die Waschmaschine": "Lave-linge",
+      "Pop-ups erscheinen nur auf Dashboard-Geräten": "Les pop-ups n'apparaissent que sur les appareils tableau de bord",
+      "Nicht erreichbare Geräte nicht zeigen": "Ne pas afficher les appareils inaccessibles",
+      "Diese Geräte nie als Ausfall melden": "Ne jamais signaler ces appareils comme inaccessibles",
+      "Updates nicht zeigen": "Ne pas afficher les mises à jour",
+      "Restzeit von Haushaltsgeräten nicht zeigen": "Ne pas afficher le temps restant de l'électroménager",
+      "Kein Pop-up, wenn ein Haushaltsgerät fertig ist": "Pas de pop-up quand un appareil ménager a terminé",
+      "Kein Pop-up bei nicht erreichbaren Geräten": "Pas de pop-up pour les appareils inaccessibles",
+      "Pop-up bei neuen Updates": "Pop-up pour les nouvelles mises à jour",
+      "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "Les pop-ups n'apparaissent que sur les appareils que vous activez comme appareil tableau de bord, à côté de « Effets ».",
+      "Zum Beispiel ein Drucker, der meistens aus ist.": "Par exemple une imprimante souvent éteinte.",
+      "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "La carte reconnaît généralement les sonnettes toute seule. La fenêtre apparaît sur les appareils que vous activez comme appareil tableau de bord, à côté de « Effets ».",
+      "Es klingelt": "On sonne à la porte",
+      "Klingel testen": "Tester la sonnette",
+      "Kamera öffnen": "Ouvrir la caméra",
+      "Nur ein Test": "Juste un test",
+      "Einstellungen für dieses Gerät": "Réglages de cet appareil",
+      "Türklingel": "Sonnette",
+      "Weitere Klingeln": "Autres sonnettes",
+      "Kamera zur Klingel": "Caméra de la sonnette",
+      "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.": "Nécessaire seulement si la caméra n'appartient pas au même appareil que la sonnette.",
+      "Autos": "Voitures",
+      "Auto": "Voiture",
+      "{0} Reichweite": "{0} d'autonomie",
+      "Tank {0}": "Réservoir {0}",
+      "Tank": "Réservoir",
+      "Lädt": "En charge",
+      "Lädt, noch {0}": "En charge, encore {0}",
+      "Angesteckt": "Branchée",
+      "Verriegelt": "Verrouillé",
+      "Nicht verriegelt": "Non verrouillé",
+      "Verriegeln": "Verrouiller",
+      "Entriegeln": "Déverrouiller",
+      "Moment …": "Un instant …",
+      "Klima an": "Climatisation activée",
+      "Klima aus": "Climatisation désactivée",
+      "Zu Hause": "À la maison",
+      "Unterwegs": "En déplacement",
+      "Türen und Klappen": "Portes et coffre",
+      "Steuern": "Commandes",
+      "Werte": "Valeurs",
+      "Autos (nur Hausansicht)": "Voitures (vue maison uniquement)",
+      "Weitere Autos": "Autres voitures",
+      "Autos nicht in der Hausansicht zeigen": "Ne pas afficher les voitures dans la vue maison",
+      "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.": "La carte reconnaît d'elle-même les intégrations de voiture courantes. Si la vôtre manque, choisissez son appareil ici.",
+      "Szenen": "Scènes",
+      "{0} Szenen": ["{0} scène","{0} scènes"],
+      "alle {0} Szenen": ["{0} scène","les {0} scènes"],
+      "Saugt": "Aspire",
+      "Mäht": "Tond",
+      "In der Station": "À la station",
+      "Bereit": "Prêt",
+      "Pausiert": "En pause",
+      "Fährt zurück": "Retour à la station",
+      "Braucht Hilfe": "Besoin d'aide",
+      "Startet …": "Démarrage …",
+      "Hält an …": "Arrêt …",
+      "starten": "démarrer",
+      "pausieren": "mettre en pause",
+      "zur Station schicken": "renvoyer à la station",
+      "{0} unterwegs": "{0} en marche",
+      "{0} braucht Hilfe": ["{0} a besoin d'aide","{0} ont besoin d'aide"],
+      "{0} braucht Hilfe|Gerät": "{0} : besoin d'aide",
+      "Alle in der Station": "Tous à la station",
+      "Keiner unterwegs": "Aucun en marche",
+      "Gestartet": "Démarré",
+      "Schnellzugriff": "Accès rapide",
+      "Schnellzugriff (nur Hausansicht)": "Accès rapide (vue maison uniquement)",
+      "Eigene Knöpfe (mehrere möglich)": "Vos boutons (plusieurs possibles)",
+      "Ohne Nachfrage starten": "Démarrer sans confirmation",
+      "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.": "Par exemple des scènes, scripts, lampes ou prises.",
+      "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.": "Les scènes, scripts et boutons démarrent alors dès le premier appui.",
+      "alle {0}": "les {0}",
+      "{0} Kameras": ["{0} caméra","{0} caméras"],
+      "Kein Bild": "Pas d'image",
+      "Livebild wird geladen …": "Chargement de la vidéo en direct …",
+      "Live": "En direct",
+      "{0}, Kamera öffnen": "{0}, ouvrir la caméra",
+      "Personalisieren (freiwillig)": "Personnaliser (facultatif)",
+      "Aussehen und Hintergrund": "Apparence et arrière-plan",
+      "Kameras (nur Hausansicht)": "Caméras (vue maison uniquement)",
+      "Räume und Geräte ausblenden": "Masquer des pièces et des appareils",
+      "Angepinnte Kameras (bis zu 4)": "Caméras épinglées (jusqu'à 4)",
+      "Kameras nicht in der Hausansicht zeigen": "Ne pas afficher les caméras dans la vue maison",
+      "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.": "Celles-ci apparaissent directement avec leur image, dans l'ordre choisi. Ouvrez toutes les autres via « Caméras ».",
+      "Solar": "Solaire",
+      "Netz": "Réseau",
+      "Hausverbrauch": "Consommation",
+      "Speicher": "Batterie",
+      "Netzbezug": "Du réseau",
+      "Einspeisung": "Vers le réseau",
+      "Ladestand": "Niveau de charge",
+      "Speicher lädt": "Batterie en charge",
+      "Speicher entlädt": "Batterie en décharge",
+      "Solar jetzt": "Solaire actuel",
+      "Hausverbrauch ca.": "Maison (env.)",
+      "PV-Anlage": "Installation solaire",
+      "Außen": "Extérieur",
+      "Feuchte": "Humidité",
+      "Wind": "Vent",
+      "Regen heute": "Pluie du jour",
+      "Wetter": "Météo",
+      "Status": "État",
+      "Am Griff ziehen, um etwas zu verschieben.": "Faites glisser les poignées pour déplacer les éléments.",
+      "Ohne Raum": "Sans pièce",
+      "Weitere Räume": "Autres pièces",
+      "Räume": "Pièces",
+      "{0} Räume": ["{0} pièce","{0} pièces"],
+      "kein Messwert": "aucune mesure",
+      "Nicht erreichbar": "Inaccessible",
+      "Öffnet …": "Ouverture …",
+      "Schließt …": "Fermeture …",
+      "Zu": "Fermé",
+      "Offen": "Ouvert",
+      "{0} offen": "{0} ouvert",
+      "{0} offen|Fenster": ["{0} ouverte","{0} ouvertes"],
+      "{0} offen|Liste": "{0} à faire",
+      "{0} zu": "{0} fermé",
+      "Rollladen offen": "Volet ouvert",
+      "Rollladen zu": "Volet fermé",
+      "Rollläden zu": "Volets fermés",
+      "{0} Rollläden offen": ["{0} volet ouvert","{0} volets ouverts"],
+      "{0} von {1} Rollläden offen": "{0} volets ouverts sur {1}",
+      "{0} Fenster offen": ["{0} fenêtre ouverte","{0} fenêtres ouvertes"],
+      "{0} Fenster/Türen offen": ["{0} fenêtre/porte ouverte","{0} fenêtres/portes ouvertes"],
+      "Fenster zu": "Fenêtres fermées",
+      "Fenster/Türen zu": "Fenêtres/portes fermées",
+      "An": "Activé",
+      "Aus": "Désactivé",
+      "Nochmal tippen": "Touchez à nouveau",
+      "Starten": "Démarrer",
+      "öffnen": "ouvrir",
+      "anhalten": "arrêter",
+      "schließen": "fermer",
+      "kälter": "plus froid",
+      "wärmer": "plus chaud",
+      "Erkannt": "Détecté",
+      "Ruhig": "Calme",
+      "Luftfeuchte": "Humidité",
+      "Feinstaub": "Particules fines",
+      " · lüften": " · aérer",
+      "Alle Lichter aus": "Tout éteindre",
+      "Alle Lichter aus ({0})": "Tout éteindre ({0})",
+      "Lichter wieder an": "Rallumer",
+      "Rollläden auf": "Ouvrir les volets",
+      "Rollladen auf": "Ouvrir le volet",
+      "Rollläden zu|Knopf": "Fermer les volets",
+      "Rollladen zu|Knopf": "Fermer le volet",
+      "{0} Feuchte": "{0} d'humidité",
+      "Raumluft": "Air intérieur",
+      "Akkus": "Piles",
+      "Niedrigster {0}": "Minimum {0}",
+      "Niedrigste {0}": "Minimum {0}",
+      "Weitere Sensoren": "Autres capteurs",
+      "{0} Werte": ["{0} valeur","{0} valeurs"],
+      "Fitness": "Forme",
+      "Zurück zur Hausübersicht": "Retour à la vue maison",
+      "Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.": "Aucun appareil n'est encore attribué à cette pièce. Dès que vous en attribuez un dans Home Assistant, il apparaît ici.",
+      "Fenster": "Fenêtres",
+      "Alle zu": "Tout fermé",
+      "{0} an": ["{0} allumé","{0} allumés"],
+      "Alle aus": "Tout éteint",
+      "Alle offen": "Tout ouvert",
+      "{0} von {1} offen": "{0} sur {1} ouverts",
+      "Schalter": "Interrupteurs",
+      "Heizung": "Chauffage",
+      "Batterien": "Piles",
+      "Überblick": "Aperçu",
+      "Kategorien": "Catégories",
+      "Unser Haus": "Notre maison",
+      "{0} Lichter an": ["{0} lumière allumée","{0} lumières allumées"],
+      "Licht aus": "Lumières éteintes",
+      "{0} Schalter an": ["{0} interrupteur activé","{0} interrupteurs activés"],
+      "Schalter aus": "Interrupteurs désactivés",
+      "{0} öffnen": "Ouvrir {0}",
+      "Schließen": "Fermer",
+      "Wähle einen Sensor, um sein Diagramm zu sehen.": "Choisissez un capteur pour voir son graphique.",
+      "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen.": "Cette pièce n'existe plus dans Home Assistant. Choisissez-en une autre dans l'éditeur de carte.",
+      "Wähle im Karteneditor einen Raum aus.": "Choisissez une pièce dans l'éditeur de carte.",
+      "Hallo {0}": "Bonjour {0}",
+      "Zurücksetzen": "Réinitialiser",
+      "Fertig": "Terminé",
+      "Effekte": "Effets",
+      "Automatisch": "Automatique",
+      "Automatisch (sparsam)": "Automatique (réduits)",
+      "Sparsam": "Réduits",
+      "Voll": "Complets",
+      "Gilt nur für dieses Gerät": "Valable uniquement pour cet appareil",
+      "Anordnen": "Organiser",
+      "Die Anordnung konnte nicht gespeichert werden.": "La disposition n'a pas pu être enregistrée.",
+      "{0} verschieben, mit Pfeiltasten": "Déplacer {0} avec les flèches",
+      "Noch kein letzter Lichtzustand bekannt.": "Aucun état précédent des lumières connu.",
+      "Keine Konfiguration": "Aucune configuration",
+      "Baut das Dashboard für einen Raum oder das ganze Haus automatisch.": "Crée automatiquement le tableau de bord d'une pièce ou de toute la maison.",
+      "Ansicht": "Vue",
+      "Raum": "Pièce",
+      "Eigener Titel": "Titre personnalisé",
+      "Diese Geräte nie anzeigen": "Ne jamais afficher ces appareils",
+      "Diese Räume ausblenden (nur Hausansicht)": "Masquer ces pièces (vue maison uniquement)",
+      "Begrüßung „Hallo …“ ausblenden": "Masquer le message « Bonjour … »",
+      "Weicher Look": "Style doux",
+      "Solarleistung (mehrere möglich)": "Puissance solaire (plusieurs possibles)",
+      "Speicher-Ladestand": "Niveau de charge de la batterie",
+      "Außentemperatur": "Température extérieure",
+      "Außenfeuchte": "Humidité extérieure",
+      "Zusätzlich im Status anzeigen": "Afficher aussi dans l'état",
+      "Fitnesswerte (mehrere möglich)": "Données de forme (plusieurs possibles)",
+      "Wo anzeigen (nur Hausansicht)": "Où les afficher (vue maison uniquement)",
+      "In diesem Raum": "Dans cette pièce",
+      "Hintergrund": "Arrière-plan",
+      "Bild": "Image",
+      "Farbe 1": "Couleur 1",
+      "Farbe 2": "Couleur 2",
+      "Farbe 3 (freiwillig)": "Couleur 3 (facultatif)",
+      "Richtung": "Direction",
+      "Tempo": "Vitesse",
+      "Stärke": "Intensité",
+      "Abdunkeln": "Assombrir",
+      "Ganzes Haus": "Toute la maison",
+      "Ein Raum": "Une pièce",
+      "Standard": "Par défaut",
+      "Eigenes Bild": "Image personnelle",
+      "Eigener Farbverlauf": "Dégradé personnel",
+      "Bewegt: Polarlicht": "Animé : aurore boréale",
+      "Bewegt: Seide": "Animé : soie",
+      "Bewegt: Lichtstrahlen": "Animé : rayons de lumière",
+      "Bewegt: Wellenlinien": "Animé : vagues",
+      "Bewegt: Lichtpunkte": "Animé : points lumineux",
+      "Weihnachten: Winternacht und Schnee": "Noël : nuit d'hiver et neige",
+      "Auf der Hausübersicht": "Dans la vue maison",
+      "In einem Raum": "Dans une pièce",
+      "Beides": "Les deux",
+      "PV-Anlage (nur Hausansicht)": "Installation solaire (vue maison uniquement)",
+      "Wetter und Status (nur Hausansicht)": "Météo et état (vue maison uniquement)",
+      "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.": "Cartes plus transparentes et couleurs plus pâles, mais moins de contraste.",
+      "Nur für „Eigenes Bild“.": "Uniquement pour « Image personnelle ».",
+      "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.": "Les couleurs s'appliquent au dégradé et à tous les arrière-plans animés sauf Noël.",
+      "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.": "Pour les arrière-plans animés, 100 % est la valeur normale. Ils restent immobiles si « réduire les animations » est activé sur l'appareil.",
+      "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.": "Luminosité de l'aurore, de la soie, des rayons et des vagues, 100 % est la valeur normale.",
+      "Für Farbverlauf und Seide.": "Pour le dégradé et la soie.",
+      "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
+    },
+    nl: {
+      "Lichter": "Lampen",
+      "Steckdosen und Schalter": "Stopcontacten en schakelaars",
+      "Rollläden": "Rolluiken",
+      "Tor": "Poort",
+      "Klima": "Klimaat",
+      "Fenster und Türen": "Ramen en deuren",
+      "Melder": "Melders",
+      "Weitere Geräte": "Meer apparaten",
+      "Kameras": "Camera's",
+      "Roboter": "Robots",
+      "Achtung: {0}": "Let op: {0}",
+      "Achtung, {0} Warnungen": "Let op: {0} waarschuwingen",
+      "Rauch erkannt": "Rook gedetecteerd",
+      "Gas erkannt": "Gas gedetecteerd",
+      "Kohlenmonoxid erkannt": "Koolmonoxide gedetecteerd",
+      "Wasser erkannt": "Water gedetecteerd",
+      "Alarm ausgelöst": "Alarm afgegaan",
+      "Bring dich und andere zuerst in Sicherheit.": "Breng eerst jezelf en anderen in veiligheid.",
+      "Verstanden": "Begrepen",
+      "Warnung": "Waarschuwing",
+      "seit {0}": "sinds {0}",
+      "Personen": "Personen",
+      "Unbekannt": "Onbekend",
+      "Termine und Listen": "Afspraken en lijsten",
+      "Termine": "Afspraken",
+      "Heute": "Vandaag",
+      "Morgen": "Morgen",
+      "ganztägig": "hele dag",
+      "läuft bis {0}": "tot {0}",
+      "Keine Termine in den nächsten 14 Tagen.": "Geen afspraken in de komende 14 dagen.",
+      "Lädt …": "Laden …",
+      "Die Termine sind gerade nicht erreichbar.": "De afspraken zijn nu niet bereikbaar.",
+      "Die Liste ist gerade nicht erreichbar.": "De lijst is nu niet bereikbaar.",
+      "Alles erledigt": "Alles gedaan",
+      "+ {0} mehr": "+ {0} meer",
+      "Hinzufügen": "Toevoegen",
+      "Was fehlt?": "Wat ontbreekt er?",
+      "Zuletzt erledigt": "Laatst afgevinkt",
+      "Noch offen": "Nog open",
+      "{0} abhaken": "{0} afvinken",
+      "{0} wieder auf die Liste": "{0} weer op de lijst",
+      "{0} öffnen (Liste)": "{0} openen",
+      "Warnungen": "Waarschuwingen",
+      "Kein Warnfenster zeigen": "Geen waarschuwingsvenster tonen",
+      "Für diese Melder kein Warnfenster": "Geen waarschuwingsvenster voor deze melders",
+      "Weitere Melder mit Warnfenster": "Meer melders met waarschuwingsvenster",
+      "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.": "Rook, gas, koolmonoxide en water openen vanzelf een waarschuwingsvenster.",
+      "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.": "Regenmelders van weerstations zijn al uitgesloten. Je kunt ze hier toch toevoegen.",
+      "Personen (nur Hausansicht)": "Personen (alleen huisweergave)",
+      "Zeigen, wer zu Hause ist": "Tonen wie er thuis is",
+      "Nur diese Personen": "Alleen deze personen",
+      "Leer lassen, um alle zu zeigen.": "Laat leeg om iedereen te tonen.",
+      "Termine und Listen (nur Hausansicht)": "Afspraken en lijsten (alleen huisweergave)",
+      "Kalender": "Agenda's",
+      "Einkaufs- und Aufgabenlisten": "Boodschappen- en takenlijsten",
+      "Zum Beispiel Listen aus Bring.": "Bijvoorbeeld lijsten uit Bring.",
+      "Musik und TV": "Muziek en tv",
+      "Schlösser": "Sloten",
+      "Schloss": "Slot",
+      "Alarmanlage": "Alarmsysteem",
+      "{0} spielt": "{0} speelt",
+      "{0} spielen": "{0} spelen",
+      "Nichts läuft": "Er speelt niets",
+      "Spielt": "Speelt",
+      "Lautstärke": "Volume",
+      "Stumm": "Gedempt",
+      "Quelle": "Bron",
+      "ausschalten": "uitschakelen",
+      "einschalten": "inschakelen",
+      "nächster Titel": "volgend nummer",
+      "voriger Titel": "vorig nummer",
+      "abspielen": "afspelen",
+      "lauter": "harder",
+      "leiser": "zachter",
+      "Klemmt": "Geblokkeerd",
+      "Alle verriegelt": "Alles vergrendeld",
+      "{0} nicht verriegelt": "{0} niet vergrendeld",
+      "{0} klemmt": "{0} geblokkeerd",
+      "Wird verriegelt …": "Vergrendelen …",
+      "Wird entriegelt …": "Ontgrendelen …",
+      "Unscharf": "Uitgeschakeld",
+      "Scharf": "Ingeschakeld",
+      "Scharf: zu Hause": "Ingeschakeld: thuis",
+      "Scharf: abwesend": "Ingeschakeld: afwezig",
+      "Scharf: Nacht": "Ingeschakeld: nacht",
+      "Scharf: Urlaub": "Ingeschakeld: vakantie",
+      "Wird scharf …": "Inschakelen …",
+      "Wird unscharf …": "Uitschakelen …",
+      "Gleich Alarm: jetzt entschärfen": "Bijna alarm: schakel nu uit",
+      "Alarm!": "Alarm!",
+      "Abwesend": "Afwezig",
+      "Nacht": "Nacht",
+      "Urlaub": "Vakantie",
+      "Entschärfen": "Uitschakelen",
+      "Nächster Termin": "Volgende afspraak",
+      "Kein Termin": "Geen afspraak",
+      "voriger Monat": "vorige maand",
+      "nächster Monat": "volgende maand",
+      "Keine Termine an diesem Tag.": "Geen afspraken op deze dag.",
+      "Kalender anzeigen als": "Agenda's tonen als",
+      "Die nächsten fünf Termine": "De volgende vijf afspraken",
+      "Nur der nächste Termin (kompakt)": "Alleen de volgende afspraak (compact)",
+      "Ganzer Monat": "Hele maand",
+      "Listen anzeigen als": "Lijsten tonen als",
+      "Mit Einträgen": "Met items",
+      "Nur die Anzahl (kompakt)": "Alleen het aantal (compact)",
+      "Musik und Fernseher (nur Hausansicht)": "Muziek en televisie (alleen huisweergave)",
+      "Laufende Geräte nicht in der Hausansicht zeigen": "Spelende apparaten niet in de huisweergave tonen",
+      "Ruhebildschirm": "Ruststand",
+      "Nie": "Nooit",
+      "nach {0} min": "na {0} min",
+      "Uhr und Wetter anzeigen, wenn niemand tippt": "Klok en weer tonen als niemand tikt",
+      "Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.": "Na {0} min zonder aanraking verschijnt een klok met het weer.",
+      "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.": "Verschijnt alleen op dashboardapparaten. Een tik brengt het dashboard terug. Deurbel en waarschuwingen gaan altijd voor.",
+      "Haushaltsgeräte": "Huishoudelijke apparaten",
+      "Läuft": "Bezig",
+      "noch {0}": "nog {0}",
+      "{0} ist fertig": "{0} is klaar",
+      "Hinweise": "Meldingen",
+      "Hinweise und Pop-ups": "Meldingen en pop-ups",
+      "1 Gerät": "1 apparaat",
+      "{0} Geräte": "{0} apparaten",
+      "1 verfügbar": "1 beschikbaar",
+      "{0} verfügbar": "{0} beschikbaar",
+      "Updates": "Updates",
+      "Nicht erreichbare Geräte": "Onbereikbare apparaten",
+      "Update verfügbar": "Update beschikbaar",
+      "{0} Updates verfügbar": "{0} updates beschikbaar",
+      "1 Gerät ist nicht erreichbar": "1 apparaat is niet bereikbaar",
+      "{0} Geräte sind nicht erreichbar": "{0} apparaten zijn niet bereikbaar",
+      "und {0} weitere": "en nog {0}",
+      "Ansehen": "Bekijken",
+      "Seit mindestens 15 Minuten ohne Verbindung.": "Al minstens 15 minuten geen verbinding.",
+      "Alle Geräte sind erreichbar.": "Alle apparaten zijn bereikbaar.",
+      "Alles ist aktuell.": "Alles is up-to-date.",
+      "Dashboard-Gerät": "Dashboardapparaat",
+      "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up.": "Dashboardapparaat aan: deurbel en meldingen openen hier vanzelf als pop-up.",
+      "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.": "Dashboardapparaat uit: hier verschijnen geen pop-ups voor deurbel en meldingen. Bedoeld voor bijvoorbeeld een tablet aan de muur.",
+      "Pop-up testen": "Pop-up testen",
+      "Die Waschmaschine": "De wasmachine",
+      "Pop-ups erscheinen nur auf Dashboard-Geräten": "Pop-ups verschijnen alleen op dashboardapparaten",
+      "Nicht erreichbare Geräte nicht zeigen": "Onbereikbare apparaten niet tonen",
+      "Diese Geräte nie als Ausfall melden": "Deze apparaten nooit als onbereikbaar melden",
+      "Updates nicht zeigen": "Updates niet tonen",
+      "Restzeit von Haushaltsgeräten nicht zeigen": "Resterende tijd van huishoudelijke apparaten niet tonen",
+      "Kein Pop-up, wenn ein Haushaltsgerät fertig ist": "Geen pop-up als een huishoudelijk apparaat klaar is",
+      "Kein Pop-up bei nicht erreichbaren Geräten": "Geen pop-up bij onbereikbare apparaten",
+      "Pop-up bei neuen Updates": "Pop-up bij nieuwe updates",
+      "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "Pop-ups verschijnen alleen op apparaten die je naast \"Effecten\" als dashboardapparaat inschakelt.",
+      "Zum Beispiel ein Drucker, der meistens aus ist.": "Bijvoorbeeld een printer die meestal uit staat.",
+      "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.": "De kaart herkent deurbellen meestal vanzelf. Het venster verschijnt op apparaten die je naast \"Effecten\" als dashboardapparaat inschakelt.",
+      "Es klingelt": "Er wordt aangebeld",
+      "Klingel testen": "Deurbel testen",
+      "Kamera öffnen": "Camera openen",
+      "Nur ein Test": "Alleen een test",
+      "Einstellungen für dieses Gerät": "Instellingen voor dit apparaat",
+      "Türklingel": "Deurbel",
+      "Weitere Klingeln": "Meer deurbellen",
+      "Kamera zur Klingel": "Camera bij de deurbel",
+      "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.": "Alleen nodig als de camera niet bij hetzelfde apparaat hoort als de deurbel.",
+      "Autos": "Auto's",
+      "Auto": "Auto",
+      "{0} Reichweite": "{0} bereik",
+      "Tank {0}": "Tank {0}",
+      "Tank": "Tank",
+      "Lädt": "Laadt",
+      "Lädt, noch {0}": "Laadt, nog {0}",
+      "Angesteckt": "Aangesloten",
+      "Verriegelt": "Vergrendeld",
+      "Nicht verriegelt": "Niet vergrendeld",
+      "Verriegeln": "Vergrendelen",
+      "Entriegeln": "Ontgrendelen",
+      "Moment …": "Moment …",
+      "Klima an": "Airco aan",
+      "Klima aus": "Airco uit",
+      "Zu Hause": "Thuis",
+      "Unterwegs": "Onderweg",
+      "Türen und Klappen": "Deuren en kleppen",
+      "Steuern": "Bediening",
+      "Werte": "Waarden",
+      "Autos (nur Hausansicht)": "Auto's (alleen huisweergave)",
+      "Weitere Autos": "Meer auto's",
+      "Autos nicht in der Hausansicht zeigen": "Auto's niet in de huisweergave tonen",
+      "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.": "De kaart herkent gangbare auto-integraties vanzelf. Ontbreekt jouw auto, kies hier dan het apparaat.",
+      "Szenen": "Scènes",
+      "{0} Szenen": ["{0} scène","{0} scènes"],
+      "alle {0} Szenen": ["{0} scène","alle {0} scènes"],
+      "Saugt": "Zuigt",
+      "Mäht": "Maait",
+      "In der Station": "In het station",
+      "Bereit": "Klaar",
+      "Pausiert": "Gepauzeerd",
+      "Fährt zurück": "Rijdt terug",
+      "Braucht Hilfe": "Heeft hulp nodig",
+      "Startet …": "Start …",
+      "Hält an …": "Stopt …",
+      "starten": "starten",
+      "pausieren": "pauzeren",
+      "zur Station schicken": "naar het station sturen",
+      "{0} unterwegs": "{0} bezig",
+      "{0} braucht Hilfe": ["{0} heeft hulp nodig","{0} hebben hulp nodig"],
+      "{0} braucht Hilfe|Gerät": "{0} heeft hulp nodig",
+      "Alle in der Station": "Alle in het station",
+      "Keiner unterwegs": "Geen bezig",
+      "Gestartet": "Gestart",
+      "Schnellzugriff": "Snelle toegang",
+      "Schnellzugriff (nur Hausansicht)": "Snelle toegang (alleen huisweergave)",
+      "Eigene Knöpfe (mehrere möglich)": "Eigen knoppen (meerdere mogelijk)",
+      "Ohne Nachfrage starten": "Starten zonder bevestiging",
+      "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.": "Bijvoorbeeld scènes, scripts, lampen of stopcontacten.",
+      "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.": "Scènes, scripts en knoppen starten dan al bij de eerste tik.",
+      "alle {0}": "alle {0}",
+      "{0} Kameras": ["{0} camera","{0} camera's"],
+      "Kein Bild": "Geen beeld",
+      "Livebild wird geladen …": "Livebeeld wordt geladen …",
+      "Live": "Live",
+      "{0}, Kamera öffnen": "{0}, camera openen",
+      "Personalisieren (freiwillig)": "Personaliseren (optioneel)",
+      "Aussehen und Hintergrund": "Uiterlijk en achtergrond",
+      "Kameras (nur Hausansicht)": "Camera's (alleen huisweergave)",
+      "Räume und Geräte ausblenden": "Ruimtes en apparaten verbergen",
+      "Angepinnte Kameras (bis zu 4)": "Vastgezette camera's (maximaal 4)",
+      "Kameras nicht in der Hausansicht zeigen": "Camera's niet in de huisweergave tonen",
+      "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.": "Deze verschijnen direct met beeld, in de gekozen volgorde. Alle andere open je via \"Camera's\".",
+      "Solar": "Zonne-energie",
+      "Netz": "Net",
+      "Hausverbrauch": "Huisverbruik",
+      "Speicher": "Accu",
+      "Netzbezug": "Van het net",
+      "Einspeisung": "Naar het net",
+      "Ladestand": "Laadniveau",
+      "Speicher lädt": "Accu laadt",
+      "Speicher entlädt": "Accu ontlaadt",
+      "Solar jetzt": "Zon nu",
+      "Hausverbrauch ca.": "Huis (ca.)",
+      "PV-Anlage": "Zonnepanelen",
+      "Außen": "Buiten",
+      "Feuchte": "Vochtigheid",
+      "Wind": "Wind",
+      "Regen heute": "Regen vandaag",
+      "Wetter": "Weer",
+      "Status": "Status",
+      "Am Griff ziehen, um etwas zu verschieben.": "Sleep aan de greep om iets te verplaatsen.",
+      "Ohne Raum": "Geen ruimte",
+      "Weitere Räume": "Meer ruimtes",
+      "Räume": "Ruimtes",
+      "{0} Räume": ["{0} ruimte","{0} ruimtes"],
+      "kein Messwert": "geen meting",
+      "Nicht erreichbar": "Niet bereikbaar",
+      "Öffnet …": "Gaat open …",
+      "Schließt …": "Gaat dicht …",
+      "Zu": "Dicht",
+      "Offen": "Open",
+      "{0} offen": "{0} open",
+      "{0} offen|Fenster": "{0} open",
+      "{0} offen|Liste": "{0} open",
+      "{0} zu": "{0} dicht",
+      "Rollladen offen": "Rolluik open",
+      "Rollladen zu": "Rolluik dicht",
+      "Rollläden zu": "Rolluiken dicht",
+      "{0} Rollläden offen": ["{0} rolluik open","{0} rolluiken open"],
+      "{0} von {1} Rollläden offen": "{0} van {1} rolluiken open",
+      "{0} Fenster offen": ["{0} raam open","{0} ramen open"],
+      "{0} Fenster/Türen offen": ["{0} raam/deur open","{0} ramen/deuren open"],
+      "Fenster zu": "Ramen dicht",
+      "Fenster/Türen zu": "Ramen/deuren dicht",
+      "An": "Aan",
+      "Aus": "Uit",
+      "Nochmal tippen": "Nogmaals tikken",
+      "Starten": "Starten",
+      "öffnen": "openen",
+      "anhalten": "stoppen",
+      "schließen": "sluiten",
+      "kälter": "kouder",
+      "wärmer": "warmer",
+      "Erkannt": "Gedetecteerd",
+      "Ruhig": "Rustig",
+      "Luftfeuchte": "Luchtvochtigheid",
+      "Feinstaub": "Fijnstof",
+      " · lüften": " · ventileren",
+      "Alle Lichter aus": "Alle lampen uit",
+      "Alle Lichter aus ({0})": "Alle lampen uit ({0})",
+      "Lichter wieder an": "Lampen weer aan",
+      "Rollläden auf": "Rolluiken open",
+      "Rollladen auf": "Rolluik open",
+      "Rollläden zu|Knopf": "Rolluiken sluiten",
+      "Rollladen zu|Knopf": "Rolluik sluiten",
+      "{0} Feuchte": "{0} vochtigheid",
+      "Raumluft": "Binnenlucht",
+      "Akkus": "Batterijen",
+      "Niedrigster {0}": "Laagste {0}",
+      "Niedrigste {0}": "Laagste {0}",
+      "Weitere Sensoren": "Meer sensoren",
+      "{0} Werte": ["{0} waarde","{0} waarden"],
+      "Fitness": "Fitness",
+      "Zurück zur Hausübersicht": "Terug naar het huisoverzicht",
+      "Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.": "Aan deze ruimte zijn nog geen apparaten toegewezen. Zodra je er in Home Assistant een toewijst, verschijnt het hier.",
+      "Fenster": "Ramen",
+      "Alle zu": "Alles dicht",
+      "{0} an": "{0} aan",
+      "Alle aus": "Alles uit",
+      "Alle offen": "Alles open",
+      "{0} von {1} offen": "{0} van {1} open",
+      "Schalter": "Schakelaars",
+      "Heizung": "Verwarming",
+      "Batterien": "Batterijen",
+      "Überblick": "Overzicht",
+      "Kategorien": "Categorieën",
+      "Unser Haus": "Ons huis",
+      "{0} Lichter an": ["{0} lamp aan","{0} lampen aan"],
+      "Licht aus": "Lampen uit",
+      "{0} Schalter an": ["{0} schakelaar aan","{0} schakelaars aan"],
+      "Schalter aus": "Schakelaars uit",
+      "{0} öffnen": "{0} openen",
+      "Schließen": "Sluiten",
+      "Wähle einen Sensor, um sein Diagramm zu sehen.": "Kies een sensor om de grafiek te zien.",
+      "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen.": "Deze ruimte bestaat niet meer in Home Assistant. Kies een andere in de kaarteditor.",
+      "Wähle im Karteneditor einen Raum aus.": "Kies een ruimte in de kaarteditor.",
+      "Hallo {0}": "Hallo {0}",
+      "Zurücksetzen": "Resetten",
+      "Fertig": "Klaar",
+      "Effekte": "Effecten",
+      "Automatisch": "Automatisch",
+      "Automatisch (sparsam)": "Automatisch (zuinig)",
+      "Sparsam": "Zuinig",
+      "Voll": "Volledig",
+      "Gilt nur für dieses Gerät": "Geldt alleen voor dit apparaat",
+      "Anordnen": "Indelen",
+      "Die Anordnung konnte nicht gespeichert werden.": "De indeling kon niet worden opgeslagen.",
+      "{0} verschieben, mit Pfeiltasten": "{0} verplaatsen met de pijltoetsen",
+      "Noch kein letzter Lichtzustand bekannt.": "Nog geen vorige lampstand bekend.",
+      "Keine Konfiguration": "Geen configuratie",
+      "Baut das Dashboard für einen Raum oder das ganze Haus automatisch.": "Bouwt automatisch het dashboard voor een ruimte of het hele huis.",
+      "Ansicht": "Weergave",
+      "Raum": "Ruimte",
+      "Eigener Titel": "Eigen titel",
+      "Diese Geräte nie anzeigen": "Deze apparaten nooit tonen",
+      "Diese Räume ausblenden (nur Hausansicht)": "Deze ruimtes verbergen (alleen huisweergave)",
+      "Begrüßung „Hallo …“ ausblenden": "Begroeting \"Hallo …\" verbergen",
+      "Weicher Look": "Zachte look",
+      "Solarleistung (mehrere möglich)": "Zonnevermogen (meerdere mogelijk)",
+      "Speicher-Ladestand": "Laadniveau van de accu",
+      "Außentemperatur": "Buitentemperatuur",
+      "Außenfeuchte": "Buitenvochtigheid",
+      "Zusätzlich im Status anzeigen": "Ook in de status tonen",
+      "Fitnesswerte (mehrere möglich)": "Fitnesswaarden (meerdere mogelijk)",
+      "Wo anzeigen (nur Hausansicht)": "Waar tonen (alleen huisweergave)",
+      "In diesem Raum": "In deze ruimte",
+      "Hintergrund": "Achtergrond",
+      "Bild": "Afbeelding",
+      "Farbe 1": "Kleur 1",
+      "Farbe 2": "Kleur 2",
+      "Farbe 3 (freiwillig)": "Kleur 3 (optioneel)",
+      "Richtung": "Richting",
+      "Tempo": "Snelheid",
+      "Stärke": "Sterkte",
+      "Abdunkeln": "Verduisteren",
+      "Ganzes Haus": "Hele huis",
+      "Ein Raum": "Eén ruimte",
+      "Standard": "Standaard",
+      "Eigenes Bild": "Eigen afbeelding",
+      "Eigener Farbverlauf": "Eigen kleurverloop",
+      "Bewegt: Polarlicht": "Bewegend: noorderlicht",
+      "Bewegt: Seide": "Bewegend: zijde",
+      "Bewegt: Lichtstrahlen": "Bewegend: lichtstralen",
+      "Bewegt: Wellenlinien": "Bewegend: golflijnen",
+      "Bewegt: Lichtpunkte": "Bewegend: lichtpunten",
+      "Weihnachten: Winternacht und Schnee": "Kerst: winternacht en sneeuw",
+      "Auf der Hausübersicht": "In het huisoverzicht",
+      "In einem Raum": "In een ruimte",
+      "Beides": "Beide",
+      "PV-Anlage (nur Hausansicht)": "Zonnepanelen (alleen huisweergave)",
+      "Wetter und Status (nur Hausansicht)": "Weer en status (alleen huisweergave)",
+      "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.": "Doorzichtigere kaarten en blekere kleuren, maar minder contrast.",
+      "Nur für „Eigenes Bild“.": "Alleen voor \"Eigen afbeelding\".",
+      "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.": "De kleuren gelden voor het kleurverloop en alle bewegende achtergronden behalve Kerst.",
+      "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.": "Voor bewegende achtergronden, normaal is 100%. Ze staan stil als \"beweging verminderen\" op het apparaat aanstaat.",
+      "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.": "Helderheid van noorderlicht, zijde, lichtstralen en golflijnen, normaal is 100%.",
+      "Für Farbverlauf und Seide.": "Voor kleurverloop en zijde.",
+      "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Zonder waarde kiest de kaart een waarde waarbij de tekst leesbaar blijft.",
+    },
   };
   let lang = "de";
   const useLang = (hass) => {
@@ -392,10 +1164,11 @@
     return next !== lang && ((lang = next), true);
   };
   const tr = (de, ...v) => {
-    const x = TEXT[lang]?.[de] ?? de.split("|")[0];
-    return (Array.isArray(x) ? x[Number(v[0]) === 1 ? 0 : 1] : x).replace(/\{(\d)\}/g, (_, i) => v[i]);
+    const x = (TEXT[lang]?.[de] ?? (lang !== "de" && TEXT.en[de])) || de.split("|")[0];
+    return (Array.isArray(x) ? x[Number(v[0]) === 1 || (lang === "fr" && Number(v[0]) === 0) ? 0 : 1] : x).replace(/\{(\d)\}/g, (_, i) => v[i]);
   };
-  const percent = (n) => `${n}${lang === "de" ? "\u00a0" : ""}%`;
+  const spaced = () => lang === "de" || lang === "fr"; // Leerzeichen vor dem Prozentzeichen
+  const percent = (n) => `${n}${spaced() ? "\u00a0" : ""}%`;
 
   // ---------------------------------------------------------------- Regeln
   const CATEGORY = {
@@ -706,6 +1479,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .now .round{position:relative;width:46px;height:46px;flex:none;margin-left:auto}.keys{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}.keys>*{pointer-events:auto}.keys>span{flex:1;pointer-events:none}.keys .round{width:46px;height:46px;flex:none}.keys .round.big{width:54px;height:54px;background:rgba(255,255,255,.2)}.keys .act{padding:0 16px;min-height:46px;background:rgba(0,0,0,.3)}
 .vol.pill{position:relative;min-height:52px;background:rgba(0,0,0,.3)}.vol .fill{background:rgba(255,255,255,.22)}
 .guard .acts{position:relative;gap:8px}.guard .act{flex:1 1 40%;justify-content:center;padding:0 10px}.guard .act:not(.orange){background:rgba(0,0,0,.3)}
+dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:#05060a;color:#e9ebf2;outline:0;cursor:pointer;overflow:hidden}
+.idle[open]{display:grid;place-items:center}.clock{text-align:center;display:grid;gap:max(8px,1.6vmin);justify-items:center;max-width:88vw}.clock p{margin:0;font-size:max(18px,3.4vmin);color:#c3c7d4}
+.clock time{font-size:min(20vw,36vh);line-height:1;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .sky{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:max(20px,4.4vmin)}.clock .sky b{color:#e9ebf2}.clock .i{width:1.3em;height:1.3em;flex:none}
+.clock ul{list-style:none;margin:max(6px,1.6vmin) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:max(16px,2.6vmin);color:#c3c7d4;max-width:100%}.clock li{display:flex;align-items:center;gap:9px;min-width:0}.clock li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:76vw}
 .note2{flex:1 1 100%;font-size:14px}
 @container(min-width:561px){.head .acts:has(.note2){margin-left:auto;flex-direction:row-reverse}.head .acts [data-k=done]{order:-1}.head .note2{flex:none;width:0;min-width:100%;text-align:right}}
 @media(min-width:900px){.tips.tips{margin:0 22px 0 auto}}
@@ -800,15 +1578,27 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 @media(prefers-reduced-transparency:reduce){${SOLID}}`;
 
   // ---------------------------------------------------------------- Karte
+  const TOUCH = ["pointerdown", "pointermove", "keydown", "wheel"];
+  let IDLE = null; // Bei mehreren Karten auf einer Seite zeigt nur eine die Uhr.
+  const SKY = { sunny: "sun", "clear-night": "moon", rainy: "drop", pouring: "drop", lightning: "bolt", "lightning-rainy": "bolt", windy: "air", "windy-variant": "air" };
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog><dialog class="ring alarm" role="alertdialog" aria-label="Warnung"></dialog><div class="tips" role="status"></div>`;
+      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog><dialog class="ring alarm" role="alertdialog" aria-label="Warnung"></dialog><dialog class="idle" aria-label="Uhr"></dialog><div class="tips" role="status"></div>`;
       this._root = this.shadowRoot.querySelector(".wrap");
       this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._warnDlg = this.shadowRoot.querySelector(".alarm"); this._alarms = null; this._warn = [];
       for (const ev of ["cancel", "close"]) this._warnDlg.addEventListener(ev, () => this._warnClose());
+      this._idleDlg = this.shadowRoot.querySelector(".idle"); this._idleAt = Date.now(); this._idleMin = null;
+      this._idleDlg.addEventListener("click", (e) => { e.stopPropagation(); this._idleClose(); });
+      this._idleDlg.addEventListener("close", () => this._idleClose());
+      this._onTouch = (e) => {
+        if (e.type === "pointermove" && (e.pointerType !== "mouse" || !(e.movementX || e.movementY))) return;
+        this._idleAt = Date.now();
+        // Ein Finger weckt erst beim Loslassen, sonst träfe das Tippen gleich etwas auf dem Dashboard.
+        if (this._idleDlg.open && ["pointermove", "keydown"].includes(e.type)) { if (e.type === "keydown") e.preventDefault(); this._idleClose(); }
+      };
       this._tipBox = this.shadowRoot.querySelector(".tips"); this._tips = new Map(); this._outAt = 0; this._out = []; this._ups = [];
       try { this._tipBox.popover = "manual"; } catch { /* alter Browser */ }
       try { this._seen = JSON.parse(localStorage.getItem("raum-dashboard:gesehen")) || {}; } catch { this._seen = {}; }
@@ -849,7 +1639,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -883,6 +1673,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
               { name: "warn_off", selector: { entity: { filter: [{ domain: "binary_sensor", device_class: Object.keys(DANGER) }, { domain: "alarm_control_panel" }], multiple: true } } },
               { name: "warn_more", selector: { entity: { filter: { domain: "binary_sensor" }, multiple: true } } },
               { name: "hide_warnings", selector: { boolean: {} } },
+            ] },
+            { type: "expandable", name: "", title: tr("Ruhebildschirm"), icon: "mdi:clock-outline", flatten: true, schema: [
+              { name: "idle_after", selector: { select: { mode: "dropdown", options: [{ value: "0", label: tr("Nie") }, ...[1, 2, 5, 10, 30].map((n) => ({ value: String(n), label: `${tr("nach {0} min", n)}${n === 5 ? ` (${tr("Standard")})` : ""}` }))] } } },
             ] },
             { type: "expandable", name: "", title: tr("Hinweise und Pop-ups"), icon: "mdi:bell-badge", flatten: true, schema: [
               { name: "no_popup_done", selector: { boolean: {} } },
@@ -924,7 +1717,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -956,7 +1749,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
+    connectedCallback() { this._idleAt = Date.now(); clearInterval(this._idleTimer); this._idleTimer = setInterval(() => this._idleTick(), 1000); for (const ev of TOUCH) window.addEventListener(ev, this._onTouch, { capture: true, passive: ev !== "keydown" }); clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -965,10 +1758,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Zusammen mit bewegtem Hintergrund und Weichzeichnern müsste der Browser jedes Bild mehrfach
     // berechnen und flackert. Solange ruht beides.
     _calmCheck() {
-      this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
+      this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || this._idleDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { clearInterval(this._idleTimer); for (const ev of TOUCH) window.removeEventListener(ev, this._onTouch, { capture: true }); this._idleClose(); clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -1027,7 +1820,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "idle_after", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
       this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...[...this._machines.values()].flatMap((m) => [m.time, m.state]), ...weather, ...cfg, ...(this._config.show_people ? this._people() : [])])].filter(Boolean);
     }
     // Ein Haushaltsgerät hat einen Sensor für die Restzeit und einen für den Zustand.
@@ -1066,6 +1859,47 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const big = p === "bad" ? tr("Braucht Hilfe") : p === "done" ? tr("Fertig") : p === "pause" ? tr("Pausiert") : p === "run" ? rest || tr("Läuft") : tr(this._phase(m) ? "Aus" : "Nicht erreichbar");
       return this._pill({ tone: { run: "blue", done: "green", pause: "orange", bad: "red" }[p] || "", ic: "washer", small: p === "pause" && rest ? `${m.name}, ${rest}` : m.name, big, id: m.state, k: id, act: "info" });
     }
+    // --- Ruhebildschirm: Uhr und Wetter, wenn ein Dashboard-Gerät eine Weile nicht berührt wird
+    _idleAfter() { const n = Number(this._config.idle_after ?? 5); return this._bellOn() && n > 0 ? n : 0; }
+    _idleTick() {
+      if (!this._index || document.hidden) return;
+      const n = this._idleAfter(), busy = this._ring || this._warn.length;
+      if (this._idleDlg.open) {
+        if (!n || busy) return this._idleClose();
+        if (new Date().getMinutes() !== this._idleMin) this._idleDraw();
+        return;
+      }
+      // Ist noch ein Fenster offen, etwa ein Kamerabild, wird länger gewartet.
+      this._calmCheck();
+      if (!n || busy || this._edit || this._fxOpen || this._drag || (IDLE && IDLE !== this) || !this.getClientRects().length || Date.now() - this._idleAt < n * 6e4 * (this._calm ? 6 : 1)) return;
+      IDLE = this; this._idleDraw(); this._idleDlg.showModal(); this._calmCheck();
+      // Offene Hinweise bleiben über der Uhr sichtbar.
+      if (this._tips.size && this._tipBox.showPopover) { if (this._tipBox.matches(":popover-open")) this._tipBox.hidePopover(); this._tipBox.showPopover(); }
+    }
+    _idleClose() {
+      if (IDLE === this) IDLE = null;
+      this._idleAt = Date.now();
+      if (!this._idleDlg.open) return;
+      this._idleDlg.close(); this._idleDlg.replaceChildren(); this._calmCheck();
+    }
+    _idleDraw() { this._idleMin = new Date().getMinutes(); this._put(this._idleDlg, this._viewIdle()); }
+    _viewIdle() {
+      const c = this._config, now = new Date(), min = now.getMinutes(), { all } = this._index, facts = [];
+      const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.") && this._ok(id)), w = wid && this._s(wid);
+      const temp = c.outdoor_temperature && this._s(c.outdoor_temperature) ? this._val(c.outdoor_temperature, 1) : w?.attributes.temperature != null ? `${this._num(w.attributes.temperature)}\u00a0${w.attributes.temperature_unit || this._deg().trim()}` : "";
+      const sky = w ? this._hass.formatEntityState?.(w) || "" : "", ic = w ? SKY[w.state] || "cloud" : "thermo";
+      const e = this._events?.items?.find((x) => x.b > now);
+      if (e && this._feedOn()) facts.push(["calendar", "blue", [this._day(e.a), e.all ? "" : e.a < now ? tr("läuft bis {0}", this._time(e.b)) : this._time(e.a), e.title].filter(Boolean).join(" · ")]);
+      for (const [id, m] of this._machines) {
+        const p = this._machState(id), left = p === "run" ? this._left(m) : null;
+        if (["run", "done", "bad"].includes(p)) facts.push(["washer", { run: "blue", done: "green", bad: "red" }[p], `${m.name}: ${p === "bad" ? tr("Braucht Hilfe") : p === "done" ? tr("Fertig") : left ? tr("noch {0}", this._mins(left)) : tr("Läuft")}`]);
+      }
+      const open = all.flatMap((r) => r.windows).filter((id) => this._s(id)?.state === "on").length;
+      if (open) facts.push(["window", "orange", lang === "de" && open === 1 ? "1 Fenster/Tür offen" : tr("{0} Fenster/Türen offen", open)]);
+      // Der Inhalt wandert jede Minute ein wenig, damit sich auf dem Bildschirm nichts einbrennt.
+      return `<div class="clock" data-k="c" style="transform:translate(${(min % 5 - 2) * 7}px,${(min % 7 - 3) * 5}px)"><time>${esc(this._time(now))}</time><p>${esc(now.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }))}</p>${temp || sky ? `<p class="sky">${icon(ic, "blue")}<b>${esc(temp)}</b>${sky ? `<span>${esc(sky)}</span>` : ""}</p>` : ""}${facts.length ? `<ul>${facts.slice(0, 4).map(([i, t, x]) => `<li>${icon(i, t)}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}</div>`;
+    }
+    _feedOn() { return list(this._config.calendars).length > 0; }
     // --- Hinweise: Ausfälle, Updates und fertige Geräte
     // Einzelne fehlende Werte sind normal. Ein Ausfall ist nur, wenn vom ganzen Gerät nichts mehr kommt.
     _findOut() {
@@ -1198,7 +2032,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!s || ["unavailable", "unknown"].includes(s.state)) return tr("kein Messwert");
       if (s.state === "" || Number.isNaN(Number(s.state))) return this._hass.formatEntityState?.(s) ?? s.state;
       const u = s.attributes.unit_of_measurement;
-      return this._num(s.state, digits) + (u ? (u === "%" && lang !== "de" ? u : `\u00a0${u}`) : "");
+      return this._num(s.state, digits) + (u ? (u === "%" && !spaced() ? u : `\u00a0${u}`) : "");
     }
     _deg() { return `\u00a0${this._hass.config?.unit_system?.temperature || "°C"}`; }
     _name(id, room) {
@@ -1388,7 +2222,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (this._carCharges(c)) { const left = this._carLeft(c); out.push(["green", "plug", left ? tr("Lädt, noch {0}", left) : tr("Lädt")]); }
       else if (this._has(c.plug) && ["on", "plugged", "connected"].includes(this._s(c.plug).state)) out.push(["mute", "plug", tr("Angesteckt")]);
       if (locked != null) out.push([locked ? "green" : "orange", locked ? "lock" : "unlock", tr(locked ? "Verriegelt" : "Nicht verriegelt")]);
-      if (open.length) out.push(["orange", "door", tr("{0} offen", open.length > 1 ? open.length : this._name(open[0], c))]);
+      if (open.length) out.push(["orange", "door", open.length > 1 ? tr("{0} offen|Fenster", open.length) : tr("{0} offen", this._name(open[0], c))]);
       if (this._has(c.place)) { const st = this._s(c.place).state; out.push(["mute", "home", st === "home" ? tr("Zu Hause") : st === "not_home" ? tr("Unterwegs") : st]); }
       return out;
     }
@@ -1660,7 +2494,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return t <= 0 ? tr("Heute") : t === 1 ? tr("Morgen") : d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
     }
     _event(e, i) {
-      const time = (d) => d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }), when = e.all ? tr("ganztägig") : e.a < new Date() ? tr("läuft bis {0}", time(e.b)) : time(e.a);
+      const time = (d) => this._time(d), when = e.all ? tr("ganztägig") : e.a < new Date() ? tr("läuft bis {0}", time(e.b)) : time(e.a);
       return `<div class="ev" data-k="e${i}"><span>${esc(this._day(e.a))}</span><div><b>${esc(e.title)}</b><span>${esc(when)}${e.place ? ` · ${esc(e.place)}` : ""}</span></div></div>`;
     }
     _eventRows(n) {
@@ -1688,19 +2522,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _listPill(id) {
       const l = this._lists.get(id), n = l?.items?.filter((i) => i.status !== "completed").length;
-      return this._pill({ ic: this._ic(id, "cart"), icTone: n ? "green" : "mute", small: this._name(id), big: n == null ? tr(l?.bad ? "Nicht erreichbar" : "Lädt …") : n ? tr("{0} offen", n) : tr("Alles erledigt"), act: "popup", id: "list", x: id, k: id });
+      return this._pill({ ic: this._ic(id, "cart"), icTone: n ? "green" : "mute", small: this._name(id), big: n == null ? tr(l?.bad ? "Nicht erreichbar" : "Lädt …") : n ? tr("{0} offen|Liste", n) : tr("Alles erledigt"), act: "popup", id: "list", x: id, k: id });
     }
     _nextPill() {
       const v = this._events, e = v?.items?.[0], time = e && !e.all && (e.a < new Date() ? tr("läuft bis {0}", this._time(e.b)) : this._time(e.a));
       return this._pill({ ic: "calendar", icTone: "blue", small: e ? [this._day(e.a), time].filter(Boolean).join(", ") : tr("Nächster Termin"), big: e ? e.title : tr(v?.items ? "Kein Termin" : v?.bad ? "Nicht erreichbar" : "Lädt …"), act: "popup", id: "events", k: "calendar" });
     }
-    _time(d) { return d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }); }
+    _time(d) { const f = this._hass?.locale?.time_format; return d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", ...(f === "12" ? { hour12: true } : f === "24" && { hourCycle: "h23" }) }); }
     _iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     _weekStart() {
       const own = { monday: 1, sunday: 0, saturday: 6 }[this._hass.locale?.first_weekday];
       if (own != null) return own;
       try { const l = new Intl.Locale(this._hass.locale?.language || lang), w = l.getWeekInfo?.() ?? l.weekInfo; if (w) return w.firstDay % 7; } catch { /* alter Browser */ }
-      return lang === "de" ? 1 : 0;
+      return lang === "en" ? 0 : 1;
     }
     // Alle Tage des gezeigten Monatsblatts, immer ganze Wochen
     _sheetDays() {
@@ -1847,7 +2681,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
       for (const id of flat("gates")) add(st, id, { ic: this._ic(id, "door"), icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
-      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
+      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen|Fenster", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
 
       if (this._out.length) add(st, "offline", { ic: "unplug", icTone: "orange", small: tr("Nicht erreichbar"), big: this._out.length === 1 ? tr("1 Gerät") : tr("{0} Geräte", this._out.length), act: "popup", id: "offline" });
@@ -1957,6 +2791,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
+      if (this._idleDlg.open) { if (this._ring || this._warn.length) this._idleClose(); else this._idleDraw(); }
       if (this._popup) {
         this._put(this._dlg, this._viewPopup());
         if (!this._dlg.open && this.isConnected) { this._dlg.showModal(); this._calmCheck(); }
@@ -2213,7 +3048,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const on = this._bellOn();
       return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Dashboard-Gerät")}: ${tr(on ? "An" : "Aus")}</button>${on ? `${this._bells?.length ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}<button class="act" data-k="tiptest" data-a="tiptest">${tr("Pop-up testen")}</button>` : ""}`;
     }
-    _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}</p>`; }
+    _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}${this._idleAfter() ? ` ${tr("Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.", this._idleAfter())}` : ""}</p>`; }
     _fxButton() { return this._bellButton() + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
       if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }

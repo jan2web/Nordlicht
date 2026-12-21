@@ -8,7 +8,7 @@ A Home Assistant card that builds your dashboard for you. Pick a room and it fin
 
 ![House view with all rooms](https://raw.githubusercontent.com/jan2web/Nordlicht/main/images/house.png)
 
-The card follows the language set in Home Assistant: German for German users, English for everyone else.
+The card follows the language set in Home Assistant: German, English, French and Dutch. Everyone else sees English.
 
 ## Features
 
@@ -22,6 +22,7 @@ The card follows the language set in Home Assistant: German for German users, En
 - **Notices:** the status area shows devices that have been completely unavailable for at least 15 minutes, and available updates.
 - **Appliances:** washing machine, dryer and dishwasher with remaining time (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard device:** turn this on for a wall tablet, for example. Only there do the doorbell window and small pop-ups appear, for a finished washing machine or an unavailable device. Phones and computers stay quiet.
+- **Idle screen:** if nobody touches a dashboard device for 5 minutes, it shows a large clock with date, weather, the next event and running appliances. A tap brings the dashboard back. Doorbell and alerts always come first. You can change the time or turn it off.
 - **People:** shows who is at home, if you want it to.
 - **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
@@ -182,6 +183,7 @@ The order applies to all users, and only administrators can change it. Older ver
 | `no_popup_done` | `true`: no pop-up when an appliance is done |
 | `no_popup_offline` | `true`: no pop-up for unavailable devices |
 | `popup_updates` | `true`: pop-up for new updates (off by default) |
+| `idle_after` | Minutes without a touch until the clock appears on dashboard devices: `"1"`, `"2"`, `"5"` (default), `"10"`, `"30"`, or `"0"` for never |
 | `offline_off` | Devices that are never reported as unavailable, such as a printer that is usually off (list of device IDs) |
 | `hide_offline`, `hide_updates`, `hide_machines` | `true` hides unavailable devices, updates or appliances |
 | `show_people` | `true` shows who is at home |
