@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0-beta.6
+/* Nordlicht für Home Assistant – Version 1.1.0
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.

@@ -18,4 +18,4 @@ jobs:
         run: |
           art=()
           case "$TAG" in *-*) art=(--prerelease) ;; esac
-          gh release create "$TAG" --verify-tag "${art[@]}" --title "$TAG" --notes "$(printf '%s' "$MESSAGE" | head -n 1)"
+          gh release create "$TAG" --verify-tag "${art[@]}" --title "$TAG" --notes "$(printf '%s' "$MESSAGE" | grep -v '^Co-Authored-By')"
