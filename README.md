@@ -16,10 +16,12 @@ The card follows the language set in Home Assistant: German for German users, En
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
-- **Alert window:** smoke, gas, carbon monoxide or water opens a large red window, which you can turn off for each detector. Rain sensors of weather stations are left out. It only appears on an open dashboard and does not replace a smoke alarm.
+- **Music and TV:** speakers and TVs with picture, title, playback, volume and source. What is playing also appears in the house view.
+- **Locks and alarm system:** lock with one tap; unlocking, arming and disarming need a second tap. If a code is needed, Home Assistant asks for it in its own window.
+- **Alert window:** smoke, gas, carbon monoxide, water or a triggered alarm system opens a large red window, which you can turn off for each detector. Rain sensors of weather stations are left out. It only appears on an open dashboard and does not replace a smoke alarm.
 - **People:** shows who is at home, if you want it to.
-- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring.
-- **Doorbell:** when someone rings, a large window shows the doorbell's live picture. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
+- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
+- **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
 - **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
 - **Scenes:** every room shows its scenes in a section of its own.
 - **Quick access:** your own buttons for scenes, scripts and devices.
@@ -171,13 +173,16 @@ The order applies to all users, and only administrators can change it. Older ver
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
-| `warn_off` | Detectors that should not open an alert window |
+| `warn_off` | Detectors or alarm systems that should not open an alert window |
 | `warn_more` | More detectors with an alert window (`binary_sensor` entities) |
 | `hide_warnings` | `true` turns the alert window off completely |
 | `show_people` | `true` shows who is at home |
 | `people` | Show only these people (empty: everyone) |
 | `calendars` | Calendars whose events are shown |
+| `calendar_view` | `list` (next five events, default), `next` (only the next event) or `month` (whole month) |
 | `lists` | Shopping and to-do lists (`todo` entities) |
+| `list_view` | `items` (with items, default) or `count` (only the count) |
+| `hide_media` | `true` hides playing devices in the house view |
 | `doorbells` | More doorbells that are not found automatically (list of `event` or `binary_sensor` entities) |
 | `doorbell_camera` | Camera for the doorbell window if it is not part of the same device as the doorbell |
 | `cars` | More cars that are not found automatically (list of device IDs, easiest to pick in the card editor) |
@@ -222,7 +227,10 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Car (all its values) | Cars |
 | Camera | Cameras |
 | Robot vacuum, lawn mower | Robots |
-| Media player, lock, valve | More devices |
+| Media player (TV, speaker, receiver) | Music and TV |
+| Door lock | Locks |
+| Alarm control panel | Alarm system |
+| Valve, siren | More devices |
 
 A blind counts as a gate because of its device type or because its name ends in "gate" or the German "tor". Hidden devices, settings and diagnostic values are left out.
 

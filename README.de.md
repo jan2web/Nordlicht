@@ -16,10 +16,12 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
-- **Warnfenster:** Bei Rauch, Gas, Kohlenmonoxid oder Wasser erscheint ein großes rotes Fenster, abschaltbar für jeden Melder. Regenmelder von Wetterstationen sind ausgenommen. Es erscheint nur auf einem geöffneten Dashboard und ersetzt keinen Rauchmelder.
+- **Musik und TV:** Lautsprecher und Fernseher mit Bild, Titel, Wiedergabe, Lautstärke und Quelle. Was gerade läuft, steht auch in der Hausansicht.
+- **Schlösser und Alarmanlage:** Verriegeln mit einem Tipp; Entriegeln, Scharfschalten und Entschärfen brauchen einen zweiten. Ist ein Code nötig, fragt ihn Home Assistant in seinem eigenen Fenster ab.
+- **Warnfenster:** Bei Rauch, Gas, Kohlenmonoxid, Wasser oder ausgelöster Alarmanlage erscheint ein großes rotes Fenster, abschaltbar für jeden Melder. Regenmelder von Wetterstationen sind ausgenommen. Es erscheint nur auf einem geöffneten Dashboard und ersetzt keinen Rauchmelder.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
-- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring.
-- **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livebild der Klingel. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
+- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
+- **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
 - **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
@@ -171,13 +173,16 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
-| `warn_off` | Melder, die kein Warnfenster auslösen sollen |
+| `warn_off` | Melder oder Alarmanlagen, die kein Warnfenster auslösen sollen |
 | `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |
 | `hide_warnings` | `true` schaltet das Warnfenster ganz ab |
 | `show_people` | `true` zeigt, wer zu Hause ist |
 | `people` | Nur diese Personen zeigen (leer: alle) |
 | `calendars` | Kalender, deren Termine erscheinen |
+| `calendar_view` | `list` (die nächsten fünf Termine, Standard), `next` (nur der nächste Termin) oder `month` (ganzer Monat) |
 | `lists` | Einkaufs- und Aufgabenlisten (`todo`-Entitäten) |
+| `list_view` | `items` (mit Einträgen, Standard) oder `count` (nur die Anzahl) |
+| `hide_media` | `true` blendet laufende Geräte in der Hausansicht aus |
 | `doorbells` | Weitere Klingeln, die nicht von selbst erkannt werden (Liste von `event`- oder `binary_sensor`-Entitäten) |
 | `doorbell_camera` | Kamera für das Klingel-Fenster, falls sie nicht zum selben Gerät wie die Klingel gehört |
 | `cars` | Weitere Autos, die nicht von selbst erkannt werden (Liste von Geräte-IDs, am einfachsten im Karteneditor wählen) |
@@ -222,7 +227,10 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Auto (alle seine Werte) | Autos |
 | Kamera | Kameras |
 | Saugroboter, Mähroboter | Roboter |
-| Mediaplayer, Schloss, Ventil | Weitere Geräte |
+| Mediaplayer (Fernseher, Lautsprecher, Receiver) | Musik und TV |
+| Türschloss | Schlösser |
+| Alarmanlage | Alarmanlage |
+| Ventil, Sirene | Weitere Geräte |
 
 Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ oder „gate“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
 
