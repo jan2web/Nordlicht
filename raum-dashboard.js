@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.10
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.11
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,38 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Timer und Einstellungen": "Timers and settings",
+      "Geräte in den Räumen": "Devices in the rooms",
+      "Timer": "Timers",
+      "{0} ist abgelaufen": "{0} has finished",
+      "Ziel {0}": "Target {0}",
+      "Schwenken": "Oscillate",
+      "Vorwärts": "Forward",
+      "Rückwärts": "Reverse",
+      "Aktuell": "Current",
+      "weniger": "less",
+      "mehr": "more",
+      "bis": "to",
+      "Eigener Wert": "Own value",
+      "Das ist keine Zahl.": "That is not a number.",
+      "Vorhersage": "Forecast",
+      "Die nächsten Stunden": "The next hours",
+      "Die nächsten Tage": "The next days",
+      "Gerade gibt es keine Vorhersage.": "There is no forecast right now.",
+      "Energie heute": "Energy today",
+      "Speicher geladen": "Battery charged",
+      "Speicher entladen": "Battery discharged",
+      "Selbst versorgt": "Self-sufficient",
+      "Seit Mitternacht, alle fünf Minuten erneuert.": "Since midnight, refreshed every five minutes.",
+      "Rollläden nicht durch Wischen einstellen": "Do not set blinds by swiping",
+      "Timer, Auswahllisten und Zahlenwerte nicht zeigen": "Hide timers, option lists and number values",
+      "Wetterdienst": "Weather service",
+      "Vorhersage nicht zeigen": "Hide the forecast",
+      "Energie von heute nicht zeigen": "Hide today's energy",
+      "Kein Pop-up, wenn ein Timer abgelaufen ist": "No pop-up when a timer has finished",
+      "Laufende Timer erscheinen sonst auch in der Hausansicht.": "Otherwise running timers also appear in the house view.",
+      "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.": "The values come from the Home Assistant energy dashboard. If none is set up, the card calculates with the sensors from here.",
+      "Ohne Auswahl gilt der erste gefundene Wetterdienst.": "Without a choice, the first weather service found applies.",
       "Details zu {0}": "Details for {0}",
       "Details, z. B. 2 Packungen": "Details, e.g. 2 packs",
       "Speichern": "Save",
@@ -56,7 +88,6 @@
       "Automatik": "Auto",
       "Entfeuchten": "Dry",
       "Nur Lüften": "Fan only",
-      "Lampen und Klima": "Lamps and climate",
       "Knopf für Lampenfarbe ausblenden": "Hide the lamp colour button",
       "Knopf für den Klima-Modus ausblenden": "Hide the climate mode button",
       "Verlaufskurven (nur Raumansicht)": "History curves (room view only)",
@@ -497,6 +528,38 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Timer und Einstellungen": "Minuteurs et réglages",
+      "Geräte in den Räumen": "Appareils dans les pièces",
+      "Timer": "Minuteurs",
+      "{0} ist abgelaufen": "{0} est terminé",
+      "Ziel {0}": "Cible {0}",
+      "Schwenken": "Oscillation",
+      "Vorwärts": "Avant",
+      "Rückwärts": "Arrière",
+      "Aktuell": "Actuel",
+      "weniger": "moins",
+      "mehr": "plus",
+      "bis": "à",
+      "Eigener Wert": "Valeur personnalisée",
+      "Das ist keine Zahl.": "Ce n'est pas un nombre.",
+      "Vorhersage": "Prévisions",
+      "Die nächsten Stunden": "Les prochaines heures",
+      "Die nächsten Tage": "Les prochains jours",
+      "Gerade gibt es keine Vorhersage.": "Aucune prévision pour le moment.",
+      "Energie heute": "Énergie aujourd'hui",
+      "Speicher geladen": "Batterie chargée",
+      "Speicher entladen": "Batterie déchargée",
+      "Selbst versorgt": "Autosuffisance",
+      "Seit Mitternacht, alle fünf Minuten erneuert.": "Depuis minuit, actualisé toutes les cinq minutes.",
+      "Rollläden nicht durch Wischen einstellen": "Ne pas régler les volets en glissant",
+      "Timer, Auswahllisten und Zahlenwerte nicht zeigen": "Masquer les minuteurs, listes de choix et valeurs",
+      "Wetterdienst": "Service météo",
+      "Vorhersage nicht zeigen": "Masquer les prévisions",
+      "Energie von heute nicht zeigen": "Masquer l'énergie du jour",
+      "Kein Pop-up, wenn ein Timer abgelaufen ist": "Pas de pop-up quand un minuteur est terminé",
+      "Laufende Timer erscheinen sonst auch in der Hausansicht.": "Sinon, les minuteurs en cours apparaissent aussi dans la vue maison.",
+      "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.": "Les valeurs viennent du tableau de bord Énergie de Home Assistant. S'il n'est pas configuré, la carte calcule avec les capteurs indiqués ici.",
+      "Ohne Auswahl gilt der erste gefundene Wetterdienst.": "Sans choix, le premier service météo trouvé est utilisé.",
       "Details zu {0}": "Détails pour {0}",
       "Details, z. B. 2 Packungen": "Détails, p. ex. 2 paquets",
       "Speichern": "Enregistrer",
@@ -541,7 +604,6 @@
       "Automatik": "Automatique",
       "Entfeuchten": "Déshumidification",
       "Nur Lüften": "Ventilation seule",
-      "Lampen und Klima": "Lampes et climat",
       "Knopf für Lampenfarbe ausblenden": "Masquer le bouton de couleur des lampes",
       "Knopf für den Klima-Modus ausblenden": "Masquer le bouton du mode climat",
       "Verlaufskurven (nur Raumansicht)": "Courbes d'historique (vue pièce uniquement)",
@@ -982,6 +1044,38 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Timer und Einstellungen": "Timers en instellingen",
+      "Geräte in den Räumen": "Apparaten in de ruimtes",
+      "Timer": "Timers",
+      "{0} ist abgelaufen": "{0} is afgelopen",
+      "Ziel {0}": "Doel {0}",
+      "Schwenken": "Zwenken",
+      "Vorwärts": "Vooruit",
+      "Rückwärts": "Achteruit",
+      "Aktuell": "Huidig",
+      "weniger": "minder",
+      "mehr": "meer",
+      "bis": "tot",
+      "Eigener Wert": "Eigen waarde",
+      "Das ist keine Zahl.": "Dat is geen getal.",
+      "Vorhersage": "Verwachting",
+      "Die nächsten Stunden": "De komende uren",
+      "Die nächsten Tage": "De komende dagen",
+      "Gerade gibt es keine Vorhersage.": "Er is nu geen verwachting.",
+      "Energie heute": "Energie vandaag",
+      "Speicher geladen": "Accu geladen",
+      "Speicher entladen": "Accu ontladen",
+      "Selbst versorgt": "Zelfvoorzienend",
+      "Seit Mitternacht, alle fünf Minuten erneuert.": "Sinds middernacht, elke vijf minuten vernieuwd.",
+      "Rollläden nicht durch Wischen einstellen": "Rolluiken niet instellen door te vegen",
+      "Timer, Auswahllisten und Zahlenwerte nicht zeigen": "Timers, keuzelijsten en getallen verbergen",
+      "Wetterdienst": "Weerdienst",
+      "Vorhersage nicht zeigen": "Verwachting verbergen",
+      "Energie von heute nicht zeigen": "Energie van vandaag verbergen",
+      "Kein Pop-up, wenn ein Timer abgelaufen ist": "Geen pop-up als een timer is afgelopen",
+      "Laufende Timer erscheinen sonst auch in der Hausansicht.": "Anders verschijnen lopende timers ook in het huisoverzicht.",
+      "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.": "De waarden komen uit het energiedashboard van Home Assistant. Is dat niet ingesteld, dan rekent de kaart met de sensoren van hier.",
+      "Ohne Auswahl gilt der erste gefundene Wetterdienst.": "Zonder keuze geldt de eerst gevonden weerdienst.",
       "Details zu {0}": "Details voor {0}",
       "Details, z. B. 2 Packungen": "Details, bijv. 2 pakken",
       "Speichern": "Opslaan",
@@ -1026,7 +1120,6 @@
       "Automatik": "Automatisch",
       "Entfeuchten": "Ontvochtigen",
       "Nur Lüften": "Alleen ventileren",
-      "Lampen und Klima": "Lampen en klimaat",
       "Knopf für Lampenfarbe ausblenden": "Knop voor lampkleur verbergen",
       "Knopf für den Klima-Modus ausblenden": "Knop voor klimaatmodus verbergen",
       "Verlaufskurven (nur Raumansicht)": "Verloopcurves (alleen kamerweergave)",
@@ -1488,7 +1581,9 @@
     climate: "climate", water_heater: "climate",
     media_player: "media", lock: "locks", vacuum: "robots", lawn_mower: "robots", camera: "cameras",
     alarm_control_panel: "alarms", siren: "more", valve: "more",
+    timer: "helpers", select: "helpers", input_select: "helpers", number: "helpers", input_number: "helpers", input_datetime: "helpers",
   };
+  const TIMER = new Map(); // letzter Stand jedes Timers, um das Ablaufen zu bemerken
   // Befehle für Saug- und Mähroboter: Knopf → [Aktion in Home Assistant, dafür nötige Fähigkeit]
   const ROBOT = {
     vacuum: { start: ["start", 8192], pause: ["pause", 4], stop: ["stop", 8], home: ["return_to_base", 16], text: "Saugt", ic: "robot" },
@@ -1539,12 +1634,15 @@
     locks: ["Schlösser", "lock", "green"],
     alarms: ["Alarmanlage", "shield", "green"],
     more: ["Weitere Geräte", "dots", "blue"],
+    helpers: ["Timer und Einstellungen", "timer", "blue"],
   };
   // Alarmanlage: Zustand → Text und Farbe. Scharfschalten: [Fähigkeit, Aktion, Knopf, Symbol]
   const ALARM = { disarmed: ["Unscharf", ""], armed_home: ["Scharf: zu Hause", "green"], armed_away: ["Scharf: abwesend", "green"], armed_night: ["Scharf: Nacht", "green"], armed_vacation: ["Scharf: Urlaub", "green"], armed_custom_bypass: ["Scharf", "green"], arming: ["Wird scharf …", "orange"], disarming: ["Wird unscharf …", "orange"], pending: ["Gleich Alarm: jetzt entschärfen", "orange"], triggered: ["Alarm!", "red"] };
   const ARM = [[1, "alarm_arm_home", "Zu Hause", "home"], [2, "alarm_arm_away", "Abwesend", "lock"], [4, "alarm_arm_night", "Nacht", "moon"], [32, "alarm_arm_vacation", "Urlaub", "sun"]];
 
   const P = {
+    snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>',
+    bolt: '<path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500Z"/>',
     palette: '<path d="M12 3a9 9 0 1 0 0 18c1.300 0 2-.9 2-1.900 0-1.300-1-1.600-1-2.700 0-1 .8-1.900 2-1.900h2.500A3.500 3.500 0 0 0 21 11c0-4.500-4-8-9-8ZM7.500 12v.01M9.500 8v.01M14.500 8v.01"/>',
     sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/>',
     bulb: '<path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.6.5-1 1.200-1 2h-5c0-.8-.4-1.500-1-2Z"/>',
@@ -1580,6 +1678,8 @@
     unlock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.600-1.800"/>',
     road: '<path d="M8 4 4 20M16 4l4 16M12 5v2.500M12 10.500v3M12 16.500V20"/>',
     update: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M5 19.500h14"/>',
+    timer: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 13.500V9.500M9.500 3h5"/>',
+    fan: '<circle cx="12" cy="12" r="1.800"/><path d="M12 10.200c-3-1-3.500-6.700.5-6.700 3 0 3.500 3 1.200 7.300M13.800 12c1-3 6.700-3.500 6.700.5 0 3-3 3.500-7.300 1.200M12 13.800c3 1 3.500 6.700-.5 6.700-3 0-3.500-3-1.200-7.300M10.200 12c-1 3-6.700 3.500-6.700-.5 0-3 3-3.500 7.300-1.200"/>',
     unplug: '<path d="M3 3l18 18M9 3.500V7M15 3.500V8M7 8.500V11a5 5 0 0 0 7.800 4.100M17 12V8h-5M12 16v5"/>',
     washer: '<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.500" r="4.500"/><path d="M7.500 6.200h2M15.500 6.200h1"/>',
     warn: '<path d="M12 4 2.500 20h19ZM12 10v4.500M12 17.300v.2"/>',
@@ -1658,9 +1758,9 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
   };
   const MODES = { off: ["Aus", "power"], heat: ["Heizen", "thermo"], cool: ["Kühlen", "drop"], heat_cool: ["Heizen/Kühlen", "thermo"], auto: ["Automatik", "update"], dry: ["Entfeuchten", "drop"], fan_only: ["Nur Lüften", "air"] };
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
-  const KINDS = ["scenes", "lights", "switches", "covers", "gates", "climate", "media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more"];
+  const KINDS = ["scenes", "lights", "switches", "covers", "gates", "climate", "media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more", "helpers"];
   const CAM_EVERY = 30000; // So oft erneuern sich die kleinen Kamerabilder (Millisekunden)
-  const DRAW = { media: "_media", locks: "_bolt", alarms: "_alarm", scenes: "_scene", robots: "_robot", cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
+  const DRAW = { media: "_media", locks: "_bolt", alarms: "_alarm", scenes: "_scene", robots: "_robot", cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", helpers: "_helper", air: "_airPill", batteries: "_battery", sensors: "_more" };
   // Namen mit Doppelpunkt (mdi:sofa) sind in Home Assistant gewählte Symbole. Gefüllte werden als Linie gezeichnet.
   const icon = (n, tone = "") => n.includes(":") ? `<ha-icon class="i ${tone} ${n.startsWith("mdi:") && !n.includes("outline") ? "line" : ""}" icon="${esc(n)}" aria-hidden="true"></ha-icon>` : `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1739,7 +1839,10 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .pill.drag .fill{transition:none;will-change:transform}
 .pill[data-dim]{touch-action:pan-y}
 .pill.amber{background:var(--amber)}.pill.blue{background:var(--blue)}.pill.green{background:var(--green)}.pill.red{background:var(--red)}.pill.orange{background:var(--orange)}
-.pill.dimmed{background:var(--dim)}
+.pill.dimmed{background:var(--dim)}.pill .fill.blue{background:var(--blue)}.pill .fill.green{background:var(--green)}
+.mini .pill.row{grid-column:1/-1}
+.hours{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}.hours>div{flex:none;display:grid;justify-items:center;gap:7px;min-width:66px;padding:12px 6px;border-radius:20px;background:rgba(255,255,255,.07);font-variant-numeric:tabular-nums}.hours span{font-size:13px;color:var(--soft);min-height:18px;white-space:nowrap}.hours b{font-size:17px;font-weight:600}
+.week>div{display:grid;grid-template-columns:92px 24px 1fr auto;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);font-size:15px}.week>div:last-child{border:0}.week b{font-weight:600;font-variant-numeric:tabular-nums}.week span{color:var(--soft);min-width:0;overflow-wrap:anywhere}
 .pill.off{opacity:.55}
 .pill .x{flex:1;min-width:0}
 .x span{display:block;hyphens:auto;font-size:14px;color:#e4e4e8;overflow-wrap:anywhere}
@@ -1925,7 +2028,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
   const SOUND = { ctx: null, gain: null, audio: null, at: {} }, LOUD = { warn: 3, bell: 2 }, AGAIN = { warn: 20, bell: 2 };
   const DOORS = "raum-dashboard:tuer", SHUT = new Map(); // Schalter, die gleich wieder ausgehen müssen
   let IDLE = null; // Bei mehreren Karten auf einer Seite zeigt nur eine die Uhr.
-  const SKY = { sunny: "sun", "clear-night": "moon", rainy: "drop", pouring: "drop", lightning: "bolt", "lightning-rainy": "bolt", windy: "air", "windy-variant": "air" };
+  const SKY = { sunny: "sun", "clear-night": "moon", rainy: "drop", pouring: "drop", lightning: "bolt", "lightning-rainy": "bolt", windy: "air", "windy-variant": "air", snowy: "snow", "snowy-rainy": "snow", hail: "snow" };
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
@@ -1990,7 +2093,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
         sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_bell_volume: "Lautstärke der Klingel", sound_warn_volume: "Lautstärke der Warnungen", sound_volume: "Lautstärke der anderen Töne", sound_quiet: "Nachts nur bei Warnungen",
-        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -2045,9 +2148,11 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
               { type: "grid", name: "", flatten: true, schema: [{ name: "night_from", selector: { time: { no_second: true } } }, { name: "night_to", selector: { time: { no_second: true } } }] },
               { name: "night_switch", selector: { entity: { filter: { domain: ["input_boolean", "binary_sensor", "schedule", "switch"] } } } },
             ] },
-            { type: "expandable", name: "", title: tr("Lampen und Klima"), icon: "mdi:palette", flatten: true, schema: [
+            { type: "expandable", name: "", title: tr("Geräte in den Räumen"), icon: "mdi:palette", flatten: true, schema: [
               { name: "hide_light_color", selector: { boolean: {} } },
               { name: "hide_climate_mode", selector: { boolean: {} } },
+              { name: "hide_cover_position", selector: { boolean: {} } },
+              { name: "hide_helpers", selector: { boolean: {} } },
             ] },
             { type: "expandable", name: "", title: tr("Verlaufskurven (nur Raumansicht)"), icon: "mdi:chart-line", flatten: true, schema: [
               { name: "charts", selector: { select: { mode: "dropdown", options: [["air", `${tr("Temperatur und Luftwerte")} (${tr("Standard")})`], ["all", tr("Alle Messwerte")], ["pick", tr("Nur ausgewählte Geräte")], ["off", tr("Aus")]].map(([value, label]) => ({ value, label })) } } },
@@ -2057,6 +2162,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
             ] },
             { type: "expandable", name: "", title: tr("Hinweise und Pop-ups"), icon: "mdi:bell-badge", flatten: true, schema: [
               { name: "no_popup_done", selector: { boolean: {} } },
+              { name: "no_popup_timer", selector: { boolean: {} } },
               { name: "no_popup_offline", selector: { boolean: {} } },
               { name: "popup_updates", selector: { boolean: {} } },
               { name: "offline_off", selector: { device: { multiple: true } } },
@@ -2078,16 +2184,16 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
               { name: "hide_media", selector: { boolean: {} } },
             ] },
             { type: "expandable", name: "", title: tr("Schnellzugriff (nur Hausansicht)"), icon: "mdi:gesture-tap-button", flatten: true, schema: [
-              { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan"] }, multiple: true, reorder: true } } },
+              { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan", "humidifier", "timer", "select", "input_select", "number", "input_number"] }, multiple: true, reorder: true } } },
               { name: "buttons_direct", selector: { boolean: {} } },
-              { name: "always_ask", selector: { entity: { filter: { domain: ["switch", "input_boolean", "cover", "button", "input_button", "script", "scene"] }, multiple: true } } },
+              { name: "always_ask", selector: { entity: { filter: { domain: ["switch", "input_boolean", "fan", "humidifier", "cover", "button", "input_button", "script", "scene"] }, multiple: true } } },
             ] },
             { type: "expandable", name: "", title: tr("Autos (nur Hausansicht)"), icon: "mdi:car", flatten: true, schema: [
               { name: "cars", selector: { device: { multiple: true } } },
               { name: "hide_cars", selector: { boolean: {} } },
             ] },
-            { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), icon: "mdi:solar-power", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
-            { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), icon: "mdi:weather-partly-cloudy", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
+            { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), icon: "mdi:solar-power", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor"), { name: "hide_energy", selector: { boolean: {} } }] },
+            { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), icon: "mdi:weather-partly-cloudy", flatten: true, schema: [ent("weather", "weather"), { name: "hide_forecast", selector: { boolean: {} } }, ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
             { type: "expandable", name: "", title: tr("Fitness"), icon: "mdi:heart-pulse", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Auf der Hausübersicht") }, { value: "room", label: tr("In einem Raum") }, { value: "both", label: tr("Beides") }] } } }, { name: "fitness_area", selector: { area: {} } }] },
             { type: "expandable", name: "", title: tr("Räume und Geräte ausblenden"), icon: "mdi:eye-off", flatten: true, schema: [
               { name: "hide_areas", selector: { area: { multiple: true } } },
@@ -2096,7 +2202,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -2129,7 +2235,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { this._idleAt = Date.now(); clearInterval(this._idleTimer); this._idleTimer = setInterval(() => this._idleTick(), 1000); for (const ev of TOUCH) window.addEventListener(ev, this._onTouch, { capture: true, passive: ev !== "keydown" }); clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
+    connectedCallback() { this._idleAt = Date.now(); clearInterval(this._idleTimer); this._idleTimer = setInterval(() => { this._idleTick(); this._timerTick(); }, 1000); for (const ev of TOUCH) window.addEventListener(ev, this._onTouch, { capture: true, passive: ev !== "keydown" }); clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); this._extra(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -2152,7 +2258,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
       this._cars = this._findCars(hide);
       const inCar = new Set([...this._cars.values()].flatMap((c) => c.ids));
-      const blank = (id, name) => ({ cars: [], machines: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], media: [], locks: [], alarms: [], more: [], air: [], batteries: [], sensors: [] });
+      const blank = (id, name) => ({ cars: [], machines: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], media: [], locks: [], alarms: [], more: [], helpers: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
@@ -2164,6 +2270,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         if (e.entity_category) continue; // Einstellungen und Diagnose gehören nicht aufs Dashboard
         if (d === "button" && ["identify", "restart", "update"].includes(dc)) continue;
         if (d === "cover" && this._isGate(id)) { room.gates.push(id); continue; }
+        if (CATEGORY[d] === "helpers" && this._config.hide_helpers) continue;
         if (CATEGORY[d]) { room[CATEGORY[d]].push(id); continue; }
         if (d === "binary_sensor" && DETECTORS.has(dc)) { room[OPENINGS.has(dc) ? "windows" : "detectors"].push(id); continue; }
         if (d === "sensor") {
@@ -2180,7 +2287,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         if (r.gates.length) r.windows = r.windows.filter((id) => states[id].attributes.device_class !== "garage_door");
         for (const k of [...KINDS, "sensors"]) r[k].sort((a, b) => this._name(a, r).localeCompare(this._name(b, r), "de", { numeric: true }));
         for (const k of KINDS) r[k] = this._sorted(`items:${r.id}:${k}`, r[k]);
-        r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0 || r.cars.length > 0 || r.machines.length > 0;
+        r.visible = KINDS.some((k) => k !== "helpers" && r[k].length) || r.air.length > 0 || r.cars.length > 0 || r.machines.length > 0;
         r.temp = this._tempSource(r);
         r.humidity = r.area?.humidity_entity_id || this._outdoorFirst(r.air.filter((id) => states[id].attributes.device_class === "humidity"))[0];
       }
@@ -2377,7 +2484,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _viewIdle() {
       const c = this._config, now = new Date(), min = now.getMinutes(), { all } = this._index, facts = [];
-      const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.") && this._ok(id)), w = wid && this._s(wid);
+      const wid = this._wid(true), w = wid && this._s(wid);
       const tid = [c.idle_temperature, c.outdoor_temperature].find((id) => id && this._s(id) && !Number.isNaN(parseFloat(this._s(id).state))), hum = c.idle_humidity && this._s(c.idle_humidity) && this._ok(c.idle_humidity) ? this._val(c.idle_humidity, 0) : "";
       const temp = tid ? this._val(tid, 1) : w?.attributes.temperature != null ? `${this._num(w.attributes.temperature)}\u00a0${w.attributes.temperature_unit || this._deg().trim()}` : "";
       const sky = w ? this._hass.formatEntityState?.(w) || "" : "", ic = w ? SKY[w.state] || "cloud" : "thermo";
@@ -2435,6 +2542,14 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           this._schedule();
         } else if (p === "bad" && was && was.p !== "bad" && show && !c.no_popup_done) this._tips.set(`bad:${id}`, { ic: "warn", tone: "red", title: tr("{0} braucht Hilfe|Gerät", m.name), text: this._now() });
         MACH.set(id, { p, left: p === "run" || p === "pause" ? this._left(m) ?? was?.left : null });
+      }
+      for (const id of this._index.all.flatMap((r) => r.helpers).filter((x) => domain(x) === "timer")) {
+        const t = this._s(id), was = TIMER.get(id);
+        if (!t) continue;
+        if (t.state === "active") this._tips.delete(`done:${id}`);
+        // Auch ein abgebrochener Timer ist „idle“, aber vor seiner Zeit.
+        else if (t.state === "idle" && was?.state === "active" && Date.parse(t.last_changed) >= Date.parse(was.end) - 500 && show && !c.no_popup_timer) this._tips.set(`done:${id}`, { ic: "timer", tone: "blue", title: tr("{0} ist abgelaufen", this._name(id)), text: this._now() });
+        TIMER.set(id, { state: t.state, end: t.attributes.finishes_at });
       }
       const now = Date.now();
       if (force || now - this._outAt > 20000) {
@@ -2655,13 +2770,22 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     // Regler folgen der Lampe, außer sie werden gerade benutzt.
     _lampSync() {
-      if (this._popup?.kind !== "lamp") return;
+      if (!["lamp", "value"].includes(this._popup?.kind)) return;
       const busy = Date.now() - (this._slideAt || 0) < 1500;
       for (const el of this._dlg.querySelectorAll("[data-s]")) if (el.type === "range" ? !busy : el !== this.shadowRoot.activeElement) el.value = el.getAttribute("value");
     }
     _slide(e) {
       const el = e.target.closest?.("[data-s]"), id = el?.dataset.v;
       if (!el || !this._ok(id)) return;
+      if (el.dataset.s === "n") {
+        if (e.type === "input") { this._slideAt = Date.now(); this._setValue(id, Number(el.value), 300); }
+        return;
+      }
+      if (el.dataset.s === "t") {
+        const v = Number(el.value.trim().replace(",", "."));
+        if (e.type !== "change" || !el.value.trim()) return;
+        return Number.isFinite(v) ? this._setValue(id, v) : this._toast(tr("Das ist keine Zahl."));
+      }
       if (el.dataset.s === "x") {
         if (e.type !== "change" || !el.value.trim()) return;
         const c = readColor(el.value);
@@ -2695,6 +2819,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       // Ein Türrelais darf nirgends dauerhaft eingeschaltet bleiben: Es verhält sich überall wie der Türöffner.
       if (this._openers().includes(id)) return this._pill({ tone: this._doorTone(id), ic: this._ic(id, "door"), small, big: this._doorText(id), id, act: "door" });
       if (PRESS.has(d)) { const armed = this._armed === id; return this._pill({ tone: armed ? "orange" : "", ic: this._ic(id, "play"), small, big: tr(armed ? "Nochmal tippen" : this._ran === id ? "Gestartet" : "Starten"), id, act: "press", x: (d === "scene" ? !this._sceneAsks(id) : direct) ? "direct" : "" }); }
+      if (CATEGORY[d] === "helpers") return this._helper(id, room);
+      if (d === "fan" || d === "humidifier") return this._fan(id, room);
       const on = this._on(id), armed = this._armed === id;
       return this._pill({ tone: armed ? "orange" : on ? "green" : "", ic: this._ic(id, "plug"), small, big: tr(armed ? "Nochmal tippen" : on ? "An" : "Aus"), id, act: "toggle" });
     }
@@ -2716,7 +2842,99 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const name = this._name(id, room), armed = this._armed === id, off = this._ok(id) ? "" : "disabled";
       const b = (svc, ic, label) => `<button class="round" data-a="cover" data-v="${esc(id)}" data-x="${svc}" aria-label="${esc(name)} ${label}" ${off}>${icon(ic)}</button>`;
       const bare = name.replace(/^Roll?l?laden\s+(?=\S)/i, ""), short = bare.charAt(0).toUpperCase() + bare.slice(1);
-      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr("Nochmal tippen") : this._coverText(id), b("open_cover", "up", tr("öffnen")) + b("stop_cover", "stop", tr("anhalten")) + b("close_cover", "down", tr("schließen")));
+      const buttons = b("open_cover", "up", tr("öffnen")) + b("stop_cover", "stop", tr("anhalten")) + b("close_cover", "down", tr("schließen"));
+      // Wer eine Höhe anfahren kann, lässt sich wie eine Lampe wischen. Tore nie, das wäre zu leicht aus Versehen passiert.
+      const at = this._s(id).attributes.current_position;
+      if (!this._config.hide_cover_position && !this._isGate(id) && !this._asks(id) && this._ok(id) && this._can(id, 4) && at != null) {
+        const wish = this._pending.get(id), pct = Math.round(wish ?? at);
+        return this._ctl(id, "dimmed", "blind", short, wish == null ? this._coverText(id) : this._dimText(id, wish), buttons, false, `<i class="track"><i class="fill blue" style="transform:translateX(${pct - 100}%)"></i></i>`).replace("<div ", `<div data-dim="${pct}" data-e="${esc(id)}" data-v="${esc(id)}" `);
+      }
+      return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr("Nochmal tippen") : this._coverText(id), buttons);
+    }
+    // Beschriftung beim Wischen
+    _dimText(id, pct) {
+      const d = domain(id);
+      if (d === "cover") return pct >= 100 ? tr("Offen") : pct ? tr("{0} offen", percent(pct)) : tr("Zu");
+      if (d === "humidifier") return tr("Ziel {0}", percent(pct));
+      return pct ? percent(pct) : tr("Aus");
+    }
+    // Manche Geräte kennen nur bestimmte Werte.
+    _dimFit(id, pct) {
+      const a = this._s(id).attributes, d = domain(id);
+      if (d === "humidifier") return Math.min(a.max_humidity ?? 100, Math.max(a.min_humidity ?? 0, pct));
+      if (d === "fan" && a.percentage_step > 1) return Math.min(100, Math.round(Math.round(pct / a.percentage_step) * a.percentage_step));
+      return pct;
+    }
+    // --- Ventilatoren und Luftbefeuchter: Tippen schaltet, Wischen stellt die Stufe oder die Zielfeuchte ein
+    _fan(id, room) {
+      const a = this._s(id).attributes, wet = domain(id) === "humidifier", on = this._on(id), armed = this._armed === id, wish = this._pending.get(id);
+      const slides = !this._asks(id) && (wet || this._can(id, 1)), pct = Math.round(wish ?? (wet ? a.humidity ?? a.min_humidity ?? 50 : on ? a.percentage ?? 100 : 0));
+      const small = this._name(id, room), ic = this._ic(id, wet ? "drop" : "fan"), big = armed ? tr("Nochmal tippen") : !on ? tr("Aus") : slides ? this._dimText(id, pct) : tr("An");
+      const html = slides ? this._pill({ ic, icTone: on ? "" : "mute", small, big, id, act: "toggle", cls: "dimmed", extra: `<i class="track"><i class="fill green" style="transform:translateX(${(on ? pct : 0) - 100}%)"></i></i>` }).replace("<button ", `<button data-dim="${pct}" `)
+        : this._pill({ tone: armed ? "orange" : on ? "green" : "", ic, small, big, id, act: "toggle" });
+      const more = wet ? list(a.available_modes).length : (this._can(id, 8) && list(a.preset_modes).length) || this._can(id, 2) || this._can(id, 4);
+      return room && !this._edit && more ? `<div class="lamp" data-k="${esc(id)}">${html}<button class="round" data-a="fan" data-v="${esc(id)}" aria-label="${esc(small)}: ${tr("Modus ändern")}">${icon("sliders")}</button></div>` : html;
+    }
+    _viewFan(id) {
+      const s = this._s(id), wet = domain(id) === "humidifier";
+      if (!s) return this._sheet(`fan-${id}`, [this._name(id), "fan", "green"], "");
+      const a = s.attributes, say = (k) => (x) => [x, this._hass.formatEntityAttributeValue?.(s, k, x) || x];
+      const part = (title, key, now, items) => (items.length ? `<section data-k="${key}"><h3>${tr(title)}</h3><div class="pair">${items.map(([x, t]) => this._pill({ tone: x === now ? "blue" : "", ic: x === now ? "check" : "dots", small: x === now ? tr("Aktiv") : "", big: t, act: "fanset", id, k: `${key}-${x}`, x: `${key}:${x}`, off: !this._ok(id) })).join("")}</div></section>` : "");
+      const rest = wet ? part("Modus", "mode", a.mode, list(a.available_modes).map(say("mode")))
+        : (this._can(id, 8) ? part("Voreinstellung", "preset_mode", a.preset_mode, list(a.preset_modes).map(say("preset_mode"))) : "")
+        + (this._can(id, 2) ? part("Schwenken", "oscillating", String(!!a.oscillating), [["true", tr("An")], ["false", tr("Aus")]]) : "")
+        + (this._can(id, 4) ? part("Richtung", "direction", a.direction, [["forward", tr("Vorwärts")], ["reverse", tr("Rückwärts")]]) : "");
+      const air = wet && a.current_humidity != null ? this._pill({ ic: "drop", icTone: "blue", small: tr("Luftfeuchte"), big: percent(this._num(a.current_humidity, 0)), k: "now" }) : "";
+      return this._sheet(`fan-${id}`, [this._name(id), wet ? "drop" : "fan", "green"], `<div class="pair" data-k="p">${this._switch(id)}${air}</div>${rest}`);
+    }
+    // --- Timer, Auswahllisten, Zahlenwerte und Uhrzeiten
+    _clockText(ms) {
+      const t = Math.max(0, Math.ceil(ms / 1000)), z = (n) => String(n).padStart(2, "0"), h = Math.floor(t / 3600);
+      return h ? `${h}:${z(Math.floor(t / 60) % 60)}:${z(t % 60)}` : `${Math.floor(t / 60)}:${z(t % 60)}`;
+    }
+    _span(text) { const [h, m, s] = String(text || "").split(":").map(Number); return ((h || 0) * 3600 + (m || 0) * 60 + (s || 0)) * 1000; }
+    _timer(id, room) {
+      const s = this._s(id), a = s.attributes, run = s.state === "active", hold = s.state === "paused", name = this._name(id, room), until = Date.parse(a.finishes_at);
+      const small = hold ? `${name} · ${tr("Pausiert")}` : !run && this._span(a.duration) ? `${name} · ${this._clockText(this._span(a.duration))}` : name;
+      const big = run ? this._clockText(until - Date.now()) : hold ? this._clockText(this._span(a.remaining)) : tr("Starten");
+      const html = this._pill({ tone: run ? "blue" : hold ? "orange" : "", ic: this._ic(id, "timer"), small, big, id, act: "timer", x: run ? "pause" : "start" }).replace("<b>", run && until ? `<b data-until="${until}">` : "<b>");
+      return (run || hold) && !this._edit ? `<div class="lamp" data-k="${esc(id)}">${html}<button class="round" data-a="timer" data-v="${esc(id)}" data-x="cancel" aria-label="${esc(name)}: ${tr("Abbrechen")}">${icon("close")}</button></div>` : html;
+    }
+    _timerTick() {
+      for (const root of [this._root, this._dlg]) for (const el of root.querySelectorAll("[data-until]")) {
+        const t = this._clockText(Number(el.dataset.until) - Date.now());
+        if (el.textContent !== t) el.textContent = t;
+      }
+    }
+    _helper(id, room) {
+      const d = domain(id), small = this._name(id, room), ok = this._ok(id), pick = d.endsWith("select");
+      if (!ok || d === "input_datetime") return this._pill({ ic: this._ic(id, d === "input_datetime" ? "calendar" : "tune"), icTone: "blue", small, big: ok ? this._val(id) : tr("Nicht erreichbar"), id, act: "info", off: !ok });
+      if (d === "timer") return this._timer(id, room);
+      return this._pill({ ic: this._ic(id, pick ? "list" : "tune"), icTone: "blue", small, big: pick ? this._val(id) : this._valueText(id), act: "popup", id: pick ? "choose" : "value", x: id, k: id });
+    }
+    _digits(step) { return (String(step).split(".")[1] || "").length; }
+    _valueText(id) {
+      const a = this._s(id).attributes, v = this._pending.get(id), u = a.unit_of_measurement, digits = Math.max(1, this._digits(a.step ?? 1));
+      return v == null ? this._val(id, digits) : this._num(v, digits) + (u ? (u === "%" ? percent("") : `\u00a0${u}`) : "");
+    }
+    _valueNow(id) { const a = this._s(id).attributes, v = this._pending.get(id) ?? parseFloat(this._s(id).state); return Number.isFinite(v) ? v : a.min ?? 0; }
+    _setValue(id, value, delay = 0) {
+      const a = this._s(id).attributes, lo = a.min ?? 0, hi = a.max ?? 100, step = Number(a.step) || 1, digits = Math.max(this._digits(step), this._digits(lo));
+      const v = Math.min(hi, Math.max(lo, Number((lo + Math.round((value - lo) / step) * step).toFixed(digits))));
+      this._hold(id, v, delay, () => this._call(domain(id), "set_value", { entity_id: id, value: v }));
+    }
+    _viewChoose(id) {
+      const s = this._s(id);
+      return this._sheet(`choose-${id}`, [this._name(id), "list", "blue"], `<div class="pair" data-k="p">${list(s?.attributes.options).map((x) => { const on = x === s.state; return this._pill({ tone: on ? "blue" : "", ic: on ? "check" : "dots", small: on ? tr("Aktiv") : "", big: this._hass.formatEntityState?.(s, x) || x, act: "choose", id, k: `o-${x}`, x, off: !this._ok(id) }); }).join("")}</div>`);
+    }
+    _viewValue(id) {
+      const s = this._s(id), head = [this._name(id), "tune", "blue"];
+      if (!s) return this._sheet(`value-${id}`, head, "");
+      const a = s.attributes, lo = a.min ?? 0, hi = a.max ?? 100, now = this._valueNow(id), off = this._ok(id) ? "" : "disabled", pct = hi > lo ? ((now - lo) / (hi - lo)) * 100 : 0;
+      const b = (x, ic, label) => `<button class="round" data-a="step" data-v="${esc(id)}" data-x="${x}" aria-label="${tr(label)}" ${off}>${icon(ic)}</button>`;
+      return this._sheet(`value-${id}`, head, `<div class="pair wide" data-k="p">${this._ctl(id, "", "tune", tr("Aktuell"), this._valueText(id), b(-1, "minus", "weniger") + b(1, "plus", "mehr"), true)}</div>
+        <label class="slide" data-k="n"><span>${this._num(lo, 3)} ${tr("bis")} ${this._num(hi, 3)}</span><input type="range" data-s="n" data-v="${esc(id)}" min="${lo}" max="${hi}" step="${a.step ?? 1}" value="${now}" style="background:linear-gradient(90deg,var(--blue) ${pct.toFixed(1)}%,rgba(255,255,255,.14) 0)" ${off}></label>
+        <label class="slide" data-k="t"><span>${tr("Eigener Wert")}</span><input type="text" inputmode="decimal" data-s="t" data-v="${esc(id)}" maxlength="12" autocomplete="off" value="${String(now).replace(".", (1.5).toLocaleString(this._hass.locale?.language || "de")[1])}" ${off}></label>`);
     }
     _climate(id, room, label) {
       const s = this._s(id), a = s.attributes, name = label || this._name(id, room), gap = this._gap(a), target = this._pending.get(id) ?? (gap ? a.target_temp_low : a.temperature), off = s.state === "off" && !this._pending.has(id);
@@ -3323,7 +3541,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (low != null) cl.push(["batteries", this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: tr("Akkus"), big: r.batteries.length > 1 ? tr("Niedrigster {0}", percent(this._num(low, 0))) : percent(this._num(low, 0)), act: "popup", id: "batteries", x: r.id })]);
       if (r.sensors.length) cl.push(["sensors", this._pill({ ic: "list", small: tr("Weitere Sensoren"), big: lang === "de" ? plural(r.sensors.length, "Wert", "Werte") : tr("{0} Werte", r.sensors.length), act: "popup", id: "sensors", x: r.id })]);
       if (cl.length) box("climate", this._arrange(`items:${r.id}:climate`, cl));
-      for (const kind of ["media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      for (const kind of ["media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more", "helpers"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
       if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
       // Wer den Raum schon selbst angeordnet hat, findet die Szenen trotzdem oben.
@@ -3352,11 +3570,15 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (c.grid_import) add(pv, "grid", exp > (imp || 0) ? { tone: "green", ic: "grid", small: tr("Einspeisung"), big: this._power(exp), ...go("grid") } : { tone: "red", ic: "grid", small: tr("Netzbezug"), big: this._power(imp), ...go("grid") });
       if (solar != null && imp != null) add(pv, "home", { tone: "blue", ic: "home", small: tr("Hausverbrauch ca."), big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
       if (c.battery_soc) add(pv, "battery", { tone: "orange", ic: "battery", small: tr("Speicher"), big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
+      const en = !c.hide_energy && this._energy?.v, kwh = (k, t) => en[k] != null && `${tr(t)} ${this._kwh(en[k])}`;
+      if (en) add(pv, "today", { ic: "pulse", icTone: "amber", small: tr("Heute"), big: [kwh("solar", "Solar"), kwh("import", "Netz")].filter(Boolean).join(" · ") || kwh("export", "Einspeisung"), act: "popup", id: "energy", cls: "row" });
       panel("pv", "PV-Anlage", pv);
 
-      const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.")), wa = wid ? this._s(wid).attributes : {};
+      const wid = this._wid(), wa = wid ? this._s(wid).attributes : {};
       const we = [], w = (k, ic, small, id, v, unit, digits = 1) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small: tr(small), big: id ? this._val(id, digits) : (unit === "%" ? percent(this._num(v, digits)) : `${this._num(v, digits)} ${unit}`), id: id || wid, act: "info" }); };
       w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, wa.temperature_unit || this._deg().trim()); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain);
+      const fc = !c.hide_forecast && this._nextDay();
+      if (fc) add(we, "forecast", { ic: SKY[fc.sky] || "cloud", icTone: "blue", small: this._day(fc.d), big: [this._loHi(fc), this._sky(fc.sky)].filter(Boolean).join(" · "), act: "popup", id: "forecast", cls: "row" });
       panel("weather", "Wetter", we);
 
       const st = [];
@@ -3392,6 +3614,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
       part("machines", tr("Haushaltsgeräte"), wrapped("cats", "machines", this._sorted("machines", [...this._machines.keys()].filter((id) => this._machState(id) !== "idle")).map((id) => this._machine(id)).join("")));
+      const ticking = all.flatMap((r) => r.helpers).filter((id) => domain(id) === "timer" && ["active", "paused"].includes(this._s(id).state));
+      part("timers", tr("Timer"), wrapped("cats", "timers", this._sorted("timers", ticking).map((id) => this._timer(id)).join("")));
       if (!c.hide_media) part("media", tr("Musik und TV"), wrapped("rooms", "media", this._sorted("media", med.filter((id) => this._busyMedia(id))).map((id) => this._media(id)).join("")));
       const [cards, small] = this._notes();
       part("today", tr("Termine und Listen"), wrapped("cats", "today-small", small) + wrapped("rooms", "today", cards));
@@ -3408,7 +3632,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     // Wer schon selbst angeordnet hat, findet neue Bereiche trotzdem oben statt ganz unten.
     _sortHouse(parts) {
       const out = this._sorted("house", parts, ([k]) => k), at = (k) => out.findIndex(([x]) => x === k);
-      for (const [k, after] of [["people", []], ["machines", ["cats", "top"]], ["media", ["machines", "cats", "top"]], ["today", ["media", "cats", "top"]], ["cameras", ["today", "media", "cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
+      for (const [k, after] of [["people", []], ["machines", ["cats", "top"]], ["timers", ["machines", "cats", "top"]], ["media", ["machines", "cats", "top"]], ["today", ["media", "cats", "top"]], ["cameras", ["today", "media", "cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
         if (at(k) < 0 || !this._layout.house || this._layout.house.includes(k)) continue;
         const [p] = out.splice(at(k), 1);
         out.splice(at(after.find((x) => at(x) >= 0)) + 1, 0, p);
@@ -3448,6 +3672,11 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (this._popup.kind === "car") return this._viewCar(this._popup.room);
       if (this._popup.kind === "lamp") return this._viewLamp(this._popup.room);
       if (this._popup.kind === "heat") return this._viewHeat(this._popup.room);
+      if (this._popup.kind === "fan") return this._viewFan(this._popup.room);
+      if (this._popup.kind === "choose") return this._viewChoose(this._popup.room);
+      if (this._popup.kind === "value") return this._viewValue(this._popup.room);
+      if (this._popup.kind === "forecast") return this._viewForecast();
+      if (this._popup.kind === "energy") return this._viewEnergy();
       if (this._popup.kind === "source") return this._viewSource(this._popup.room);
       if (this._popup.kind === "events" && this._popup.room) return this._viewDay(this._popup.room);
       if (this._popup.kind === "item") return this._viewItem(this._popup.room, this._popup.uid);
@@ -3493,7 +3722,100 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         this._put(this._warnDlg, this._viewWarn());
         if (!this._warnDlg.open && this.isConnected) { this._warnDlg.showModal(); this._calmCheck(); }
       }
-      this._camWatch(); this._feed();
+      this._camWatch(); this._feed(); this._extra();
+    }
+    // --- Vorhersage und Tageswerte. Beides wird nur für die Hausansicht geholt, und nur solange sie zu sehen ist.
+    _wid(ok) {
+      const own = this._config.weather, all = Object.keys(this._hass.states).filter((id) => id.startsWith("weather.") && (!ok || this._ok(id)));
+      return all.includes(own) ? own : all[0];
+    }
+    _long(msg) { return Promise.race([this._hass.callWS(msg), new Promise((_, no) => setTimeout(() => no(new Error("Zeit abgelaufen")), 20000))]); }
+    _extra() {
+      const c = this._config, now = Date.now();
+      if (c?.view !== "house" || !this._hass || !this.isConnected || document.hidden) return;
+      const wid = this._wid();
+      if (!c.hide_forecast && wid && this._ok(wid) && Number(this._s(wid).attributes.supported_features) & 7 && !this._wxBusy && (this._wx?.id !== wid || now - this._wx.at > 18e5)) this._loadForecast(wid);
+      const key = [new Date().toDateString(), c.solar, c.grid_import, c.grid_export, c.battery_charge, c.battery_discharge].join("|");
+      if (!c.hide_energy && !this._enBusy && (this._energy?.key !== key || now - this._energy.at > 3e5)) this._loadEnergy(key);
+    }
+    async _loadForecast(id) {
+      this._wxBusy = true;
+      const can = Number(this._s(id).attributes.supported_features), old = this._wx?.id === id ? this._wx : {};
+      const get = async (type) => list((await this._long({ type: "call_service", domain: "weather", service: "get_forecasts", service_data: { type }, target: { entity_id: id }, return_response: true })).response?.[id]?.forecast)
+        .map((f) => ({ d: new Date(f.datetime), sky: f.condition, hi: f.temperature, lo: f.templow, rain: f.precipitation, risk: f.precipitation_probability, night: f.is_daytime === false }));
+      const [days, hours] = await Promise.allSettled([can & 1 ? get("daily") : can & 4 ? get("twice_daily").then((x) => this._halves(x)) : [], can & 2 ? get("hourly") : []]);
+      const bad = days.status === "rejected" || hours.status === "rejected";
+      // Nach einem Fehler bleibt die alte Vorhersage stehen, der nächste Versuch kommt nach zwei Minuten.
+      this._wx = { id, at: Date.now() - (bad ? 168e4 : 0), days: days.value || old.days || [], hours: hours.value || old.hours || [] };
+      this._wxBusy = false; this._schedule();
+    }
+    // Manche Dienste melden Tag und Nacht getrennt.
+    _halves(rows) {
+      const by = new Map();
+      for (const x of rows) {
+        const k = x.d.toDateString(), day = by.get(k) || by.set(k, { d: x.d }).get(k);
+        if (x.night) { day.lo = x.hi; day.sky ??= x.sky; } else Object.assign(day, { hi: x.hi, sky: x.sky });
+        if (x.risk != null) day.risk = Math.max(day.risk || 0, x.risk);
+        if (x.rain != null) day.rain = (day.rain || 0) + x.rain;
+      }
+      return [...by.values()];
+    }
+    _dayKey(d) { return d.getFullYear() * 1e4 + d.getMonth() * 100 + d.getDate(); }
+    // Bis zum Nachmittag zählt der heutige Tag, danach der nächste.
+    _nextDay() {
+      const n = new Date(); if (n.getHours() >= 15) n.setDate(n.getDate() + 1);
+      const days = (this._wx?.id === this._wid() && this._wx?.days) || [];
+      return days.find((x) => this._dayKey(x.d) >= this._dayKey(n));
+    }
+    _sky(x) { const s = this._s(this._wid()); return (x && s && this._hass.formatEntityState?.(s, x)) || x || ""; }
+    _loHi(x) {
+      const u = this._s(this._wid())?.attributes.temperature_unit || this._deg().trim(), t = [x.lo, x.hi].filter((v) => v != null).map((v) => this._num(v, 0));
+      return t.length ? `${t.join(` ${tr("bis")} `)}\u00a0${u}` : "";
+    }
+    _viewForecast() {
+      const wx = this._wx || {}, unit = this._s(this._wid())?.attributes.precipitation_unit || "mm", today = this._dayKey(new Date());
+      const wet = (x) => (x.risk ? percent(this._num(x.risk, 0)) : x.rain ? `${this._num(x.rain)}\u00a0${unit}` : "");
+      const hours = list(wx.hours).filter((x) => +x.d > Date.now() - 36e5).slice(0, 24), days = list(wx.days).filter((x) => this._dayKey(x.d) >= today).slice(0, 8);
+      const hour = (x) => `<div><span>${esc(this._time(x.d))}</span>${icon(SKY[x.sky] || "cloud", "blue")}<b>${x.hi == null ? "–" : `${this._num(x.hi, 0)}°`}</b><span>${esc(wet(x))}</span></div>`;
+      const day = (x) => `<div><b>${esc(this._day(x.d))}</b>${icon(SKY[x.sky] || "cloud", "blue")}<span>${esc([this._sky(x.sky), wet(x)].filter(Boolean).join(" · "))}</span><b>${esc(this._loHi(x))}</b></div>`;
+      return this._sheet("forecast", ["Vorhersage", "cloud", "blue"], (hours.length ? `<section data-k="h"><h3>${tr("Die nächsten Stunden")}</h3><div class="hours" tabindex="0" role="group" aria-label="${tr("Die nächsten Stunden")}">${hours.map(hour).join("")}</div></section>` : "")
+        + (days.length ? `<section data-k="d"><h3>${tr("Die nächsten Tage")}</h3><div class="week">${days.map(day).join("")}</div></section>` : "")
+        + (hours.length || days.length ? "" : `<p class="sub">${tr("Gerade gibt es keine Vorhersage.")}</p>`));
+    }
+    // Wer in Home Assistant das Energie-Dashboard nutzt, bekommt dessen Zähler. Sonst wird aus den Leistungswerten gerechnet.
+    async _loadEnergy(key) {
+      this._enBusy = true;
+      const c = this._config, from = new Date(); from.setHours(0, 0, 0, 0);
+      let v = null, bad = false;
+      try {
+        const src = { solar: [], import: [], export: [], charge: [], discharge: [] }, put = (k, ...ids) => src[k].push(...ids.filter(Boolean));
+        const prefs = await this._long({ type: "energy/get_prefs" }).catch(() => null);
+        for (const x of list(prefs?.energy_sources)) {
+          if (x.type === "solar") put("solar", x.stat_energy_from);
+          if (x.type === "battery") { put("discharge", x.stat_energy_from); put("charge", x.stat_energy_to); }
+          if (x.type === "grid") { put("import", x.stat_energy_from, ...list(x.flow_from).map((f) => f.stat_energy_from)); put("export", x.stat_energy_to, ...list(x.flow_to).map((f) => f.stat_energy_to)); }
+        }
+        const meter = src.solar.length + src.import.length > 0;
+        if (!meter) for (const [k, name] of [["solar", "solar"], ["import", "grid_import"], ["export", "grid_export"], ["charge", "battery_charge"], ["discharge", "battery_discharge"]]) src[k] = [...list(c[name])];
+        const ids = [...new Set(Object.values(src).flat())];
+        if (ids.length) {
+          const rows = await this._long({ type: "recorder/statistics_during_period", start_time: from.toISOString(), statistic_ids: ids, period: "5minute", types: [meter ? "change" : "mean"], units: { energy: "kWh", power: "W" } });
+          // Zwölf mal fünf Minuten sind eine Stunde: mittlere Leistung in Watt durch 12.000 sind Kilowattstunden.
+          const total = (id) => (rows?.[id]?.length ? rows[id].reduce((n, x) => n + (meter ? x.change || 0 : Math.max(0, x.mean || 0) / 12000), 0) : null);
+          const sum = (k) => { const t = src[k].map(total).filter((x) => x != null); return t.length ? Math.max(0, t.reduce((a, b) => a + b, 0)) : null; };
+          v = Object.fromEntries(Object.keys(src).map((k) => [k, sum(k)]));
+          if (v.solar == null && v.import == null && v.export == null) v = null;
+          else if (v.solar != null && v.import != null) v.home = Math.max(0, v.solar + v.import - (v.export || 0) + (v.discharge || 0) - (v.charge || 0));
+        }
+      } catch { bad = true; }
+      this._energy = { key, at: Date.now() - (bad ? 24e4 : 0), v: bad && this._energy?.key === key ? this._energy.v : v };
+      this._enBusy = false; this._schedule();
+    }
+    _kwh(v) { return `${this._num(v, v < 100 ? 1 : 0)}\u00a0kWh`; }
+    _viewEnergy() {
+      const v = this._energy?.v || {}, t = (k, ic, icTone, small) => (v[k] == null ? "" : this._pill({ ic, icTone, small: tr(small), big: this._kwh(v[k]), k }));
+      const self = v.home > 0.05 ? Math.round(Math.min(1, Math.max(0, 1 - v.import / v.home)) * 100) : null;
+      return this._sheet("energy", ["Energie heute", "pulse", "amber"], `<div class="pair" data-k="p">${t("solar", "sun", "amber", "Solar")}${t("home", "home", "blue", "Hausverbrauch ca.")}${t("import", "grid", "red", "Netzbezug")}${t("export", "grid", "green", "Einspeisung")}${t("charge", "battery", "orange", "Speicher geladen")}${t("discharge", "battery", "orange", "Speicher entladen")}${self == null ? "" : this._pill({ ic: "check", icTone: "green", small: tr("Selbst versorgt"), big: percent(self), k: "self" })}</div><p class="sub" data-k="t">${tr("Seit Mitternacht, alle fünf Minuten erneuert.")}</p>`);
     }
     _put(el, html) {
       const t = document.createElement("template"); t.innerHTML = html;
@@ -4017,9 +4339,18 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         case "untint": this._keepTint(null, x); break;
         case "slot": this._keepTint(this._swap, x); break;
         case "noswap": this._swap = null; this._render(); break;
-        case "lamp": case "heat": this._picked = null; this._swap = null; if (b.dataset.a === "lamp") this._loadLayout(); this._popup = { kind: b.dataset.a, room: v, back: this._popup }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
+        case "lamp": case "heat": case "fan": this._picked = null; this._swap = null; if (b.dataset.a === "lamp") this._loadLayout(); this._popup = { kind: b.dataset.a, room: v, back: this._popup }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "tint": this._tint(v, x); break;
         case "mode": { const [k, ...m] = x.split(":"), key = { hvac: "hvac_mode", preset: "preset_mode", fan: "fan_mode" }[k]; this._call("climate", `set_${key}`, { entity_id: v, [key]: m.join(":") }); break; }
+        case "fanset": {
+          const [k, ...m] = x.split(":"), val = m.join(":");
+          if (domain(v) === "humidifier") this._call("humidifier", "set_mode", { entity_id: v, mode: val });
+          else this._call("fan", { preset_mode: "set_preset_mode", oscillating: "oscillate", direction: "set_direction" }[k], { entity_id: v, [k]: k === "oscillating" ? val === "true" : val });
+          break;
+        }
+        case "timer": this._call("timer", x, { entity_id: v }); break;
+        case "choose": this._call(domain(v), "select_option", { entity_id: v, option: x }); this._closePopup(); break;
+        case "step": this._setValue(v, this._valueNow(v) + Number(x) * (Number(this._s(v).attributes.step) || 1), 600); break;
         case "info": this._info(v); break;
         case "toggle": if (domain(v) === "light") this._toggleLight(v); else if (!this._asks(v) || this._confirmed(v)) { const on = !this._on(v); this._expect([v], on); this._render(); this._call(domain(v), on ? "turn_on" : "turn_off", { entity_id: v }); } break;
         case "press":
@@ -4042,7 +4373,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const a = this._s(id).attributes, step = a.target_temp_step || 0.5;
       const gap = this._gap(a), base = this._pending.get(id) ?? (gap ? a.target_temp_low : a.temperature) ?? Math.round((a.current_temperature ?? 20) / step) * step;
       const next = Math.min((a.max_temp ?? 30) - gap, Math.max(a.min_temp ?? 5, base + dir * step));
-      this._hold(id, next, 700, () => this._call("climate", "set_temperature", gap ? { entity_id: id, target_temp_low: next, target_temp_high: Number((next + gap).toFixed(2)) } : { entity_id: id, temperature: next }));
+      this._hold(id, next, 700, () => this._call(domain(id), "set_temperature", gap ? { entity_id: id, target_temp_low: next, target_temp_high: Number((next + gap).toFixed(2)) } : { entity_id: id, temperature: next }));
     }
     // Zeigt den gewünschten Wert sofort und sendet erst, wenn du fertig getippt hast.
     _hold(id, value, delay, send) {
@@ -4052,7 +4383,18 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._timers.set(id, setTimeout(() => { send(); this._timers.set(id, setTimeout(() => { this._pending.delete(id); this._render(); }, 2000)); }, delay));
     }
     _dim(id, pct, delay = 0) {
-      if (domain(id) === "media_player") return this._volume(id, pct, delay);
+      const d = domain(id);
+      if (d === "media_player") return this._volume(id, pct, delay);
+      if (["cover", "fan", "humidifier"].includes(d)) {
+        const v = this._dimFit(id, pct);
+        if (d === "cover") return this._hold(id, v, delay, () => this._call(d, "set_cover_position", { entity_id: id, position: v }));
+        this._expect([id], d === "humidifier" || v > 0);
+        return this._hold(id, v, delay, () => {
+          if (d === "fan") return this._call(d, "set_percentage", { entity_id: id, percentage: v });
+          if (this._s(id).state !== "on") this._call(d, "turn_on", { entity_id: id });
+          this._call(d, "set_humidity", { entity_id: id, humidity: v });
+        });
+      }
       this._runs.set(id, {}); this._expect([id], pct > 0);
       if (pct) { const level = Math.round(pct * 2.55); this._levels.set(id, { ...this._levels.get(id), level, since: Date.now() }); }
       this._hold(id, pct, delay, () => this._call("light", pct ? "turn_on" : "turn_off", pct ? { entity_id: id, brightness_pct: pct } : { entity_id: id }));
@@ -4082,7 +4424,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (wheel) return this._wheel(e, wheel);
       if (this._edit) return this._startMove(e);
       const p = e.target.closest("[data-e]");
-      if (!p || e.button) return;
+      if (!p || e.button || e.target.closest(".ctl .round")) return;
       let x0 = e.clientX;
       const id = p.dataset.e, dim = p.dataset.dim != null, y0 = e.clientY, start = Number(p.dataset.dim), box = p.getBoundingClientRect();
       let pct = null;
@@ -4092,9 +4434,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         if (Math.hypot(dx, m.clientY - y0) > 8) clearTimeout(hold);
         if (!dim || (pct == null && Math.abs(dx) < 8)) return;
         if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); } // ohne Sprung loslaufen
-        pct = Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100)));
+        pct = this._dimFit(id, Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100))));
         p.querySelector(".fill").style.transform = `translateX(${pct - 100}%)`;
-        p.querySelector("b").textContent = pct ? percent(pct) : tr("Aus");
+        p.querySelector("b").textContent = this._dimText(id, pct);
       };
       const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); this._dim(id, v); } };
       const cancel = () => { done(); this._render(); };

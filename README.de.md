@@ -26,8 +26,13 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Töne:** Dashboard-Geräte spielen auf Wunsch einen Ton, wenn es klingelt, eine Warnung kommt, ein Haushaltsgerät fertig ist oder ein anderer Hinweis erscheint. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde. Kiosk-Apps haben dafür oft eine Einstellung wie „Autoplay“. Klingel, Warnungen und die übrigen Töne haben je eine eigene Lautstärke. **Tipp:** Stelle das Tablet selbst auf volle Lautstärke und regle den Rest in der Karte. Dann sind Warnungen laut und alles andere so leise, wie du magst.
 - **Türöffner:** Im Klingel-Fenster erscheint auf Wunsch ein Knopf „Tür öffnen“, das zweite Tippen bestätigt. Ein schnelles Doppeltippen öffnet nicht. Am besten eignet sich eine Taste, ein Skript oder ein Schloss. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus. Fällt das Gerät genau dann aus, bleibt er an. Begrenze die Zeit deshalb möglichst auch am Relais selbst.
 - **Klima:** Heizung, Temperatur, Luftfeuchte, CO₂ und Feinstaub aller Räume in einer Übersicht. Betriebsart, Voreinstellung und Lüfterstufe stellst du direkt in der Karte um.
+- **Rollladenhöhe:** Wische über einen Rollladen, um ihn zum Beispiel halb zu öffnen. Das geht, wenn er feste Höhen anfahren kann. Tore sind ausgenommen.
+- **Ventilatoren und Luftbefeuchter:** Tippen schaltet, Wischen stellt die Stufe oder die Zielfeuchte ein. Weitere Modi öffnet der Knopf daneben.
+- **Timer und Einstellungen:** Timer, Auswahllisten, Zahlenwerte und Uhrzeiten erscheinen in ihrem Raum. Laufende Timer zeigt auch die Hausansicht, und Dashboard-Geräte melden, wenn einer abgelaufen ist.
 - **Lampenfarbe:** Lampen mit Farbe oder einstellbarem Weiß haben im Raum einen Knopf mit Farbpalette. Du wählst im Farbkreis oder gibst einen Farbwert wie `#FF8800` ein. Sechs Favoriten gelten für alle Geräte im Haus, ändern können sie nur Administratoren.
 - **Verlaufskurven:** Temperatur und Luftwerte zeigen in der Raumansicht eine feine Kurve der letzten 24 Stunden. Du bestimmst, welche Geräte eine bekommen.
+- **Vorhersage:** Unter dem Wetter steht der nächste Tag. Ein Tipp zeigt die nächsten Stunden und Tage.
+- **Energie von heute:** Ertrag, Verbrauch und Netzbezug seit Mitternacht. Die Werte kommen aus dem Energie-Dashboard von Home Assistant oder werden aus deinen Leistungssensoren berechnet.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Listen, die Details kennen, zeigen sie an, und du kannst sie ändern, etwa die Menge. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
@@ -126,6 +131,8 @@ area: wohnzimmer # die ID deines Bereichs
 | Alle Lichter aus | „Alle Lichter aus“ tippen, oder den runden Knopf auf einer Raumkachel nur für diesen Raum |
 | Dieselben Lichter wieder an | Denselben Knopf noch einmal tippen. Im ganzen Haus bestätigt ein zweites Tippen. |
 | Rollläden bewegen | Pfeile benutzen, das Quadrat hält an |
+| Einen Rollladen auf eine bestimmte Höhe stellen | Auf dem Rollladen nach links oder rechts wischen |
+| Einen Timer starten | Antippen. Noch ein Tipp hält ihn an, das Kreuz bricht ihn ab. |
 | Heizung verstellen | Plus oder Minus tippen |
 | Ein Tor öffnen, ein Skript starten | Zweimal tippen: Das erste fragt nach, das zweite bestätigt |
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
@@ -217,12 +224,17 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `solar` | Sensoren für die Solarleistung (Liste) |
 | `grid_import`, `grid_export` | Netzbezug und Einspeisung |
 | `battery_soc`, `battery_charge`, `battery_discharge` | Ladestand, Laden und Entladen des Speichers |
+| `hide_energy` | `true` blendet die Energie von heute aus |
 | `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Wetterwerte. Ohne Angabe nimmt die Karte die Wettervorhersage aus Home Assistant, außer beim Regen. |
+| `weather` | Wetterdienst für Wetter und Vorhersage, falls du mehrere hast |
+| `hide_forecast` | `true` blendet die Vorhersage aus |
 | `cameras` | Angepinnte Kameras (Liste, bis zu 4). Die kleinen Bilder erneuern sich etwa alle 30 Sekunden, solange sie zu sehen sind. |
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
-| `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
+| `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter, Ventilatoren, Timer, Auswahllisten und Zahlenwerte |
 | `hide_light_color` | `true` blendet den Knopf für die Lampenfarbe aus |
 | `hide_climate_mode` | `true` blendet den Knopf für den Klima-Modus aus |
+| `hide_cover_position` | `true` schaltet das Wischen bei Rollläden aus |
+| `hide_helpers` | `true` blendet Timer, Auswahllisten, Zahlenwerte und Uhrzeiten aus |
 | `charts` | Verlaufskurven in der Raumansicht: `air` (Temperatur und Luftwerte, Standard), `all` (alle Messwerte), `pick` (nur `charts_on`) oder `off` |
 | `charts_hours` | Zeitraum der Kurven in Stunden: 6, 24 (Standard) oder 72 |
 | `charts_on` | Diese Geräte immer mit Kurve zeigen (Liste). Sie bekommen in ihrem Raum eine eigene Kachel. |
@@ -233,6 +245,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |
 | `hide_warnings` | `true` schaltet das Warnfenster ganz ab |
 | `no_popup_done` | `true`: kein Pop-up, wenn ein Haushaltsgerät fertig ist |
+| `no_popup_timer` | `true` schaltet das Pop-up für abgelaufene Timer aus |
 | `no_popup_offline` | `true`: kein Pop-up bei nicht erreichbaren Geräten |
 | `popup_updates` | `true`: Pop-up bei neuen Updates (sonst aus) |
 | `idle_temperature`, `idle_humidity` | Sensoren für Temperatur und Luftfeuchtigkeit auf der Uhr |
@@ -293,7 +306,7 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Gerätetyp in Home Assistant | Kategorie |
 |---|---|
 | Licht | Lichter |
-| Schalter, Steckdose, Ventilator, Taste, Skript | Steckdosen und Schalter |
+| Schalter, Steckdose, Ventilator, Luftbefeuchter, Taste, Skript | Steckdosen und Schalter |
 | Rollladen, Jalousie | Rollläden |
 | Garagentor, Hoftor | Tor |
 | Heizung, Raumluft, Akkus | Klima |
@@ -308,6 +321,7 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Türschloss | Schlösser |
 | Alarmanlage | Alarmanlage |
 | Ventil, Sirene | Weitere Geräte |
+| Timer, Auswahlliste, Zahlenwert, Uhrzeit | Timer und Einstellungen |
 
 Ein Tor erkennt die Karte am Gerätetyp oder daran, dass der Name auf „tor“ oder „gate“ endet. Ausgeblendete Geräte sowie Einstellungs- und Diagnosewerte erscheinen nicht.
 
