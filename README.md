@@ -22,7 +22,10 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Notices:** the status area shows devices that have been completely unavailable for at least 15 minutes, and available updates.
 - **Appliances:** washing machine, dryer and dishwasher with remaining time (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard device:** turn this on for a wall tablet, for example. Only there do the doorbell window and small pop-ups appear, for a finished washing machine or an unavailable device. Phones and computers stay quiet.
-- **Idle screen:** if nobody touches a dashboard device for 5 minutes, it shows a large clock with date, weather, the next event and running appliances. A tap brings the dashboard back. Doorbell and alerts always come first. You can change the time or turn it off.
+- **Idle screen:** if nobody touches a dashboard device for 5 minutes, it shows a large clock with date, weather, the next event and running appliances. A tap brings the dashboard back. Doorbell and alerts always come first. You can change the time or turn it off. Temperature and humidity can come from your own sensors, and at night the clock can turn dimmer or red.
+- **Sounds:** dashboard devices can play a sound when the doorbell rings, an alert appears, an appliance is done or another notice appears. Browsers allow sounds only after the page has been tapped once. Kiosk apps often have a setting such as "autoplay" for this.
+- **Door opener:** the doorbell window can show an "Open door" button, the second tap confirms. A button, a script or a lock works best. The card turns a switch off again after a short time. If the device fails at that very moment, the switch stays on, so limit the time at the relay itself if you can.
+- **Climate:** heating, temperature, humidity, CO₂ and particulates of all rooms in one overview.
 - **People:** shows who is at home, if you want it to.
 - **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
@@ -183,6 +186,14 @@ The order applies to all users, and only administrators can change it. Older ver
 | `no_popup_done` | `true`: no pop-up when an appliance is done |
 | `no_popup_offline` | `true`: no pop-up for unavailable devices |
 | `popup_updates` | `true`: pop-up for new updates (off by default) |
+| `idle_temperature`, `idle_humidity` | Sensors for temperature and humidity on the clock |
+| `night_mode` | Clock at night: `off` (default), `dim` or `red` |
+| `night_from`, `night_to` | Night hours, default `"22:00"` to `"06:30"` |
+| `night_switch` | Optional: a switch or helper that controls the night instead of the times |
+| `sound_bell`, `sound_warn`, `sound_done`, `sound_notice` | Sound for doorbell, alerts, finished appliances and other notices: `off` (default), `ding`, `gong`, `melody`, `soft` or `alarm`, for the doorbell also `own` |
+| `sound_bell_file` | Own sound if `sound_bell` is `own` |
+| `sound_volume` | Volume in percent, default 70 |
+| `sound_quiet` | `true`: at night only alerts make a sound |
 | `idle_after` | Minutes without a touch until the clock appears on dashboard devices: `"1"`, `"2"`, `"5"` (default), `"10"`, `"30"`, or `"0"` for never |
 | `offline_off` | Devices that are never reported as unavailable, such as a printer that is usually off (list of device IDs) |
 | `hide_offline`, `hide_updates`, `hide_machines` | `true` hides unavailable devices, updates or appliances |
@@ -194,6 +205,10 @@ The order applies to all users, and only administrators can change it. Older ver
 | `list_view` | `items` (with items, default) or `count` (only the count) |
 | `hide_media` | `true` hides playing devices in the house view |
 | `doorbells` | More doorbells that are not found automatically (list of `event` or `binary_sensor` entities) |
+| `door_openers` | Door openers in the doorbell window (list of buttons, scripts, locks or switches) |
+| `door_seconds` | A switch turns off again after this many seconds, default 5 |
+| `door_direct` | `true`: open with the first tap |
+| `door_in_house` | `true`: door opener also in the quick access of the house view |
 | `doorbell_camera` | Camera for the doorbell window if it is not part of the same device as the doorbell |
 | `cars` | More cars that are not found automatically (list of device IDs, easiest to pick in the card editor) |
 | `hide_cars` | `true` hides the cars in the house view |

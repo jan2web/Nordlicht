@@ -22,7 +22,10 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Hinweise:** Im Statusbereich stehen Geräte, die seit mindestens 15 Minuten ganz ohne Verbindung sind, und verfügbare Updates.
 - **Haushaltsgeräte:** Waschmaschine, Trockner und Spülmaschine mit Restzeit (Home Connect, Miele, LG ThinQ, SmartThings, Whirlpool, Electrolux).
 - **Dashboard-Gerät:** Schalte es zum Beispiel für ein Tablet an der Wand ein. Nur dort erscheinen das Klingel-Fenster und kleine Pop-ups, etwa wenn die Waschmaschine fertig oder ein Gerät nicht erreichbar ist. Handy und PC bleiben ruhig.
-- **Ruhebildschirm:** Tippt auf einem Dashboard-Gerät 5 Minuten lang niemand, zeigt es eine große Uhr mit Datum, Wetter, dem nächsten Termin und laufenden Haushaltsgeräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor. Die Zeit lässt sich ändern oder die Uhr ganz abschalten.
+- **Ruhebildschirm:** Tippt auf einem Dashboard-Gerät 5 Minuten lang niemand, zeigt es eine große Uhr mit Datum, Wetter, dem nächsten Termin und laufenden Haushaltsgeräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor. Die Zeit lässt sich ändern oder die Uhr ganz abschalten. Temperatur und Luftfeuchtigkeit können von eigenen Sensoren kommen, und nachts wird die Uhr auf Wunsch dunkler oder rot.
+- **Töne:** Dashboard-Geräte spielen auf Wunsch einen Ton, wenn es klingelt, eine Warnung kommt, ein Haushaltsgerät fertig ist oder ein anderer Hinweis erscheint. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde. Kiosk-Apps haben dafür oft eine Einstellung wie „Autoplay“.
+- **Türöffner:** Im Klingel-Fenster erscheint auf Wunsch ein Knopf „Tür öffnen“, das zweite Tippen bestätigt. Am besten eignet sich eine Taste, ein Skript oder ein Schloss. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus. Fällt das Gerät genau dann aus, bleibt er an. Begrenze die Zeit deshalb möglichst auch am Relais selbst.
+- **Klima:** Heizung, Temperatur, Luftfeuchte, CO₂ und Feinstaub aller Räume in einer Übersicht.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
 - **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
@@ -183,6 +186,14 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `no_popup_done` | `true`: kein Pop-up, wenn ein Haushaltsgerät fertig ist |
 | `no_popup_offline` | `true`: kein Pop-up bei nicht erreichbaren Geräten |
 | `popup_updates` | `true`: Pop-up bei neuen Updates (sonst aus) |
+| `idle_temperature`, `idle_humidity` | Sensoren für Temperatur und Luftfeuchtigkeit auf der Uhr |
+| `night_mode` | Uhr nachts: `off` (Standard), `dim` (dunkler) oder `red` (rot und dunkel) |
+| `night_from`, `night_to` | Nachtzeit, Standard `"22:00"` bis `"06:30"` |
+| `night_switch` | Freiwillig: ein Schalter oder Helfer, der die Nacht steuert, statt der Uhrzeiten |
+| `sound_bell`, `sound_warn`, `sound_done`, `sound_notice` | Ton für Klingel, Warnungen, fertige Haushaltsgeräte und andere Hinweise: `off` (Standard), `ding`, `gong`, `melody`, `soft` oder `alarm`, für die Klingel auch `own` |
+| `sound_bell_file` | Eigener Ton, wenn `sound_bell` auf `own` steht |
+| `sound_volume` | Lautstärke in Prozent, Standard 70 |
+| `sound_quiet` | `true`: nachts nur bei Warnungen Töne |
 | `idle_after` | Minuten ohne Berührung, bis auf Dashboard-Geräten die Uhr erscheint: `"1"`, `"2"`, `"5"` (Standard), `"10"`, `"30"` oder `"0"` für nie |
 | `offline_off` | Geräte, die nie als Ausfall gemeldet werden, etwa ein Drucker, der meistens aus ist (Liste von Geräte-IDs) |
 | `hide_offline`, `hide_updates`, `hide_machines` | `true` blendet nicht erreichbare Geräte, Updates oder Haushaltsgeräte aus |
@@ -194,6 +205,10 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `list_view` | `items` (mit Einträgen, Standard) oder `count` (nur die Anzahl) |
 | `hide_media` | `true` blendet laufende Geräte in der Hausansicht aus |
 | `doorbells` | Weitere Klingeln, die nicht von selbst erkannt werden (Liste von `event`- oder `binary_sensor`-Entitäten) |
+| `door_openers` | Türöffner im Klingel-Fenster (Liste von Tasten, Skripten, Schlössern oder Schaltern) |
+| `door_seconds` | Nach so vielen Sekunden geht ein Schalter wieder aus, Standard 5 |
+| `door_direct` | `true`: beim ersten Tippen öffnen |
+| `door_in_house` | `true`: Türöffner auch im Schnellzugriff der Hausansicht |
 | `doorbell_camera` | Kamera für das Klingel-Fenster, falls sie nicht zum selben Gerät wie die Klingel gehört |
 | `cars` | Weitere Autos, die nicht von selbst erkannt werden (Liste von Geräte-IDs, am einfachsten im Karteneditor wählen) |
 | `hide_cars` | `true` blendet die Autos in der Hausansicht aus |

@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.5
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.6
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,43 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Töne": "Sounds",
+      "Klingel": "Doorbell",
+      "Eigener Ton für die Klingel": "Own sound for the doorbell",
+      "Warnungen (Rauch, Wasser …)": "Alerts (smoke, water …)",
+      "Haushaltsgerät fertig": "Appliance done",
+      "Andere Hinweise": "Other notices",
+      "Nachts nur bei Warnungen": "At night only for alerts",
+      "Kein Ton": "No sound",
+      "Ding-Dong": "Ding-dong",
+      "Gong": "Gong",
+      "Melodie": "Melody",
+      "Sanft": "Soft",
+      "Alarmton": "Alarm tone",
+      "Eigener Ton": "Own sound",
+      "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.": "Only dashboard devices play sounds. Browsers allow sounds only after the page has been tapped once.",
+      "Nur für „Eigener Ton“.": "Only for “Own sound”.",
+      "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.": "You set the night hours under “Idle screen”.",
+      "Türöffner": "Door opener",
+      "Schalter nach so vielen Sekunden ausschalten": "Turn switches off after this many seconds",
+      "Ohne Nachfrage öffnen": "Open without asking",
+      "Türöffner auch in der Hausansicht zeigen": "Also show door opener in the house view",
+      "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.": "Appears as a button in the doorbell window. A button or script works best. The card turns a switch off again after a short time.",
+      "Tür öffnen": "Open door",
+      "Wird geöffnet …": "Opening …",
+      "Geöffnet": "Opened",
+      "Hat nicht geklappt": "That didn't work",
+      "Temperatur auf der Uhr": "Temperature on the clock",
+      "Luftfeuchtigkeit auf der Uhr": "Humidity on the clock",
+      "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.": "Without a choice, the card's outdoor temperature applies, otherwise the weather service.",
+      "Nachts": "At night",
+      "Wie am Tag": "Same as by day",
+      "Dunkler": "Dimmer",
+      "Rot und dunkel": "Red and dim",
+      "Nacht beginnt um": "Night starts at",
+      "Nacht endet um": "Night ends at",
+      "Nacht über einen Schalter steuern": "Control night with a switch",
+      "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.": "Optional, for example a helper. If chosen, the times do not apply.",
       "Lichter": "Lights",
       "Steckdosen und Schalter": "Outlets and switches",
       "Rollläden": "Blinds",
@@ -394,6 +431,43 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Töne": "Sons",
+      "Klingel": "Sonnette",
+      "Eigener Ton für die Klingel": "Son personnalisé pour la sonnette",
+      "Warnungen (Rauch, Wasser …)": "Alertes (fumée, eau …)",
+      "Haushaltsgerät fertig": "Appareil ménager terminé",
+      "Andere Hinweise": "Autres avis",
+      "Nachts nur bei Warnungen": "La nuit, uniquement pour les alertes",
+      "Kein Ton": "Aucun son",
+      "Ding-Dong": "Ding-dong",
+      "Gong": "Gong",
+      "Melodie": "Mélodie",
+      "Sanft": "Doux",
+      "Alarmton": "Son d'alarme",
+      "Eigener Ton": "Son personnalisé",
+      "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.": "Seuls les appareils tableau de bord émettent des sons. Les navigateurs n'autorisent les sons qu'après un premier appui sur la page.",
+      "Nur für „Eigener Ton“.": "Uniquement pour « Son personnalisé ».",
+      "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.": "Les heures de nuit se règlent sous « Écran de veille ».",
+      "Türöffner": "Ouvre-porte",
+      "Schalter nach so vielen Sekunden ausschalten": "Éteindre les interrupteurs après ce nombre de secondes",
+      "Ohne Nachfrage öffnen": "Ouvrir sans confirmation",
+      "Türöffner auch in der Hausansicht zeigen": "Afficher aussi l'ouvre-porte dans la vue maison",
+      "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.": "Apparaît comme bouton dans la fenêtre de la sonnette. Le mieux est un bouton ou un script. La carte éteint un interrupteur après un court instant.",
+      "Tür öffnen": "Ouvrir la porte",
+      "Wird geöffnet …": "Ouverture …",
+      "Geöffnet": "Ouvert",
+      "Hat nicht geklappt": "Échec",
+      "Temperatur auf der Uhr": "Température sur l'horloge",
+      "Luftfeuchtigkeit auf der Uhr": "Humidité sur l'horloge",
+      "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.": "Sans choix, la température extérieure de la carte s'applique, sinon le service météo.",
+      "Nachts": "La nuit",
+      "Wie am Tag": "Comme le jour",
+      "Dunkler": "Plus sombre",
+      "Rot und dunkel": "Rouge et sombre",
+      "Nacht beginnt um": "Début de la nuit",
+      "Nacht endet um": "Fin de la nuit",
+      "Nacht über einen Schalter steuern": "Commander la nuit par un interrupteur",
+      "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.": "Facultatif, par exemple une entrée d'aide. Si elle est choisie, les heures ne s'appliquent pas.",
       "Lichter": "Lumières",
       "Steckdosen und Schalter": "Prises et interrupteurs",
       "Rollläden": "Volets",
@@ -776,6 +850,43 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Töne": "Geluiden",
+      "Klingel": "Deurbel",
+      "Eigener Ton für die Klingel": "Eigen geluid voor de deurbel",
+      "Warnungen (Rauch, Wasser …)": "Waarschuwingen (rook, water …)",
+      "Haushaltsgerät fertig": "Huishoudelijk apparaat klaar",
+      "Andere Hinweise": "Andere meldingen",
+      "Nachts nur bei Warnungen": "'s Nachts alleen bij waarschuwingen",
+      "Kein Ton": "Geen geluid",
+      "Ding-Dong": "Dingdong",
+      "Gong": "Gong",
+      "Melodie": "Melodie",
+      "Sanft": "Zacht",
+      "Alarmton": "Alarmtoon",
+      "Eigener Ton": "Eigen geluid",
+      "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.": "Alleen dashboardapparaten spelen geluiden af. Browsers staan geluid pas toe nadat de pagina één keer is aangetikt.",
+      "Nur für „Eigener Ton“.": "Alleen voor \"Eigen geluid\".",
+      "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.": "De nachttijd stel je in onder \"Ruststand\".",
+      "Türöffner": "Deuropener",
+      "Schalter nach so vielen Sekunden ausschalten": "Schakelaars na dit aantal seconden uitschakelen",
+      "Ohne Nachfrage öffnen": "Openen zonder bevestiging",
+      "Türöffner auch in der Hausansicht zeigen": "Deuropener ook in de huisweergave tonen",
+      "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.": "Verschijnt als knop in het deurbelvenster. Een knop of script werkt het best. Een schakelaar zet de kaart na korte tijd weer uit.",
+      "Tür öffnen": "Deur openen",
+      "Wird geöffnet …": "Wordt geopend …",
+      "Geöffnet": "Geopend",
+      "Hat nicht geklappt": "Niet gelukt",
+      "Temperatur auf der Uhr": "Temperatuur op de klok",
+      "Luftfeuchtigkeit auf der Uhr": "Luchtvochtigheid op de klok",
+      "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.": "Zonder keuze geldt de buitentemperatuur van de kaart, anders de weerdienst.",
+      "Nachts": "'s Nachts",
+      "Wie am Tag": "Zoals overdag",
+      "Dunkler": "Donkerder",
+      "Rot und dunkel": "Rood en donker",
+      "Nacht beginnt um": "Nacht begint om",
+      "Nacht endet um": "Nacht eindigt om",
+      "Nacht über einen Schalter steuern": "Nacht met een schakelaar regelen",
+      "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.": "Optioneel, bijvoorbeeld een helper. Als die gekozen is, gelden de tijden niet.",
       "Lichter": "Lampen",
       "Steckdosen und Schalter": "Stopcontacten en schakelaars",
       "Rollläden": "Rolluiken",
@@ -1484,10 +1595,11 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .clock time{font-size:min(20vw,36vh);line-height:1;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock .sky{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;font-size:max(20px,4.4vmin)}.clock .sky b{color:#e9ebf2}.clock .i{width:1.3em;height:1.3em;flex:none}
 .clock ul{list-style:none;margin:max(6px,1.6vmin) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:max(16px,2.6vmin);color:#c3c7d4;max-width:100%}.clock li{display:flex;align-items:center;gap:9px;min-width:0}.clock li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:76vw}
+.idle:is(.dim,.red){background:#000}.idle.dim .clock{opacity:.4}.idle.red .clock :is(time,p,b,span,li,.i){color:#a62418}.idle.red .clock{opacity:.75}.idle:is(.dim,.red)[open]~.tips{opacity:.35}
 .note2{flex:1 1 100%;font-size:14px}
 @container(min-width:561px){.head .acts:has(.note2){margin-left:auto;flex-direction:row-reverse}.head .acts [data-k=done]{order:-1}.head .note2{flex:none;width:0;min-width:100%;text-align:right}}
 @media(min-width:900px){.tips.tips{margin:0 22px 0 auto}}
-.sheet>.sub+.pair{margin-top:14px}
+.sheet .pair:empty{display:none}@media(max-width:600px){.sheet .airs{grid-template-columns:repeat(2,minmax(0,1fr))}}.sheet .pair:not(:empty)+.airs{margin-top:10px}.sheet>.sub+.pair{margin-top:14px}
 /* Pop-ups auf Dashboard-Geräten: unten am Rand, ohne den Rest zu sperren */
 .tips{position:fixed;z-index:8;inset:auto 0 max(18px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(560px,calc(100vw - 28px));overflow:visible;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
 .tip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#25262c;box-shadow:0 8px 24px rgba(0,0,0,.4)}.tip>.i{width:32px;height:32px}.tip>div:not(.acts){flex:1 1 200px;min-width:0;display:grid}.tip b{font-size:18px}.tip span{font-size:14px;color:#d6d6dc}.tip .acts{margin:0;flex:0 0 auto}.tip .act{flex:0 0 auto;padding:0 18px}
@@ -1505,7 +1617,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .lt{z-index:1;place-self:start;margin:14px;padding:6px 14px;border-radius:99px;background:rgba(10,10,14,.8);font-size:14px;font-weight:600}.rp.on .lt{background:#b3263a}
 .rp .none{display:grid;justify-items:center;gap:8px;color:#d6d6dc}
 .act{text-align:center}
-.ring .acts{margin:0;display:flex;flex-wrap:wrap;gap:12px}.ring .act{flex:1 1 180px;min-height:56px;justify-content:center;font-size:17px}
+.ring .acts{margin:0;display:flex;flex-wrap:wrap;gap:12px}.ring .act.go:not(.orange,.red){background:#1c7a48}.ring .act.go.red{background:#b3263a}.ring .act{flex:1 1 180px;min-height:56px;justify-content:center;font-size:17px}
 .sheet{padding:0 22px 26px}
 .sheet h3{font-size:16px;margin:20px 2px 10px}
 .sheet .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:18px 0 12px;background:#1c1c20}
@@ -1545,6 +1657,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 /* Fenster offen oder Sparmodus: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
 .bg:is(.calm,.eco)+.wrap.wrap{--blur:none}
 .bg:is(.calm,.eco):not([hidden])+.wrap.wrap{--card:rgba(34,35,42,.68);--rm:rgba(34,35,42,.68);--tile:rgba(44,45,53,.68);--dim:rgba(44,45,53,.68)}
+.bg.xmas:not(.calm,.eco)+.wrap.wrap{--blur:blur(24px) saturate(1.2) brightness(.6)}
 .bg:is(.calm,.eco).xmas+.wrap.wrap{--card:rgba(18,30,54,.8);--rm:rgba(18,30,54,.8);--tile:rgba(24,38,66,.8);--dim:rgba(24,38,66,.8)}
 .bg:is(.calm,.eco).strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.8);--rm:rgba(13,14,19,.8);--tile:rgba(26,28,35,.8);--dim:rgba(26,28,35,.8)}
 /* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
@@ -1578,7 +1691,15 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 @media(prefers-reduced-transparency:reduce){${SOLID}}`;
 
   // ---------------------------------------------------------------- Karte
-  const TOUCH = ["pointerdown", "pointermove", "keydown", "wheel"];
+  const TOUCH = ["pointerdown", "pointermove", "keydown", "wheel", "click"];
+  // Töne entstehen im Browser: Frequenz, Beginn, Dauer
+  const TONES = {
+    ding: [[880, 0, 1], [698, 0.45, 1.6]], gong: [[196, 0, 2.8], [294, 0, 2.2], [392, 0.02, 1.5]],
+    melody: [[523, 0, 0.5], [659, 0.18, 0.5], [784, 0.36, 0.5], [1047, 0.54, 1.2]], soft: [[784, 0, 0.7], [988, 0.16, 1]],
+    alarm: [[880, 0, 0.26, "square"], [660, 0.28, 0.26, "square"], [880, 0.56, 0.26, "square"], [660, 0.84, 0.26, "square"]],
+  };
+  const SOUND = { ctx: null, gain: null, audio: null, at: {} }, LOUD = { warn: 3, bell: 2 }, AGAIN = { warn: 20, bell: 2 };
+  const DOORS = "raum-dashboard:tuer", SHUT = new Map(); // Schalter, die gleich wieder ausgehen müssen
   let IDLE = null; // Bei mehreren Karten auf einer Seite zeigt nur eine die Uhr.
   const SKY = { sunny: "sun", "clear-night": "moon", rainy: "drop", pouring: "drop", lightning: "bolt", "lightning-rainy": "bolt", windy: "air", "windy-variant": "air" };
   class RaumDashboardCard extends HTMLElement {
@@ -1590,12 +1711,13 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._dlg = this.shadowRoot.querySelector("dialog");
       this._warnDlg = this.shadowRoot.querySelector(".alarm"); this._alarms = null; this._warn = [];
       for (const ev of ["cancel", "close"]) this._warnDlg.addEventListener(ev, () => this._warnClose());
-      this._idleDlg = this.shadowRoot.querySelector(".idle"); this._idleAt = Date.now(); this._idleMin = null;
+      this._idleDlg = this.shadowRoot.querySelector(".idle"); this._idleAt = Date.now(); this._idleMin = null; this._doors = new Map(); this._sound = null;
       this._idleDlg.addEventListener("click", (e) => { e.stopPropagation(); this._idleClose(); });
       this._idleDlg.addEventListener("close", () => this._idleClose());
       this._onTouch = (e) => {
         if (e.type === "pointermove" && (e.pointerType !== "mouse" || !(e.movementX || e.movementY))) return;
         this._idleAt = Date.now();
+        if (["click", "keydown"].includes(e.type)) this._unlockSound();
         // Ein Finger weckt erst beim Loslassen, sonst träfe das Tippen gleich etwas auf dem Dashboard.
         if (this._idleDlg.open && ["pointermove", "keydown"].includes(e.type)) { if (e.type === "keydown") e.preventDefault(); this._idleClose(); }
       };
@@ -1632,6 +1754,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     static getConfigForm() {
       useLang(document.querySelector("home-assistant")?.hass);
       const ent = (name, d, multiple) => ({ name, selector: { entity: { filter: { domain: d }, ...(multiple && { multiple: true }) } } });
+      const tone = (name, own) => ({ name, selector: { select: { mode: "dropdown", options: [["off", "Kein Ton"], ["ding", "Ding-Dong"], ["gong", "Gong"], ["melody", "Melodie"], ["soft", "Sanft"], ["alarm", "Alarmton"], ...(own ? [["own", "Eigener Ton"]] : [])].map(([value, x]) => ({ value, label: tr(x) })) } } });
       const labels = {
         view: "Ansicht", area: "Raum", title: "Eigener Titel", hide: "Diese Geräte nie anzeigen", hide_areas: "Diese Räume ausblenden (nur Hausansicht)", hide_greeting: "Begrüßung „Hallo …“ ausblenden", soft_look: "Weicher Look",
         solar: "Solarleistung (mehrere möglich)", grid_import: "Netzbezug", grid_export: "Einspeisung",
@@ -1639,7 +1762,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
+        sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_volume: "Lautstärke", sound_quiet: "Nachts nur bei Warnungen",
+        door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -1668,6 +1793,17 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
             { type: "expandable", name: "", title: tr("Türklingel"), icon: "mdi:doorbell", flatten: true, schema: [
               { name: "doorbells", selector: { entity: { filter: [{ domain: "event" }, { domain: "binary_sensor" }], multiple: true } } },
               { name: "doorbell_camera", selector: { entity: { filter: { domain: "camera" } } } },
+              { name: "door_openers", selector: { entity: { filter: { domain: ["button", "input_button", "script", "lock", "switch", "input_boolean"] }, multiple: true, reorder: true } } },
+              { name: "door_seconds", selector: { number: { min: 1, max: 60, step: 1, mode: "box", unit_of_measurement: "s" } } },
+              { name: "door_direct", selector: { boolean: {} } },
+              { name: "door_in_house", selector: { boolean: {} } },
+            ] },
+            { type: "expandable", name: "", title: tr("Töne"), icon: "mdi:volume-high", flatten: true, schema: [
+              tone("sound_bell", true),
+              { name: "sound_bell_file", selector: { media: { accept: ["audio/*"], clearable: true } } },
+              tone("sound_warn"), tone("sound_done"), tone("sound_notice"),
+              { name: "sound_volume", selector: { number: { min: 5, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "sound_quiet", selector: { boolean: {} } },
             ] },
             { type: "expandable", name: "", title: tr("Warnungen"), icon: "mdi:alert", flatten: true, schema: [
               { name: "warn_off", selector: { entity: { filter: [{ domain: "binary_sensor", device_class: Object.keys(DANGER) }, { domain: "alarm_control_panel" }], multiple: true } } },
@@ -1676,6 +1812,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
             ] },
             { type: "expandable", name: "", title: tr("Ruhebildschirm"), icon: "mdi:clock-outline", flatten: true, schema: [
               { name: "idle_after", selector: { select: { mode: "dropdown", options: [{ value: "0", label: tr("Nie") }, ...[1, 2, 5, 10, 30].map((n) => ({ value: String(n), label: `${tr("nach {0} min", n)}${n === 5 ? ` (${tr("Standard")})` : ""}` }))] } } },
+              ent("idle_temperature", "sensor"), ent("idle_humidity", "sensor"),
+              { name: "night_mode", selector: { select: { mode: "dropdown", options: [{ value: "off", label: tr("Wie am Tag") }, { value: "dim", label: tr("Dunkler") }, { value: "red", label: tr("Rot und dunkel") }] } } },
+              { type: "grid", name: "", flatten: true, schema: [{ name: "night_from", selector: { time: { no_second: true } } }, { name: "night_to", selector: { time: { no_second: true } } }] },
+              { name: "night_switch", selector: { entity: { filter: { domain: ["input_boolean", "binary_sensor", "schedule", "switch"] } } } },
             ] },
             { type: "expandable", name: "", title: tr("Hinweise und Pop-ups"), icon: "mdi:bell-badge", flatten: true, schema: [
               { name: "no_popup_done", selector: { boolean: {} } },
@@ -1717,7 +1857,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -1820,7 +1960,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "idle_after", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "idle_after", "night_mode", "night_from", "night_to", "sound_bell", "sound_bell_file", "sound_warn", "sound_done", "sound_notice", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
       this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...[...this._machines.values()].flatMap((m) => [m.time, m.state]), ...weather, ...cfg, ...(this._config.show_people ? this._people() : [])])].filter(Boolean);
     }
     // Ein Haushaltsgerät hat einen Sensor für die Restzeit und einen für den Zustand.
@@ -1859,6 +1999,93 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const big = p === "bad" ? tr("Braucht Hilfe") : p === "done" ? tr("Fertig") : p === "pause" ? tr("Pausiert") : p === "run" ? rest || tr("Läuft") : tr(this._phase(m) ? "Aus" : "Nicht erreichbar");
       return this._pill({ tone: { run: "blue", done: "green", pause: "orange", bad: "red" }[p] || "", ic: "washer", small: p === "pause" && rest ? `${m.name}, ${rest}` : m.name, big, id: m.state, k: id, act: "info" });
     }
+    // --- Töne, nur auf Dashboard-Geräten
+    _wantsSound() { return this._hass && this._bellOn() && ["bell", "warn", "done", "notice"].some((k) => (this._config[`sound_${k}`] || "off") !== "off"); }
+    // Browser geben den Ton erst nach einer Berührung frei.
+    _unlockSound() {
+      if (SOUND.ctx?.state === "running" || !this._wantsSound()) return;
+      try { SOUND.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); SOUND.ctx.resume().catch(() => {}); } catch { /* kein Ton möglich */ }
+    }
+    _ping(slot) {
+      const c = this._config, kind = c[`sound_${slot}`] || "off", now = Date.now();
+      if (kind === "off" || !this._bellOn() || (slot !== "warn" && c.sound_quiet && this._night())) return;
+      if (now - (SOUND.at[slot] || 0) < 1200 || (LOUD[this._sound] || 0) > (LOUD[slot] || 0)) return; // Eine Warnung geht vor.
+      SOUND.at[slot] = now; this._hush(); this._sound = slot;
+      let n = 0;
+      const go = () => {
+        if (this._sound !== slot) return;
+        this._play(kind, slot);
+        if (++n < (AGAIN[slot] || 1)) this._soundTimer = setTimeout(go, 4500); else this._soundTimer = setTimeout(() => { if (this._sound === slot) this._sound = null; }, 3500);
+      };
+      go();
+    }
+    _hush(slot) {
+      if (slot && this._sound !== slot) return;
+      clearTimeout(this._soundTimer); this._sound = null;
+      SOUND.gain?.disconnect(); SOUND.gain = null; SOUND.audio?.pause(); SOUND.audio = null;
+    }
+    async _play(kind, slot) {
+      const vol = Math.min(100, Math.max(5, Number(this._config.sound_volume ?? 70) || 70)) / 100;
+      if (kind === "own") {
+        const file = this._config.sound_bell_file, id = typeof file === "string" ? file : file?.media_content_id;
+        try {
+          const url = id.startsWith("media-source://") ? (await this._ws({ type: "media_source/resolve_media", media_content_id: id })).url : id;
+          if (this._sound !== slot) return;
+          SOUND.audio?.pause(); SOUND.audio = Object.assign(new Audio(this._hass.hassUrl?.(url) ?? url), { volume: vol });
+          await SOUND.audio.play(); return;
+        } catch (e) { if (this._sound !== slot || e?.name === "AbortError") return; kind = "ding"; }
+      }
+      try {
+        const ctx = (SOUND.ctx ??= new (window.AudioContext || window.webkitAudioContext)());
+        if (ctx.state !== "running") await Promise.race([ctx.resume(), new Promise((ok) => setTimeout(ok, 800))]);
+        if (ctx.state !== "running" || this._sound !== slot) return; // Noch gesperrt: lieber kein Ton als ein verspäteter.
+        SOUND.gain?.disconnect();
+        const out = (SOUND.gain = ctx.createGain()), t = ctx.currentTime + 0.03; out.gain.value = vol * (kind === "gong" ? 0.4 : 0.8); out.connect(ctx.destination);
+        for (const [hz, at, len, type = "sine"] of TONES[kind] || TONES.ding) for (const [k, loud] of type === "sine" ? [[1, 0.6], [2, 0.16], [3, 0.06]] : [[1, 0.7]]) {
+          const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = hz * k;
+          g.gain.setValueAtTime(0.0001, t + at); g.gain.exponentialRampToValueAtTime(loud, t + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + at + len);
+          o.connect(g).connect(out); o.start(t + at); o.stop(t + at + len + 0.05);
+        }
+      } catch { /* kein Ton möglich */ }
+    }
+    // --- Türöffner
+    _openers() { return [...new Set(list(this._config.door_openers))].filter((id) => this._s(id)); }
+    _doorText(id) {
+      const st = this._doors.get(id);
+      return !this._ok(id) ? tr("Nicht erreichbar") : this._armed === `door:${id}` ? tr("Nochmal tippen") : st ? tr({ busy: "Wird geöffnet …", done: "Geöffnet", bad: "Hat nicht geklappt" }[st]) : this._openers().length > 1 ? tr("{0} öffnen", this._name(id)) : tr("Tür öffnen");
+    }
+    _doorTone(id) { return this._armed === `door:${id}` ? "orange" : { done: "green", bad: "red" }[this._doors.get(id)] || ""; }
+    async _openDoor(id) {
+      if (!this._openers().includes(id) || !this._ok(id) || this._doors.get(id) === "busy") return;
+      const d = domain(id), call = (x, y) => this._hass.callService(x, y, { entity_id: id }), set = (x) => { x ? this._doors.set(id, x) : this._doors.delete(id); this._schedule(); };
+      set("busy");
+      try {
+        if (d === "lock") await call("lock", Number(this._s(id).attributes.supported_features) & 1 ? "open" : "unlock");
+        else if (d === "button" || d === "input_button") await call(d, "press");
+        else if (d === "script") await call("script", "turn_on");
+        else {
+          // Erst das Ausschalten vormerken, dann einschalten: So bleibt das Relais auch nach einem Neuladen nicht hängen.
+          this._shutLater(id, Date.now() + Math.min(60, Math.max(1, Number(this._config.door_seconds) || 5)) * 1000);
+          await call("homeassistant", "turn_on");
+        }
+        set("done");
+      } catch { set("bad"); }
+      setTimeout(() => { if (this._doors.get(id) !== "busy") set(null); }, 5000);
+    }
+    _shutNotes(change) {
+      let n = {}; try { n = JSON.parse(localStorage.getItem(DOORS)) || {}; } catch { /* leer oder gesperrt */ }
+      if (change) { change(n); try { localStorage.setItem(DOORS, JSON.stringify(n)); } catch { /* Speicher gesperrt */ } }
+      return n;
+    }
+    _shutLater(id, at, tries = 0) {
+      clearTimeout(SHUT.get(id));
+      if (!tries) this._shutNotes((n) => { n[id] = at; });
+      SHUT.set(id, setTimeout(async () => {
+        try { await this._hass.callService("homeassistant", "turn_off", { entity_id: id }); SHUT.delete(id); this._shutNotes((n) => { delete n[id]; }); }
+        catch { if (tries < 30) this._shutLater(id, Date.now() + 2000, tries + 1); }
+      }, Math.max(0, at - Date.now())));
+    }
+    _shutResume() { for (const [id, at] of Object.entries(this._shutNotes())) if (!SHUT.has(id)) this._shutLater(id, Math.min(at, Date.now() + 6e4)); }
     // --- Ruhebildschirm: Uhr und Wetter, wenn ein Dashboard-Gerät eine Weile nicht berührt wird
     _idleAfter() { const n = Number(this._config.idle_after ?? 5); return this._bellOn() && n > 0 ? n : 0; }
     _idleTick() {
@@ -1882,11 +2109,18 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (!this._idleDlg.open) return;
       this._idleDlg.close(); this._idleDlg.replaceChildren(); this._calmCheck();
     }
-    _idleDraw() { this._idleMin = new Date().getMinutes(); this._put(this._idleDlg, this._viewIdle()); }
+    _idleDraw() { this._idleMin = new Date().getMinutes(); this._put(this._idleDlg, this._viewIdle()); const m = this._night() && this._config.night_mode; for (const x of ["dim", "red"]) this._idleDlg.classList.toggle(x, m === x); }
+    _night() {
+      const c = this._config, own = c.night_switch && this._s(c.night_switch);
+      if (own) return own.state === "on";
+      const min = (v, d) => { const [h, m] = String(v || d).split(":").map(Number); return Number.isFinite(h) ? h * 60 + (m || 0) : 0; }, d = new Date(), n = d.getHours() * 60 + d.getMinutes(), a = min(c.night_from, "22:00"), b = min(c.night_to, "06:30");
+      return a <= b ? n >= a && n < b : n >= a || n < b;
+    }
     _viewIdle() {
       const c = this._config, now = new Date(), min = now.getMinutes(), { all } = this._index, facts = [];
       const wid = Object.keys(this._hass.states).find((id) => id.startsWith("weather.") && this._ok(id)), w = wid && this._s(wid);
-      const temp = c.outdoor_temperature && this._s(c.outdoor_temperature) ? this._val(c.outdoor_temperature, 1) : w?.attributes.temperature != null ? `${this._num(w.attributes.temperature)}\u00a0${w.attributes.temperature_unit || this._deg().trim()}` : "";
+      const tid = [c.idle_temperature, c.outdoor_temperature].find((id) => id && this._s(id) && !Number.isNaN(parseFloat(this._s(id).state))), hum = c.idle_humidity && this._s(c.idle_humidity) && this._ok(c.idle_humidity) ? this._val(c.idle_humidity, 0) : "";
+      const temp = tid ? this._val(tid, 1) : w?.attributes.temperature != null ? `${this._num(w.attributes.temperature)}\u00a0${w.attributes.temperature_unit || this._deg().trim()}` : "";
       const sky = w ? this._hass.formatEntityState?.(w) || "" : "", ic = w ? SKY[w.state] || "cloud" : "thermo";
       const e = this._events?.items?.find((x) => x.b > now);
       if (e && this._feedOn()) facts.push(["calendar", "blue", [this._day(e.a), e.all ? "" : e.a < now ? tr("läuft bis {0}", this._time(e.b)) : this._time(e.a), e.title].filter(Boolean).join(" · ")]);
@@ -1897,7 +2131,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const open = all.flatMap((r) => r.windows).filter((id) => this._s(id)?.state === "on").length;
       if (open) facts.push(["window", "orange", lang === "de" && open === 1 ? "1 Fenster/Tür offen" : tr("{0} Fenster/Türen offen", open)]);
       // Der Inhalt wandert jede Minute ein wenig, damit sich auf dem Bildschirm nichts einbrennt.
-      return `<div class="clock" data-k="c" style="transform:translate(${(min % 5 - 2) * 7}px,${(min % 7 - 3) * 5}px)"><time>${esc(this._time(now))}</time><p>${esc(now.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }))}</p>${temp || sky ? `<p class="sky">${icon(ic, "blue")}<b>${esc(temp)}</b>${sky ? `<span>${esc(sky)}</span>` : ""}</p>` : ""}${facts.length ? `<ul>${facts.slice(0, 4).map(([i, t, x]) => `<li>${icon(i, t)}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}</div>`;
+      return `<div class="clock" data-k="c" style="transform:translate(${(min % 5 - 2) * 7}px,${(min % 7 - 3) * 5}px)"><time>${esc(this._time(now))}</time><p>${esc(now.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" }))}</p>${temp || sky || hum ? `<p class="sky">${icon(ic, "blue")}<b>${esc(temp)}</b>${sky ? `<span>${esc(sky)}</span>` : ""}${hum ? `${icon("drop", "blue")}<span>${esc(hum)}</span>` : ""}</p>` : ""}${facts.length ? `<ul>${facts.slice(0, 4).map(([i, t, x]) => `<li>${icon(i, t)}<span>${esc(x)}</span></li>`).join("")}</ul>` : ""}</div>`;
     }
     _feedOn() { return list(this._config.calendars).length > 0; }
     // --- Hinweise: Ausfälle, Updates und fertige Geräte
@@ -1957,6 +2191,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         if (old !== `${this._out.map((d) => d.id)}|${this._ups}`) this._schedule();
       }
       if (!show) for (const k of [...this._tips.keys()]) if (k !== "test") this._tips.delete(k);
+      const fresh = [...this._tips.keys()].filter((k) => !before.split(",").includes(k));
+      if (fresh.length && this._tipsRan) this._ping(fresh.some((k) => /^(done|bad):/.test(k)) ? "done" : "notice");
+      this._tipsRan = true; // Was beim Laden schon ansteht, bleibt still.
       if (force || before !== [...this._tips.keys()].join()) this._tipPut();
     }
     _now() { return this._time(new Date()); }
@@ -2264,8 +2501,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     // Schnellzugriff: vom Benutzer gewählte Knöpfe, dürfen in Home Assistant auch ausgeblendet sein.
     _quickAccess() {
-      const c = this._config;
-      return this._sorted("quick", [...new Set(list(c.buttons))].filter((id) => this._s(id))).map((id) => domain(id) === "light" ? this._light(id) : this._switch(id, null, !!c.buttons_direct)).join("");
+      const c = this._config, doors = c.door_in_house ? this._openers() : [];
+      return this._sorted("quick", [...new Set([...doors, ...list(c.buttons)])].filter((id) => this._s(id))).map((id) => doors.includes(id) ? this._pill({ tone: this._doorTone(id), ic: "door", small: tr("Türöffner"), big: this._doorText(id), id, act: "door" }) : domain(id) === "light" ? this._light(id) : this._switch(id, null, !!c.buttons_direct)).join("");
     }
     // Alle Szenen des Hauses bleiben einen Tipp entfernt, auch wenn keine ausgewählt ist.
     _quickSection(n) {
@@ -2348,6 +2585,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       // Die Adresse bleibt fest, sonst würde das Livebild bei jedem Zeichnen neu starten.
       this._ring = { id, cam, test, at: new Date(), live: video ? "wait" : "", src: pic && this._ringUrl(video ? pic : this._ringMjpeg(pic)) };
       if (video) this._ringVideo(this._ring);
+      this._ping("bell");
       this._ringTimer = setTimeout(() => this._ringClose(), RING_FOR);
       this._schedule();
     }
@@ -2406,6 +2644,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _ringClose() { this._ringEnd(); if (this._ringDlg.open) { this._ringShut = true; this._ringDlg.close(); } this._calmCheck(); }
     _ringEnd() {
       clearTimeout(this._ringTimer); clearTimeout(this._ringWait); clearInterval(this._ringStill);
+      this._hush("bell");
       if (!this._ring) return;
       this._ring = null;
       this._ringDlg.querySelector("img")?.removeAttribute("src"); // beendet das Livebild
@@ -2416,7 +2655,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const time = g.at.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
       return `<div class="rh"><span class="rb">${icon("bell")}</span><div><h2>${tr("Es klingelt")}</h2><p>${esc(name)} · ${g.test ? tr("Nur ein Test") : time}</p></div></div>
         <div class="rp ${g.live}" style="--ar:${(g.ratio || 16 / 9).toFixed(4)}">${g.live ? `<div class="lv" data-k="lv" data-keep></div><span class="lt" data-k="lt">${tr(g.live === "on" ? "Live" : "Livebild wird geladen …")}</span>` : ""}${g.live === "on" ? "" : g.src ? `<img data-ring data-k="still" src="${esc(g.src)}" alt="">` : `<span class="none">${icon("camera", "mute")}${tr("Kein Bild")}</span>`}</div>
-        <div class="acts">${g.cam ? `<button class="act" data-a="ringcam">${icon("camera")}${tr("Kamera öffnen")}</button>` : ""}<button class="act blue" data-a="ringclose" autofocus>${tr("Schließen")}</button></div>`;
+        <div class="acts">${this._openers().map((id) => `<button class="act go ${this._doorTone(id)}" data-k="d-${esc(id)}" data-a="door" data-v="${esc(id)}" ${this._ok(id) ? "" : "disabled"}>${icon("door")}<span>${esc(this._doorText(id))}</span></button>`).join("")}${g.cam ? `<button class="act" data-k="cam" data-a="ringcam">${icon("camera")}${tr("Kamera öffnen")}</button>` : ""}<button class="act blue" data-k="close" data-a="ringclose" autofocus>${tr("Schließen")}</button></div>`;
     }
     // --- Warnungen: Fenster bei Rauch, Gas, Kohlenmonoxid und Wasser
     _findAlarms() {
@@ -2435,12 +2674,13 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       for (const id of SEEN) if (this._s(id) && this._ok(id) && this._s(id).state !== "unknown" && !this._alert(id)) SEEN.delete(id);
       const now = this._alarms.filter((id) => this._alert(id) && !SEEN.has(id));
       if (now.join() === this._warn.join()) return;
+      if (now.some((id) => !this._warn.includes(id))) this._ping("warn");
       this._warn = now;
       if (now.length) this._schedule(); else this._warnClose();
     }
     _warnClose() {
       for (const id of this._warn) SEEN.add(id);
-      this._warn = [];
+      this._warn = []; this._hush("warn");
       if (this._warnDlg.open) this._warnDlg.close();
       this._warnDlg.replaceChildren(); this._calmCheck();
     }
@@ -2692,7 +2932,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       cat("lights", "amber", "bulb", on ? tr("{0} an", on) : tr("Alle aus"), tr("Lichter"), flat("lights").length);
       cat("covers", "blue", "blind", open === blinds.length ? tr("Alle offen") : open ? tr("{0} von {1} offen", open, blinds.length) : tr("Alle zu"), tr("Rollläden"), blinds.length);
       cat("switches", "green", "plug", sw ? tr("{0} an", sw) : tr("Alle aus"), tr("Schalter"), flat("switches").length);
-      cat("climate", "red", "thermo", lang === "de" ? plural(flat("climate").length, "Raum", "Räume") : tr("{0} Räume", flat("climate").length), tr("Heizung"), flat("climate").length);
+      const warm = all.filter((r) => r.climate.length || (r.area && r.air.length)), stale = warm.find((r) => r.air.some((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id) && Number(this._s(id).state) > 1000));
+      cat("climate", "red", "thermo", stale ? `${stale.name}${tr(" · lüften")}` : lang === "de" ? plural(warm.length, "Raum", "Räume") : tr("{0} Räume", warm.length), tr("Klima"), warm.length);
       cat("batteries", "orange", "battery", tr("Niedrigste {0}", percent(this._num(low ?? 0, 0))), tr("Batterien"), flat("batteries").length);
       const robots = flat("robots"), stuck = robots.filter((id) => this._s(id).state === "error").length, busy = robots.filter((id) => this._robotRuns(id)).length;
       cat("robots", stuck ? "red" : busy ? "green" : "blue", "robot", stuck ? tr("{0} braucht Hilfe", stuck) : busy ? tr("{0} unterwegs", busy) : tr(robots.every((id) => this._s(id).state === "docked") ? "Alle in der Station" : "Keiner unterwegs"), tr("Roboter"), robots.length);
@@ -2772,9 +3013,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const cards = this._index.groups.flatMap((g) => g.rooms);
       const rooms = room ? [room] : cards.concat(this._index.all.filter((r) => !cards.includes(r)));
       const meta = { air: ["Raumluft", "air", "blue"], batteries: ["Batterien", "battery", "orange"], sensors: ["Weitere Sensoren", "list", "blue"] }[kind] || SECTION[kind];
-      const body = rooms.filter((r) => r[kind].length).map((r) => {
+      const airs = (r) => (kind === "climate" && !room && r.area ? r.air : []);
+      const body = rooms.filter((r) => r[kind].length || airs(r).length).map((r) => {
         const ids = kind === "batteries" ? [...r[kind]].sort((a, b) => Number(this._s(a).state) - Number(this._s(b).state)) : r[kind];
-        return `<section data-k="${esc(r.id)}">${room ? "" : `<h3>${esc(r.name)}</h3>`}<div class="pair ${["covers", "gates", "climate", "robots", "cameras", "media", "locks", "alarms"].includes(kind) ? "wide" : ""}">${ids.map((id) => this._item(kind, id, r)).join("")}</div></section>`;
+        return `<section data-k="${esc(r.id)}">${room ? "" : `<h3>${esc(r.name)}</h3>`}<div class="pair ${["covers", "gates", "climate", "robots", "cameras", "media", "locks", "alarms"].includes(kind) ? "wide" : ""}">${ids.map((id) => this._item(kind, id, r)).join("")}</div>${airs(r).length ? `<div class="pair airs" data-k="air">${airs(r).map((id) => this._item("air", id, r)).join("")}</div>` : ""}</section>`;
       }).join("");
       return this._sheet(`${kind}-${rid || ""}`, meta, (!room && ["lights", "covers"].includes(kind) ? this._quick(kind) : "") + body);
     }
@@ -2787,7 +3029,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (!this._hass || !this._config || this._drag) return;
       if (!this._hass.entities || !this._hass.areas) return;
       this._background();
-      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
+      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._shutResume(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
@@ -3281,7 +3523,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "tiptest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a)) return;
+      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "tiptest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -3305,7 +3547,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         case "warnok": this._warnClose(); break;
         case "warninfo": this._warnClose(); this._info(v); break;
         case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._ringWarm(); this._tipCheck(true); this._render(); break;
-        case "tiptest": this._tips.set("test", { ic: "washer", tone: "green", title: tr("{0} ist fertig", tr("Die Waschmaschine")), text: tr("Nur ein Test") }); this._tipPut(); break;
+        case "tiptest": this._tips.set("test", { ic: "washer", tone: "green", title: tr("{0} ist fertig", tr("Die Waschmaschine")), text: tr("Nur ein Test") }); this._tipPut(); this._ping("done"); break;
+        case "door": if (this._ok(v) && this._doors.get(v) !== "busy" && (this._config.door_direct || this._confirmed(`door:${v}`))) this._openDoor(v); break;
         case "tipok": this._tipOk(v); break;
         case "tipgo": { const go = this._tips.get(v)?.go; this._tipOk(v); if (go) { this._edit = false; this._popup = { kind: go }; this._dlg.replaceChildren(); this._render(); } break; }
         case "belltest": this._ringStart(this._bells[0], true); break;
