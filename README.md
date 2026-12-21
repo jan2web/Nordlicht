@@ -150,6 +150,8 @@ area: living_room # the ID of your area
 2. Drag the tiles by their handles. With a keyboard, use the arrow keys on a handle.
 3. Tap "Done". "Reset" restores the automatic order.
 
+On wide screens, the card spreads the blocks of a room across the columns so that few gaps remain. If you don't like the result, drag a block by its handle into another column. The card remembers your arrangement for each number of columns, so a monitor and a tablet can differ.
+
 The order applies to all users, and only administrators can change it. Older versions of Home Assistant can only save it per user. Rooms stay on their floor and devices in their category. Other open devices show the new order after a reload.
 
 ### Sounds on speakers
@@ -235,6 +237,7 @@ To ring only where someone is, replace the part under `actions:` and repeat it f
 | `hide_climate_mode` | `true` hides the climate mode button |
 | `hide_cover_position` | `true` turns off swiping for blinds |
 | `hide_helpers` | `true` hides timers, option lists, number values and times |
+| `no_balance` | `true`: blocks in a room keep a fixed order instead of filling the columns evenly |
 | `charts` | History curves in the room view: `air` (temperature and air values, default), `all` (all readings), `pick` (only `charts_on`) or `off` |
 | `charts_hours` | Period of the curves in hours: 6, 24 (default) or 72 |
 | `charts_on` | Always show these devices with a curve (list). They get their own tile in their room. |

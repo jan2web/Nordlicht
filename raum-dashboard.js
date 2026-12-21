@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.11
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.12
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,8 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Blöcke im Raum nicht gleichmäßig verteilen": "Do not balance the blocks in a room",
+      "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Otherwise the card fills the columns so that few gaps remain. Turn this on if you want a fixed order.",
       "Timer und Einstellungen": "Timers and settings",
       "Geräte in den Räumen": "Devices in the rooms",
       "Timer": "Timers",
@@ -528,6 +530,8 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Blöcke im Raum nicht gleichmäßig verteilen": "Ne pas équilibrer les blocs d'une pièce",
+      "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Sinon, la carte remplit les colonnes pour laisser le moins de vides possible. Activez cette option pour garder un ordre fixe.",
       "Timer und Einstellungen": "Minuteurs et réglages",
       "Geräte in den Räumen": "Appareils dans les pièces",
       "Timer": "Minuteurs",
@@ -1044,6 +1048,8 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Blöcke im Raum nicht gleichmäßig verteilen": "Blokken in een ruimte niet gelijkmatig verdelen",
+      "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Anders vult de kaart de kolommen zo dat er weinig gaten overblijven. Zet dit aan als je een vaste volgorde wilt.",
       "Timer und Einstellungen": "Timers en instellingen",
       "Geräte in den Räumen": "Apparaten in de ruimtes",
       "Timer": "Timers",
@@ -1790,6 +1796,30 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
     while (from.childNodes.length > want.length) from.lastChild.remove();
   }
 
+  // Verteilt Blöcke der Höhe h auf n Spalten, möglichst gleich hoch. Ergibt je Spalte die Nummern der Blöcke:
+  // innerhalb einer Spalte in der gewohnten Reihenfolge, der erste Block steht immer oben links.
+  function spread(h, n, gap) {
+    const cost = (at) => { const c = Array(n).fill(0); at.forEach((k, i) => { c[k] += h[i] + gap; }); return c.reduce((s, x) => s + x * x, 0); };
+    const run = (order) => {
+      const c = Array(n).fill(0), at = [];
+      for (const i of order) { const k = c.indexOf(Math.min(...c)); at[i] = k; c[k] += h[i] + gap; }
+      let best = cost(at);
+      const attempt = (change, undo) => { change(); const x = cost(at); if (x < best - 1) { best = x; return true; } undo(); return false; };
+      for (let again = true, r = 0; again && r < 50; r++) {
+        again = false;
+        for (let i = 0; i < h.length; i++) {
+          for (let k = 0; k < n; k++) { const old = at[i]; if (k !== old && attempt(() => { at[i] = k; }, () => { at[i] = old; })) again = true; }
+          for (let j = i + 1; j < h.length; j++) { const swap = () => { [at[i], at[j]] = [at[j], at[i]]; }; if (at[i] !== at[j] && attempt(swap, swap)) again = true; }
+        }
+      }
+      return [at, best];
+    };
+    const order = h.map((_, i) => i), a = run(order), b = run([...order].sort((x, y) => h[y] - h[x]));
+    const at = (b[1] < a[1] * 0.99 ? b : a)[0], cols = Array.from({ length: n }, () => []);
+    order.forEach((i) => cols[at[i]].push(i));
+    return cols.sort((x, y) => (x[0] ?? 1e9) - (y[0] ?? 1e9));
+  }
+
   // ---------------------------------------------------------------- Stil
   // Ohne Weichzeichner (alte Browser, „Transparenz reduzieren“) deckende Flächen.
   const SOLID = ".bg:not([hidden])+.wrap{--card:rgba(18,18,22,.6);--tile:rgba(58,59,66,.88);--dim:rgba(50,51,58,.88);--rm:rgba(34,35,40,.82);--amber:#6b5a30;--blue:#37506f;--green:#345846;--red:#6e424b;--orange:#704d35}.bg:not([hidden])+.wrap .box{--tile:rgba(66,67,74,.82);--dim:rgba(54,55,62,.82)}.bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.86);--rm:rgba(13,14,19,.86);--tile:rgba(38,40,48,.92);--dim:rgba(38,40,48,.92)}.bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(44,46,54,.94);--dim:rgba(38,40,48,.94)}";
@@ -1831,6 +1861,7 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;align-items:start}
 .box{border:1px solid var(--line);border-radius:38px;padding:20px 18px;background:var(--card);min-width:0}
 .box>h2{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:700;margin:0 4px 14px}
+.cols.even{grid-auto-rows:1px;row-gap:0}
 .stack{display:grid;gap:10px}
 .pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 .pill{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 18px;border-radius:31px;border:1px solid var(--line);background:var(--tile);transition:background .12s,transform .1s}
@@ -2093,7 +2124,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
         sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_bell_volume: "Lautstärke der Klingel", sound_warn_volume: "Lautstärke der Warnungen", sound_volume: "Lautstärke der anderen Töne", sound_quiet: "Nachts nur bei Warnungen",
-        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -2153,6 +2184,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
               { name: "hide_climate_mode", selector: { boolean: {} } },
               { name: "hide_cover_position", selector: { boolean: {} } },
               { name: "hide_helpers", selector: { boolean: {} } },
+              { name: "no_balance", selector: { boolean: {} } },
             ] },
             { type: "expandable", name: "", title: tr("Verlaufskurven (nur Raumansicht)"), icon: "mdi:chart-line", flatten: true, schema: [
               { name: "charts", selector: { select: { mode: "dropdown", options: [["air", `${tr("Temperatur und Luftwerte")} (${tr("Standard")})`], ["all", tr("Alle Messwerte")], ["pick", tr("Nur ausgewählte Geräte")], ["off", tr("Aus")]].map(([value, label]) => ({ value, label })) } } },
@@ -2202,7 +2234,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -2247,7 +2279,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || this._idleDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { clearInterval(this._idleTimer); for (const ev of TOUCH) window.removeEventListener(ev, this._onTouch, { capture: true }); this._idleClose(); clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { this._evenEye?.disconnect(); this._evenEye = null; clearInterval(this._idleTimer); for (const ev of TOUCH) window.removeEventListener(ev, this._onTouch, { capture: true }); this._idleClose(); clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -3526,7 +3558,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _viewRoom(r, back) {
       const t = this._temp(r), co2 = r.air.find((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id));
       const sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0)), co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
-      const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
+      const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}" ${this._spot(r.id, kind)}><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
       for (const kind of ["scenes", "lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       if (r.cars.length) box("cars", this._sorted("cars", r.cars).map((id) => this._car(id)).join(""));
       if (r.machines.length) box("machines", this._sorted("machines", r.machines).map((id) => this._machine(id)).join(""));
@@ -3543,12 +3575,12 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (cl.length) box("climate", this._arrange(`items:${r.id}:climate`, cl));
       for (const kind of ["media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more", "helpers"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
-      if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
+      if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness" ${this._spot(r.id, "fitness")}><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
       // Wer den Raum schon selbst angeordnet hat, findet die Szenen trotzdem oben.
       const mine = this._layout[`room:${r.id}`], fresh = mine && !mine.includes("scenes") && boxes[0]?.[0] === "scenes" ? boxes.shift()[1] : "";
       const h = fresh + this._arrange(`room:${r.id}`, boxes);
       return `<header class="head" data-k="h-${esc(r.id)}">${back && !this._edit ? `<button class="round" data-a="back" aria-label="${tr("Zurück zur Hausübersicht")}">${icon("back")}</button>` : ""}<div class="t">${back ? "" : this._hello()}<h1>${esc((!back && this._config.title) || r.name)}</h1><p class="sub">${this._edit ? tr(HINT) : esc(sub)}</p></div>${this._tools(() => this._quick("all", r), boxes.length || fresh)}</header>
-        <div class="cols" data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
+        <div class="cols ${this._spot(r.id) && "even"}" ${this._spot(r.id)} data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${h || `<p class="empty">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
     }
 
     // --- Ansicht: Haus
@@ -3707,7 +3739,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       this._inRoom = !!r;
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
-      this._put(this._root, html);
+      this._put(this._root, html); this._even();
       if (this._idleDlg.open) { if (this._ring || this._warn.length) this._idleClose(); else this._idleDraw(); }
       if (this._popup) {
         this._put(this._dlg, this._viewPopup()); this._lampSync();
@@ -3723,6 +3755,77 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         if (!this._warnDlg.open && this.isConnected) { this._warnDlg.showModal(); this._calmCheck(); }
       }
       this._camWatch(); this._feed(); this._extra();
+    }
+    // --- Blöcke im Raum gleichmäßig auf die Spalten verteilen.
+    // Wer selbst angeordnet hat, behält seine Aufteilung, getrennt je Spaltenzahl. Auf schmalen
+    // Bildschirmen gilt die einfache Reihenfolge.
+    _spot(room, kind) {
+      const p = !this._config.no_balance && this._plan?.room === room && this._plan;
+      if (!p) return "";
+      return kind ? (p.spot[kind] ? `style="${p.spot[kind]}"` : "") : p.n > 1 ? `style="${p.css}"` : "";
+    }
+    _even(resized) {
+      const el = this._root.querySelector(".cols"), boxes = el ? [...el.children].filter((b) => b.classList.contains("box")) : [];
+      if (!boxes.length || this._config.no_balance) { this._evenEye?.disconnect(); this._plan = this._evenEye = null; return; }
+      const room = el.dataset.k.slice(2), keys = boxes.map((b) => `${b.dataset.k}:${b.querySelector(".stack").children.length}`).join();
+      let p = this._plan;
+      if (!resized && this._evenEye && p?.room === room && p.keys === keys) return;
+      const GAP = 14, width = el.clientWidth;
+      if (!width) return;
+      const style = (e, css) => { if ((e.getAttribute("style") || "") !== css) css ? e.setAttribute("style", css) : e.removeAttribute("style"); };
+      const heights = () => boxes.map((b) => b.offsetHeight);
+      // Neu verteilt wird nur, wenn Blöcke dazukommen oder die Breite sich deutlich ändert. So springt
+      // nichts, wenn eine Kachel wächst oder der Rollbalken erscheint.
+      if (p?.room !== room || p.keys !== keys || Math.abs(p.width - width) > 24) {
+        const most = Math.max(1, Math.floor((width + GAP) / (290 + GAP))), least = Math.min(most, Math.ceil((width + GAP) / (520 + GAP)));
+        p = { room, keys, width, n: 1, spot: {}, css: "", cols: null };
+        if (most > 1) {
+          const mine = [...Array(most - least + 1).keys()].map((i) => most - i).find((n) => this._ownCols(room, n));
+          let best = -1;
+          el.classList.remove("even"); boxes.forEach((b) => style(b, ""));
+          // Lieber mehr Spalten, aber nicht, wenn sie halb leer bleiben.
+          for (let n = mine || most; n >= (mine || least) && best < 0.85; n--) {
+            const css = `grid-template-columns:repeat(${n},minmax(0,1fr))`;
+            style(el, css);
+            const h = heights(), at = (k) => boxes.findIndex((b) => b.dataset.k === k), tall = (c) => c.reduce((s, i) => s + h[i] + GAP, 0);
+            const cols = mine ? this._ownCols(room, n).map((c) => c.map(at).filter((i) => i >= 0)) : spread(h, n, GAP);
+            // Was seit dem Anordnen dazugekommen ist, kommt in die kürzeste Spalte.
+            boxes.forEach((_, i) => { if (!cols.some((c) => c.includes(i))) cols.reduce((a, c) => (tall(c) < tall(a) ? c : a)).push(i); });
+            const sum = cols.map(tall), full = sum.reduce((a, b) => a + b, 0) / n / Math.max(...sum);
+            if (full > best + 0.02) { best = full; Object.assign(p, { n, css, cols: cols.map((c) => c.map((i) => boxes[i].dataset.k)) }); }
+          }
+        }
+        this._plan = p;
+      }
+      style(el, p.css); el.classList.toggle("even", p.n > 1);
+      const h = Object.fromEntries(boxes.map((b) => [b.dataset.k, b.offsetHeight]));
+      p.spot = {};
+      p.cols?.forEach((col, c) => { let row = 1; for (const k of col) { p.spot[k] = `grid-area:${row}/${c + 1}/span ${h[k]}`; row += h[k] + GAP; } });
+      boxes.forEach((b) => style(b, p.spot[b.dataset.k] || ""));
+      if (!resized || !this._evenEye) {
+        this._evenEye?.disconnect();
+        this._evenEye = new ResizeObserver(() => this._even(true));
+        for (const x of [el, ...boxes]) this._evenEye.observe(x);
+      }
+    }
+    // Gespeichert als eine Liste, "|" trennt die Spalten.
+    _ownCols(room, n) {
+      const cols = [[]];
+      for (const k of list(this._layout[`cols:${room}:${n}`])) k === "|" ? cols.push([]) : cols.at(-1).push(k);
+      return cols.length === n ? cols : null;
+    }
+    _toCol(k, c, i) {
+      const p = this._plan, now = p.cols.findIndex((x) => x.includes(k));
+      if (now === c && p.cols[c].indexOf(k) === i) return;
+      p.cols = p.cols.map((x) => x.filter((y) => y !== k));
+      p.cols[c].splice(i, 0, k);
+      this._even(true);
+    }
+    _saveCols() {
+      const p = this._plan, here = p.cols.flat(), old = this._ownCols(p.room, p.n);
+      // Blöcke, die es gerade nicht gibt, behalten ihre Spalte.
+      const cols = p.cols.map((c, i) => [...c, ...(old?.[i] || []).filter((k) => !here.includes(k))]);
+      this._saveLayout({ ...this._layout, [`cols:${p.room}:${p.n}`]: cols.flatMap((c, i) => (i ? ["|", ...c] : c)) });
     }
     // --- Vorhersage und Tageswerte. Beides wird nur für die Hausansicht geholt, und nur solange sie zu sehen ist.
     _wid(ok) {
@@ -4068,7 +4171,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       return (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
-    _useLayout(v) { this._layout = v || {}; this._index = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
+    _useLayout(v) { this._layout = v || {}; this._index = null; if (!this._drag) this._plan = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
     async _loadLayout() {
       this._asked = Date.now();
       const get = async (type) => (await this._ws({ type, key: "raum-dashboard-anordnung" }))?.value;
@@ -4091,7 +4194,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _resetLayout() {
       const r = this._config.view === "house" ? this._room : this._config.area;
-      const mine = r ? (k) => k === `room:${r}` || k.startsWith(`items:${r}:`) || (k === "fitness" && this._fitness("room", r)) : (k) => !/^(room|items):/.test(k);
+      const mine = r ? (k) => k === `room:${r}` || k.startsWith(`items:${r}:`) || k.startsWith(`cols:${r}:`) || (k === "fitness" && this._fitness("room", r)) : (k) => !/^(room|items|cols):/.test(k);
       this._saveLayout(Object.fromEntries(Object.entries(this._layout).filter(([k]) => k === "colors" || !mine(k))));
     }
     _addGrips(root) {
@@ -4110,7 +4213,15 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const key = l.dataset.list;
       this._saveLayout({ ...this._layout, [key]: mergeOrder(this._layout[key] || [], [...l.children].map((c) => c.dataset.k).filter(Boolean)) });
     }
-    _nudge(el, dir) {
+    _nudge(el, dir, key0) {
+      if (this._inCols(el)) {
+        const p = this._plan, k = el.dataset.k, c = p.cols.findIndex((x) => x.includes(k)), i = p.cols[c].indexOf(k), side = key0 === "ArrowLeft" || key0 === "ArrowRight";
+        const to = side ? c + dir : c, at = side ? Math.min(i, p.cols[to]?.length ?? 0) : i + dir;
+        if (!p.cols[to] || at < 0 || (!side && at >= p.cols[c].length)) return;
+        this._toCol(k, to, at); this._saveCols();
+        [...this._root.querySelectorAll(".cols>.box")].find((b) => b.dataset.k === k)?.querySelector(":scope>.grip")?.focus();
+        return;
+      }
       const from = el.parentElement, sib = dir < 0 ? el.previousElementSibling : el.nextElementSibling, key = el.dataset.k, listKey = from.dataset.list;
       if (!sib?.dataset.k) return;
       sib[dir < 0 ? "before" : "after"](el);
@@ -4118,6 +4229,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const l = [...this._root.querySelectorAll("[data-list]")].find((x) => x.dataset.list === listKey);
       [...(l?.children || [])].find((c) => c.dataset.k === key)?.querySelector(":scope>.grip")?.focus();
     }
+    _inCols(el) { return el.classList.contains("box") && el.parentElement.classList.contains("even") && this._plan?.n > 1; }
     _startMove(e) {
       // Mit der Maus geht es überall auf der Kachel, mit dem Finger nur am Griff: sonst ließe sich nicht scrollen.
       const el = (e.pointerType === "mouse" || e.target.closest(".grip")) && e.target.closest("[data-sort]");
@@ -4126,7 +4238,13 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const from = el.parentElement, next = el.nextSibling, box = el.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top;
       let x = e.clientX, y = e.clientY, ghost = null, gx = 0, gy = 0, raf = 0;
       const inside = (r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      const plan = this._inCols(el) ? this._plan : null, was = plan?.cols;
       const place = () => {
+        if (plan) {
+          const f = from.getBoundingClientRect(), c = Math.max(0, Math.min(plan.n - 1, Math.floor(((x - f.left) / f.width) * plan.n))), rest = plan.cols[c].filter((k) => k !== el.dataset.k);
+          const mid = (k) => { const r = [...from.children].find((b) => b.dataset.k === k)?.getBoundingClientRect(); return r ? r.top + r.height / 2 : Infinity; };
+          return this._toCol(el.dataset.k, c, rest.filter((k) => mid(k) < y).length);
+        }
         const t = [...from.children].find((c) => c !== el && c.dataset.k && inside(c.getBoundingClientRect()));
         if (!t) return;
         const r = t.getBoundingClientRect(), before = r.width > from.getBoundingClientRect().width * 0.7 ? y < r.top + r.height / 2 : x < r.left + r.width / 2;
@@ -4155,6 +4273,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", stop);
         if (!ghost) return;
         ghost.remove(); el.classList.remove("lift"); this._drag = false;
+        if (plan) { if (ok && plan.cols.some((c, i) => String(c) !== String(was[i]))) this._saveCols(); else { plan.cols = was; this._even(true); this._schedule(); } return; }
         if (!ok) { from.insertBefore(el, next); this._schedule(); return; }
         if (el.nextSibling === next) this._schedule(); else this._commit(from);
       };
@@ -4404,7 +4523,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (e.target.dataset?.note && e.key === "Enter") { e.preventDefault(); return this._itemSave(); }
       if (this._edit) {
         const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
-        if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir); }
+        if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir, e.key); }
         return;
       }
       const w = e.target.closest?.(".wheel"), step = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];

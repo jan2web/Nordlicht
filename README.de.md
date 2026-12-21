@@ -150,6 +150,8 @@ area: wohnzimmer # die ID deines Bereichs
 2. Ziehe die Kacheln am Griff an ihren Platz. Mit der Tastatur geht es am Griff mit den Pfeiltasten.
 3. Tippe auf „Fertig“. „Zurücksetzen“ stellt die automatische Reihenfolge wieder her.
 
+Auf breiten Bildschirmen verteilt die Karte die Blöcke eines Raums so auf die Spalten, dass möglichst wenig Lücken bleiben. Gefällt dir das nicht, ziehe einen Block am Griff in eine andere Spalte. Die Karte merkt sich deine Aufteilung für jede Spaltenzahl, also zum Beispiel getrennt für Monitor und Tablet.
+
 Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren. Ältere Versionen von Home Assistant können sie nur je Benutzer speichern. Räume bleiben in ihrem Stockwerk und Geräte in ihrer Kategorie. Andere geöffnete Geräte zeigen die neue Reihenfolge nach dem Neuladen.
 
 ### Töne auf Lautsprechern
@@ -235,6 +237,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `hide_climate_mode` | `true` blendet den Knopf für den Klima-Modus aus |
 | `hide_cover_position` | `true` schaltet das Wischen bei Rollläden aus |
 | `hide_helpers` | `true` blendet Timer, Auswahllisten, Zahlenwerte und Uhrzeiten aus |
+| `no_balance` | `true`: Blöcke im Raum bleiben in fester Reihenfolge, statt die Spalten gleichmäßig zu füllen |
 | `charts` | Verlaufskurven in der Raumansicht: `air` (Temperatur und Luftwerte, Standard), `all` (alle Messwerte), `pick` (nur `charts_on`) oder `off` |
 | `charts_hours` | Zeitraum der Kurven in Stunden: 6, 24 (Standard) oder 72 |
 | `charts_on` | Diese Geräte immer mit Kurve zeigen (Liste). Sie bekommen in ihrem Raum eine eigene Kachel. |
