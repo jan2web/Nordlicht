@@ -28,9 +28,9 @@ The pictures show a made-up home.
 
 ## Installation
 
-You need [HACS](https://hacs.xyz).
+Nordlicht is installed through the Marketplace, which is built into Home Assistant since version 2026.11.
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jan2web&repository=Nordlicht&category=plugin)
+[![Open Nordlicht in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=jan2web&repository=Nordlicht&category=plugin)
 
 1. Click the button, then install "Nordlicht".
 2. Reload the page in your browser.
@@ -38,11 +38,22 @@ You need [HACS](https://hacs.xyz).
 <details>
 <summary>Without the button</summary>
 
-1. In HACS, open ⋮ → "Custom repositories".
+1. Go to Settings → Marketplace and choose "Add from link".
+2. Enter `https://github.com/jan2web/Nordlicht` and choose "Dashboard" if you are asked for the type.
+3. Install "Nordlicht" and reload the page.
+
+If Home Assistant doesn't find the card, go to Settings → Dashboards → ⋮ → Resources and add `/local/community/Nordlicht/raum-dashboard.js` as a JavaScript module.
+
+</details>
+
+<details>
+<summary>Older Home Assistant with HACS</summary>
+
+1. In [HACS](https://hacs.xyz), open ⋮ → "Custom repositories".
 2. Add `https://github.com/jan2web/Nordlicht` with the type "Dashboard".
 3. Search for "Nordlicht", install it and reload the page.
 
-If Home Assistant doesn't find the card, go to Settings → Dashboards → ⋮ → Resources and add `/hacsfiles/Nordlicht/raum-dashboard.js` as a JavaScript module.
+I have only tested the card with Home Assistant 2026.12.
 
 </details>
 

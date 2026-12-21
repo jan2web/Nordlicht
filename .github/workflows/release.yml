@@ -1,4 +1,5 @@
-# Legt zu jeder Versionsmarke (z. B. v0.13.0) eine Veröffentlichung an. HACS zeigt dann diese Nummer.
+# Legt zu jeder Versionsmarke eine Veröffentlichung an, deren Nummer Home Assistant dann anzeigt.
+# Marken mit Bindestrich (z. B. v1.1.0-beta.1) werden Vorabversionen: Die bekommt nur, wer sie eingeschaltet hat.
 name: Release
 on:
   push:
@@ -14,4 +15,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
           MESSAGE: ${{ github.event.head_commit.message }}
-        run: gh release create "$TAG" --verify-tag --title "$TAG" --notes "$(printf '%s' "$MESSAGE" | head -n 1)"
+        run: |
+          art=()
+          case "$TAG" in *-*) art=(--prerelease) ;; esac
+          gh release create "$TAG" --verify-tag "${art[@]}" --title "$TAG" --notes "$(printf '%s' "$MESSAGE" | head -n 1)"
