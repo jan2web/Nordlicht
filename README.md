@@ -16,6 +16,7 @@ The card follows the language set in Home Assistant: German for German users, En
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
+- **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
 - **Scenes:** every room shows its scenes in a section of its own.
 - **Quick access:** your own buttons for scenes, scripts and devices.
 - **Reduced effects:** if a device cannot keep up, the card turns off effects there by itself.
@@ -115,7 +116,8 @@ area: living_room # the ID of your area
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
 | See all cameras | Tap "Cameras" in the house view |
 | Start a mower | Tap start twice, the second tap confirms |
-| Change the effects on this device | Tap the move icon, then "Effects": Automatic, Reduced or Full |
+| Unlock a car | Tap "Unlock" twice, the second tap confirms |
+| Change the effects on this device | Tap the move icon (or the sliders icon without administrator rights), then "Effects": Automatic, Reduced or Full |
 | See live video | Tap the camera picture |
 | See details or a chart | Tap a sensor or value, or hold down a light or switch |
 
@@ -164,6 +166,8 @@ The order applies to all users, and only administrators can change it. Older ver
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
+| `cars` | More cars that are not found automatically (list of device IDs, easiest to pick in the card editor) |
+| `hide_cars` | `true` hides the cars in the house view |
 | `status` | More devices for the status area (list) |
 
 ### Fitness
@@ -201,6 +205,7 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Window and door sensor | Windows and doors |
 | Motion, smoke, water | Detectors |
 | Scene | Scenes |
+| Car (all its values) | Cars |
 | Camera | Cameras |
 | Robot vacuum, lawn mower | Robots |
 | Media player, lock, valve | More devices |

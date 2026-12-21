@@ -16,6 +16,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
+- **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
 - **Sparmodus:** Kommt ein Gerät nicht mit, schaltet die Karte dort von selbst Effekte ab.
@@ -115,7 +116,8 @@ area: wohnzimmer # die ID deines Bereichs
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
 | Alle Kameras sehen | In der Hausansicht auf „Kameras“ tippen |
 | Einen Mäher starten | Start zweimal tippen, der zweite Tipp bestätigt |
-| Effekte auf diesem Gerät ändern | Auf das Verschieben-Symbol tippen, dann auf „Effekte“: Automatisch, Sparsam oder Voll |
+| Ein Auto entriegeln | „Entriegeln“ zweimal tippen, der zweite Tipp bestätigt |
+| Effekte auf diesem Gerät ändern | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Effekte“: Automatisch, Sparsam oder Voll |
 | Ein Livebild sehen | Auf das Kamerabild tippen |
 | Details oder ein Diagramm sehen | Sensor oder Wert antippen, Lampe oder Schalter gedrückt halten |
 
@@ -164,6 +166,8 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
+| `cars` | Weitere Autos, die nicht von selbst erkannt werden (Liste von Geräte-IDs, am einfachsten im Karteneditor wählen) |
+| `hide_cars` | `true` blendet die Autos in der Hausansicht aus |
 | `status` | Weitere Geräte für den Statusbereich (Liste) |
 
 ### Fitness
@@ -201,6 +205,7 @@ Bewegte Hintergründe brauchen mehr Leistung. Für ältere Wandtablets ist ein B
 | Fenster- und Türsensor | Fenster und Türen |
 | Bewegung, Rauch, Wasser | Melder |
 | Szene | Szenen |
+| Auto (alle seine Werte) | Autos |
 | Kamera | Kameras |
 | Saugroboter, Mähroboter | Roboter |
 | Mediaplayer, Schloss, Ventil | Weitere Geräte |

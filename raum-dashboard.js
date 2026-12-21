@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0-beta.4
+/* Nordlicht für Home Assistant – Version 1.1.0-beta.5
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -22,6 +22,30 @@
       "Weitere Geräte": "More devices",
       "Kameras": "Cameras",
       "Roboter": "Robots",
+      "Autos": "Cars",
+      "Auto": "Car",
+      "{0} Reichweite": "{0} range",
+      "Tank {0}": "Fuel {0}",
+      "Tank": "Fuel",
+      "Lädt": "Charging",
+      "Lädt, noch {0}": "Charging, {0} left",
+      "Angesteckt": "Plugged in",
+      "Verriegelt": "Locked",
+      "Nicht verriegelt": "Unlocked",
+      "Verriegeln": "Lock",
+      "Entriegeln": "Unlock",
+      "Moment …": "One moment …",
+      "Klima an": "Climate on",
+      "Klima aus": "Climate off",
+      "Zu Hause": "At home",
+      "Unterwegs": "Away",
+      "Türen und Klappen": "Doors and lids",
+      "Steuern": "Controls",
+      "Werte": "Values",
+      "Autos (nur Hausansicht)": "Cars (house view only)",
+      "Weitere Autos": "More cars",
+      "Autos nicht in der Hausansicht zeigen": "Don't show cars in the house view",
+      "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.": "The card finds common car integrations by itself. If yours is missing, pick its device here.",
       "Szenen": "Scenes",
       "{0} Szenen": ["{0} scene", "{0} scenes"],
       "alle {0} Szenen": ["{0} scene", "all {0} scenes"],
@@ -241,6 +265,15 @@
     vacuum: { start: ["start", 8192], pause: ["pause", 4], stop: ["stop", 8], home: ["return_to_base", 16], text: "Saugt", ic: "robot" },
     lawn_mower: { start: ["start_mowing", 1], pause: ["pause", 2], stop: ["stop", 8], home: ["dock", 4], text: "Mäht", ic: "mower" },
   };
+  // Auto-Integrationen: eingebaute und verbreitete aus der Community
+  const CARS = new Set(["tesla_fleet", "teslemetry", "tessie", "tesla_custom", "volvo", "renault", "skoda", "myskoda", "subaru", "starline", "volkswagencarnet", "volkswagen_we_connect_id", "audiconnect", "cupra_we_connect", "pycupra", "seatconnect", "cardata", "mbapi2020", "kia_uvo", "fordpass", "toyota", "polestar_api", "mg_saic", "smarthashtag", "porscheconnect", "nissan_connect", "rivian"]);
+  // Jede Integration nennt ihre Werte anders. Gesucht wird in Kennung und Name; das beste Ergebnis gewinnt.
+  const CAR = {
+    soc: { unit: /^%$/, yes: /state of charge|\bsoc\b|battery (level|percent|charge level)|batterie|akku|lade(zu)?stand|ev battery|usable/, no: /target|\bmin|max|limit|12 ?v|\bcar battery|aux|health|soh|starter|key|ziel|capacity|profil|predicted|trip|state of health/, dc: "battery" },
+    range: { unit: /^(km|mi)$/, yes: /range|reichweite|autonom|distance to empty|elveh/, no: /added|after|target|ziel|adblue|\boil|service|ideal|\bmax|full|speed|trip|last|inspection|gps/, prefer: /battery|electric|\bev\b|elektr/, less: /\best|\bac\b|during|fuel|combustion|gas/ },
+    fuel: { unit: /^(%|L|gal)$/, yes: /fuel|tank|kraftstoff|benzin|diesel/, no: /consum|average|verbrauch|economy|trip|adblue|range/ },
+  };
+  const NOT_BODY = /charg|cable|kabel|speed|port|latch|plug|lade/; // Ladeklappe und Kabel sind keine Türen
   const PRESS = new Set(["button", "input_button", "script", "scene"]);
   const DETECTORS = new Set(["door", "window", "garage_door", "opening", "motion", "occupancy", "presence", "smoke", "gas", "moisture", "carbon_monoxide"]);
   const OPENINGS = new Set(["door", "window", "garage_door", "opening"]);
@@ -258,6 +291,7 @@
     windows: ["Fenster und Türen", "door", "green"],
     detectors: ["Melder", "air", "green"],
     robots: ["Roboter", "robot", "green"],
+    cars: ["Autos", "car", "blue"],
     cameras: ["Kameras", "camera", "blue"],
     more: ["Weitere Geräte", "dots", "blue"],
   };
@@ -291,6 +325,11 @@
     back: '<path d="M15 5l-7 7 7 7"/>',
     next: '<path d="M9 5l7 7-7 7"/>',
     spark: '<path d="M11 4c.8 4.500 2.500 6.200 7 7-4.500.8-6.200 2.500-7 7-.8-4.500-2.500-6.200-7-7 4.500-.8 6.200-2.500 7-7Z"/><path d="M19 16v4M17 18h4"/>',
+    car: '<path d="M4 16.500v-3.700L6 7.500A2 2 0 0 1 7.900 6h8.200A2 2 0 0 1 18 7.500l2 5.300v3.700Z"/><path d="M4.500 12h15M7.500 14.500h1M15.500 14.500h1M6 16.500v2M18 16.500v2"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    unlock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.600-1.800"/>',
+    road: '<path d="M8 4 4 20M16 4l4 16M12 5v2.500M12 10.500v3M12 16.500V20"/>',
+    tune: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
     robot: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.500"/><path d="M5.500 16.500h13"/>',
     mower: '<path d="M3 15.500V13a6 6 0 0 1 6-6h6.500a5 5 0 0 1 5 5v3.500h-2M3 15.500h9.500"/><circle cx="15.500" cy="15.500" r="3"/><path d="M12 7V4.500M4 21v-2M8 21v-2M12 21v-1M19 21v-1"/>',
     pause: '<path d="M9 7v10M15 7v10" stroke-width="3"/>',
@@ -456,6 +495,11 @@ h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;fo
 .facts{display:grid;gap:5px;font-size:15px;color:#ececf0}
 .facts div{display:flex;align-items:center;gap:8px}.facts .i{width:20px;height:20px}
 .room .round{position:relative;background:rgba(0,0,0,.3)}
+/* Auto: wie eine Raumkarte, dazu Ladebalken und Knöpfe */
+.car{gap:12px;min-height:0}.car .facts{flex:1;align-content:start}.car.charges{background:var(--green)}
+.car .temp small{font-size:15px;font-weight:400;color:#ececf0}.car .bar2{flex:none;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.car .bar2 i{display:block;height:100%;border-radius:4px;background:var(--c-green);transition:width .3s}.car .bar2 .orange{background:var(--c-orange)}.car .bar2 .red{background:var(--c-red)}
+.car.charges .bar2 i{background:#fff}.car .acts{margin:0;position:relative}.car .act{flex:1 1 40%;justify-content:center;padding:0 12px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.car .act:not(.orange){background:rgba(0,0,0,.3)}.act:disabled{opacity:.6}
+.sheet .car{margin-top:8px}
 .empty{color:var(--soft);padding:20px 4px;max-width:60ch}
 dialog{width:min(760px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;border:1px solid var(--line);border-radius:38px;padding:0;background:#1c1c20;color:inherit;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(5,5,7,.72)}
@@ -568,7 +612,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -598,6 +642,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
               { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan"] }, multiple: true, reorder: true } } },
               { name: "buttons_direct", selector: { boolean: {} } },
             ] },
+            { type: "expandable", name: "", title: tr("Autos (nur Hausansicht)"), icon: "mdi:car", flatten: true, schema: [
+              { name: "cars", selector: { device: { multiple: true } } },
+              { name: "hide_cars", selector: { boolean: {} } },
+            ] },
             { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), icon: "mdi:solar-power", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
             { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), icon: "mdi:weather-partly-cloudy", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
             { type: "expandable", name: "", title: tr("Fitness"), icon: "mdi:heart-pulse", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Auf der Hausübersicht") }, { value: "room", label: tr("In einem Raum") }, { value: "both", label: tr("Beides") }] } } }, { name: "fitness_area", selector: { area: {} } }] },
@@ -608,7 +656,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -622,7 +670,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const old = this._hass;
       this._hass = hass;
       const registry = useLang(hass) || !old || old.entities !== hass.entities || old.devices !== hass.devices || old.areas !== hass.areas || old.floors !== hass.floors;
-      if (!old) this._loadLayout();
+      // Beim ersten Mal, und erneut, falls das Gerät gerade keine Verbindung hatte (Tablet wacht auf).
+      if (!old || (this._shared == null && Date.now() - this._asked > 10000)) this._loadLayout();
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
@@ -659,12 +708,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const own = new Set(["solar", "grid_import", "grid_export", "battery_soc", "battery_charge", "battery_discharge"].flatMap((k) => list(this._config[k])));
       const powerDevices = new Set();
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
-      const blank = (id, name) => ({ id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], more: [], air: [], batteries: [], sensors: [] });
+      this._cars = this._findCars(hide);
+      const inCar = new Set([...this._cars.values()].flatMap((c) => c.ids));
+      const blank = (id, name) => ({ cars: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], more: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
         const id = e.entity_id, st = states[id];
-        if (!st || e.hidden || hide.has(id)) continue;
+        if (!st || e.hidden || hide.has(id) || inCar.has(id)) continue;
         const room = rooms.get(e.area_id || devices[e.device_id]?.area_id) || none;
         const d = domain(id), dc = st.attributes.device_class;
         if (d === "sensor" && dc === "battery") { if (!own.has(id)) room.batteries.push(id); continue; }
@@ -678,13 +729,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           room[air ? "air" : "sensors"].push(id);
         }
       }
+      for (const [id] of this._cars) (rooms.get(devices[id].area_id) || none).cars.push(id);
       const all = [...rooms.values(), none];
       for (const r of all) {
         // Ein Tor meldet sich oft doppelt: als Rollladen/Tor und als Kontakt. Das Tor gewinnt.
         if (r.gates.length) r.windows = r.windows.filter((id) => states[id].attributes.device_class !== "garage_door");
         for (const k of [...KINDS, "sensors"]) r[k].sort((a, b) => this._name(a, r).localeCompare(this._name(b, r), "de", { numeric: true }));
         for (const k of KINDS) r[k] = this._sorted(`items:${r.id}:${k}`, r[k]);
-        r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0;
+        r.visible = KINDS.some((k) => r[k].length) || r.air.length > 0 || r.cars.length > 0;
         r.temp = this._tempSource(r);
         r.humidity = r.area?.humidity_entity_id || this._outdoorFirst(r.air.filter((id) => states[id].attributes.device_class === "humidity"))[0];
       }
@@ -704,8 +756,32 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
-      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...weather, ...cfg])].filter(Boolean);
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...weather, ...cfg])].filter(Boolean);
+    }
+    // Ein Auto ist ein Gerät einer Auto-Integration mit Reichweite, Tank oder Ladestand samt Schloss.
+    // Ihre Hausspeicher und Wallboxen gehören nicht dazu. Von Hand gewählte Geräte gelten immer.
+    _findCars(hide) {
+      const { entities, devices, states } = this._hass, own = new Set(list(this._config.cars)), by = new Map(), cars = new Map();
+      for (const e of Object.values(entities)) {
+        if (!e.device_id || !devices[e.device_id] || !states[e.entity_id] || e.hidden || hide.has(e.entity_id) || !(CARS.has(e.platform) || own.has(e.device_id))) continue;
+        by.has(e.device_id) ? by.get(e.device_id).push(e) : by.set(e.device_id, [e]);
+      }
+      for (const [dev, es] of by) {
+        const name = devices[dev].name_by_user || devices[dev].name || tr("Auto");
+        const all = es.map((e) => { const s = states[e.entity_id], own = (s.attributes.friendly_name || "").replace(name, ""); return { id: e.entity_id, d: domain(e.entity_id), dc: s.attributes.device_class, u: s.attributes.unit_of_measurement || "", t: `${e.translation_key || ""} ${e.entity_id.split(".")[1]} ${own}`.toLowerCase().replace(/[_\-./()]+/g, " ") }; });
+        const best = ({ unit, yes, no, prefer, less, dc }) => all.filter((x) => x.d === "sensor" && unit.test(x.u) && !no.test(x.t) && (yes.test(x.t) || (dc && x.dc === dc)))
+          .map((x) => [x.id, (yes.test(x.t) ? 2 : 0) + (dc && x.dc === dc ? 2 : 0) + (prefer?.test(x.t) ? 1 : 0) - (less?.test(x.t) ? 2 : 0)]).sort((a, b) => b[1] - a[1])[0]?.[0];
+        const first = (d, ok) => all.find((x) => x.d === d && ok(x))?.id, many = (ok) => all.filter(ok).map((x) => x.id);
+        const c = { name, soc: best(CAR.soc), range: best(CAR.range), fuel: best(CAR.fuel), lock: first("lock", (x) => !NOT_BODY.test(x.t)), climate: first("climate", (x) => !/overheat|protection|seat|sitz/.test(x.t)),
+          locked: first("binary_sensor", (x) => x.dc === "lock" && !NOT_BODY.test(x.t)), place: first("device_tracker", (x) => !/route|origin/.test(x.t)),
+          plug: first("binary_sensor", (x) => x.dc === "plug") || first("sensor", (x) => /plug state|charger connection/.test(x.t)),
+          charging: many((x) => (x.d === "binary_sensor" && x.dc === "battery_charging") || (x.d === "sensor" && x.dc !== "power" && !x.u && /charg\w* (state|status)\b|ladestatus|ladezustand/.test(x.t) && !/power|port|connect|type|mode/.test(x.t))),
+          power: first("sensor", (x) => x.dc === "power" && /charg|lade/.test(x.t)), left: first("sensor", (x) => x.dc === "duration" && /charg|lade/.test(x.t)),
+          doors: many((x) => (x.d === "binary_sensor" && ["door", "window", "opening", "garage_door"].includes(x.dc) && !NOT_BODY.test(x.t)) || (x.d === "cover" && !NOT_BODY.test(x.t))), ids: all.map((x) => x.id) };
+        if (own.has(dev) || c.range || c.fuel || (c.soc && c.lock)) cars.set(dev, c);
+      }
+      return cars;
     }
     _outdoorFirst(ids) {
       const score = (id) => { const n = `${id} ${this._s(id)?.attributes.friendly_name}`.toLowerCase(); return /indoor|innen|dewpoint|taupunkt|windchill|feels|gefühlt/.test(n) ? 2 : /outdoor|außen/.test(n) ? 0 : 1; };
@@ -856,6 +932,70 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       setTimeout(() => { if (this._busy.get(id) === wait) { this._busy.delete(id); this._schedule(); } }, 8000);
       this._call(domain(id), ROBOT[domain(id)][k][0], { entity_id: id });
     }
+    // --- Autos
+    _has(id) { return id && this._ok(id) && !["unknown", ""].includes(this._s(id).state); }
+    _carCharges(c) {
+      if (c.charging.some((id) => { const st = this._s(id).state.toLowerCase(); return domain(id) === "binary_sensor" ? st === "on" : (/(^|[_ ])(charging|in[_ ]progress)$/.test(st) && !/not|dis|ready|complete/.test(st)); })) return true;
+      return !c.charging.length && this._has(c.power) && Number(this._s(c.power).state) > 0.1;
+    }
+    _carLeft(c) {
+      if (!this._has(c.left)) return "";
+      const s = this._s(c.left), min = Math.round(Number(s.state) * ({ h: 60, s: 1 / 60, d: 1440 }[s.attributes.unit_of_measurement] || 1));
+      return min > 0 ? (min >= 60 ? `${Math.floor(min / 60)} h ${min % 60 ? `${min % 60} min` : ""}`.trim() : `${min} min`) : "";
+    }
+    // Offen, zu oder unbekannt: true, false, null. Ein Schloss-Sensor meldet „an“, wenn offen ist.
+    _carLocked(c) {
+      if (this._has(c.lock)) return this._s(c.lock).state === "locked";
+      return this._has(c.locked) ? this._s(c.locked).state === "off" : null;
+    }
+    _carFacts(c) {
+      const out = [], locked = this._carLocked(c), open = c.doors.filter((id) => ["on", "open"].includes(this._s(id).state));
+      const main = [c.soc, c.fuel].find((id) => this._has(id));
+      if (this._has(c.range)) out.push(["blue", "road", tr("{0} Reichweite", this._val(c.range, 0))]);
+      if (this._has(c.fuel) && c.fuel !== main) out.push(["mute", "drop", tr("Tank {0}", this._val(c.fuel, 0))]);
+      if (this._carCharges(c)) { const left = this._carLeft(c); out.push(["green", "plug", left ? tr("Lädt, noch {0}", left) : tr("Lädt")]); }
+      else if (this._has(c.plug) && ["on", "plugged", "connected"].includes(this._s(c.plug).state)) out.push(["mute", "plug", tr("Angesteckt")]);
+      if (locked != null) out.push([locked ? "green" : "orange", locked ? "lock" : "unlock", tr(locked ? "Verriegelt" : "Nicht verriegelt")]);
+      if (open.length) out.push(["orange", "door", tr("{0} offen", open.length > 1 ? open.length : this._name(open[0], c))]);
+      if (this._has(c.place)) { const st = this._s(c.place).state; out.push(["mute", "home", st === "home" ? tr("Zu Hause") : st === "not_home" ? tr("Unterwegs") : st]); }
+      return out;
+    }
+    _carActs(c) {
+      let h = "";
+      const waits = (id) => { const w = this._busy.get(id); return (w && w.at === this._s(id).last_changed) || ["locking", "unlocking", "opening"].includes(this._s(id).state); };
+      const b = (id, x, ic, label) => `<button class="act ${this._armed === id ? "orange" : ""}" data-k="${esc(id)}" data-a="car" data-v="${esc(id)}" data-x="${x}" ${waits(id) ? "disabled" : ""}>${icon(ic)}${tr(waits(id) ? "Moment …" : this._armed === id ? "Nochmal tippen" : label)}</button>`;
+      if (this._has(c.lock)) { const locked = this._s(c.lock).state === "locked"; h += b(c.lock, locked ? "unlock" : "lock", locked ? "unlock" : "lock", locked ? "Entriegeln" : "Verriegeln"); }
+      if (this._has(c.climate)) { const on = this._s(c.climate).state !== "off"; if (Number(this._s(c.climate).attributes.supported_features) & (on ? 128 : 256)) h += b(c.climate, on ? "turn_off" : "turn_on", "air", on ? "Klima aus" : "Klima an"); }
+      return h && `<div class="acts">${h}</div>`;
+    }
+    _car(id) {
+      const c = this._cars.get(id), main = [c.soc, c.fuel].find((x) => this._has(x)), pct = main && this._s(main).attributes.unit_of_measurement === "%" ? Math.min(100, Math.max(0, Number(this._s(main).state) || 0)) : null, charges = this._carCharges(c);
+      return `<article class="room car ${charges ? "charges" : ""}" data-k="${esc(id)}"><button class="open" data-a="popup" data-v="car" data-x="${esc(id)}" aria-label="${esc(tr("{0} öffnen", c.name))}"></button>
+        <div class="r1"><span class="n">${esc(c.name)}</span>${main ? `<span class="temp">${main === c.fuel ? `<small>${tr("Tank")}</small> ` : ""}${this._val(main, 0)}</span>` : ""}</div>
+        ${pct != null ? `<div class="bar2"><i class="${pct <= 15 ? "red" : pct <= 30 ? "orange" : ""}" style="width:${pct}%"></i></div>` : ""}
+        <div class="facts">${this._carFacts(c).map(([tone, ic, x]) => `<div>${icon(ic, tone)}<span>${esc(x)}</span></div>`).join("")}</div>${this._carActs(c)}</article>`;
+    }
+    _carDo(id, x) {
+      // Entriegeln macht das Auto für jeden auf: zweites Tippen bestätigt. Will das Schloss einen Code, fragt Home Assistant danach.
+      if (domain(id) === "lock" && this._s(id).attributes.code_format) return this._info(id);
+      if (x === "unlock" && !this._confirmed(id)) return;
+      const wait = { at: this._s(id).last_changed };
+      this._busy.set(id, wait); this._render();
+      // Ein Auto muss oft erst aufwachen, das dauert länger als bei einer Lampe.
+      setTimeout(() => { if (this._busy.get(id) === wait) { this._busy.delete(id); this._schedule(); } }, 30000);
+      this._call(domain(id), x, { entity_id: id });
+    }
+    _viewCar(id) {
+      const c = this._cars.get(id);
+      if (!c) return this._sheet("car", SECTION.cars, "");
+      const e = this._hass.entities, rest = c.ids.filter((x) => !e[x].entity_category && x !== c.lock), doors = rest.filter((x) => c.doors.includes(x)), of = (...d) => rest.filter((x) => d.includes(domain(x)) && !doors.includes(x));
+      const part = (k, title, h) => h && `<section data-k="${k}"><h3>${tr(title)}</h3><div class="pair">${h}</div></section>`;
+      // Schalter eines Autos können den Motor starten: sie öffnen nur ihr Fenster in Home Assistant.
+      return this._sheet(`car-${id}`, [c.name, "car", "blue"], this._car(id)
+        + part("doors", "Türen und Klappen", doors.map((x) => domain(x) === "cover" ? this._more(x, c) : this._detector(x, c)).join(""))
+        + part("do", "Steuern", of("button").map((x) => this._switch(x, c)).join("") + of("switch", "climate", "lock", "number", "select").map((x) => this._more(x, c)).join(""))
+        + part("values", "Werte", of("sensor", "binary_sensor", "device_tracker").map((x) => this._more(x, c)).join("")));
+    }
     // Schnellzugriff: vom Benutzer gewählte Knöpfe, dürfen in Home Assistant auch ausgeblendet sein.
     _quickAccess() {
       const c = this._config;
@@ -953,6 +1093,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0)), co2 && `CO₂ ${this._val(co2, 0)}`].filter(Boolean).join(" · ");
       const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}"><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
       for (const kind of ["scenes", "lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      if (r.cars.length) box("cars", this._sorted("cars", r.cars).map((id) => this._car(id)).join(""));
       const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
         const bad = co2 && Number(this._s(co2).state) > 1000, main = co2 || r.humidity || r.air[0];
@@ -1022,6 +1163,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
       const cams = this._camSection(flat("cameras"));
       if (cams) parts.push(["cameras", cams]);
+      if (!c.hide_cars) part("cars", tr(this._cars.size > 1 ? "Autos" : "Auto"), wrapped("rooms", "cars", this._sorted("cars", [...this._cars.keys()]).map((id) => this._car(id)).join("")));
       const quick = this._quickSection(flat("scenes").length);
       if (quick) parts.push(["quick", quick]);
       part("fitness", tr("Fitness"), wrapped("cats", "fitness", fit));
@@ -1032,7 +1174,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Wer schon selbst angeordnet hat, findet neue Bereiche trotzdem oben statt ganz unten.
     _sortHouse(parts) {
       const out = this._sorted("house", parts, ([k]) => k), at = (k) => out.findIndex(([x]) => x === k);
-      for (const [k, after] of [["cameras", ["cats", "top"]], ["quick", ["cameras", "cats", "top"]]]) {
+      for (const [k, after] of [["cameras", ["cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
         if (at(k) < 0 || !this._layout.house || this._layout.house.includes(k)) continue;
         const [p] = out.splice(at(k), 1);
         out.splice(at(after.find((x) => at(x) >= 0)) + 1, 0, p);
@@ -1049,6 +1191,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (facts.length < 3 && r.switches.some((id) => !PRESS.has(domain(id)))) facts.push([sw ? "green" : "mute", "plug", sw ? tr("{0} Schalter an", sw) : tr("Schalter aus")]);
       for (const id of r.robots) if (facts.length < 4 && (this._robotRuns(id) || this._s(id).state === "error")) facts.push([this._s(id).state === "error" ? "red" : "green", ROBOT[domain(id)].ic, `${this._name(id, r)}: ${this._robotText(id)}`]);
       if (!facts.length && r.scenes.length && !r.climate.length) facts.push(["blue", "spark", lang === "de" ? plural(r.scenes.length, "Szene", "Szenen") : tr("{0} Szenen", r.scenes.length)]);
+      for (const id of r.cars) if (facts.length < 4) { const k = this._cars.get(id), m = [k.soc, k.fuel, k.range].find((x) => this._has(x)); facts.push([this._carCharges(k) ? "green" : "blue", "car", k.name + (m ? `: ${this._val(m, 0)}` : "")]); }
       if (facts.length < 3 && r.cameras.length) facts.push(["blue", "camera", lang === "de" ? plural(r.cameras.length, "Kamera", "Kameras") : tr("{0} Kameras", r.cameras.length)]);
       if (!facts.length && r.climate.length) facts.push(["red", "thermo", this._name(r.climate[0], r)]);
       return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(tr("{0} öffnen", r.name))}"></button>
@@ -1063,6 +1206,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return this._sheet(`pv-${key}`, PV[key], `<p class="sub">${tr("Wähle einen Sensor, um sein Diagramm zu sehen.")}</p>${keys.map((k) => `<section data-k="${k}"><h3>${tr(PV_LABEL[k])}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
     }
     _viewPopup() {
+      if (this._popup.kind === "car") return this._viewCar(this._popup.room);
       if (this._popup.kind === "pv") return this._viewPv(this._popup.room);
       const { kind, room: rid } = this._popup, room = rid != null && rid !== "" ? this._index.rooms.get(rid) : null;
       const cards = this._index.groups.flatMap((g) => g.rooms);
@@ -1329,14 +1473,18 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Begrüßt, wer gerade in Home Assistant angemeldet ist.
     _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">${esc(tr("Hallo {0}", name))}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
+    _fxButton() { return `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; const fx = tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"));
-        return `<div class="acts" data-k="tools"><button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${fx}</button><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
-      return (any && this._mayEdit() ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
+      if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`;
+      // Wer nicht anordnen darf, kann wenigstens die Effekte für sein Gerät einstellen.
+      if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Effekte")}" title="${tr("Effekte")}">${icon("tune")}</button>` + quick();
+      return (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
     _useLayout(v) { this._layout = v || {}; this._index = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
     async _loadLayout() {
+      this._asked = Date.now();
       const get = async (type) => (await this._ws({ type, key: "raum-dashboard-anordnung" }))?.value;
       try { this._useLayout(await get("frontend/get_system_data")); this._shared = true; }
       catch (e) {
@@ -1571,7 +1719,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
-        case "done": this._armed = null; this._edit = false; this._render(); break;
+        case "fx": this._fxOpen = true; this._render(); break;
+        case "done": this._armed = null; this._fxOpen = false; this._edit = false; this._render(); break;
         case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "close": this._closePopup(); break;
@@ -1584,6 +1733,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           this._ranTimer = setTimeout(() => { this._ran = null; this._schedule(); }, 2500);
           break;
         case "robot": this._robotDo(v, x); break;
+        case "car": this._carDo(v, x); break;
         case "cover": if (x === "stop_cover" || !this._isGate(v) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
         case "temp": this._setTemp(v, Number(x)); break;
         case "lightsoff": this._lightsOff(v, scope); break;
