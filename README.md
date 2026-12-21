@@ -16,6 +16,9 @@ The card follows the language set in Home Assistant: German for German users, En
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
+- **Alert window:** smoke, gas, carbon monoxide or water opens a large red window, which you can turn off for each detector. Rain sensors of weather stations are left out. It only appears on an open dashboard and does not replace a smoke alarm.
+- **People:** shows who is at home, if you want it to.
+- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live picture. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
 - **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
 - **Scenes:** every room shows its scenes in a section of its own.
@@ -168,6 +171,13 @@ The order applies to all users, and only administrators can change it. Older ver
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
+| `warn_off` | Detectors that should not open an alert window |
+| `warn_more` | More detectors with an alert window (`binary_sensor` entities) |
+| `hide_warnings` | `true` turns the alert window off completely |
+| `show_people` | `true` shows who is at home |
+| `people` | Show only these people (empty: everyone) |
+| `calendars` | Calendars whose events are shown |
+| `lists` | Shopping and to-do lists (`todo` entities) |
 | `doorbells` | More doorbells that are not found automatically (list of `event` or `binary_sensor` entities) |
 | `doorbell_camera` | Camera for the doorbell window if it is not part of the same device as the doorbell |
 | `cars` | More cars that are not found automatically (list of device IDs, easiest to pick in the card editor) |

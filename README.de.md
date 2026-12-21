@@ -16,6 +16,9 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
+- **Warnfenster:** Bei Rauch, Gas, Kohlenmonoxid oder Wasser erscheint ein großes rotes Fenster, abschaltbar für jeden Melder. Regenmelder von Wetterstationen sind ausgenommen. Es erscheint nur auf einem geöffneten Dashboard und ersetzt keinen Rauchmelder.
+- **Personen:** zeigt auf Wunsch, wer zu Hause ist.
+- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livebild der Klingel. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
 - **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
@@ -168,6 +171,13 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
+| `warn_off` | Melder, die kein Warnfenster auslösen sollen |
+| `warn_more` | Weitere Melder mit Warnfenster (`binary_sensor`-Entitäten) |
+| `hide_warnings` | `true` schaltet das Warnfenster ganz ab |
+| `show_people` | `true` zeigt, wer zu Hause ist |
+| `people` | Nur diese Personen zeigen (leer: alle) |
+| `calendars` | Kalender, deren Termine erscheinen |
+| `lists` | Einkaufs- und Aufgabenlisten (`todo`-Entitäten) |
 | `doorbells` | Weitere Klingeln, die nicht von selbst erkannt werden (Liste von `event`- oder `binary_sensor`-Entitäten) |
 | `doorbell_camera` | Kamera für das Klingel-Fenster, falls sie nicht zum selben Gerät wie die Klingel gehört |
 | `cars` | Weitere Autos, die nicht von selbst erkannt werden (Liste von Geräte-IDs, am einfachsten im Karteneditor wählen) |

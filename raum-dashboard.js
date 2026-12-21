@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.1
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -22,6 +22,52 @@
       "Weitere Geräte": "More devices",
       "Kameras": "Cameras",
       "Roboter": "Robots",
+      "Achtung: {0}": "Warning: {0}",
+      "Achtung, {0} Warnungen": "Warning: {0} alerts",
+      "Rauch erkannt": "Smoke detected",
+      "Gas erkannt": "Gas detected",
+      "Kohlenmonoxid erkannt": "Carbon monoxide detected",
+      "Wasser erkannt": "Water detected",
+      "Alarm ausgelöst": "Alarm triggered",
+      "Bring dich und andere zuerst in Sicherheit.": "Get yourself and others to safety first.",
+      "Verstanden": "Got it",
+      "Warnung": "Alert",
+      "seit {0}": "since {0}",
+      "Personen": "People",
+      "Unbekannt": "Unknown",
+      "Termine und Listen": "Events and lists",
+      "Termine": "Events",
+      "Heute": "Today",
+      "Morgen": "Tomorrow",
+      "ganztägig": "all day",
+      "läuft bis {0}": "until {0}",
+      "Keine Termine in den nächsten 14 Tagen.": "No events in the next 14 days.",
+      "Lädt …": "Loading …",
+      "Die Termine sind gerade nicht erreichbar.": "The events can't be reached right now.",
+      "Die Liste ist gerade nicht erreichbar.": "The list can't be reached right now.",
+      "Alles erledigt": "All done",
+      "+ {0} mehr": "+ {0} more",
+      "Hinzufügen": "Add",
+      "Was fehlt?": "What's missing?",
+      "Zuletzt erledigt": "Recently done",
+      "Noch offen": "Still open",
+      "{0} abhaken": "Tick off {0}",
+      "{0} wieder auf die Liste": "Put {0} back on the list",
+      "{0} öffnen (Liste)": "Open {0}",
+      "Warnungen": "Alerts",
+      "Kein Warnfenster zeigen": "Don't show the alert window",
+      "Für diese Melder kein Warnfenster": "No alert window for these detectors",
+      "Weitere Melder mit Warnfenster": "More detectors with an alert window",
+      "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.": "Smoke, gas, carbon monoxide and water trigger an alert window by themselves.",
+      "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.": "Rain sensors of weather stations are already left out. You can still add them here.",
+      "Personen (nur Hausansicht)": "People (house view only)",
+      "Zeigen, wer zu Hause ist": "Show who is at home",
+      "Nur diese Personen": "Only these people",
+      "Leer lassen, um alle zu zeigen.": "Leave empty to show everyone.",
+      "Termine und Listen (nur Hausansicht)": "Events and lists (house view only)",
+      "Kalender": "Calendars",
+      "Einkaufs- und Aufgabenlisten": "Shopping and to-do lists",
+      "Zum Beispiel Listen aus Bring.": "For example lists from Bring.",
       "Es klingelt": "Someone's at the door",
       "Klingel": "Doorbell",
       "Klingel testen": "Test doorbell",
@@ -287,6 +333,9 @@
   const NOT_BODY = /charg|cable|kabel|speed|port|latch|plug|lade/; // Ladeklappe und Kabel sind keine Türen
   // Zuletzt gesehener Stand jeder Klingel. Gilt für die ganze Seite, damit ein Klingeln nur einmal erscheint.
   const RANG = new Map(), RING_FOR = 60000;
+  // Melder, die ein Warnfenster auslösen. Kohlendioxid gehört nicht dazu: Das ist ein Messwert für die Luft, kein Alarm.
+  const DANGER = { smoke: ["Rauch erkannt", "flame"], gas: ["Gas erkannt", "warn"], carbon_monoxide: ["Kohlenmonoxid erkannt", "warn"], moisture: ["Wasser erkannt", "drop"] };
+  const SEEN = new Set(); // Warnungen, die jemand bestätigt hat, bis der Melder wieder ruhig ist
   const PRESS = new Set(["button", "input_button", "script", "scene"]);
   const DETECTORS = new Set(["door", "window", "garage_door", "opening", "motion", "occupancy", "presence", "smoke", "gas", "moisture", "carbon_monoxide"]);
   const OPENINGS = new Set(["door", "window", "garage_door", "opening"]);
@@ -342,6 +391,11 @@
     lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     unlock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.600-1.800"/>',
     road: '<path d="M8 4 4 20M16 4l4 16M12 5v2.500M12 10.500v3M12 16.500V20"/>',
+    warn: '<path d="M12 4 2.500 20h19ZM12 10v4.500M12 17.300v.2"/>',
+    calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
+    cart: '<path d="M3 4.500h2.500l2.200 10.500h10l2-7.500H6.300"/><circle cx="9" cy="19" r="1.400"/><circle cx="16.500" cy="19" r="1.400"/>',
+    check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    person: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.500-6 7.500-6s6.900 2 7.500 6"/>',
     bell: '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15ZM10 20.500a2.200 2.200 0 0 0 4 0"/>',
     tune: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
     robot: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.500"/><path d="M5.500 16.500h13"/>',
@@ -517,6 +571,19 @@ h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;fo
 .empty{color:var(--soft);padding:20px 4px;max-width:60ch}
 dialog{width:min(760px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;border:1px solid var(--line);border-radius:38px;padding:0;background:#1c1c20;color:inherit;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(5,5,7,.72)}
+/* Personen, Termine, Listen */
+.crowd{display:flex;flex-wrap:wrap;gap:10px}.who{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 18px 5px 6px;border-radius:28px;border:1px solid var(--line);background:var(--tile)}
+.face{position:relative;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.3);border:2px solid transparent}.face img{width:100%;height:100%;border-radius:50%;object-fit:cover}.who.in .face{border-color:var(--c-green)}.who:not(.in) img{filter:grayscale(1);opacity:.7}
+.who .x{display:grid}.who b{font-size:15px;line-height:1.25}.who .x span{font-size:13px;color:var(--soft)}
+.room.note{min-height:0;gap:12px}.note .r1{justify-content:flex-start;align-items:center}.note .n{padding:0;flex:1}.note .sub{margin:0}.cnt{font-size:20px;font-weight:600}
+.ev{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;font-size:15px}.ev>span{color:var(--soft)}.ev b{display:block;font-weight:600;overflow-wrap:anywhere}.ev div span{font-size:13px;color:var(--soft)}.evs{display:grid;gap:14px;padding-top:6px}
+.todos{position:relative;display:grid;gap:2px;margin:0 -8px}.todos.wide{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.todo{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border-radius:16px;font-size:15px}.todo:active{background:rgba(255,255,255,.1)}.wide .todo{min-height:52px;padding:6px 14px;background:var(--tile)}
+.todo i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}.todo i .i{width:16px;height:16px;opacity:0}.todo.done i{background:var(--green);border-color:var(--c-green)}.todo.done i .i{opacity:1}
+.todo b{display:block;font-weight:600;overflow-wrap:anywhere}.todo span span{font-size:13px;color:var(--soft)}.todo.done b{text-decoration:line-through;color:var(--soft)}
+.new{display:flex;gap:10px;margin:8px 0 4px}.new input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:16px}.new input::placeholder{color:var(--soft)}.new input:focus{outline:2px solid #9fd0ff}
+/* Warnung: wie die Klingel, aber rot */
+.ring.alarm{width:min(640px,calc(100vw - 32px));border:3px solid var(--c-red);background:#3a1218}.alarm .rb{background:#b3263a}.alarm .rb::after{border-color:var(--c-red)}.alarm .rh p{color:#ffe3e3}.wl{display:grid;gap:10px;overflow:auto}
 /* Klingel: großes Fenster mitten im Bild, die Glocke wackelt */
 .ring{width:min(980px,calc(100vw - 32px));max-height:94vh;max-height:94dvh;margin:auto;padding:22px;border:2px solid var(--c-orange);border-radius:38px}
 .ring:not([open]){display:none}.ring[open]{display:flex;flex-direction:column;gap:16px}.ring::backdrop{background:rgba(5,5,7,.85)}
@@ -603,10 +670,13 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog>`;
+      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog><dialog class="ring alarm" role="alertdialog" aria-label="Warnung"></dialog>`;
       this._root = this.shadowRoot.querySelector(".wrap");
       this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
+      this._warnDlg = this.shadowRoot.querySelector(".alarm"); this._alarms = null; this._warn = [];
+      for (const ev of ["cancel", "close"]) this._warnDlg.addEventListener(ev, () => this._warnClose());
+      this._lists = new Map(); this._events = null;
       this._ringDlg = this.shadowRoot.querySelector(".ring"); this._ring = null; this._bells = null;
       try { this._bell = localStorage.getItem("raum-dashboard:klingel"); } catch { this._bell = null; }
       for (const ev of ["cancel", "close"]) this._ringDlg.addEventListener(ev, () => this._ringClose());
@@ -641,7 +711,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", calendars: "Kalender", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -671,6 +741,19 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
               { name: "doorbells", selector: { entity: { filter: [{ domain: "event" }, { domain: "binary_sensor" }], multiple: true } } },
               { name: "doorbell_camera", selector: { entity: { filter: { domain: "camera" } } } },
             ] },
+            { type: "expandable", name: "", title: tr("Warnungen"), icon: "mdi:alert", flatten: true, schema: [
+              { name: "warn_off", selector: { entity: { filter: { domain: "binary_sensor", device_class: Object.keys(DANGER) }, multiple: true } } },
+              { name: "warn_more", selector: { entity: { filter: { domain: "binary_sensor" }, multiple: true } } },
+              { name: "hide_warnings", selector: { boolean: {} } },
+            ] },
+            { type: "expandable", name: "", title: tr("Personen (nur Hausansicht)"), icon: "mdi:account-group", flatten: true, schema: [
+              { name: "show_people", selector: { boolean: {} } },
+              { name: "people", selector: { entity: { filter: { domain: "person" }, multiple: true, reorder: true } } },
+            ] },
+            { type: "expandable", name: "", title: tr("Termine und Listen (nur Hausansicht)"), icon: "mdi:calendar-check", flatten: true, schema: [
+              { name: "calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
+              { name: "lists", selector: { entity: { filter: { domain: "todo" }, multiple: true, reorder: true } } },
+            ] },
             { type: "expandable", name: "", title: tr("Schnellzugriff (nur Hausansicht)"), icon: "mdi:gesture-tap-button", flatten: true, schema: [
               { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan"] }, multiple: true, reorder: true } } },
               { name: "buttons_direct", selector: { boolean: {} } },
@@ -689,7 +772,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -708,7 +791,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
-      if (this._bells && !registry) this._ringCheck();
+      if (this._bells && !registry) { this._ringCheck(); this._warnCheck(); }
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
       if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) {
         // Im Sparmodus werden Messwerte gesammelt gezeichnet statt bei jeder einzelnen Änderung.
@@ -730,10 +813,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Zusammen mit bewegtem Hintergrund und Weichzeichnern müsste der Browser jedes Bild mehrfach
     // berechnen und flackert. Solange ruht beides.
     _calmCheck() {
-      this._calm = this._dlg.open || this._ringDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
+      this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); this._ringClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -790,8 +873,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
-      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...weather, ...cfg])].filter(Boolean);
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...weather, ...cfg, ...(this._config.show_people ? this._people() : [])])].filter(Boolean);
     }
     // Ein Auto ist ein Gerät einer Auto-Integration mit Reichweite, Tank oder Ladestand samt Schloss.
     // Ihre Hausspeicher und Wallboxen gehören nicht dazu. Von Hand gewählte Geräte gelten immer.
@@ -1135,6 +1218,122 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         <div class="rp">${g.src ? `<img data-ring src="${esc(g.src)}" alt="">` : `<span class="none">${icon("camera", "mute")}${tr("Kein Bild")}</span>`}</div>
         <div class="acts">${g.cam ? `<button class="act" data-a="ringcam">${icon("camera")}${tr("Kamera öffnen")}</button>` : ""}<button class="act blue" data-a="ringclose" autofocus>${tr("Schließen")}</button></div>`;
     }
+    // --- Warnungen: Fenster bei Rauch, Gas, Kohlenmonoxid und Wasser
+    _findAlarms() {
+      const { entities, states } = this._hass, c = this._config, off = new Set([...list(c.hide), ...list(c.warn_off)]), more = list(c.warn_more);
+      if (c.hide_warnings) return [];
+      // Der Regenmelder einer Wetterstation meldet auch „Feuchtigkeit“, ist aber kein Wasserschaden.
+      const stations = new Set(Object.values(entities).filter((e) => e.device_id && /^(precipitation|wind_)/.test(states[e.entity_id]?.attributes.device_class || "")).map((e) => e.device_id));
+      const rain = (id) => stations.has(entities[id]?.device_id) || /(^|[ _.])(rain|raining|regen|regnet|regensensor|regenmelder)([ _]|$)/i.test(`${id} ${states[id].attributes.friendly_name || ""}`);
+      const found = Object.keys(states).filter((id) => domain(id) === "binary_sensor" && DANGER[states[id].attributes.device_class] && !entities[id]?.hidden && !(states[id].attributes.device_class === "moisture" && rain(id)));
+      return [...new Set([...found, ...more])].filter((id) => states[id] && !off.has(id));
+    }
+    _danger(id) { return DANGER[this._s(id).attributes.device_class] || ["Alarm ausgelöst", "warn"]; }
+    _warnCheck() {
+      if (!this.isConnected) return;
+      for (const id of SEEN) if (this._s(id)?.state === "off") SEEN.delete(id);
+      const now = this._alarms.filter((id) => this._on(id) && !SEEN.has(id));
+      if (now.join() === this._warn.join()) return;
+      this._warn = now;
+      if (now.length) this._schedule(); else this._warnClose();
+    }
+    _warnClose() {
+      for (const id of this._warn) SEEN.add(id);
+      this._warn = [];
+      if (this._warnDlg.open) this._warnDlg.close();
+      this._warnDlg.replaceChildren(); this._calmCheck();
+    }
+    _viewWarn() {
+      const ids = this._warn, one = ids.length === 1, flee = ids.some((id) => ["smoke", "gas", "carbon_monoxide"].includes(this._s(id).attributes.device_class));
+      const since = (id) => tr("seit {0}", new Date(this._s(id).last_changed || Date.now()).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }));
+      return `<div class="rh"><span class="rb">${icon(one ? this._danger(ids[0])[1] : "warn")}</span><div><h2>${one ? tr("Achtung: {0}", tr(this._danger(ids[0])[0])) : tr("Achtung, {0} Warnungen", ids.length)}</h2>${flee ? `<p>${tr("Bring dich und andere zuerst in Sicherheit.")}</p>` : ""}</div></div>
+        <div class="wl">${ids.map((id) => this._pill({ tone: "red", ic: this._danger(id)[1], small: `${tr(this._danger(id)[0])}, ${since(id)}`, big: this._name(id), id, act: "warninfo" })).join("")}</div>
+        <div class="acts"><button class="act blue" data-a="warnok" autofocus>${tr("Verstanden")}</button></div>`;
+    }
+    // --- Personen
+    _people() { const hide = new Set(list(this._config.hide)), own = list(this._config.people); return (own.length ? own : Object.keys(this._hass.states).filter((id) => id.startsWith("person."))).filter((id) => this._s(id) && !hide.has(id)); }
+    _person(id) {
+      const s = this._s(id), home = s.state === "home", pic = s.attributes.entity_picture, name = this._name(id);
+      const where = home ? tr("Zu Hause") : s.state === "not_home" ? tr("Unterwegs") : ["unknown", "unavailable"].includes(s.state) ? tr("Unbekannt") : s.state;
+      return `<button class="who ${home ? "in" : ""}" data-k="${esc(id)}" data-a="info" data-v="${esc(id)}"><span class="face">${pic ? `<img src="${esc(this._hass.hassUrl?.(pic) ?? pic)}" alt="" draggable="false">` : icon("person")}</span><span class="x"><b>${esc(name)}</b><span>${esc(where)}</span></span></button>`;
+    }
+    // --- Termine und Listen. Beides liefert Home Assistant nur auf Nachfrage.
+    _feed() {
+      const c = this._config, cals = list(c.calendars).filter((id) => this._s(id)), lists = list(c.lists).filter((id) => this._s(id));
+      if (c.view !== "house" || !this.isConnected || !(cals.length + lists.length)) { clearInterval(this._feedTimer); this._feedTimer = null; return; }
+      this._feedTimer ??= setInterval(() => { if (!document.hidden) this._feed(); }, 60000);
+      const now = Date.now(), key = cals.map((id) => `${id}${this._s(id).last_updated}`).join() + new Date().toDateString();
+      if (cals.length && !this._evBusy && (this._events?.key !== key || now - this._events.at > 9e5)) this._loadEvents(cals, key);
+      for (const id of lists) { const l = this._lists.get(id); if (!l?.busy && (!l || l.seen !== this._s(id) && now - l.at > 1000 || now - l.at > 55000)) this._loadList(id); }
+    }
+    async _loadEvents(cals, key) {
+      this._evBusy = true;
+      const from = new Date(), to = new Date(+from + 14 * 864e5), day = (v) => new Date(v.dateTime || `${v.date}T00:00:00`);
+      const got = await Promise.allSettled(cals.map((id) => this._hass.callApi("GET", `calendars/${id}?start=${encodeURIComponent(from.toISOString())}&end=${encodeURIComponent(to.toISOString())}`)));
+      const ok = got.filter((x) => x.status === "fulfilled");
+      const items = ok.flatMap((x) => x.value).map((e) => ({ title: e.summary || "–", place: e.location, all: !e.start.dateTime, a: day(e.start), b: day(e.end) })).filter((e) => e.b > from).sort((x, y) => x.a - y.a);
+      // Fällt ein Abruf aus, bleiben die bekannten Termine stehen; nach einer Minute kommt der nächste Versuch.
+      this._events = { key, at: ok.length ? Date.now() : Date.now() - 84e4, items: ok.length ? items : this._events?.items, bad: !ok.length };
+      this._evBusy = false; this._schedule();
+    }
+    async _loadList(id) {
+      const l = this._lists.get(id) || {}; this._lists.set(id, l);
+      l.busy = true; l.seen = this._s(id);
+      try { l.items = (await this._hass.callWS({ type: "todo/item/list", entity_id: id })).items; l.bad = false; } catch { l.bad = true; }
+      l.busy = false; l.at = Date.now(); this._schedule();
+    }
+    _day(d) {
+      const n = new Date(), t = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+      return t <= 0 ? tr("Heute") : t === 1 ? tr("Morgen") : d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
+    }
+    _event(e, i) {
+      const time = (d) => d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }), when = e.all ? tr("ganztägig") : e.a < new Date() ? tr("läuft bis {0}", time(e.b)) : time(e.a);
+      return `<div class="ev" data-k="e${i}"><span>${esc(this._day(e.a))}</span><div><b>${esc(e.title)}</b><span>${esc(when)}${e.place ? ` · ${esc(e.place)}` : ""}</span></div></div>`;
+    }
+    _eventRows(n) {
+      const v = this._events;
+      if (!v?.items) return `<p class="sub">${tr(v?.bad ? "Die Termine sind gerade nicht erreichbar." : "Lädt …")}</p>`;
+      return v.items.length ? v.items.slice(0, n).map((e, i) => this._event(e, i)).join("") : `<p class="sub">${tr("Keine Termine in den nächsten 14 Tagen.")}</p>`;
+    }
+    _noteCard(k, ic, tone, title, count, kind, x, body) {
+      return `<article class="room note" data-k="${esc(k)}"><button class="open" data-a="popup" data-v="${kind}" data-x="${esc(x)}" aria-label="${esc(tr("{0} öffnen", title))}"></button><div class="r1">${icon(ic, tone)}<span class="n">${esc(title)}</span>${count ? `<span class="cnt">${count}</span>` : ""}</div>${body}</article>`;
+    }
+    _todo(id, it) {
+      const done = it.status === "completed", can = Number(this._s(id).attributes.supported_features) & 4;
+      return `<button class="todo ${done ? "done" : ""}" data-k="${esc(it.uid)}" data-a="todo" data-v="${esc(id)}" data-x="${esc(it.uid)}" ${can ? "" : "disabled"} aria-label="${esc(tr(done ? "{0} wieder auf die Liste" : "{0} abhaken", it.summary))}"><i>${icon("check")}</i><span><b>${esc(it.summary)}</b>${it.description ? `<span>${esc(it.description)}</span>` : ""}</span></button>`;
+    }
+    _listCard(id) {
+      const l = this._lists.get(id), open = l?.items?.filter((i) => i.status !== "completed");
+      const body = !open ? `<p class="sub">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : "Lädt …")}</p>` : open.length ? `<div class="todos">${open.slice(0, 5).map((i) => this._todo(id, i)).join("")}</div>${open.length > 5 ? `<p class="sub">${tr("+ {0} mehr", open.length - 5)}</p>` : ""}` : `<p class="sub">${tr("Alles erledigt")}</p>`;
+      return this._noteCard(id, this._ic(id, "cart"), "green", this._name(id), open?.length, "list", id, body);
+    }
+    _notes() {
+      const c = this._config, hide = new Set(list(c.hide)), ok = (id) => this._s(id) && !hide.has(id), out = [];
+      if (list(c.calendars).some(ok)) out.push(["calendar", this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5))]);
+      for (const id of new Set(list(c.lists).filter(ok))) out.push([id, this._listCard(id)]);
+      return this._arrange("today", out);
+    }
+    _viewList(id) {
+      const l = this._lists.get(id), all = l?.items || [], open = all.filter((i) => i.status !== "completed"), done = all.filter((i) => i.status === "completed").slice(0, 12), add = Number(this._s(id)?.attributes.supported_features) & 1;
+      const part = (k, title, items) => items.length ? `<section data-k="${k}"><h3>${tr(title)}</h3><div class="todos wide">${items.map((i) => this._todo(id, i)).join("")}</div></section>` : "";
+      return this._sheet(`list-${id}`, [this._name(id), "cart", "green"], (add ? `<div class="new" data-k="new"><input type="text" data-new="${esc(id)}" placeholder="${tr("Was fehlt?")}" aria-label="${tr("Hinzufügen")}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="todoadd" data-v="${esc(id)}">${tr("Hinzufügen")}</button></div>` : "")
+        + (l?.items ? part("open", "Noch offen", open) || `<p class="sub" data-k="open">${tr("Alles erledigt")}</p>` : `<p class="sub" data-k="open">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : "Lädt …")}</p>`) + part("done", "Zuletzt erledigt", done));
+    }
+    _todoCall(id, service, data) {
+      const again = () => this._loadList(id);
+      Promise.resolve(this._hass.callService("todo", service, { ...data, entity_id: id })).then(again, again); // HA zeigt Fehler selbst an
+    }
+    _todoFlip(id, uid) {
+      const it = this._lists.get(id)?.items?.find((i) => i.uid === uid); if (!it) return;
+      const status = it.status === "completed" ? "needs_action" : "completed";
+      it.status = status; this._render();
+      this._todoCall(id, "update_item", { item: uid, status });
+    }
+    _todoAdd(id) {
+      const box = this._dlg.querySelector("[data-new]"), item = box?.value.trim(); if (!item) return;
+      box.value = ""; box.focus();
+      this._todoCall(id, "add_item", { item });
+    }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
     _fitness(place, areaId) {
       const c = this._config, where = c.fitness_place || "house";
@@ -1241,7 +1440,6 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
       if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
-      panel("status", "Status", st);
 
       const on = flat("lights").filter((id) => this._on(id)).length, blinds = flat("covers"), open = blinds.filter((id) => this._isOpen(id)).length;
       const sw = flat("switches").filter((id) => this._on(id)).length, low = this._lowest(flat("batteries"));
@@ -1253,10 +1451,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       cat("batteries", "orange", "battery", tr("Niedrigste {0}", percent(this._num(low ?? 0, 0))), tr("Batterien"), flat("batteries").length);
       const robots = flat("robots"), stuck = robots.filter((id) => this._s(id).state === "error").length, busy = robots.filter((id) => this._robotRuns(id)).length;
       cat("robots", stuck ? "red" : busy ? "green" : "blue", "robot", stuck ? tr("{0} braucht Hilfe", stuck) : busy ? tr("{0} unterwegs", busy) : tr(robots.every((id) => this._s(id).state === "docked") ? "Alle in der Station" : "Keiner unterwegs"), tr("Roboter"), robots.length);
+      for (const id of this._alarms) if (this._on(id)) st.unshift([id, this._pill({ tone: "red", ic: this._danger(id)[1], small: this._name(id), big: tr(this._danger(id)[0]), id, act: "info" })]);
+      panel("status", "Status", st);
       const parts = [], part = (k, title, body, show = true) => { if (body) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
+      if (c.show_people) part("people", tr("Personen"), wrapped("crowd", "people", this._sorted("people", this._people()).map((id) => this._person(id)).join("")), false);
       part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
+      part("today", tr("Termine und Listen"), wrapped("rooms", "today", this._notes()));
       const cams = this._camSection(flat("cameras"));
       if (cams) parts.push(["cameras", cams]);
       if (!c.hide_cars) part("cars", tr(this._cars.size > 1 ? "Autos" : "Auto"), wrapped("rooms", "cars", this._sorted("cars", [...this._cars.keys()]).map((id) => this._car(id)).join("")));
@@ -1270,7 +1472,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Wer schon selbst angeordnet hat, findet neue Bereiche trotzdem oben statt ganz unten.
     _sortHouse(parts) {
       const out = this._sorted("house", parts, ([k]) => k), at = (k) => out.findIndex(([x]) => x === k);
-      for (const [k, after] of [["cameras", ["cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
+      for (const [k, after] of [["people", []], ["today", ["cats", "top"]], ["cameras", ["today", "cats", "top"]], ["cars", ["cameras", "cats", "top"]], ["quick", ["cars", "cameras", "cats", "top"]]]) {
         if (at(k) < 0 || !this._layout.house || this._layout.house.includes(k)) continue;
         const [p] = out.splice(at(k), 1);
         out.splice(at(after.find((x) => at(x) >= 0)) + 1, 0, p);
@@ -1303,6 +1505,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     }
     _viewPopup() {
       if (this._popup.kind === "car") return this._viewCar(this._popup.room);
+      if (this._popup.kind === "list") return this._viewList(this._popup.room);
+      if (this._popup.kind === "events") return this._sheet("events", ["Termine", "calendar", "blue"], `<div class="evs">${this._eventRows(60)}</div>`);
       if (this._popup.kind === "pv") return this._viewPv(this._popup.room);
       const { kind, room: rid } = this._popup, room = rid != null && rid !== "" ? this._index.rooms.get(rid) : null;
       const cards = this._index.groups.flatMap((g) => g.rooms);
@@ -1323,7 +1527,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._hass || !this._config || this._drag) return;
       if (!this._hass.entities || !this._hass.areas) return;
       this._background();
-      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); }
+      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._alarms = this._findAlarms(); this._warnCheck(); }
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
@@ -1335,7 +1539,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         this._put(this._ringDlg, this._viewRing());
         if (!this._ringDlg.open && this.isConnected) { this._ringDlg.showModal(); this._calmCheck(); }
       }
-      this._camWatch();
+      if (this._warn.length) {
+        this._put(this._warnDlg, this._viewWarn());
+        if (!this._warnDlg.open && this.isConnected) { this._warnDlg.showModal(); this._calmCheck(); }
+      }
+      this._camWatch(); this._feed();
     }
     _put(el, html) {
       const t = document.createElement("template"); t.innerHTML = html;
@@ -1810,7 +2018,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "ringclose", "ringcam"].includes(b.dataset.a)) return;
+      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a)) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -1824,6 +2032,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
+        case "todo": this._todoFlip(v, x); break;
+        case "todoadd": this._todoAdd(v); break;
+        case "warnok": this._warnClose(); break;
+        case "warninfo": this._warnClose(); this._info(v); break;
         case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._render(); break;
         case "belltest": this._ringStart(this._bells[0], true); break;
         case "ringclose": this._ringClose(); break;
@@ -1870,6 +2082,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._hold(id, pct, delay, () => this._call("light", pct ? "turn_on" : "turn_off", pct ? { entity_id: id, brightness_pct: pct } : { entity_id: id }));
     }
     _key(e) {
+      if (e.target.dataset?.new && e.key === "Enter") { e.preventDefault(); return this._todoAdd(e.target.dataset.new); }
       if (this._edit) {
         const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
         if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir); }
