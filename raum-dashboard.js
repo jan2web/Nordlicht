@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.12
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.13
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -249,6 +249,7 @@
       "Keine Termine an diesem Tag.": "No events on this day.",
       "Kalender anzeigen als": "Show calendars as",
       "Die nächsten fünf Termine": "The next five events",
+      "Die nächsten fünf Termine mit Ort": "The next five events with location",
       "Nur der nächste Termin (kompakt)": "Only the next event (compact)",
       "Ganzer Monat": "Whole month",
       "Listen anzeigen als": "Show lists as",
@@ -767,6 +768,7 @@
       "Keine Termine an diesem Tag.": "Aucun événement ce jour-là.",
       "Kalender anzeigen als": "Afficher les calendriers",
       "Die nächsten fünf Termine": "Les cinq prochains événements",
+      "Die nächsten fünf Termine mit Ort": "Les cinq prochains événements avec le lieu",
       "Nur der nächste Termin (kompakt)": "Seulement le prochain événement (compact)",
       "Ganzer Monat": "Mois entier",
       "Listen anzeigen als": "Afficher les listes",
@@ -1285,6 +1287,7 @@
       "Keine Termine an diesem Tag.": "Geen afspraken op deze dag.",
       "Kalender anzeigen als": "Agenda's tonen als",
       "Die nächsten fünf Termine": "De volgende vijf afspraken",
+      "Die nächsten fünf Termine mit Ort": "De volgende vijf afspraken met locatie",
       "Nur der nächste Termin (kompakt)": "Alleen de volgende afspraak (compact)",
       "Ganzer Monat": "Hele maand",
       "Listen anzeigen als": "Lijsten tonen als",
@@ -1932,6 +1935,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .who .x{display:grid}.who b{font-size:15px;line-height:1.25}.who .x span{font-size:13px;color:var(--soft)}
 .room.note{min-height:0;gap:12px}.note .r1{justify-content:flex-start;align-items:center}.note .n{padding:0;flex:1}.note .sub{margin:0}.cnt{font-size:20px;font-weight:600}
 .ev{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:baseline;font-size:15px}.ev>span{color:var(--soft)}.ev b{display:block;font-weight:600;overflow-wrap:anywhere}.ev div span{font-size:13px;color:var(--soft)}.evs{display:grid;gap:14px;padding-top:6px}
+.brief{columns:3 290px;column-gap:32px;margin-bottom:-6px}.brief .ev{grid-template-columns:92px minmax(0,1fr) auto;break-inside:avoid;padding-bottom:6px}.brief .ev b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brief .ev .t{font-size:13px;white-space:nowrap}
+.room.note:has(.brief){padding:16px 20px;gap:10px;border-radius:32px}.rooms>.note:only-child:has(.brief){grid-column:1/-1}
 .todos{position:relative;display:grid;gap:2px;margin:0 -8px}.todos.wide{margin:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
 .todo{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 8px;border-radius:16px;font-size:15px}.todo:active{background:rgba(255,255,255,.1)}.wide .todo{min-height:52px;padding:6px 14px;background:var(--tile)}
 .todo i{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center}.todo i .i{width:16px;height:16px;opacity:0}.todo.done i{background:var(--green);border-color:var(--c-green)}.todo.done i .i{opacity:1}
@@ -2208,7 +2213,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
             ] },
             { type: "expandable", name: "", title: tr("Termine und Listen (nur Hausansicht)"), icon: "mdi:calendar-check", flatten: true, schema: [
               { name: "calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
-              { name: "calendar_view", selector: { select: { mode: "dropdown", options: [{ value: "list", label: tr("Die nächsten fünf Termine") }, { value: "next", label: tr("Nur der nächste Termin (kompakt)") }, { value: "month", label: tr("Ganzer Monat") }] } } },
+              { name: "calendar_view", selector: { select: { mode: "dropdown", options: [{ value: "list", label: tr("Die nächsten fünf Termine") }, { value: "full", label: tr("Die nächsten fünf Termine mit Ort") }, { value: "next", label: tr("Nur der nächste Termin (kompakt)") }, { value: "month", label: tr("Ganzer Monat") }] } } },
               { name: "lists", selector: { entity: { filter: { domain: "todo" }, multiple: true, reorder: true } } },
               { name: "list_view", selector: { select: { mode: "dropdown", options: [{ value: "items", label: tr("Mit Einträgen") }, { value: "count", label: tr("Nur die Anzahl (kompakt)") }] } } },
             ] },
@@ -3364,14 +3369,16 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const n = new Date(), t = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
       return t <= 0 ? tr("Heute") : t === 1 ? tr("Morgen") : d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" });
     }
-    _event(e, i) {
+    _event(e, i, brief) {
       const time = (d) => this._time(d), when = e.all ? tr("ganztägig") : e.a < new Date() ? tr("läuft bis {0}", time(e.b)) : time(e.a);
+      if (brief) return `<div class="ev" data-k="e${i}"><span>${esc(this._day(e.a))}</span><b>${esc(e.title)}</b><span class="t">${esc(when)}</span></div>`;
       return `<div class="ev" data-k="e${i}"><span>${esc(this._day(e.a))}</span><div><b>${esc(e.title)}</b><span>${esc(when)}${e.place ? ` · ${esc(e.place)}` : ""}</span></div></div>`;
     }
-    _eventRows(n) {
+    _eventRows(n, brief) {
       const v = this._events;
       if (!v?.items) return `<p class="sub">${tr(v?.bad ? "Die Termine sind gerade nicht erreichbar." : "Lädt …")}</p>`;
-      return v.items.length ? v.items.slice(0, n).map((e, i) => this._event(e, i)).join("") : `<p class="sub">${tr("Keine Termine in den nächsten 14 Tagen.")}</p>`;
+      const rows = v.items.slice(0, n).map((e, i) => this._event(e, i, brief)).join("");
+      return rows ? (brief ? `<div class="brief">${rows}</div>` : rows) : `<p class="sub">${tr("Keine Termine in den nächsten 14 Tagen.")}</p>`;
     }
     _noteCard(k, ic, tone, title, count, kind, x, body) {
       return `<article class="room note" data-k="${esc(k)}"><button class="open" data-a="popup" data-v="${kind}" data-x="${esc(x)}" aria-label="${esc(tr("{0} öffnen", title))}"></button><div class="r1">${icon(ic, tone)}<span class="n">${esc(title)}</span>${count ? `<span class="cnt">${count}</span>` : ""}</div>${body}</article>`;
@@ -3387,7 +3394,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _notes() {
       const c = this._config, hide = new Set(list(c.hide)), ok = (id) => this._s(id) && !hide.has(id), out = [], small = [];
-      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill()]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5))]);
+      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill()]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5, c.calendar_view !== "full"))]);
       for (const id of new Set(list(c.lists).filter(ok))) c.list_view === "count" ? small.push([id, this._listPill(id)]) : out.push([id, this._listCard(id)]);
       return [this._arrange("today", out), this._arrange("today-small", small)];
     }

@@ -267,7 +267,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `show_people` | `true` zeigt, wer zu Hause ist |
 | `people` | Nur diese Personen zeigen (leer: alle) |
 | `calendars` | Kalender, deren Termine erscheinen |
-| `calendar_view` | `list` (die nächsten fünf Termine, Standard), `next` (nur der nächste Termin) oder `month` (ganzer Monat) |
+| `calendar_view` | `list` (die nächsten fünf Termine, Standard), `full` (dieselben fünf mit Ort), `next` (nur der nächste Termin) oder `month` (ganzer Monat) |
 | `lists` | Einkaufs- und Aufgabenlisten (`todo`-Entitäten) |
 | `list_view` | `items` (mit Einträgen, Standard) oder `count` (nur die Anzahl) |
 | `hide_media` | `true` blendet laufende Geräte in der Hausansicht aus |

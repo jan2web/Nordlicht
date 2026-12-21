@@ -267,7 +267,7 @@ To ring only where someone is, replace the part under `actions:` and repeat it f
 | `show_people` | `true` shows who is at home |
 | `people` | Show only these people (empty: everyone) |
 | `calendars` | Calendars whose events are shown |
-| `calendar_view` | `list` (next five events, default), `next` (only the next event) or `month` (whole month) |
+| `calendar_view` | `list` (next five events, default), `full` (the same five with location), `next` (only the next event) or `month` (whole month) |
 | `lists` | Shopping and to-do lists (`todo` entities) |
 | `list_view` | `items` (with items, default) or `count` (only the count) |
 | `hide_media` | `true` hides playing devices in the house view |
