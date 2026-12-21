@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0-beta.3
+/* Nordlicht für Home Assistant – Version 1.1.0-beta.4
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -154,6 +154,12 @@
       "Hallo {0}": "Hello {0}",
       "Zurücksetzen": "Reset",
       "Fertig": "Done",
+      "Effekte": "Effects",
+      "Automatisch": "Automatic",
+      "Automatisch (sparsam)": "Automatic (reduced)",
+      "Sparsam": "Reduced",
+      "Voll": "Full",
+      "Gilt nur für dieses Gerät": "Applies to this device only",
       "Anordnen": "Arrange",
       "Die Anordnung konnte nicht gespeichert werden.": "The arrangement could not be saved.",
       "{0} verschieben, mit Pfeiltasten": "Move {0} with the arrow keys",
@@ -489,11 +495,11 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
 .bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.62);--rm:rgba(13,14,19,.62);--tile:rgba(26,28,35,.66);--dim:rgba(26,28,35,.66)}
 .bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.08)}
 .bg.strong+.wrap :is(.pill.amber,.act.amber,.room.lit),.bg.strong~dialog :is(.pill.amber,.act.amber){border-color:rgba(255,208,92,.6)}
-/* Fenster offen: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
-.bg.calm+.wrap.wrap{--blur:none}
-.bg.calm:not([hidden])+.wrap.wrap{--card:rgba(34,35,42,.68);--rm:rgba(34,35,42,.68);--tile:rgba(44,45,53,.68);--dim:rgba(44,45,53,.68)}
-.bg.calm.xmas+.wrap.wrap{--card:rgba(18,30,54,.8);--rm:rgba(18,30,54,.8);--tile:rgba(24,38,66,.8);--dim:rgba(24,38,66,.8)}
-.bg.calm.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.8);--rm:rgba(13,14,19,.8);--tile:rgba(26,28,35,.8);--dim:rgba(26,28,35,.8)}
+/* Fenster offen oder Sparmodus: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
+.bg:is(.calm,.eco)+.wrap.wrap{--blur:none}
+.bg:is(.calm,.eco):not([hidden])+.wrap.wrap{--card:rgba(34,35,42,.68);--rm:rgba(34,35,42,.68);--tile:rgba(44,45,53,.68);--dim:rgba(44,45,53,.68)}
+.bg:is(.calm,.eco).xmas+.wrap.wrap{--card:rgba(18,30,54,.8);--rm:rgba(18,30,54,.8);--tile:rgba(24,38,66,.8);--dim:rgba(24,38,66,.8)}
+.bg:is(.calm,.eco).strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.8);--rm:rgba(13,14,19,.8);--tile:rgba(26,28,35,.8);--dim:rgba(26,28,35,.8)}
 /* Glas: Weichzeichner nur auf den äußeren Flächen. Verschachtelt brächte er nichts und kostet Leistung. */
 .wrap{--amber:rgba(150,114,28,.56);--blue:rgba(44,92,152,.52);--green:rgba(36,112,72,.52);--red:rgba(150,56,72,.52);--orange:rgba(152,88,36,.56);
   --blur:blur(24px) saturate(1.35) brightness(.86);
@@ -537,6 +543,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
       this._edit = false; this._layout = this._cachedLayout(); this._shared = null;
       this._camAt = Date.now(); this._camBad = new Set(); this._busy = new Map(); this._ran = null;
+      this._fx = this._loadFx(); this._probe = null; this._applyFx();
+      this._onScroll = () => this._scrollProbe();
       this._onSeen = () => { if (!document.hidden && Date.now() - this._camAt >= CAM_EVERY) this._camTick(); };
       this.shadowRoot.addEventListener("error", (e) => { const id = e.target.dataset?.cam; if (id) { this._camBad.add(id); this._schedule(); } }, true);
       this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
@@ -619,14 +627,18 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
-      if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) this._schedule();
+      if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) {
+        // Im Sparmodus werden Messwerte gesammelt gezeichnet statt bei jeder einzelnen Änderung.
+        if (this._eco && old && !registry) this._lazy ??= setTimeout(() => { this._lazy = null; this._schedule(); }, 400);
+        else this._schedule();
+      }
     }
     get hass() { return this._hass; }
     set isPanel(v) { this._root.classList.toggle("panel", !!v); }
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); this._bgKey = null; this._schedule();
+    connectedCallback() { window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -638,7 +650,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._calm = this._dlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -1139,13 +1151,61 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Takt für bewegte Hintergründe. Höchstens 30 Bilder je Sekunde, Pause beim Wischen; steht das
     // Dashboard im Hintergrund, hält der Browser die Bewegung an. Gibt die Funktion zum Abbauen zurück.
     _animate(cv, speed, resize, paint) {
-      const still = !speed || matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const still = !speed || this._eco > 1 || matchMedia("(prefers-reduced-motion:reduce)").matches;
       let ready = false, raf = 0, last = 0;
       const size = new ResizeObserver(() => { const r = cv.getBoundingClientRect(); if (r.width && r.height) { resize(r.width, r.height); ready = true; paint(0); } });
       size.observe(cv);
-      const tick = (t) => { raf = requestAnimationFrame(tick); if (this._drag || this._calm || t - last < 32) return; const step = Math.min(3, (t - last) / 33); last = t; if (ready) paint(step * speed); };
+      if (!still) this._probe = { from: performance.now() + 4000, until: performance.now() + 60000, live: true, time: 0, n: 0 };
+      const tick = (t) => {
+        if (this._eco > 1) return; // Sparmodus: das letzte Bild bleibt stehen
+        raf = requestAnimationFrame(tick);
+        this._measure(t);
+        if (this._drag || this._calm || t - last < (this._eco ? 48 : 32)) return; const step = Math.min(3, (t - last) / 33); last = t; if (ready) paint(step * speed);
+      };
       if (!still) raf = requestAnimationFrame(tick);
-      return () => { cancelAnimationFrame(raf); size.disconnect(); };
+      return () => { cancelAnimationFrame(raf); size.disconnect(); this._probe = null; };
+    }
+
+    // --- Sparmodus
+    // Gilt je Gerät. Stufe 1: ohne Weichzeichner und mit weniger Bildern. Stufe 2: Hintergrund steht still.
+    _loadFx() { try { return { mode: "auto", ...JSON.parse(localStorage.getItem("raum-dashboard:effekte")) }; } catch { return { mode: "auto" }; } }
+    _applyFx(change) {
+      if (change) { Object.assign(this._fx, change); try { localStorage.setItem("raum-dashboard:effekte", JSON.stringify(this._fx)); } catch { /* Speicher gesperrt */ } }
+      const { mode, level = 0, until = 0 } = this._fx, was = this._eco;
+      this._eco = mode === "eco" ? 2 : mode === "auto" && until > Date.now() ? level : 0;
+      this._bg.classList.toggle("eco", this._eco > 0);
+      if (was > 1 && this._eco < 2) { this._bgKey = null; this._schedule(); } // Bewegung neu starten
+    }
+    // Zählt in den ersten Sekunden die Bilder. Zweimal hintereinander zu wenige: eine Stufe sparsamer.
+    // Das gilt eine Woche, danach wird neu gemessen, falls nur gerade viel los war.
+    _measure(t) {
+      const p = this._probe;
+      if (!p || this._fx.mode !== "auto" || t < p.from || (p.live && t > p.until)) return;
+      const gap = t - p.last; p.last = t;
+      if (!(gap < 400) || this._calm || this._drag || document.hidden) { p.time = p.n = 0; return; }
+      p.time += gap; p.n++;
+      if (p.time < 2500) return;
+      const slow = (p.n * 1000) / p.time < (this._eco ? 28 : 40);
+      p.time = p.n = 0; p.bad = slow ? (p.bad || 0) + 1 : 0;
+      if (p.bad < 2) return;
+      p.bad = 0; p.from = t + 1500;
+      this._applyFx({ level: Math.min(2, this._eco + 1), until: Date.now() + 7 * 864e5 });
+    }
+    // Ohne bewegten Hintergrund bremst nur der Weichzeichner, und zwar beim Wischen: dann wird dort gemessen.
+    _scrollProbe() {
+      if (this._eco || this._fx.mode !== "auto" || this._probe?.live) return;
+      const p = (this._probe ??= { from: 0, time: 0, n: 0 });
+      p.seen = performance.now();
+      if (p.run) return;
+      p.run = true; p.last = NaN;
+      const tick = (t) => {
+        if (this._probe !== p || this._eco || t - p.seen > 200) { p.run = false; return; }
+        const { time, n } = p, first = !(p.last > 0);
+        this._measure(t);
+        if (first) { p.time = time; p.n = n; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
     _canvas(view, speed, seed, draw) {
       const cv = document.createElement("canvas"), g = cv.getContext("2d"), items = [], mouse = { x: -1e4, y: -1e4 };
@@ -1270,7 +1330,8 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">${esc(tr("Hallo {0}", name))}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools"><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
+      if (this._edit) { const armed = this._armed === "reset"; const fx = tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"));
+        return `<div class="acts" data-k="tools"><button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${fx}</button><button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
       return (any && this._mayEdit() ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
@@ -1496,7 +1557,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset"].includes(b.dataset.a)) return;
+      if (this._edit && !["done", "reset", "effects"].includes(b.dataset.a)) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -1509,6 +1570,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           else { this._room = null; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* Vorschau */ } this._render(); }
           break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
+        case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
         case "done": this._armed = null; this._edit = false; this._render(); break;
         case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
         case "popup": this._popup = { kind: v, room: x }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;

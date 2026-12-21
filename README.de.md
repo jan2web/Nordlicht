@@ -18,6 +18,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
+- **Sparmodus:** Kommt ein Gerät nicht mit, schaltet die Karte dort von selbst Effekte ab.
 - **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
 - **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
@@ -114,6 +115,7 @@ area: wohnzimmer # die ID deines Bereichs
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
 | Alle Kameras sehen | In der Hausansicht auf „Kameras“ tippen |
 | Einen Mäher starten | Start zweimal tippen, der zweite Tipp bestätigt |
+| Effekte auf diesem Gerät ändern | Auf das Verschieben-Symbol tippen, dann auf „Effekte“: Automatisch, Sparsam oder Voll |
 | Ein Livebild sehen | Auf das Kamerabild tippen |
 | Details oder ein Diagramm sehen | Sensor oder Wert antippen, Lampe oder Schalter gedrückt halten |
 

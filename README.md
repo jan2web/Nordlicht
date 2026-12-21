@@ -18,6 +18,7 @@ The card follows the language set in Home Assistant: German for German users, En
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
 - **Scenes:** every room shows its scenes in a section of its own.
 - **Quick access:** your own buttons for scenes, scripts and devices.
+- **Reduced effects:** if a device cannot keep up, the card turns off effects there by itself.
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
@@ -114,6 +115,7 @@ area: living_room # the ID of your area
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
 | See all cameras | Tap "Cameras" in the house view |
 | Start a mower | Tap start twice, the second tap confirms |
+| Change the effects on this device | Tap the move icon, then "Effects": Automatic, Reduced or Full |
 | See live video | Tap the camera picture |
 | See details or a chart | Tap a sensor or value, or hold down a light or switch |
 
