@@ -14,6 +14,7 @@ The card follows the language set in Home Assistant: German for German users, En
 
 - **Room view:** every device in a room, sorted into lights, switches, blinds, gates, climate, windows and detectors.
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
+- **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
@@ -71,7 +72,7 @@ I have only tested the card with Home Assistant 2026.12.
 
 **6. Check the result.** Look whether everything landed in the right place before you use it every day. The card controls real devices, including blinds, heating and gates.
 
-That is all you need. Solar, weather, fitness and the background are optional and can be found in the same card editor.
+That is all you need. Cameras, solar, weather, fitness and the background are optional. You find them in the card editor under "Personalise".
 
 > [!TIP]
 > Start with the house view. It opens every room with one tap, so you don't need a separate dashboard for each room.
@@ -108,6 +109,8 @@ area: living_room # the ID of your area
 | Change the heating | Tap plus or minus |
 | Open a gate, start a script | Tap twice: the first tap asks, the second one confirms |
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
+| See all cameras | Tap "Cameras" in the house view |
+| See live video | Tap the camera picture |
 | See details or a chart | Tap a sensor or value, or hold down a light or switch |
 
 ### Changing the order
@@ -151,6 +154,8 @@ The order applies to all users, and only administrators can change it. Older ver
 | `grid_import`, `grid_export` | Power from and to the grid |
 | `battery_soc`, `battery_charge`, `battery_discharge` | Home battery level, charging and discharging |
 | `outdoor_temperature`, `outdoor_humidity`, `wind`, `rain` | Weather sensors. If not set, the card uses the Home Assistant weather forecast, except for rain. |
+| `cameras` | Pinned cameras (list, up to 4). The small pictures refresh about every 30 seconds while they are visible. |
+| `hide_cameras` | `true` hides the cameras in the house view |
 | `status` | More devices for the status area (list) |
 
 ### Fitness
@@ -187,7 +192,8 @@ Animated backgrounds need more computing power. On older wall tablets, a picture
 | Heating, indoor air, batteries | Climate |
 | Window and door sensor | Windows and doors |
 | Motion, smoke, water | Detectors |
-| Media player, lock, camera, vacuum, valve | More devices |
+| Camera | Cameras |
+| Media player, lock, vacuum, valve | More devices |
 
 A blind counts as a gate because of its device type or because its name ends in "gate" or the German "tor". Hidden devices, settings and diagnostic values are left out.
 

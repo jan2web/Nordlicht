@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.0.0
+/* Nordlicht für Home Assistant – Version 1.1.0-beta.1
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -20,6 +20,18 @@
       "Fenster und Türen": "Windows and doors",
       "Melder": "Detectors",
       "Weitere Geräte": "More devices",
+      "Kameras": "Cameras",
+      "alle {0}": "all {0}",
+      "{0} Kameras": ["{0} camera", "{0} cameras"],
+      "Kein Bild": "No picture",
+      "{0}, Kamera öffnen": "{0}, open camera",
+      "Personalisieren (freiwillig)": "Personalise (optional)",
+      "Aussehen und Hintergrund": "Look and background",
+      "Kameras (nur Hausansicht)": "Cameras (house view only)",
+      "Räume und Geräte ausblenden": "Hide rooms and devices",
+      "Angepinnte Kameras (bis zu 4)": "Pinned cameras (up to 4)",
+      "Kameras nicht in der Hausansicht zeigen": "Don't show cameras in the house view",
+      "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.": "These appear with a picture, in the order you choose. Open all others through “Cameras”.",
       "Solar": "Solar",
       "Netz": "Grid",
       "Hausverbrauch": "Home usage",
@@ -188,7 +200,7 @@
     button: "switches", input_button: "switches", script: "switches", scene: "switches",
     cover: "covers",
     climate: "climate", water_heater: "climate",
-    media_player: "more", lock: "more", vacuum: "more", lawn_mower: "more", camera: "more",
+    media_player: "more", lock: "more", vacuum: "more", lawn_mower: "more", camera: "cameras",
     alarm_control_panel: "more", siren: "more", valve: "more",
   };
   const PRESS = new Set(["button", "input_button", "script", "scene"]);
@@ -206,6 +218,7 @@
     climate: ["Klima", "thermo", "red"],
     windows: ["Fenster und Türen", "door", "green"],
     detectors: ["Melder", "air", "green"],
+    cameras: ["Kameras", "camera", "blue"],
     more: ["Weitere Geräte", "dots", "blue"],
   };
 
@@ -236,6 +249,8 @@
     play: '<path d="M8 5v14l11-7Z"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    camera: '<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3.500v9L15 13"/>',
     up: '<path d="M12 7l6 9H6Z" fill="currentColor"/>',
     down: '<path d="M12 17 6 8h12Z" fill="currentColor"/>',
     stop: '<path d="M8 8h8v8H8Z" fill="currentColor"/>',
@@ -278,8 +293,9 @@ float s=n(vec2(w*7.+t*.22,t*.10))*.75+n(vec2(w*15.-t*.30,t*.13+4.))*.45;s=pow(cl
 vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smoothstep(.25,.8,l))*1.75*k;}`,
   };
   const HINT = "Am Griff ziehen, um etwas zu verschieben.";
-  const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "more"];
-  const DRAW = { lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
+  const KINDS = ["lights", "switches", "covers", "gates", "climate", "windows", "detectors", "cameras", "more"];
+  const CAM_EVERY = 30000; // So oft erneuern sich die kleinen Kamerabilder (Millisekunden)
+  const DRAW = { cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", air: "_airPill", batteries: "_battery", sensors: "_more" };
   // Namen mit Doppelpunkt (mdi:sofa) sind in Home Assistant gewählte Symbole. Gefüllte werden als Linie gezeichnet.
   const icon = (n, tone = "") => n.includes(":") ? `<ha-icon class="i ${tone} ${n.startsWith("mdi:") && !n.includes("outline") ? "line" : ""}" icon="${esc(n)}" aria-hidden="true"></ha-icon>` : `<svg class="i ${tone}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.dots}</svg>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -374,6 +390,16 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;overflo
 .mini .x span{font-size:13px;color:var(--soft)}.mini .x b{font-size:16px;line-height:1.2}.mini .i{width:22px;height:22px}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
 h3{font-size:18px;font-weight:700;margin:28px 2px 12px}
+h3.go{margin:18px 0 4px}h3.go button{display:flex;align-items:center;gap:4px;width:100%;min-height:44px;padding:0 2px;border-radius:12px}
+h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;font-size:15px;font-weight:400;color:var(--soft)}
+/* Angepinnte Kameras: eine gemeinsame Kachel, damit sie wenig Platz brauchen. */
+.cams{display:grid;gap:2px;width:fit-content;max-width:100%;border-radius:30px;overflow:hidden;grid-template-columns:repeat(var(--n),minmax(0,420px))}
+.cam{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#24262d}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;padding:8px 8px 34px;font-size:14px;color:var(--soft);text-align:center}
+.cam .n{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.cam:focus-visible{outline-offset:-4px;border-radius:inherit}
+:is(.stack,.pair)>.cam{border-radius:24px}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .room{position:relative;min-height:164px;border:1px solid var(--line);border-radius:38px;padding:20px;background:var(--rm);display:flex;flex-direction:column;transition:background .25s}
 .room.lit{background:var(--amber)}
@@ -447,6 +473,9 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   .box .pill{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lift)}
   .bg:not([hidden])+.wrap .box{--tile:rgba(44,45,53,.27);--dim:rgba(44,45,53,.27)}
   .bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(20,22,28,.66);--dim:rgba(20,22,28,.66)}
+  .cams{width:100%;grid-template-columns:1fr 1fr}.cams .cam{aspect-ratio:4/3}
+  .cams.n1{grid-template-columns:1fr}.cams.n1 .cam{aspect-ratio:16/9}.cams.n2 .cam{aspect-ratio:8/9}
+  .cams.n3 .cam:first-child{grid-column:1/-1;aspect-ratio:2/1}
   .cats,.box .pair{grid-template-columns:1fr 1fr}
   .cats .pill{padding:8px 12px;gap:9px}
   .room{min-height:140px}.mini.few{flex-basis:100%;grid-template-columns:1fr 1fr}
@@ -468,12 +497,15 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
       this._edit = false; this._layout = this._cachedLayout(); this._shared = null;
+      this._camAt = Date.now(); this._camBad = new Set();
+      this._onSeen = () => { if (!document.hidden && Date.now() - this._camAt >= CAM_EVERY) this._camTick(); };
+      this.shadowRoot.addEventListener("error", (e) => { const id = e.target.dataset?.cam; if (id) { this._camBad.add(id); this._schedule(); } }, true);
       this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
       this.shadowRoot.addEventListener("pointerdown", (e) => this._down(e));
       this.shadowRoot.addEventListener("keydown", (e) => this._key(e));
       this.shadowRoot.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-e]")) e.preventDefault(); });
-      this._dlg.addEventListener("close", () => { this._popup = null; this._calmCheck(); });
+      this._dlg.addEventListener("close", () => { this._popup = null; this._dlg.replaceChildren(); this._camWatch(); this._calmCheck(); });
       this._dlg.addEventListener("click", (e) => { if (e.target === this._dlg) this._closePopup(); });
     }
 
@@ -488,6 +520,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         battery_soc: "Speicher-Ladestand", battery_charge: "Speicher lädt", battery_discharge: "Speicher entlädt",
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
+        cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -496,26 +529,34 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         schema: [
           { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Ganzes Haus") }, { value: "room", label: tr("Ein Raum") }] } } },
           { name: "area", selector: { area: {} } },
-          { name: "title", selector: { text: {} } },
-          { name: "hide_greeting", selector: { boolean: {} } },
-          { name: "soft_look", selector: { boolean: {} } },
-          { name: "hide_areas", selector: { area: { multiple: true } } },
-          { name: "hide", selector: { entity: { multiple: true } } },
-          { type: "expandable", name: "", title: tr("Hintergrund"), flatten: true, schema: [
-            { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
-            { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
-            { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
-            { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
-            { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
-            { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
-            { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+          { type: "expandable", name: "", title: tr("Personalisieren (freiwillig)"), icon: "mdi:tune-variant", flatten: true, schema: [
+            { type: "expandable", name: "", title: tr("Aussehen und Hintergrund"), icon: "mdi:palette", flatten: true, schema: [
+              { name: "title", selector: { text: {} } },
+              { name: "hide_greeting", selector: { boolean: {} } },
+              { name: "soft_look", selector: { boolean: {} } },
+              { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
+              { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
+              { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
+              { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
+              { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+            ] },
+            { type: "expandable", name: "", title: tr("Kameras (nur Hausansicht)"), icon: "mdi:cctv", flatten: true, schema: [
+              { name: "cameras", selector: { entity: { filter: { domain: "camera" }, multiple: true, reorder: true } } },
+              { name: "hide_cameras", selector: { boolean: {} } },
+            ] },
+            { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), icon: "mdi:solar-power", flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
+            { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), icon: "mdi:weather-partly-cloudy", flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
+            { type: "expandable", name: "", title: tr("Fitness"), icon: "mdi:heart-pulse", flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Auf der Hausübersicht") }, { value: "room", label: tr("In einem Raum") }, { value: "both", label: tr("Beides") }] } } }, { name: "fitness_area", selector: { area: {} } }] },
+            { type: "expandable", name: "", title: tr("Räume und Geräte ausblenden"), icon: "mdi:eye-off", flatten: true, schema: [
+              { name: "hide_areas", selector: { area: { multiple: true } } },
+              { name: "hide", selector: { entity: { multiple: true } } },
+            ] },
           ] },
-          { type: "expandable", name: "", title: tr("Fitness"), flatten: true, schema: [ent("fitness", "sensor", true), { name: "fitness_place", selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Auf der Hausübersicht") }, { value: "room", label: tr("In einem Raum") }, { value: "both", label: tr("Beides") }] } } }, { name: "fitness_area", selector: { area: {} } }] },
-          { type: "expandable", name: "", title: tr("PV-Anlage (nur Hausansicht)"), flatten: true, schema: [ent("solar", "sensor", true), ent("grid_import", "sensor"), ent("grid_export", "sensor"), ent("battery_soc", "sensor"), ent("battery_charge", "sensor"), ent("battery_discharge", "sensor")] },
-          { type: "expandable", name: "", title: tr("Wetter und Status (nur Hausansicht)"), flatten: true, schema: [ent("outdoor_temperature", "sensor"), ent("outdoor_humidity", "sensor"), ent("wind", "sensor"), ent("rain", "sensor"), { name: "status", selector: { entity: { multiple: true } } }] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -541,7 +582,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { window.addEventListener("popstate", this._onPop); this._bgKey = null; this._schedule();
+    connectedCallback() { window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -553,7 +594,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._calm = this._dlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -562,7 +603,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const own = new Set(["solar", "grid_import", "grid_export", "battery_soc", "battery_charge", "battery_discharge"].flatMap((k) => list(this._config[k])));
       const powerDevices = new Set();
       for (const e of Object.values(entities)) if (e.device_id && states[e.entity_id]?.attributes.device_class === "power") powerDevices.add(e.device_id);
-      const blank = (id, name) => ({ id, name, lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], more: [], air: [], batteries: [], sensors: [] });
+      const blank = (id, name) => ({ id, name, lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], cameras: [], more: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
       for (const e of Object.values(entities)) {
@@ -607,7 +648,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
-      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
+      const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
       this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...weather, ...cfg])].filter(Boolean);
     }
     _outdoorFirst(ids) {
@@ -727,6 +768,37 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       return this._pill({ tone: on ? (alarm ? "red" : opening ? "orange" : "green") : "", ic: this._ic(id, dc === "window" ? "window" : opening ? "door" : "air"), icTone: on ? undefined : "green", small: this._name(id, room), big: tr(!this._ok(id) ? "Nicht erreichbar" : opening ? (on ? "Offen" : "Zu") : on ? "Erkannt" : "Ruhig"), id, act: "info", off: !this._ok(id) });
     }
     _more(id, room) { return this._pill({ ic: this._ic(id, "dots"), icTone: "blue", small: this._name(id, room), big: this._val(id), id, act: "info", off: !this._ok(id) }); }
+    // --- Kameras: kleine Standbilder. Das Livebild öffnet erst das Antippen, das schont Akku und Netz.
+    _camUrl(id) {
+      const p = this._s(id)?.attributes.entity_picture, u = p && `${p}${p.includes("?") ? "&" : "?"}n=${this._camAt}`;
+      return u && (this._hass.hassUrl?.(u) ?? u);
+    }
+    _camera(id, room) {
+      const name = this._name(id, room), url = this._ok(id) && !this._camBad.has(id) && this._camUrl(id);
+      const body = url ? `<img data-cam="${esc(id)}" src="${esc(url)}" alt="" loading="lazy" draggable="false">` : `<span class="none">${icon(this._ic(id, "camera"), "mute")}${tr(this._ok(id) ? "Kein Bild" : "Nicht erreichbar")}</span>`;
+      return `<button class="cam" data-k="${esc(id)}" data-a="info" data-v="${esc(id)}" aria-label="${esc(tr("{0}, Kamera öffnen", name))}">${body}<span class="n">${esc(name)}</span></button>`;
+    }
+    _camTick() {
+      if (document.hidden || this._drag) return;
+      this._camAt = Date.now();
+      // Kameras ohne Bild erst unsichtbar probieren, sonst blinkt die Kachel.
+      for (const id of this._camBad) { const u = this._camUrl(id); if (u) Object.assign(new Image(), { onload: () => { this._camBad.delete(id); this._schedule(); }, src: u }); }
+      this._schedule();
+    }
+    // Erneuert nur, solange Kameras zu sehen sind.
+    _camWatch() {
+      const need = this.isConnected && !!this.shadowRoot.querySelector(".cam");
+      if (need && !this._camTimer) this._camTimer = setInterval(() => this._camTick(), CAM_EVERY);
+      if (!need && this._camTimer) { clearInterval(this._camTimer); this._camTimer = null; }
+    }
+    _camSection(all) {
+      const c = this._config, hide = new Set(list(c.hide));
+      if (c.hide_cameras) return "";
+      const pins = [...new Set(list(c.cameras))].filter((id) => this._s(id) && !hide.has(id)).slice(0, 4), n = new Set([...all, ...pins]).size;
+      if (!n) return "";
+      const head = this._edit ? `<h3>${tr("Kameras")}</h3>` : `<h3 class="go"><button data-a="popup" data-v="cameras" data-x="">${tr("Kameras")}${icon("next")}<span>${tr("alle {0}", n)}</span></button></h3>`;
+      return `<section data-k="cameras">${head}${pins.length ? `<div class="cams n${pins.length}" style="--n:${pins.length}">${pins.map((id) => this._camera(id)).join("")}</div>` : ""}</section>`;
+    }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
     _fitness(place, areaId) {
       const c = this._config, where = c.fitness_place || "house";
@@ -790,7 +862,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (low != null) cl.push(["batteries", this._pill({ tone: low <= 40 ? "orange" : "", ic: "battery", icTone: low <= 40 ? "orange" : "green", small: tr("Akkus"), big: r.batteries.length > 1 ? tr("Niedrigster {0}", percent(this._num(low, 0))) : percent(this._num(low, 0)), act: "popup", id: "batteries", x: r.id })]);
       if (r.sensors.length) cl.push(["sensors", this._pill({ ic: "list", small: tr("Weitere Sensoren"), big: lang === "de" ? plural(r.sensors.length, "Wert", "Werte") : tr("{0} Werte", r.sensors.length), act: "popup", id: "sensors", x: r.id })]);
       if (cl.length) box("climate", this._arrange(`items:${r.id}:climate`, cl));
-      for (const kind of ["windows", "detectors", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
+      for (const kind of ["windows", "detectors", "cameras", "more"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       const fit = this._fitness("room", r.id);
       if (fit) boxes.push(["fitness", `<section class="box" data-k="fitness"><h2>${icon("pulse", "red")}Fitness</h2><div class="stack" data-list="fitness">${fit}</div></section>`]);
       const h = this._arrange(`room:${r.id}`, boxes);
@@ -844,10 +916,18 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
       part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
+      const cams = this._camSection(flat("cameras"));
+      if (cams) parts.push(["cameras", cams]);
       part("fitness", tr("Fitness"), wrapped("cats", "fitness", fit));
       for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
       return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || tr("Unser Haus"))}</h1>${this._edit ? `<p class="sub">${tr(HINT)}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
-        <div class="flow" data-k="flow" data-list="house">${this._arrange("house", parts)}</div>`;
+        <div class="flow" data-k="flow" data-list="house">${this._sortHouse(parts)}</div>`;
+    }
+    // Wer schon selbst angeordnet hat, findet die neuen Kameras trotzdem oben statt ganz unten.
+    _sortHouse(parts) {
+      const out = this._sorted("house", parts, ([k]) => k), i = out.findIndex(([k]) => k === "cameras");
+      if (i >= 0 && this._layout.house && !this._layout.house.includes("cameras")) { const [c] = out.splice(i, 1); out.splice(out.findIndex(([k]) => k === "cats") + 1 || out.findIndex(([k]) => k === "top") + 1, 0, c); }
+      return out.map(([, html]) => html).join("");
     }
     _roomCard(r) {
       const t = this._temp(r), on = r.lights.filter((id) => this._on(id)).length, facts = [];
@@ -857,6 +937,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (r.windows.length) facts.push([r.windows.some((id) => this._on(id)) ? "orange" : "mute", "window", this._windowSummary(r.windows)]);
       const sw = r.switches.filter((id) => this._on(id)).length;
       if (facts.length < 3 && r.switches.some((id) => !PRESS.has(domain(id)))) facts.push([sw ? "green" : "mute", "plug", sw ? tr("{0} Schalter an", sw) : tr("Schalter aus")]);
+      if (facts.length < 3 && r.cameras.length) facts.push(["blue", "camera", lang === "de" ? plural(r.cameras.length, "Kamera", "Kameras") : tr("{0} Kameras", r.cameras.length)]);
       if (!facts.length && r.climate.length) facts.push(["red", "thermo", this._name(r.climate[0], r)]);
       return `<article class="room ${on ? "lit" : ""}" data-k="${esc(r.id)}"><button class="open" data-a="room" data-v="${esc(r.id)}" aria-label="${esc(tr("{0} öffnen", r.name))}"></button>
         <div class="r1"><span class="n">${esc(r.name)}</span>${t != null ? `<span class="temp">${this._num(t)}°</span>` : ""}</div>
@@ -877,7 +958,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const meta = { air: ["Raumluft", "air", "blue"], batteries: ["Batterien", "battery", "orange"], sensors: ["Weitere Sensoren", "list", "blue"] }[kind] || SECTION[kind];
       const body = rooms.filter((r) => r[kind].length).map((r) => {
         const ids = kind === "batteries" ? [...r[kind]].sort((a, b) => Number(this._s(a).state) - Number(this._s(b).state)) : r[kind];
-        return `<section data-k="${esc(r.id)}">${room ? "" : `<h3>${esc(r.name)}</h3>`}<div class="pair ${["covers", "gates", "climate"].includes(kind) ? "wide" : ""}">${ids.map((id) => this._item(kind, id, r)).join("")}</div></section>`;
+        return `<section data-k="${esc(r.id)}">${room ? "" : `<h3>${esc(r.name)}</h3>`}<div class="pair ${["covers", "gates", "climate", "cameras"].includes(kind) ? "wide" : ""}">${ids.map((id) => this._item(kind, id, r)).join("")}</div></section>`;
       }).join("");
       return this._sheet(`${kind}-${rid || ""}`, meta, (!room && ["lights", "covers"].includes(kind) ? this._quick(kind) : "") + body);
     }
@@ -898,6 +979,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         this._put(this._dlg, this._viewPopup());
         if (!this._dlg.open && this.isConnected) { this._dlg.showModal(); this._calmCheck(); }
       }
+      this._camWatch();
     }
     _put(el, html) {
       const t = document.createElement("template"); t.innerHTML = html;
