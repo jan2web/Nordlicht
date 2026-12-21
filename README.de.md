@@ -16,6 +16,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch bei deutscher
 - **Hausansicht:** alle Räume nach Etagen mit Temperatur, Lichtern, Rollläden und Fenstern. Auf Wunsch mit PV-Anlage, Wetter und Fitnesswerten.
 - **Kameras:** Bis zu vier angepinnte Kameras stehen direkt in der Hausansicht, alle anderen einen Tipp entfernt.
 - **Roboter:** Saug- und Mähroboter mit Zustand und Akku, starten, pausieren und zur Station schicken.
+- **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livebild der Klingel. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
 - **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich.
 - **Schnellzugriff:** Eigene Knöpfe für Szenen, Skripte und Geräte.
@@ -116,6 +117,7 @@ area: wohnzimmer # die ID deines Bereichs
 | Alle Lichter, Rollläden oder Batterien auf einmal sehen | In der Hausansicht auf den farbigen Knopf tippen |
 | Alle Kameras sehen | In der Hausansicht auf „Kameras“ tippen |
 | Einen Mäher starten | Start zweimal tippen, der zweite Tipp bestätigt |
+| Klingel-Fenster auf diesem Gerät einschalten | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Klingel: Aus“. „Klingel testen“ zeigt das Fenster zur Probe. Meldet Home Assistant den Kiosk-Modus, ist es von selbst an |
 | Ein Auto entriegeln | „Entriegeln“ zweimal tippen, der zweite Tipp bestätigt |
 | Effekte auf diesem Gerät ändern | Auf das Verschieben-Symbol tippen (ohne Administratorrechte auf das Regler-Symbol), dann auf „Effekte“: Automatisch, Sparsam oder Voll |
 | Ein Livebild sehen | Auf das Kamerabild tippen |
@@ -166,6 +168,8 @@ Die Reihenfolge gilt für alle Benutzer, ändern können sie nur Administratoren
 | `hide_cameras` | `true` blendet die Kameras in der Hausansicht aus |
 | `buttons` | Eigene Knöpfe im Schnellzugriff (Liste): Szenen, Skripte, Tasten, Lampen, Schalter |
 | `buttons_direct` | `true` startet Szenen, Skripte und Tasten ohne Nachfrage |
+| `doorbells` | Weitere Klingeln, die nicht von selbst erkannt werden (Liste von `event`- oder `binary_sensor`-Entitäten) |
+| `doorbell_camera` | Kamera für das Klingel-Fenster, falls sie nicht zum selben Gerät wie die Klingel gehört |
 | `cars` | Weitere Autos, die nicht von selbst erkannt werden (Liste von Geräte-IDs, am einfachsten im Karteneditor wählen) |
 | `hide_cars` | `true` blendet die Autos in der Hausansicht aus |
 | `status` | Weitere Geräte für den Statusbereich (Liste) |

@@ -16,6 +16,7 @@ The card follows the language set in Home Assistant: German for German users, En
 - **House view:** all rooms by floor with temperature, lights, blinds and windows. Solar, weather and fitness values are optional.
 - **Cameras:** up to four pinned cameras appear right in the house view, all others are one tap away.
 - **Robots:** robot vacuums and lawn mowers with status and battery; start, pause or send them to the dock.
+- **Doorbell:** when someone rings, a large window shows the doorbell's live picture. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
 - **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
 - **Scenes:** every room shows its scenes in a section of its own.
 - **Quick access:** your own buttons for scenes, scripts and devices.
@@ -116,6 +117,7 @@ area: living_room # the ID of your area
 | See all lights, blinds or batteries at once | Tap the coloured button in the house view |
 | See all cameras | Tap "Cameras" in the house view |
 | Start a mower | Tap start twice, the second tap confirms |
+| Turn on the doorbell window on this device | Tap the move icon (or the sliders icon without administrator rights), then "Doorbell: Off". "Test doorbell" shows the window as a trial. If Home Assistant reports kiosk mode, it is on by itself |
 | Unlock a car | Tap "Unlock" twice, the second tap confirms |
 | Change the effects on this device | Tap the move icon (or the sliders icon without administrator rights), then "Effects": Automatic, Reduced or Full |
 | See live video | Tap the camera picture |
@@ -166,6 +168,8 @@ The order applies to all users, and only administrators can change it. Older ver
 | `hide_cameras` | `true` hides the cameras in the house view |
 | `buttons` | Your own quick access buttons (list): scenes, scripts, buttons, lights, switches |
 | `buttons_direct` | `true` starts scenes, scripts and buttons without asking |
+| `doorbells` | More doorbells that are not found automatically (list of `event` or `binary_sensor` entities) |
+| `doorbell_camera` | Camera for the doorbell window if it is not part of the same device as the doorbell |
 | `cars` | More cars that are not found automatically (list of device IDs, easiest to pick in the card editor) |
 | `hide_cars` | `true` hides the cars in the house view |
 | `status` | More devices for the status area (list) |

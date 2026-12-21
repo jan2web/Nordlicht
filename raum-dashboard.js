@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.1.0-beta.5
+/* Nordlicht für Home Assistant – Version 1.1.0-beta.6
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -22,6 +22,17 @@
       "Weitere Geräte": "More devices",
       "Kameras": "Cameras",
       "Roboter": "Robots",
+      "Es klingelt": "Someone's at the door",
+      "Klingel": "Doorbell",
+      "Klingel testen": "Test doorbell",
+      "Kamera öffnen": "Open camera",
+      "Nur ein Test": "Just a test",
+      "Einstellungen für dieses Gerät": "Settings for this device",
+      "Türklingel": "Doorbell",
+      "Weitere Klingeln": "More doorbells",
+      "Kamera zur Klingel": "Doorbell camera",
+      "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.": "The card usually finds doorbells by itself. Turn the window on separately on each device, next to \"Effects\".",
+      "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.": "Only needed if the camera is not part of the same device as the doorbell.",
       "Autos": "Cars",
       "Auto": "Car",
       "{0} Reichweite": "{0} range",
@@ -274,6 +285,8 @@
     fuel: { unit: /^(%|L|gal)$/, yes: /fuel|tank|kraftstoff|benzin|diesel/, no: /consum|average|verbrauch|economy|trip|adblue|range/ },
   };
   const NOT_BODY = /charg|cable|kabel|speed|port|latch|plug|lade/; // Ladeklappe und Kabel sind keine Türen
+  // Zuletzt gesehener Stand jeder Klingel. Gilt für die ganze Seite, damit ein Klingeln nur einmal erscheint.
+  const RANG = new Map(), RING_FOR = 60000;
   const PRESS = new Set(["button", "input_button", "script", "scene"]);
   const DETECTORS = new Set(["door", "window", "garage_door", "opening", "motion", "occupancy", "presence", "smoke", "gas", "moisture", "carbon_monoxide"]);
   const OPENINGS = new Set(["door", "window", "garage_door", "opening"]);
@@ -329,6 +342,7 @@
     lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     unlock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 7.600-1.800"/>',
     road: '<path d="M8 4 4 20M16 4l4 16M12 5v2.500M12 10.500v3M12 16.500V20"/>',
+    bell: '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15ZM10 20.500a2.200 2.200 0 0 0 4 0"/>',
     tune: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
     robot: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.500"/><path d="M5.500 16.500h13"/>',
     mower: '<path d="M3 15.500V13a6 6 0 0 1 6-6h6.500a5 5 0 0 1 5 5v3.500h-2M3 15.500h9.500"/><circle cx="15.500" cy="15.500" r="3"/><path d="M12 7V4.500M4 21v-2M8 21v-2M12 21v-1M19 21v-1"/>',
@@ -503,6 +517,17 @@ h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;fo
 .empty{color:var(--soft);padding:20px 4px;max-width:60ch}
 dialog{width:min(760px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;border:1px solid var(--line);border-radius:38px;padding:0;background:#1c1c20;color:inherit;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(5,5,7,.72)}
+/* Klingel: großes Fenster mitten im Bild, die Glocke wackelt */
+.ring{width:min(980px,calc(100vw - 32px));max-height:94vh;max-height:94dvh;margin:auto;padding:22px;border:2px solid var(--c-orange);border-radius:38px}
+.ring:not([open]){display:none}.ring[open]{display:flex;flex-direction:column;gap:16px}.ring::backdrop{background:rgba(5,5,7,.85)}
+.rh{display:flex;align-items:center;gap:16px}.rh h2{font-size:28px;margin:0}.rh p{margin:2px 0 0;font-size:16px;color:#d6d6dc}
+.rb{position:relative;flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--orange)}.rb .i{width:34px;height:34px;color:#fff;transform-origin:50% 10%;animation:ring 1.2s ease-in-out infinite}
+.rb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c-orange);animation:wave 1.2s ease-out infinite}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(18deg)}16%,32%{transform:rotate(-18deg)}}
+@keyframes wave{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.rp{flex:1 1 auto;min-height:180px;display:grid;place-items:center;border-radius:24px;overflow:hidden;background:#000}.rp img{display:block;width:100%;max-height:calc(94vh - 220px);object-fit:contain}.rp .none{display:grid;justify-items:center;gap:8px;color:#d6d6dc}
+.act{text-align:center}
+.ring .acts{margin:0;display:flex;flex-wrap:wrap;gap:12px}.ring .act{flex:1 1 180px;min-height:56px;justify-content:center;font-size:17px}
 .sheet{padding:0 22px 26px}
 .sheet h3{font-size:16px;margin:20px 2px 10px}
 .sheet .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:18px 0 12px;background:#1c1c20}
@@ -578,10 +603,14 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
   class RaumDashboardCard extends HTMLElement {
     constructor() {
       super();
-      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog>`;
+      this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="bg" hidden></div><div class="wrap"></div><dialog aria-label="Details"></dialog><dialog class="ring" aria-label="Klingel"></dialog>`;
       this._root = this.shadowRoot.querySelector(".wrap");
       this._bg = this.shadowRoot.querySelector(".bg");
       this._dlg = this.shadowRoot.querySelector("dialog");
+      this._ringDlg = this.shadowRoot.querySelector(".ring"); this._ring = null; this._bells = null;
+      try { this._bell = localStorage.getItem("raum-dashboard:klingel"); } catch { this._bell = null; }
+      this._ringDlg.addEventListener("close", () => this._ringEnd());
+      this._ringDlg.addEventListener("click", (e) => { if (e.target === this._ringDlg) this._ringDlg.close(); });
       this._room = null; this._popup = null; this._armed = null;
       this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
@@ -590,7 +619,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       this._fx = this._loadFx(); this._probe = null; this._applyFx();
       this._onScroll = () => this._scrollProbe();
       this._onSeen = () => { if (!document.hidden && Date.now() - this._camAt >= CAM_EVERY) this._camTick(); };
-      this.shadowRoot.addEventListener("error", (e) => { const id = e.target.dataset?.cam; if (id) { this._camBad.add(id); this._schedule(); } }, true);
+      this.shadowRoot.addEventListener("error", (e) => { if (e.target.dataset?.ring != null) return this._ringBroken(); const id = e.target.dataset?.cam; if (id) { this._camBad.add(id); this._schedule(); } }, true);
       this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
       this.shadowRoot.addEventListener("pointerdown", (e) => this._down(e));
@@ -612,7 +641,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
         outdoor_temperature: "Außentemperatur", outdoor_humidity: "Außenfeuchte", wind: "Wind", rain: "Regen heute",
         status: "Zusätzlich im Status anzeigen",
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
-        cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -638,6 +667,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
               { name: "cameras", selector: { entity: { filter: { domain: "camera" }, multiple: true, reorder: true } } },
               { name: "hide_cameras", selector: { boolean: {} } },
             ] },
+            { type: "expandable", name: "", title: tr("Türklingel"), icon: "mdi:doorbell", flatten: true, schema: [
+              { name: "doorbells", selector: { entity: { filter: [{ domain: "event" }, { domain: "binary_sensor" }], multiple: true } } },
+              { name: "doorbell_camera", selector: { entity: { filter: { domain: "camera" } } } },
+            ] },
             { type: "expandable", name: "", title: tr("Schnellzugriff (nur Hausansicht)"), icon: "mdi:gesture-tap-button", flatten: true, schema: [
               { name: "buttons", selector: { entity: { filter: { domain: ["scene", "script", "button", "input_button", "light", "switch", "input_boolean", "fan"] }, multiple: true, reorder: true } } },
               { name: "buttons_direct", selector: { boolean: {} } },
@@ -656,7 +689,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => tr(({ doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster schaltest du auf jedem Gerät einzeln ein, neben „Effekte“.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Szenen, Skripte und Tasten starten dann schon beim ersten Tippen.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -675,6 +708,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._snaps) { this._snaps = {}; this._loadSnaps().then(() => this._schedule()); }
       if (old) for (const id of this._watched || []) if (id.startsWith("light.") && old.states[id] !== hass.states[id]) this._trackLevel(id, old.states[id], hass.states[id]);
       if (old) for (const [id, w] of this._want) if (old.states[id] !== hass.states[id] && (hass.states[id]?.state === "on") === w.on) this._forget(id);
+      if (this._bells && !registry) this._ringCheck();
       if (registry) this._index = null; // Neues Gerät, anderer Raum, umbenannt: neu einsortieren
       if (registry || this._watched?.some((id) => old.states[id] !== hass.states[id])) {
         // Im Sparmodus werden Messwerte gesammelt gezeichnet statt bei jeder einzelnen Änderung.
@@ -696,10 +730,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Zusammen mit bewegtem Hintergrund und Weichzeichnern müsste der Browser jedes Bild mehrfach
     // berechnen und flackert. Solange ruht beides.
     _calmCheck() {
-      this._calm = this._dlg.open || document.documentElement.classList.contains("wa-scroll-lock");
+      this._calm = this._dlg.open || this._ringDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { window.removeEventListener("scroll", this._onScroll, { capture: true }); if (this._ringDlg.open) this._ringDlg.close(); this._ringEnd(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -1039,6 +1073,66 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const head = this._edit ? `<h3>${tr("Kameras")}</h3>` : `<h3 class="go"><button data-a="popup" data-v="cameras" data-x="">${tr("Kameras")}${icon("next")}<span>${tr("alle {0}", n)}</span></button></h3>`;
       return `<section data-k="cameras">${head}${pins.length ? `<div class="cams n${pins.length}" style="--n:${pins.length}">${pins.map((id) => this._camera(id)).join("")}</div>` : ""}</section>`;
     }
+    // --- Klingel: ein Fenster mit Livebild, sobald jemand klingelt
+    // Je Gerät einschaltbar. Meldet Home Assistant den Kiosk-Modus, ist es dort von selbst an.
+    _bellOn() { return this._bell === "on" || (this._bell !== "off" && !!this._hass.kioskMode); }
+    _findBells() {
+      const { entities, states } = this._hass, hide = new Set(list(this._config.hide));
+      const found = Object.keys(states).filter((id) => (id.startsWith("event.") && states[id].attributes.device_class === "doorbell") || (id.startsWith("binary_sensor.") && entities[id]?.platform === "reolink" && entities[id].translation_key === "visitor"));
+      return [...new Set([...found, ...list(this._config.doorbells)])].filter((id) => states[id] && !hide.has(id));
+    }
+    _ringCheck() {
+      for (const id of this._bells) {
+        const s = this._s(id), was = RANG.get(id);
+        if (!s || !this.isConnected || was === s.state) continue;
+        RANG.set(id, s.state);
+        let rings;
+        if (domain(id) === "event") {
+          // Der Zustand ist der Zeitpunkt. Altes Klingeln, etwa nach einem Neustart, zählt nicht.
+          const age = Date.now() - Date.parse(s.state), types = list(s.attributes.event_types);
+          rings = age < (was == null ? RING_FOR / 2 : RING_FOR) && (!types.includes("ring") || s.attributes.event_type === "ring");
+        } else rings = was === "off" && s.state === "on";
+        if (rings && this._bellOn()) this._ringStart(id);
+      }
+    }
+    _ringCam(id) {
+      const { entities, states } = this._hass, dev = entities[id]?.device_id, own = this._config.doorbell_camera;
+      if (own && states[own]) return own;
+      // Manche Klingeln haben neben dem Livebild auch Kameras für das letzte Klingeln oder die letzte Bewegung.
+      const cams = dev ? Object.values(entities).filter((e) => e.device_id === dev && e.entity_id.startsWith("camera.") && states[e.entity_id]).map((e) => e.entity_id) : [];
+      const live = (c) => (Number(states[c].attributes.supported_features) & 2 ? 2 : 0) + (/last|letzt/.test(c) ? 0 : 1);
+      return cams.sort((a, b) => live(b) - live(a))[0];
+    }
+    _ringStart(id, test) {
+      this._ringEnd();
+      const cam = this._ringCam(id), pic = cam && this._ok(cam) && this._s(cam).attributes.entity_picture;
+      // Die Adresse bleibt fest, sonst würde das Livebild bei jedem Zeichnen neu starten.
+      this._ring = { id, cam, test, at: new Date(), src: pic && this._ringUrl(pic.replace("/api/camera_proxy/", "/api/camera_proxy_stream/")) };
+      this._ringTimer = setTimeout(() => this._ringDlg.close(), RING_FOR);
+      this._schedule();
+    }
+    _ringUrl(u) { return this._hass.hassUrl?.(u) ?? u; }
+    // Kein Livebild: einzelne Bilder alle zwei Sekunden. Klappt auch das nicht, steht es da.
+    _ringBroken() {
+      const g = this._ring; if (!g) return;
+      const still = () => { const p = this._s(g.cam)?.attributes.entity_picture; g.src = p && this._ringUrl(`${p}${p.includes("?") ? "&" : "?"}n=${Date.now()}`); this._schedule(); };
+      if (g.still) { clearInterval(this._ringStill); g.src = null; this._schedule(); }
+      else { g.still = true; still(); this._ringStill = setInterval(still, 2000); }
+    }
+    _ringEnd() {
+      clearTimeout(this._ringTimer); clearInterval(this._ringStill);
+      if (!this._ring) return;
+      this._ring = null;
+      this._ringDlg.querySelector("img")?.removeAttribute("src"); // beendet das Livebild
+      this._ringDlg.replaceChildren(); this._calmCheck();
+    }
+    _viewRing() {
+      const g = this._ring, d = this._hass.devices[this._hass.entities[g.id]?.device_id], name = d?.name_by_user || d?.name || this._name(g.id);
+      const time = g.at.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
+      return `<div class="rh"><span class="rb">${icon("bell")}</span><div><h2>${tr("Es klingelt")}</h2><p>${esc(name)} · ${g.test ? tr("Nur ein Test") : time}</p></div></div>
+        <div class="rp">${g.src ? `<img data-ring src="${esc(g.src)}" alt="">` : `<span class="none">${icon("camera", "mute")}${tr("Kein Bild")}</span>`}</div>
+        <div class="acts">${g.cam ? `<button class="act" data-a="ringcam">${icon("camera")}${tr("Kamera öffnen")}</button>` : ""}<button class="act blue" data-a="ringclose" autofocus>${tr("Schließen")}</button></div>`;
+    }
     // Fitness: vom Benutzer gewählt, darf in Home Assistant auch ausgeblendet sein.
     _fitness(place, areaId) {
       const c = this._config, where = c.fitness_place || "house";
@@ -1227,13 +1321,17 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       if (!this._hass || !this._config || this._drag) return;
       if (!this._hass.entities || !this._hass.areas) return;
       this._background();
-      if (!this._index) this._build();
+      if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); }
       const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html);
       if (this._popup) {
         this._put(this._dlg, this._viewPopup());
         if (!this._dlg.open && this.isConnected) { this._dlg.showModal(); this._calmCheck(); }
+      }
+      if (this._ring) {
+        this._put(this._ringDlg, this._viewRing());
+        if (!this._ringDlg.open && this.isConnected) { this._ringDlg.showModal(); this._calmCheck(); }
       }
       this._camWatch();
     }
@@ -1473,12 +1571,17 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
     // Begrüßt, wer gerade in Home Assistant angemeldet ist.
     _hello() { const name = this._hass.user?.name; return name && !this._config.hide_greeting ? `<p class="hi">${esc(tr("Hallo {0}", name))}</p>` : ""; }
     _mayEdit() { return this._shared === false || (this._shared && !!this._hass.user?.is_admin); }
-    _fxButton() { return `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
+    _bellButton() {
+      if (!this._bells?.length) return "";
+      const on = this._bellOn();
+      return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Klingel")}: ${tr(on ? "An" : "Aus")}</button>${on ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}`;
+    }
+    _fxButton() { return this._bellButton() + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
       if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`; }
       if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button></div>`;
       // Wer nicht anordnen darf, kann wenigstens die Effekte für sein Gerät einstellen.
-      if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Effekte")}" title="${tr("Effekte")}">${icon("tune")}</button>` + quick();
+      if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Einstellungen für dieses Gerät")}" title="${tr("Einstellungen für dieses Gerät")}">${icon("tune")}</button>` + quick();
       return (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
@@ -1705,7 +1808,7 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset", "effects"].includes(b.dataset.a)) return;
+      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "ringclose", "ringcam"].includes(b.dataset.a)) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
@@ -1719,6 +1822,10 @@ dialog::backdrop{background:rgba(5,5,7,.72)}
           break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
+        case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._render(); break;
+        case "belltest": this._ringStart(this._bells[0], true); break;
+        case "ringclose": this._ringDlg.close(); break;
+        case "ringcam": { const cam = this._ring?.cam; this._ringDlg.close(); if (cam) this._info(cam); break; }
         case "fx": this._fxOpen = true; this._render(); break;
         case "done": this._armed = null; this._fxOpen = false; this._edit = false; this._render(); break;
         case "reset": if (this._confirmed("reset")) this._resetLayout(); break;
