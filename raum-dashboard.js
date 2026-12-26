@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.14
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.15
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -2112,7 +2112,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .edit .mini .pill[data-sort]{padding-right:40px}.edit .mini .pill>.grip{width:34px;height:40px;right:2px;top:calc(50% - 20px)}
 .eye{position:absolute;z-index:3;top:4px;left:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0c0d12;pointer-events:none}.eye .i{width:16px;height:16px}
 .flow>section>.eye,.mini>.eye{left:auto;width:44px;height:44px;background:rgba(0,0,0,.38);top:-8px;right:54px}.mini>.eye{top:4px;right:56px}:is(.flow>section,.mini)>.eye .i{width:22px;height:22px}
-.dimmed{opacity:.45}.dimmed .dimmed{opacity:1}
+.faint{opacity:.45}.faint .faint{opacity:1}
 .picks{display:grid;gap:8px;margin:14px 0}.picks .todo{min-height:56px;padding:8px 14px;background:var(--tile);text-align:left}.todo.sel i{background:var(--blue);border-color:#9fd0ff}.todo.sel i .i{opacity:1}
 .lift{opacity:.3}
 .ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
@@ -4353,7 +4353,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         el.append(g);
         if (this._inRoom || this._config.view !== "house") continue;
         const m = this._showMode(l.dataset.list, el.dataset.k);
-        if (m) el.classList.add("dimmed");
+        if (m) el.classList.add("faint");
         if (m || el.matches(".flow>section,.mini")) { const y = document.createElement("span"); y.className = "eye"; y.innerHTML = icon(m === "never" ? "eyeoff" : "eye", m === "key" ? "blue" : ""); el.append(y); }
       }
     }
