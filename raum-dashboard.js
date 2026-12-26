@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.13
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.14
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -12,6 +12,42 @@
   // Zwei Texte in einer Liste sind Einzahl und Mehrzahl. Was hinter | steht, unterscheidet nur gleiche Texte.
   const TEXT = {
     en: {
+      "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
+      "Start auf diesem Gerät": "Start on this device",
+      "Start": "Start",
+      "Was beim Öffnen zuerst erscheint. Gilt nur für dieses Gerät.": "What appears first when you open it. Applies to this device only.",
+      "Letzter Ort": "Last place",
+      "Der Raum, in dem du zuletzt warst": "The room you were in last",
+      "Hausansicht": "House view",
+      "Fester Raum": "A fixed room",
+      "Letzten Ort merken": "Remember the last place",
+      "Eine Stunde": "One hour",
+      "Einen Tag": "One day",
+      "Immer": "Always",
+      "Welcher Raum?": "Which room?",
+      "Bereich": "Section",
+      "Wann soll das in der Hausansicht zu sehen sein? Gilt für alle.": "When should this be shown in the house view? Applies to everyone.",
+      "Immer zeigen": "Always show",
+      "Nur wenn es wichtig ist": "Only when it matters",
+      "Nie zeigen": "Never show",
+      "Beim Anordnen bleibt alles blass sichtbar, damit du es wiederfindest. Warnungen erscheinen trotzdem.": "While arranging, everything stays faintly visible so you can find it again. Alerts still appear.",
+      "Die Einstellung konnte nicht gespeichert werden.": "The setting could not be saved.",
+      "Die Sonne liefert gerade Strom": "The sun is producing power",
+      "Es hat heute geregnet": "It has rained today",
+      "Es ist offen": "It is open",
+      "Ein Fenster ist offen": "A window is open",
+      "Ein Licht ist an": "A light is on",
+      "Ein Rollladen ist offen": "A shutter is open",
+      "Ein Schalter ist an": "A switch is on",
+      "Ein Raum sollte gelüftet werden": "A room needs fresh air",
+      "Eine Batterie hat höchstens 20 %": "A battery is at 20% or less",
+      "Ein Roboter fährt oder braucht Hilfe": "A robot is running or needs help",
+      "Etwas läuft gerade": "Something is playing",
+      "Ein Schloss ist nicht verriegelt": "A lock is not locked",
+      "Die Anlage ist scharf oder meldet Alarm": "The system is armed or triggered",
+      "Heute oder morgen steht ein Termin an": "There is an event today or tomorrow",
+      "Es steht etwas auf der Liste": "There is something on the list",
+      "Fenster nicht durch Runterwischen schließen": "Don't close windows by swiping down",
       "Blöcke im Raum nicht gleichmäßig verteilen": "Do not balance the blocks in a room",
       "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Otherwise the card fills the columns so that few gaps remain. Turn this on if you want a fixed order.",
       "Timer und Einstellungen": "Timers and settings",
@@ -531,6 +567,42 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "If empty, the card picks a value that keeps text readable.",
     },
     fr: {
+      "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
+      "Start auf diesem Gerät": "Démarrage sur cet appareil",
+      "Start": "Démarrage",
+      "Was beim Öffnen zuerst erscheint. Gilt nur für dieses Gerät.": "Ce qui s'affiche en premier à l'ouverture. Uniquement pour cet appareil.",
+      "Letzter Ort": "Dernier endroit",
+      "Der Raum, in dem du zuletzt warst": "La dernière pièce consultée",
+      "Hausansicht": "Vue maison",
+      "Fester Raum": "Une pièce fixe",
+      "Letzten Ort merken": "Mémoriser le dernier endroit",
+      "Eine Stunde": "Une heure",
+      "Einen Tag": "Un jour",
+      "Immer": "Toujours",
+      "Welcher Raum?": "Quelle pièce ?",
+      "Bereich": "Section",
+      "Wann soll das in der Hausansicht zu sehen sein? Gilt für alle.": "Quand l'afficher dans la vue maison ? Valable pour tous.",
+      "Immer zeigen": "Toujours afficher",
+      "Nur wenn es wichtig ist": "Seulement si c'est important",
+      "Nie zeigen": "Ne jamais afficher",
+      "Beim Anordnen bleibt alles blass sichtbar, damit du es wiederfindest. Warnungen erscheinen trotzdem.": "Pendant l'agencement, tout reste visible en pâle pour que vous puissiez le retrouver. Les alertes s'affichent quand même.",
+      "Die Einstellung konnte nicht gespeichert werden.": "Le réglage n'a pas pu être enregistré.",
+      "Die Sonne liefert gerade Strom": "Le soleil produit de l'électricité",
+      "Es hat heute geregnet": "Il a plu aujourd'hui",
+      "Es ist offen": "C'est ouvert",
+      "Ein Fenster ist offen": "Une fenêtre est ouverte",
+      "Ein Licht ist an": "Une lumière est allumée",
+      "Ein Rollladen ist offen": "Un volet est ouvert",
+      "Ein Schalter ist an": "Un interrupteur est allumé",
+      "Ein Raum sollte gelüftet werden": "Une pièce doit être aérée",
+      "Eine Batterie hat höchstens 20 %": "Une batterie est à 20 % ou moins",
+      "Ein Roboter fährt oder braucht Hilfe": "Un robot travaille ou a besoin d'aide",
+      "Etwas läuft gerade": "Quelque chose est en lecture",
+      "Ein Schloss ist nicht verriegelt": "Une serrure n'est pas verrouillée",
+      "Die Anlage ist scharf oder meldet Alarm": "L'alarme est activée ou déclenchée",
+      "Heute oder morgen steht ein Termin an": "Un événement a lieu aujourd'hui ou demain",
+      "Es steht etwas auf der Liste": "Il y a quelque chose sur la liste",
+      "Fenster nicht durch Runterwischen schließen": "Ne pas fermer les fenêtres en glissant vers le bas",
       "Blöcke im Raum nicht gleichmäßig verteilen": "Ne pas équilibrer les blocs d'une pièce",
       "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Sinon, la carte remplit les colonnes pour laisser le moins de vides possible. Activez cette option pour garder un ordre fixe.",
       "Timer und Einstellungen": "Minuteurs et réglages",
@@ -1050,6 +1122,42 @@
       "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt.": "Sans indication, la carte choisit une valeur qui garde le texte lisible.",
     },
     nl: {
+      "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
+      "Start auf diesem Gerät": "Start op dit apparaat",
+      "Start": "Start",
+      "Was beim Öffnen zuerst erscheint. Gilt nur für dieses Gerät.": "Wat bij het openen als eerste verschijnt. Geldt alleen voor dit apparaat.",
+      "Letzter Ort": "Laatste plek",
+      "Der Raum, in dem du zuletzt warst": "De ruimte waar je het laatst was",
+      "Hausansicht": "Huisweergave",
+      "Fester Raum": "Een vaste ruimte",
+      "Letzten Ort merken": "Laatste plek onthouden",
+      "Eine Stunde": "Eén uur",
+      "Einen Tag": "Eén dag",
+      "Immer": "Altijd",
+      "Welcher Raum?": "Welke ruimte?",
+      "Bereich": "Onderdeel",
+      "Wann soll das in der Hausansicht zu sehen sein? Gilt für alle.": "Wanneer moet dit in de huisweergave te zien zijn? Geldt voor iedereen.",
+      "Immer zeigen": "Altijd tonen",
+      "Nur wenn es wichtig ist": "Alleen als het belangrijk is",
+      "Nie zeigen": "Nooit tonen",
+      "Beim Anordnen bleibt alles blass sichtbar, damit du es wiederfindest. Warnungen erscheinen trotzdem.": "Tijdens het indelen blijft alles vaag zichtbaar, zodat je het terugvindt. Waarschuwingen verschijnen altijd.",
+      "Die Einstellung konnte nicht gespeichert werden.": "De instelling kon niet worden opgeslagen.",
+      "Die Sonne liefert gerade Strom": "De zon levert nu stroom",
+      "Es hat heute geregnet": "Het heeft vandaag geregend",
+      "Es ist offen": "Het is open",
+      "Ein Fenster ist offen": "Er staat een raam open",
+      "Ein Licht ist an": "Er brandt een lamp",
+      "Ein Rollladen ist offen": "Er staat een rolluik open",
+      "Ein Schalter ist an": "Er staat een schakelaar aan",
+      "Ein Raum sollte gelüftet werden": "Een ruimte moet gelucht worden",
+      "Eine Batterie hat höchstens 20 %": "Een batterij heeft 20% of minder",
+      "Ein Roboter fährt oder braucht Hilfe": "Een robot rijdt of heeft hulp nodig",
+      "Etwas läuft gerade": "Er speelt iets",
+      "Ein Schloss ist nicht verriegelt": "Een slot is niet vergrendeld",
+      "Die Anlage ist scharf oder meldet Alarm": "Het alarm is ingeschakeld of gaat af",
+      "Heute oder morgen steht ein Termin an": "Er is vandaag of morgen een afspraak",
+      "Es steht etwas auf der Liste": "Er staat iets op de lijst",
+      "Fenster nicht durch Runterwischen schließen": "Vensters niet sluiten door omlaag te vegen",
       "Blöcke im Raum nicht gleichmäßig verteilen": "Blokken in een ruimte niet gelijkmatig verdelen",
       "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.": "Anders vult de kaart de kolommen zo dat er weinig gaten overblijven. Zet dit aan als je een vaste volgorde wilt.",
       "Timer und Einstellungen": "Timers en instellingen",
@@ -1704,6 +1812,8 @@
     skipback: '<path d="M18 5.500v13L9 12ZM6 5.500v13"/>',
     shield: '<path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6ZM9 12l2.200 2.200L15 10"/>',
     bell: '<path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15ZM10 20.500a2.200 2.200 0 0 0 4 0"/>',
+    eye: '<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/>',
+    eyeoff: '<path d="M4 4l16 16M9.500 5.900A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6.200 7.700A16.500 16.500 0 0 0 2.500 12S6 18.500 12 18.500a9 9 0 0 0 4-.950"/>',
     tune: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>',
     robot: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.500"/><path d="M5.500 16.500h13"/>',
     mower: '<path d="M3 15.500V13a6 6 0 0 1 6-6h6.500a5 5 0 0 1 5 5v3.500h-2M3 15.500h9.500"/><circle cx="15.500" cy="15.500" r="3"/><path d="M12 7V4.500M4 21v-2M8 21v-2M12 21v-1M19 21v-1"/>',
@@ -1766,7 +1876,8 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
     return [Math.round(h * 60) % 360, Math.round((d / hi) * 100)];
   };
   const MODES = { off: ["Aus", "power"], heat: ["Heizen", "thermo"], cool: ["Kühlen", "drop"], heat_cool: ["Heizen/Kühlen", "thermo"], auto: ["Automatik", "update"], dry: ["Entfeuchten", "drop"], fan_only: ["Nur Lüften", "air"] };
-  const HINT = "Am Griff ziehen, um etwas zu verschieben.";
+  const HINT = "Am Griff ziehen, um etwas zu verschieben.", HINT_HOUSE = "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.";
+  const START = "raum-dashboard:start", PLACE = "raum-dashboard:ort", KEEP = { hour: 36e5, day: 864e5, always: Infinity };
   const KINDS = ["scenes", "lights", "switches", "covers", "gates", "climate", "media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more", "helpers"];
   const CAM_EVERY = 30000; // So oft erneuern sich die kleinen Kamerabilder (Millisekunden)
   const DRAW = { media: "_media", locks: "_bolt", alarms: "_alarm", scenes: "_scene", robots: "_robot", cameras: "_camera", lights: "_light", switches: "_switch", covers: "_cover", gates: "_cover", climate: "_climate", windows: "_detector", detectors: "_detector", more: "_more", helpers: "_helper", air: "_airPill", batteries: "_battery", sensors: "_more" };
@@ -1999,6 +2110,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .edit .mini[data-sort]{padding-top:50px;border-style:dashed}.edit .mini>.grip{top:4px;right:6px}
 .edit .mini::before{content:attr(aria-label);position:absolute;top:14px;left:18px;font-weight:600}
 .edit .mini .pill[data-sort]{padding-right:40px}.edit .mini .pill>.grip{width:34px;height:40px;right:2px;top:calc(50% - 20px)}
+.eye{position:absolute;z-index:3;top:4px;left:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#0c0d12;pointer-events:none}.eye .i{width:16px;height:16px}
+.flow>section>.eye,.mini>.eye{left:auto;width:44px;height:44px;background:rgba(0,0,0,.38);top:-8px;right:54px}.mini>.eye{top:4px;right:56px}:is(.flow>section,.mini)>.eye .i{width:22px;height:22px}
+.dimmed{opacity:.45}.dimmed .dimmed{opacity:1}
+.picks{display:grid;gap:8px;margin:14px 0}.picks .todo{min-height:56px;padding:8px 14px;background:var(--tile);text-align:left}.todo.sel i{background:var(--blue);border-color:#9fd0ff}.todo.sel i .i{opacity:1}
 .lift{opacity:.3}
 .ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:.94;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
 .ghost>*{width:100%;height:100%;margin:0!important;background-color:#34353b}
@@ -2031,6 +2146,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .act:not(.amber,.orange,.blue){background:var(--tile)}
 @media(max-width:600px){
   .wrap{padding:20px 14px 32px}
+  .sheet .bar::before{content:"";position:absolute;top:7px;left:calc(50% - 20px);width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.noswipe .sheet .bar::before{display:none}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:34px 34px 0 0;border-width:1px 0 0}
   .sheet{padding:0 14px 26px}
 }
@@ -2094,14 +2210,14 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       // „close“ kommt verspätet. Hat die Karte selbst geschlossen, ist alles erledigt, und ein neues Klingeln bleibt stehen.
       this._ringDlg.addEventListener("close", () => { if (this._ringShut) this._ringShut = false; else this._ringClose(); });
       this._ringDlg.addEventListener("click", (e) => { if (e.target === this._ringDlg) this._ringClose(); });
-      this._room = null; this._popup = null; this._armed = null;
+      this._room = null; this._popup = null; this._armed = null; this._imps = new Map(); this._must = null; this._begun = false;
       this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
       this._edit = false; this._layout = this._cachedLayout(); this._shared = null;
       this._camAt = Date.now(); this._camBad = new Set(); this._busy = new Map(); this._ran = null;
       this._fx = this._loadFx(); this._probe = null; this._applyFx();
       this._onScroll = () => this._scrollProbe();
-      this._onSeen = () => { if (!document.hidden && Date.now() - this._camAt >= CAM_EVERY) this._camTick(); };
+      this._onSeen = () => { if (document.hidden) this._keepPlace(true); if (!document.hidden && Date.now() - this._camAt >= CAM_EVERY) this._camTick(); };
       this.shadowRoot.addEventListener("error", (e) => { if (e.target.dataset?.art != null) { this._artBad.add(e.target.getAttribute("src")); return this._schedule(); } if (e.target.dataset?.ring != null) return this._ringBroken(); const id = e.target.dataset?.cam; if (id) { this._camBad.add(id); this._schedule(); } }, true);
       this._onPop = () => { this._edit = false; this._room = this._fromHash(); this._closePopup(); this._render(); };
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
@@ -2111,6 +2227,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this.shadowRoot.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-e]")) e.preventDefault(); });
       // Browser melden das Schließen manchmal verspätet. Ist das Fenster dann schon wieder offen, gilt die Meldung nicht mehr.
       this._dlg.addEventListener("close", () => { if (this._dlg.open) return; this._popup = null; this._dlg.replaceChildren(); this._camWatch(); this._calmCheck(); });
+      this._dlg.addEventListener("touchstart", (e) => this._swipeStart(e), { passive: true });
       this._dlg.addEventListener("click", (e) => { if (e.target === this._dlg) this._closePopup(); });
     }
 
@@ -2129,7 +2246,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
         sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_bell_volume: "Lautstärke der Klingel", sound_warn_volume: "Lautstärke der Warnungen", sound_volume: "Lautstärke der anderen Töne", sound_quiet: "Nachts nur bei Warnungen",
-        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", no_swipe_close: "Fenster nicht durch Runterwischen schließen", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -2202,6 +2319,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
               { name: "no_popup_timer", selector: { boolean: {} } },
               { name: "no_popup_offline", selector: { boolean: {} } },
               { name: "popup_updates", selector: { boolean: {} } },
+              { name: "no_swipe_close", selector: { boolean: {} } },
               { name: "offline_off", selector: { device: { multiple: true } } },
               { name: "hide_offline", selector: { boolean: {} } },
               { name: "hide_updates", selector: { boolean: {} } },
@@ -2272,7 +2390,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     set layout(v) { this._root.classList.toggle("panel", v === "panel"); }
     getCardSize() { return 12; }
     getGridOptions() { return { columns: "full", min_columns: 6 }; }
-    connectedCallback() { this._idleAt = Date.now(); clearInterval(this._idleTimer); this._idleTimer = setInterval(() => { this._idleTick(); this._timerTick(); }, 1000); for (const ev of TOUCH) window.addEventListener(ev, this._onTouch, { capture: true, passive: ev !== "keydown" }); clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); this._extra(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
+    connectedCallback() {
+      // Verschiebt Home Assistant die Karte nur, bleibt alles, wie es ist. Sonst gilt die Einstellung für den Start.
+      if (Date.now() - (this._goneAt || 0) > 2000) { this._begun = false; if (this._config) this._room = this._fromHash(); }
+      this._idleAt = Date.now(); clearInterval(this._idleTimer); this._idleTimer = setInterval(() => { this._idleTick(); this._timerTick(); }, 1000); for (const ev of TOUCH) window.addEventListener(ev, this._onTouch, { capture: true, passive: ev !== "keydown" }); clearInterval(this._tipTimer); this._tipTimer = setInterval(() => { if (!this._index) return; this._tipCheck(true); if (this._machines.size) this._schedule(); this._extra(); }, 30000); window.addEventListener("popstate", this._onPop); document.addEventListener("visibilitychange", this._onSeen); window.addEventListener("scroll", this._onScroll, { passive: true, capture: true }); this._bgKey = null; this._schedule();
       this._lock ??= new MutationObserver(() => this._calmCheck());
       this._lock.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
       this._calmCheck();
@@ -2284,7 +2405,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._calm = this._dlg.open || this._ringDlg.open || this._warnDlg.open || this._idleDlg.open || document.documentElement.classList.contains("wa-scroll-lock");
       this._bg.classList.toggle("calm", this._calm);
     }
-    disconnectedCallback() { this._evenEye?.disconnect(); this._evenEye = null; clearInterval(this._idleTimer); for (const ev of TOUCH) window.removeEventListener(ev, this._onTouch, { capture: true }); this._idleClose(); clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
+    disconnectedCallback() { this._goneAt = Date.now(); this._swipeEnd?.(); this._evenEye?.disconnect(); this._evenEye = null; clearInterval(this._idleTimer); for (const ev of TOUCH) window.removeEventListener(ev, this._onTouch, { capture: true }); this._idleClose(); clearInterval(this._tipTimer); this._tips.clear(); this._tipPut(); window.removeEventListener("scroll", this._onScroll, { capture: true }); clearInterval(this._feedTimer); this._feedTimer = null; this._ringClose(); this._warn = []; this._warnClose(); clearTimeout(this._lazy); this._lazy = null; document.removeEventListener("visibilitychange", this._onSeen); clearInterval(this._camTimer); this._camTimer = null; this._lock?.disconnect(); window.removeEventListener("popstate", this._onPop); clearTimeout(this._armTimer); this._stopMove?.(); this._edit = false; this._bgStop?.(); this._bgStop = null; }
 
     // --- Geräte einsortieren
     _build() {
@@ -2341,7 +2462,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (singles.length) groups.push({ key: "*einzeln", name: singles.map((s) => s.name).join(", "), rooms: singles.flatMap((s) => s.rooms) });
       const loose = shown.filter((r) => !floors[r.area.floor_id]);
       if (loose.length) groups.push({ key: "*ohne", name: tr(groups.length ? "Weitere Räume" : "Räume"), rooms: loose });
+      const seen = this._inRoom; this._inRoom = true; // hier nur sortieren: ausgeblendete Räume zählen in den Übersichten mit
       for (const g of groups) g.rooms = this._sorted(`rooms:${g.key}`, g.rooms, (r) => r.id);
+      this._inRoom = seen;
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
       const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "charts", "charts_hours", "idle_after", "night_mode", "night_from", "night_to", "sound_bell", "sound_bell_file", "sound_warn", "sound_done", "sound_notice", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
@@ -3394,8 +3517,11 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     }
     _notes() {
       const c = this._config, hide = new Set(list(c.hide)), ok = (id) => this._s(id) && !hide.has(id), out = [], small = [];
-      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill()]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5, c.calendar_view !== "full"))]);
-      for (const id of new Set(list(c.lists).filter(ok))) c.list_view === "count" ? small.push([id, this._listPill(id)]) : out.push([id, this._listCard(id)]);
+      const tom = new Date(); tom.setHours(48, 0, 0, 0);
+      const soon = [(c.calendar_view === "month" ? this._monthEv : this._events)?.items?.some((e) => e.a < tom && (e.b > new Date() || +e.a === +e.b)), "Heute oder morgen steht ein Termin an"];
+      const todo = (id) => { const l = this._lists.get(id); return [l?.bad || l?.items?.some((i) => i.status !== "completed"), "Es steht etwas auf der Liste"]; };
+      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill(), soon]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5, c.calendar_view !== "full")), c.calendar_view === "month" ? null : soon]);
+      for (const id of new Set(list(c.lists).filter(ok))) c.list_view === "count" ? small.push([id, this._listPill(id), todo(id)]) : out.push([id, this._listCard(id), todo(id)]);
       return [this._arrange("today", out), this._arrange("today-small", small)];
     }
     _listPill(id) {
@@ -3604,8 +3730,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const solar = this._watts(c.solar), imp = this._watts(c.grid_import), exp = this._watts(c.grid_export) || 0, chg = this._watts(c.battery_charge) || 0, dis = this._watts(c.battery_discharge) || 0;
       // Ein Sensor: direkt zum Diagramm. Mehrere: erst zur Auswahl.
       const go = (key) => { const ids = this._pvIds(key).map(([, id]) => id); return ids.length > 1 ? { act: "popup", id: "pv", x: key } : ids.length ? { act: "info", id: ids[0] } : {}; };
-      const pv = [], add = (to, k, o) => to.push([k, this._pill({ ...o, k })]);
-      if (list(c.solar).length) add(pv, "solar", { tone: "amber", ic: "sun", small: tr("Solar jetzt"), big: this._power(solar), ...go("solar") });
+      const pv = [], add = (to, k, o, imp) => to.push([k, this._pill({ ...o, k }), imp]);
+      if (list(c.solar).length) add(pv, "solar", { tone: "amber", ic: "sun", small: tr("Solar jetzt"), big: this._power(solar), ...go("solar") }, [solar > 0, "Die Sonne liefert gerade Strom"]);
       if (c.grid_import) add(pv, "grid", exp > (imp || 0) ? { tone: "green", ic: "grid", small: tr("Einspeisung"), big: this._power(exp), ...go("grid") } : { tone: "red", ic: "grid", small: tr("Netzbezug"), big: this._power(imp), ...go("grid") });
       if (solar != null && imp != null) add(pv, "home", { tone: "blue", ic: "home", small: tr("Hausverbrauch ca."), big: this._power(Math.max(0, solar + imp - exp + dis - chg)), ...go("home") });
       if (c.battery_soc) add(pv, "battery", { tone: "orange", ic: "battery", small: tr("Speicher"), big: `${this._val(c.battery_soc, 0)} · ${this._power(dis - chg)}`, ...go("battery") });
@@ -3614,39 +3740,44 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       panel("pv", "PV-Anlage", pv);
 
       const wid = this._wid(), wa = wid ? this._s(wid).attributes : {};
-      const we = [], w = (k, ic, small, id, v, unit, digits = 1) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small: tr(small), big: id ? this._val(id, digits) : (unit === "%" ? percent(this._num(v, digits)) : `${this._num(v, digits)} ${unit}`), id: id || wid, act: "info" }); };
-      w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, wa.temperature_unit || this._deg().trim()); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain);
+      const we = [], w = (k, ic, small, id, v, unit, digits = 1, imp) => { if (id || v != null) add(we, k, { ic, icTone: "blue", small: tr(small), big: id ? this._val(id, digits) : (unit === "%" ? percent(this._num(v, digits)) : `${this._num(v, digits)} ${unit}`), id: id || wid, act: "info" }, imp); };
+      w("temperature", "thermo", "Außen", c.outdoor_temperature, wa.temperature, wa.temperature_unit || this._deg().trim()); w("humidity", "cloud", "Feuchte", c.outdoor_humidity, wa.humidity, "%", 0); w("wind", "air", "Wind", c.wind, wa.wind_speed, wa.wind_speed_unit || "km/h"); w("rain", "drop", "Regen heute", c.rain, null, "", 1, [parseFloat(this._s(c.rain)?.state) > 0, "Es hat heute geregnet"]);
       const fc = !c.hide_forecast && this._nextDay();
       if (fc) add(we, "forecast", { ic: SKY[fc.sky] || "cloud", icTone: "blue", small: this._day(fc.d), big: [this._loHi(fc), this._sky(fc.sky)].filter(Boolean).join(" · "), act: "popup", id: "forecast", cls: "row" });
       panel("weather", "Wetter", we);
 
       const st = [];
       const flat = (k) => all.flatMap((r) => r[k]), fit = this._fitness("house");
-      for (const id of flat("gates")) add(st, id, { ic: this._ic(id, "door"), icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" });
+      for (const id of flat("gates")) add(st, id, { ic: this._ic(id, "door"), icTone: this._isOpen(id) ? "orange" : "green", small: this._name(id), big: this._coverText(id), act: "popup", id: "gates", cls: this._isOpen(id) ? "warn" : "" }, [this._isOpen(id) || !this._ok(id), "Es ist offen"]);
       const win = flat("windows"), winOpen = win.filter((id) => this._on(id));
-      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen|Fenster", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" });
+      if (win.length) add(st, "windows", { ic: "window", icTone: winOpen.length ? "orange" : "green", small: tr("Fenster"), big: winOpen.length ? tr("{0} offen|Fenster", winOpen.length) : tr("Alle zu"), act: "popup", id: "windows", cls: winOpen.length ? "warn" : "" }, [winOpen.length, "Ein Fenster ist offen"]);
       for (const id of list(c.status)) if (this._s(id) && !st.some(([k]) => k === id)) st.push([id, domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id)]);
 
       if (this._out.length) add(st, "offline", { ic: "unplug", icTone: "orange", small: tr("Nicht erreichbar"), big: this._out.length === 1 ? tr("1 Gerät") : tr("{0} Geräte", this._out.length), act: "popup", id: "offline" });
       if (this._ups.length) add(st, "updates", { ic: "update", icTone: "blue", small: tr("Updates"), big: this._ups.length === 1 ? tr("1 verfügbar") : tr("{0} verfügbar", this._ups.length), act: "popup", id: "updates" });
       const on = flat("lights").filter((id) => this._on(id)).length, blinds = flat("covers"), open = blinds.filter((id) => this._isOpen(id)).length;
       const sw = flat("switches").filter((id) => this._on(id)).length, low = this._lowest(flat("batteries"));
-      const cats = [], cat = (id, tone, ic, small, big, n) => { if (n) add(cats, id, { tone, ic, small, big, act: "popup", id }); };
-      cat("lights", "amber", "bulb", on ? tr("{0} an", on) : tr("Alle aus"), tr("Lichter"), flat("lights").length);
-      cat("covers", "blue", "blind", open === blinds.length ? tr("Alle offen") : open ? tr("{0} von {1} offen", open, blinds.length) : tr("Alle zu"), tr("Rollläden"), blinds.length);
-      cat("switches", "green", "plug", sw ? tr("{0} an", sw) : tr("Alle aus"), tr("Schalter"), flat("switches").length);
+      const cats = [], cat = (id, tone, ic, small, big, n, imp) => { if (n) add(cats, id, { tone, ic, small, big, act: "popup", id }, imp); };
+      cat("lights", "amber", "bulb", on ? tr("{0} an", on) : tr("Alle aus"), tr("Lichter"), flat("lights").length, [on, "Ein Licht ist an"]);
+      cat("covers", "blue", "blind", open === blinds.length ? tr("Alle offen") : open ? tr("{0} von {1} offen", open, blinds.length) : tr("Alle zu"), tr("Rollläden"), blinds.length, [open, "Ein Rollladen ist offen"]);
+      cat("switches", "green", "plug", sw ? tr("{0} an", sw) : tr("Alle aus"), tr("Schalter"), flat("switches").length, [sw, "Ein Schalter ist an"]);
       const warm = all.filter((r) => r.climate.length || (r.area && r.air.length)), stale = warm.find((r) => r.air.some((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id) && Number(this._s(id).state) > 1000));
-      cat("climate", "red", "thermo", stale ? `${stale.name}${tr(" · lüften")}` : lang === "de" ? plural(warm.length, "Raum", "Räume") : tr("{0} Räume", warm.length), tr("Klima"), warm.length);
-      cat("batteries", "orange", "battery", tr("Niedrigste {0}", percent(this._num(low ?? 0, 0))), tr("Batterien"), flat("batteries").length);
+      cat("climate", "red", "thermo", stale ? `${stale.name}${tr(" · lüften")}` : lang === "de" ? plural(warm.length, "Raum", "Räume") : tr("{0} Räume", warm.length), tr("Klima"), warm.length, warm.some((r) => r.air.some((id) => this._s(id).attributes.device_class === "carbon_dioxide")) && [stale, "Ein Raum sollte gelüftet werden"]);
+      cat("batteries", "orange", "battery", tr("Niedrigste {0}", percent(this._num(low ?? 0, 0))), tr("Batterien"), flat("batteries").length, [low != null && low <= 20, "Eine Batterie hat höchstens 20 %"]);
       const robots = flat("robots"), stuck = robots.filter((id) => this._s(id).state === "error").length, busy = robots.filter((id) => this._robotRuns(id)).length;
-      cat("robots", stuck ? "red" : busy ? "green" : "blue", "robot", stuck ? tr("{0} braucht Hilfe", stuck) : busy ? tr("{0} unterwegs", busy) : tr(robots.every((id) => this._s(id).state === "docked") ? "Alle in der Station" : "Keiner unterwegs"), tr("Roboter"), robots.length);
+      cat("robots", stuck ? "red" : busy ? "green" : "blue", "robot", stuck ? tr("{0} braucht Hilfe", stuck) : busy ? tr("{0} unterwegs", busy) : tr(robots.every((id) => this._s(id).state === "docked") ? "Alle in der Station" : "Keiner unterwegs"), tr("Roboter"), robots.length, [stuck || busy, "Ein Roboter fährt oder braucht Hilfe"]);
       const med = flat("media"), run = med.filter((id) => this._plays(id)).length, locks = flat("locks"), jam = locks.filter((id) => this._s(id).state === "jammed").length, free = locks.filter((id) => this._ok(id) && !["locked", "locking", "unknown"].includes(this._s(id).state)).length;
-      cat("media", run ? "blue" : "", "music", run ? tr(run > 1 ? "{0} spielen" : "{0} spielt", run) : tr("Nichts läuft"), tr("Musik und TV"), med.length);
-      cat("locks", jam ? "red" : free ? "orange" : "green", free ? "unlock" : "lock", jam ? tr("{0} klemmt", jam) : free ? tr("{0} nicht verriegelt", free) : tr(locks.every((id) => this._s(id).state === "locked") ? "Alle verriegelt" : "Unbekannt"), tr(locks.length > 1 ? "Schlösser" : "Schloss"), locks.length);
+      cat("media", run ? "blue" : "", "music", run ? tr(run > 1 ? "{0} spielen" : "{0} spielt", run) : tr("Nichts läuft"), tr("Musik und TV"), med.length, [run, "Etwas läuft gerade"]);
+      cat("locks", jam ? "red" : free ? "orange" : "green", free ? "unlock" : "lock", jam ? tr("{0} klemmt", jam) : free ? tr("{0} nicht verriegelt", free) : tr(locks.every((id) => this._s(id).state === "locked") ? "Alle verriegelt" : "Unbekannt"), tr(locks.length > 1 ? "Schlösser" : "Schloss"), locks.length, [jam || free, "Ein Schloss ist nicht verriegelt"]);
       const guard = flat("alarms"), worst = ["triggered", "pending", "arming", "disarming", "disarmed"].map((x) => guard.find((id) => this._s(id).state === x)).find(Boolean) || guard[0], [gt, gc] = (worst && this._ok(worst) && ALARM[this._s(worst).state]) || ["Unbekannt", ""];
-      cat("alarms", gc, "shield", tr(gt), tr("Alarmanlage"), guard.length);
-      for (const id of this._alarms) if (this._alert(id)) st.unshift([id, this._pill({ tone: "red", ic: this._danger(id)[1], small: this._name(id), big: tr(this._danger(id)[0]), id, act: "info" })]);
-      panel("status", "Status", st);
+      cat("alarms", gc, "shield", tr(gt), tr("Alarmanlage"), guard.length, [worst && this._s(worst).state !== "disarmed", "Die Anlage ist scharf oder meldet Alarm"]);
+      const loud = this._alarms.filter((id) => this._alert(id));
+      for (const id of loud) st.unshift([id, this._pill({ tone: "red", ic: this._danger(id)[1], small: this._name(id), big: tr(this._danger(id)[0]), id, act: "info" })]);
+      // Eine laufende Warnung ist immer zu sehen, auch wenn „Status“ oder „Überblick“ ausgeblendet ist. Dann aber nur sie.
+      this._must = new Set(loud.length ? ["house/top", "top/status", ...loud.map((id) => `panel:status/${id}`)] : []);
+      const topOff = !this._edit && !!this._showMode("house", "top");
+      panel("status", "Status", loud.length && !this._edit && (topOff || this._showMode("top", "status")) ? st.filter(([k]) => loud.includes(k)) : st);
+      if (loud.length && topOff) top.splice(0, top.length, ...top.filter(([k]) => k === "status"));
       const parts = [], part = (k, title, body, show = true) => { if (body) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
       if (c.show_people) part("people", tr("Personen"), wrapped("crowd", "people", this._sorted("people", this._people()).map((id) => this._person(id)).join("")), false);
@@ -3664,8 +3795,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const quick = this._quickSection(flat("scenes").length);
       if (quick) parts.push(["quick", quick]);
       part("fitness", tr("Fitness"), wrapped("cats", "fitness", fit));
-      for (const g of groups) part(`g-${g.key}`, g.name, `<div class="rooms" data-list="rooms:${esc(g.key)}">${g.rooms.map((r) => this._roomCard(r)).join("")}</div>`);
-      return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || tr("Unser Haus"))}</h1>${this._edit ? `<p class="sub">${tr(HINT)}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
+      for (const g of groups) part(`g-${g.key}`, g.name, wrapped("rooms", `rooms:${esc(g.key)}`, g.rooms.filter((r) => this._shown(`rooms:${g.key}`, r.id)).map((r) => this._roomCard(r)).join("")));
+      return `<header class="head" data-k="house"><div class="t">${this._hello()}<h1>${esc(c.title || tr("Unser Haus"))}</h1>${this._edit ? `<p class="sub">${tr(HINT_HOUSE)}</p>` : ""}</div>${this._tools(() => this._quick("lights"), true)}</header>
         <div class="flow" data-k="flow" data-list="house">${this._sortHouse(parts)}</div>`;
     }
     // Wer schon selbst angeordnet hat, findet neue Bereiche trotzdem oben statt ganz unten.
@@ -3707,6 +3838,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       return this._sheet(`pv-${key}`, PV[key], `<p class="sub">${tr("Wähle einen Sensor, um sein Diagramm zu sehen.")}</p>${keys.map((k) => `<section data-k="${k}"><h3>${tr(PV_LABEL[k])}</h3><div class="pair wide">${ids.filter(([x]) => x === k).map(([, id]) => this._pill({ ic: PV[key][1], icTone: PV[key][2], small: this._name(id), big: this._val(id), id, act: "info" })).join("")}</div></section>`).join("")}`);
     }
     _viewPopup() {
+      if (this._popup.kind === "start") return this._viewStart();
+      if (this._popup.kind === "show") return this._viewShow();
       if (this._popup.kind === "offline" || this._popup.kind === "updates") return this._viewHints(this._popup.kind);
       if (this._popup.kind === "car") return this._viewCar(this._popup.room);
       if (this._popup.kind === "lamp") return this._viewLamp(this._popup.room);
@@ -3743,11 +3876,15 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (!this._hass.entities || !this._hass.areas) return;
       this._background();
       if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._shutResume(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
-      const house = this._config.view === "house", r = this._index.rooms.get(house ? this._room : this._config.area);
+      const house = this._config.view === "house";
+      if (house && !this._begun && this.isConnected) { this._begun = true; this._goStart(); }
+      const r = this._index.rooms.get(house ? this._room : this._config.area);
       this._inRoom = !!r;
+      this._keepPlace();
       const html = r ? this._viewRoom(r, house) : house ? this._viewHouse() : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
       this._put(this._root, html); this._even();
       if (this._idleDlg.open) { if (this._ring || this._warn.length) this._idleClose(); else this._idleDraw(); }
+      this._dlg.classList.toggle("noswipe", !!this._config.no_swipe_close);
       if (this._popup) {
         this._put(this._dlg, this._viewPopup()); this._lampSync();
         if (!this._dlg.open && this.isConnected) { this._dlg.showModal(); this._calmCheck(); }
@@ -4154,6 +4291,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     // Gespeichert wird je Liste die Reihenfolge der Schlüssel. Was dort fehlt
     // (neue Geräte), kommt ans Ende. Gilt für alle Benutzer dieses Home Assistant.
     _sorted(key, items, id = (x) => x) {
+      items = items.filter((x) => this._shown(key, id(x), Array.isArray(x) ? x[2] : null));
       const o = this._layout[key];
       if (!o) return items;
       const at = (x) => { const i = o.indexOf(id(x)); return i < 0 ? o.length : i; };
@@ -4169,7 +4307,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Dashboard-Gerät")}: ${tr(on ? "An" : "Aus")}</button>${on ? `${this._bells?.length ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}<button class="act" data-k="tiptest" data-a="tiptest">${tr("Pop-up testen")}</button>${(this._config.sound_warn || "off") !== "off" ? `<button class="act" data-k="warntest" data-a="warntest">${tr("Warnton testen")}</button>` : ""}` : ""}`;
     }
     _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}${this._idleAfter() ? ` ${tr("Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.", this._idleAfter())}` : ""}</p>`; }
-    _fxButton() { return this._bellButton() + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
+    _fxButton() { const st = this._start(); return this._bellButton() + (this._config.view === "house" ? `<button class="act" data-k="start" data-a="startopen" title="${tr("Gilt nur für dieses Gerät")}">${tr("Start")}: ${st.mode === "room" ? esc(this._index.rooms.get(st.room)?.name || tr("Hausansicht")) : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")}</button>` : "") + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
       if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
       if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`;
@@ -4213,6 +4351,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         g.className = "grip"; g.tabIndex = 0; g.innerHTML = icon("grip");
         g.setAttribute("role", "button"); g.setAttribute("aria-label", tr("{0} verschieben, mit Pfeiltasten", name));
         el.append(g);
+        if (this._inRoom || this._config.view !== "house") continue;
+        const m = this._showMode(l.dataset.list, el.dataset.k);
+        if (m) el.classList.add("dimmed");
+        if (m || el.matches(".flow>section,.mini")) { const y = document.createElement("span"); y.className = "eye"; y.innerHTML = icon(m === "never" ? "eyeoff" : "eye", m === "key" ? "blue" : ""); el.append(y); }
       }
     }
     // Alles bleibt in seiner Liste, ein Raum also in seinem Stockwerk.
@@ -4279,7 +4421,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         this._stopMove = null; cancelAnimationFrame(raf);
         window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", stop);
         if (!ghost) return;
-        ghost.remove(); el.classList.remove("lift"); this._drag = false;
+        ghost.remove(); el.classList.remove("lift"); this._drag = false; this._movedAt = Date.now();
         if (plan) { if (ok && plan.cols.some((c, i) => String(c) !== String(was[i]))) this._saveCols(); else { plan.cols = was; this._even(true); this._schedule(); } return; }
         if (!ok) { from.insertBefore(el, next); this._schedule(); return; }
         if (el.nextSibling === next) this._schedule(); else this._commit(from);
@@ -4399,6 +4541,103 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       this._hold(id, Math.max(1, Math.round(level / 2.55)), 0, () => this._call("light", "turn_on", { entity_id: id, brightness: level }));
     }
 
+    // --- Womit das Dashboard auf diesem Gerät startet
+    // Ohne eigene Auswahl: Dashboard-Geräte mit der Hausansicht, alle anderen mit dem letzten Ort.
+    _start() { let v = {}; try { v = JSON.parse(localStorage.getItem(START)) || {}; } catch { /* leer oder gesperrt */ } return { mode: this._bellOn() ? "house" : "last", ...v, keep: KEEP[v.keep] ? v.keep : "day" }; }
+    _setStart(change) { try { localStorage.setItem(START, JSON.stringify({ ...this._start(), ...change })); } catch { /* Speicher gesperrt */ } this._render(); }
+    _goStart() {
+      if (this._room || this.preview || this.editMode) return;
+      const st = this._start(); let to = st.mode === "room" ? st.room : null;
+      if (st.mode === "last") try { const p = JSON.parse(localStorage.getItem(PLACE)); if (p && Date.now() - p.t < KEEP[st.keep]) to = p.room; } catch { /* leer oder gesperrt */ }
+      if (to && this._index.rooms.has(to)) this._goRoom(to);
+    }
+    // Merkt sich den Raum, solange er zu sehen ist. Der Zeitpunkt zählt für „eine Stunde“ und „einen Tag“.
+    _keepPlace(now) {
+      if (this._config?.view !== "house" || !this._begun || !this.isConnected || this.preview || this.editMode || !this.getClientRects().length) return;
+      const room = this._room || "", p = this._place;
+      if (!now && p?.room === room && Date.now() - p.t < 60000) return;
+      this._place = { room, t: Date.now() };
+      try { localStorage.setItem(PLACE, JSON.stringify(this._place)); } catch { /* Speicher gesperrt */ }
+    }
+    _goRoom(v) {
+      this._room = v;
+      try { history.pushState(null, "", `#raum-${encodeURIComponent(v)}`); this._pushed = true; } catch { this._pushed = false; }
+    }
+    _pick(sel, act, x, title, sub) { return `<button class="todo ${sel ? "sel" : ""}" data-k="${esc(x)}" data-a="${act}" data-x="${esc(x)}" aria-pressed="${!!sel}"><i>${icon("check")}</i><span><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</span></button>`; }
+    _viewStart() {
+      const st = this._start(), rooms = this._index.groups.flatMap((g) => g.rooms).filter((r) => r.id);
+      const row = (x, title, sub) => this._pick(st.mode === x, "start", x, tr(title), sub && tr(sub));
+      return this._sheet("start", ["Start auf diesem Gerät", "home", "blue"], `<p class="sub">${tr("Was beim Öffnen zuerst erscheint. Gilt nur für dieses Gerät.")}</p>
+        <div class="picks" data-k="mode">${row("last", "Letzter Ort", "Der Raum, in dem du zuletzt warst")}${row("house", "Hausansicht")}${rooms.length ? row("room", "Fester Raum") : ""}</div>
+        ${st.mode === "last" ? `<section data-k="keep"><h3>${tr("Letzten Ort merken")}</h3><div class="acts">${[["hour", "Eine Stunde"], ["day", "Einen Tag"], ["always", "Immer"]].map(([x, n]) => `<button class="act ${st.keep === x ? "blue" : ""}" data-k="${x}" data-a="startkeep" data-x="${x}" aria-pressed="${st.keep === x}">${tr(n)}</button>`).join("")}</div></section>` : ""}
+        ${st.mode === "room" ? `<section data-k="rooms"><h3>${tr("Welcher Raum?")}</h3><div class="acts">${rooms.map((r) => `<button class="act ${st.room === r.id ? "blue" : ""}" data-k="${esc(r.id)}" data-a="startroom" data-x="${esc(r.id)}" aria-pressed="${st.room === r.id}">${esc(r.name)}</button>`).join("")}</div></section>` : ""}`);
+    }
+
+    // --- Was in der Hausansicht wann zu sehen ist
+    // Gespeichert neben der Anordnung unter „show“: „never“ (nie) oder „key“ (nur wenn wichtig). Ohne Eintrag: immer.
+    // imp: [trifft gerade zu?, Beschreibung]. Bereiche ohne sinnvolle Bedingung haben keine.
+    _showMode(key, k) { return this._layout.show?.[`${key}/${k}`]; }
+    _shown(key, k, imp) {
+      if (this._inRoom || /^(room|items):/.test(key)) return true;
+      if (imp) this._imps.set(`${key}/${k}`, imp[1]);
+      const m = this._showMode(key, k);
+      return !m || this._edit || !!this._must?.has(`${key}/${k}`) || (m === "key" && (!imp || !!imp[0]));
+    }
+    _openShow(el) {
+      const l = el.parentElement.dataset.list, name = el.querySelector(":scope>h3,.n") || el.querySelector(l === "cats" ? ".x>b" : ".x>span,.x b") || el.querySelector("b");
+      this._popup = { kind: "show", room: `${l}/${el.dataset.k}`, title: el.getAttribute("aria-label") || name?.textContent || tr("Bereich") };
+      this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0;
+    }
+    _viewShow() {
+      const { room: key, title } = this._popup, m = this._layout.show?.[key] || "always", imp = this._imps.get(key);
+      return `<div class="sheet" data-k="show"><div class="bar">${icon("eye", "blue")}<h2>${esc(title)}</h2><button class="round" data-a="close" aria-label="${tr("Schließen")}">${icon("close")}</button></div><p class="sub">${tr("Wann soll das in der Hausansicht zu sehen sein? Gilt für alle.")}</p>
+        <div class="picks" data-k="p">${this._pick(m === "always", "show", "always", tr("Immer zeigen"))}${imp ? this._pick(m === "key", "show", "key", tr("Nur wenn es wichtig ist"), tr(imp)) : ""}${this._pick(m === "never", "show", "never", tr("Nie zeigen"))}</div>
+        <p class="sub">${tr("Beim Anordnen bleibt alles blass sichtbar, damit du es wiederfindest. Warnungen erscheinen trotzdem.")}</p></div>`;
+    }
+    _setShow(x) {
+      const key = this._popup.room, { [key]: _, ...show } = this._layout.show || {}, { show: _old, ...rest } = this._layout;
+      if (x !== "always") show[key] = x;
+      this._closePopup();
+      this._saveLayout(Object.keys(show).length ? { ...rest, show } : rest, "Die Einstellung konnte nicht gespeichert werden.");
+    }
+
+    // --- Fenster nach unten wegwischen
+    // Nur mit dem Finger und nur, wenn der Inhalt ganz oben steht oder die Titelzeile angefasst wird.
+    // Farbkreis, Regler und Eingabefelder behalten ihre eigene Bedienung.
+    _swipeStart(e) {
+      this._swipeEnd?.();
+      if (e.touches.length !== 1 || this._config.no_swipe_close || !this._popup) return;
+      const t = e.touches[0], d = this._dlg, at = e.target;
+      if (at.closest?.(".wheel,input,select,textarea") || (d.scrollTop > 0 && !at.closest?.(".bar"))) return;
+      const x0 = t.clientX, y0 = t.clientY; let on = false, dy = 0, last = y0, when = e.timeStamp, speed = 0;
+      const stop = () => { d.removeEventListener("touchmove", move); d.removeEventListener("touchend", end); d.removeEventListener("touchcancel", cancel); this._swipeEnd = null; };
+      const home = () => { this._swiping = false; d.style.transition = "transform .18s"; d.style.transform = ""; setTimeout(() => { if (!this._swiping) d.style.transition = ""; }, 200); };
+      const cancel = () => { stop(); if (on) home(); };
+      const move = (m) => {
+        if (m.touches.length !== 1) return cancel();
+        const p = m.touches[0], dx = p.clientX - x0; dy = p.clientY - y0;
+        if (!on) {
+          if (this._drag || Math.abs(dx) > Math.max(8, dy) || dy < -8) return stop();
+          if (dy < 8) return;
+          on = this._swiping = true; d.style.transition = "none";
+        }
+        if (m.cancelable) m.preventDefault();
+        const dt = m.timeStamp - when; if (dt > 0) speed = (p.clientY - last) / dt; last = p.clientY; when = m.timeStamp;
+        d.style.transform = `translateY(${Math.max(0, dy)}px)`;
+      };
+      const end = (m) => {
+        stop(); if (!on) return;
+        if (m.cancelable) m.preventDefault(); // sonst zählt es am Ende noch als Tippen
+        if (m.timeStamp - when > 100) speed = 0;
+        if (dy < Math.min(120, d.clientHeight / 3) && !(speed > 0.5 && dy > 30)) return home();
+        const popup = this._popup, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.style.transition = "transform .16s ease-in"; d.style.transform = "translateY(100vh)";
+        setTimeout(() => { this._swiping = false; d.style.transition = d.style.transform = ""; if (popup && this._popup === popup) this._back(); }, still ? 0 : 160);
+      };
+      this._swipeEnd = cancel;
+      d.addEventListener("touchmove", move, { passive: false }); d.addEventListener("touchend", end); d.addEventListener("touchcancel", cancel);
+    }
+
     // --- Bedienung
     _fromHash() { const m = /^#raum-(.+)$/.exec(location.hash); try { return m && this._config?.view === "house" ? decodeURIComponent(m[1]) : null; } catch { return null; } }
     _closePopup() { this._popup = null; if (this._dlg.open) this._dlg.close(); }
@@ -4419,22 +4658,27 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     // Vom Benutzer gewählt: Diese Geräte fragen immer nach.
     _asks(id) { return list(this._config.always_ask).includes(id); }
     _click(e) {
+      const inDlg = this._dlg.contains(e.target), tile = this._edit && !inDlg && !this._inRoom && this._config.view === "house" && e.target.closest("[data-sort]");
+      if (tile) { if (Date.now() - (this._movedAt || 0) > 300) this._openShow(tile); return; }
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !["done", "reset", "effects", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
+      if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       switch (a) {
         case "room":
-          this._room = v;
-          try { history.pushState(null, "", `#raum-${encodeURIComponent(v)}`); this._pushed = true; } catch { this._pushed = false; }
-          this._render(); this.scrollIntoView({ block: "start" }); break;
+          this._goRoom(v); this._render(); this.scrollIntoView({ block: "start" }); break;
         case "back":
           if (this._pushed) { this._pushed = false; history.back(); }
           else { this._room = null; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* Vorschau */ } this._render(); }
           break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
+        case "startopen": this._popup = { kind: "start" }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
+        case "start": this._setStart({ mode: x, ...(x === "room" && !this._index.rooms.has(this._start().room) && { room: this._index.groups.flatMap((g) => g.rooms).find((r) => r.id)?.id }) }); break;
+        case "startkeep": this._setStart({ keep: x }); break;
+        case "startroom": this._setStart({ room: x }); break;
+        case "show": this._setShow(x); break;
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
         case "media": this._call("media_player", x, { entity_id: v }); break;
         case "mute": this._call("media_player", "volume_mute", { entity_id: v, is_volume_muted: !this._s(v).attributes.is_volume_muted }); break;
@@ -4531,6 +4775,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       if (this._edit) {
         const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
         if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir, e.key); }
+        if (el && !this._inRoom && this._config.view === "house" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); this._openShow(el); }
         return;
       }
       const w = e.target.closest?.(".wheel"), step = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
@@ -4556,6 +4801,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       let pct = null;
       const hold = setTimeout(() => { done(); this._swallow = true; this._info(id); }, 550);
       const move = (m) => {
+        if (this._swiping) return done(); // das Fenster wird gerade weggewischt
         let dx = m.clientX - x0;
         if (Math.hypot(dx, m.clientY - y0) > 8) clearTimeout(hold);
         if (!dim || (pct == null && Math.abs(dx) < 8)) return;

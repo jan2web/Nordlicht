@@ -43,6 +43,9 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Lichter mit Gedächtnis:** Ein Tipp schaltet alle Lichter aus, der nächste bringt dieselben mit derselben Helligkeit zurück.
 - **Schnelle Bedienung:** Tippen schaltet, Doppeltippen stellt auf 100 %, Wischen dimmt.
 - **Deine Reihenfolge:** Räume, Bereiche und Geräte verschiebst du direkt auf dem Dashboard.
+- **Nur was du sehen willst:** Tippe beim Anordnen in der Hausansicht auf einen Bereich, eine Kachel oder einen Raum und wähle „Immer“, „Nur wenn es wichtig ist“ oder „Nie“. „Batterien“ erscheint dann zum Beispiel erst, wenn eine fast leer ist. Das gilt für alle Geräte im Haus. Warnungen erscheinen trotzdem.
+- **Start nach Wunsch:** Jedes Gerät öffnet das Dashboard dort, wo du zuletzt warst, in der Hausansicht oder immer im selben Raum. Einstellen kannst du das neben „Effekte“.
+- **Fenster wegwischen:** Am Handy und Tablet schließt du Fenster, indem du sie nach unten wischst.
 - **Dein Aussehen:** eigenes Bild, Farbverlauf oder bewegter Hintergrund. Auch Symbole, die du in Home Assistant gewählt hast, werden übernommen.
 - **Schutz vor Versehen:** Tore, Skripte und Starttasten brauchen ein zweites Tippen. Schnelles Doppeltippen zählt nicht. Weitere Geräte, die immer nachfragen sollen, kannst du auswählen.
 
@@ -250,6 +253,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `no_popup_done` | `true`: kein Pop-up, wenn ein Haushaltsgerät fertig ist |
 | `no_popup_timer` | `true` schaltet das Pop-up für abgelaufene Timer aus |
 | `no_popup_offline` | `true`: kein Pop-up bei nicht erreichbaren Geräten |
+| `no_swipe_close` | `true`: Fenster schließen nicht durch Runterwischen |
 | `popup_updates` | `true`: Pop-up bei neuen Updates (sonst aus) |
 | `idle_temperature`, `idle_humidity` | Sensoren für Temperatur und Luftfeuchtigkeit auf der Uhr |
 | `night_mode` | Uhr nachts: `off` (Standard), `dim` (dunkler) oder `red` (rot und dunkel) |

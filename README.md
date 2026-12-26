@@ -43,6 +43,9 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Lights that remember:** turn all lights off with one tap, and bring back the same ones at the same brightness with the next.
 - **Quick controls:** tap to switch, double-tap for 100 %, swipe to dim.
 - **Your order:** drag rooms, sections and devices to where you want them, right on the dashboard.
+- **Only what you want to see:** while arranging the house view, tap a section, a tile or a room and choose “Always”, “Only when it matters” or “Never”. “Batteries”, for example, then only appears when one is almost empty. This applies to every device in the house. Alerts still appear.
+- **Start where you like:** each device opens the dashboard where you were last, in the house view or always in the same room. Set it next to “Effects”.
+- **Swipe windows away:** on phones and tablets, swipe a window down to close it.
 - **Your look:** use your own picture, a gradient or an animated background. Icons you chose in Home Assistant are used too.
 - **Protection against slips:** gates, scripts and start buttons need a second tap. A quick double tap does not count. You can choose more devices that always ask.
 
@@ -250,6 +253,7 @@ To ring only where someone is, replace the part under `actions:` and repeat it f
 | `no_popup_done` | `true`: no pop-up when an appliance is done |
 | `no_popup_timer` | `true` turns off the pop-up for finished timers |
 | `no_popup_offline` | `true`: no pop-up for unavailable devices |
+| `no_swipe_close` | `true`: windows don't close by swiping down |
 | `popup_updates` | `true`: pop-up for new updates (off by default) |
 | `idle_temperature`, `idle_humidity` | Sensors for temperature and humidity on the clock |
 | `night_mode` | Clock at night: `off` (default), `dim` or `red` |
