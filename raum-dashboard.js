@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.5
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.6
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -206,7 +206,6 @@
       "Glut": "Embers",
       "Das bisherige Aussehen, unverändert": "The familiar look, unchanged",
       "Ruhige Pastellfarben und gezeichnete Geräte": "Calm pastel colours and drawn devices",
-      "Startseite: Was ist zu sehen? (Stil Sanft)": "Home page: what is shown? (Soft style)",
       "Wichtig heißt: {0}": "Important means: {0}",
       "Lampen einzeln": "Individual lamps",
       "Rollladen": "Blind",
@@ -346,6 +345,31 @@
       "Gezeichnetes Fenster": "Drawn window",
       "Ohne Auswahl: Fläche.": "If nothing is selected: area.",
       "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Only for the “Drawn window” display.",
+      "Bunt": "Vivid",
+      "Kräftige Farben und bewegte Muster auf dunklem Grund": "Bold colours and moving patterns on a dark ground",
+      "Diese Räume in „Klassisch“": "These rooms in “Classic”",
+      "Diese Räume in „Sanft“": "These rooms in “Soft”",
+      "Diese Räume in „Bunt“": "These rooms in “Vivid”",
+      "Grundfarbe": "Base colour",
+      "Animationen ausschalten": "Turn off animations",
+      "Gesichter statt Profilbilder": "Faces instead of profile pictures",
+      "Eigener Stil für einzelne Räume": "Own style for single rooms",
+      "Gilt, sobald du den Raum öffnest. Die Hausansicht bleibt einheitlich.": "Applies when you open the room. The house view stays uniform.",
+      "Sonst bewegen sich die Muster, solange im Raum Licht an ist.": "Otherwise the patterns move while a light is on in the room.",
+      "Schwarz": "Black",
+      "Pflaume": "Plum",
+      "Tannengrün": "Fir green",
+      "Licht an": "Light on",
+      "Zuhause": "Home",
+      "Öffnet, {0} offen": "Opening, {0} open",
+      "Schließt, {0} offen": "Closing, {0} open",
+      "Startseite: Was ist zu sehen? (Sanft und Bunt)": "Home page: what is shown? (Soft and Vivid)",
+      "Aufgaben nicht zeigen": "Do not show tasks",
+      "Das nicht als Aufgabe zeigen": "Do not show these as tasks",
+      "Pflanzen nicht zeigen": "Do not show plants",
+      "Aufgaben und Pflanzen": "Tasks and plants",
+      "{0} feucht": "{0} moisture",
+      "Sonst steht über der Hausansicht, was zu tun ist. Ohne Aufgaben ist dort nichts zu sehen.": "Otherwise the house view starts with what needs doing. Without tasks nothing is shown there.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
       "Start auf diesem Gerät": "Start on this device",
       "Start": "Start",
@@ -1098,7 +1122,6 @@
       "Glut": "Braises",
       "Das bisherige Aussehen, unverändert": "L’apparence habituelle, inchangée",
       "Ruhige Pastellfarben und gezeichnete Geräte": "Couleurs pastel douces et appareils dessinés",
-      "Startseite: Was ist zu sehen? (Stil Sanft)": "Accueil : que voit-on ? (style Doux)",
       "Wichtig heißt: {0}": "Important signifie : {0}",
       "Lampen einzeln": "Lampes une par une",
       "Rollladen": "Volet",
@@ -1238,6 +1261,31 @@
       "Gezeichnetes Fenster": "Fenêtre dessinée",
       "Ohne Auswahl: Fläche.": "Sans choix : surface.",
       "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Uniquement avec l’affichage « Fenêtre dessinée ».",
+      "Bunt": "Coloré",
+      "Kräftige Farben und bewegte Muster auf dunklem Grund": "Couleurs vives et motifs animés sur fond sombre",
+      "Diese Räume in „Klassisch“": "Ces pièces en « Classique »",
+      "Diese Räume in „Sanft“": "Ces pièces en « Doux »",
+      "Diese Räume in „Bunt“": "Ces pièces en « Coloré »",
+      "Grundfarbe": "Couleur de fond",
+      "Animationen ausschalten": "Désactiver les animations",
+      "Gesichter statt Profilbilder": "Des visages au lieu des photos de profil",
+      "Eigener Stil für einzelne Räume": "Style propre à certaines pièces",
+      "Gilt, sobald du den Raum öffnest. Die Hausansicht bleibt einheitlich.": "S'applique quand tu ouvres la pièce. La vue de la maison reste uniforme.",
+      "Sonst bewegen sich die Muster, solange im Raum Licht an ist.": "Sinon les motifs bougent tant qu'une lumière est allumée dans la pièce.",
+      "Schwarz": "Noir",
+      "Pflaume": "Prune",
+      "Tannengrün": "Vert sapin",
+      "Licht an": "Lumière allumée",
+      "Zuhause": "Maison",
+      "Öffnet, {0} offen": "Ouverture, {0} ouvert",
+      "Schließt, {0} offen": "Fermeture, {0} ouvert",
+      "Startseite: Was ist zu sehen? (Sanft und Bunt)": "Accueil : que voit-on ? (Doux et Coloré)",
+      "Aufgaben nicht zeigen": "Ne pas afficher les tâches",
+      "Das nicht als Aufgabe zeigen": "Ne pas afficher comme tâche",
+      "Pflanzen nicht zeigen": "Ne pas afficher les plantes",
+      "Aufgaben und Pflanzen": "Tâches et plantes",
+      "{0} feucht": "{0} d'humidité",
+      "Sonst steht über der Hausansicht, was zu tun ist. Ohne Aufgaben ist dort nichts zu sehen.": "Sinon la vue de la maison commence par ce qu'il y a à faire. Sans tâche, rien ne s'affiche.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
       "Start auf diesem Gerät": "Démarrage sur cet appareil",
       "Start": "Démarrage",
@@ -1990,7 +2038,6 @@
       "Glut": "Gloed",
       "Das bisherige Aussehen, unverändert": "Het vertrouwde uiterlijk, ongewijzigd",
       "Ruhige Pastellfarben und gezeichnete Geräte": "Rustige pasteltinten en getekende apparaten",
-      "Startseite: Was ist zu sehen? (Stil Sanft)": "Startpagina: wat is te zien? (stijl Zacht)",
       "Wichtig heißt: {0}": "Belangrijk betekent: {0}",
       "Lampen einzeln": "Lampen apart",
       "Rollladen": "Rolluik",
@@ -2130,6 +2177,31 @@
       "Gezeichnetes Fenster": "Getekend raam",
       "Ohne Auswahl: Fläche.": "Zonder keuze: vlak.",
       "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Alleen bij de weergave ‘Getekend raam’.",
+      "Bunt": "Kleurrijk",
+      "Kräftige Farben und bewegte Muster auf dunklem Grund": "Felle kleuren en bewegende patronen op een donkere achtergrond",
+      "Diese Räume in „Klassisch“": "Deze kamers in ‘Klassiek’",
+      "Diese Räume in „Sanft“": "Deze kamers in ‘Zacht’",
+      "Diese Räume in „Bunt“": "Deze kamers in ‘Kleurrijk’",
+      "Grundfarbe": "Basiskleur",
+      "Animationen ausschalten": "Animaties uitschakelen",
+      "Gesichter statt Profilbilder": "Gezichtjes in plaats van profielfoto's",
+      "Eigener Stil für einzelne Räume": "Eigen stijl voor losse kamers",
+      "Gilt, sobald du den Raum öffnest. Die Hausansicht bleibt einheitlich.": "Geldt zodra je de kamer opent. Het huisoverzicht blijft één geheel.",
+      "Sonst bewegen sich die Muster, solange im Raum Licht an ist.": "Anders bewegen de patronen zolang er licht aan is in de kamer.",
+      "Schwarz": "Zwart",
+      "Pflaume": "Pruim",
+      "Tannengrün": "Dennengroen",
+      "Licht an": "Licht aan",
+      "Zuhause": "Thuis",
+      "Öffnet, {0} offen": "Gaat open, {0} open",
+      "Schließt, {0} offen": "Gaat dicht, {0} open",
+      "Startseite: Was ist zu sehen? (Sanft und Bunt)": "Startpagina: wat is te zien? (Zacht en Kleurrijk)",
+      "Aufgaben nicht zeigen": "Taken niet tonen",
+      "Das nicht als Aufgabe zeigen": "Dit niet als taak tonen",
+      "Pflanzen nicht zeigen": "Planten niet tonen",
+      "Aufgaben und Pflanzen": "Taken en planten",
+      "{0} feucht": "{0} vochtig",
+      "Sonst steht über der Hausansicht, was zu tun ist. Ohne Aufgaben ist dort nichts zu sehen.": "Anders staat boven het huisoverzicht wat er te doen is. Zonder taken is daar niets te zien.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
       "Start auf diesem Gerät": "Start op dit apparaat",
       "Start": "Start",
@@ -2746,6 +2818,7 @@
   const NOT_ROOM_AIR = new Set(["synology_dsm", "systemmonitor", "mobile_app", "qnap", "glances", "proxmoxve"]);
 
   const SECTION = {
+    plants: ["Pflanzen", "leaf", "green"],
     scenes: ["Szenen", "spark", "blue"],
     lights: ["Lichter", "bulb", "amber"],
     switches: ["Steckdosen und Schalter", "plug", "green"],
@@ -3267,6 +3340,26 @@ const teil=q.length/(w*h);let kante=0,l=w,re=0,o=h,u=0;for(let j=w;j<w*h-w;j++)i
 const mass=kante/(2*(re-l+u-o));if(teil<.12||teil>.96||mass>1.4)return nein;
 for(let j=0;j<w*h;j++)if(da[j])p[j*4+3]=0;else{const a=j%w,n=(a&&da[j-1])+(a<w-1&&da[j+1])+(da[j-w]||0)+(da[j+w]||0);if(n)p[j*4+3]=n>1?70:150}
 return {frei:await zu(),voll}};
+  // ---------------------------------------------------------------- Stil „Bunt“
+  // Jeder Raum bekommt eine Farbe und drei Muster: das erste steht auf der Startseite, alle drei auf der Raumseite.
+  const B_K = "#0c0c0c", bFl = (c) => `<rect width="100" height="100" fill="${c}"/>`;
+  const bStern = (n, a, b) => Array.from({ length: n * 2 }, (_, i) => { const w = (i * Math.PI) / n, r = i % 2 ? a : b; return `${(50 + r * Math.cos(w)).toFixed(1)},${(50 + r * Math.sin(w)).toFixed(1)}`; }).join(" ");
+  const bWel = (a, c) => bFl(a) + [8, 33, 58, 83].map((y, i) => `<path class="b-wl ${i % 2 ? "ru" : ""}" d="M-61 ${y}q14-16 28 0t28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="${c}" stroke-width="9"/>`).join("");
+  const bSch = (a, b) => bFl(a) + [0, 1, 2, 3, 4].flatMap((y) => [0, 1, 2, 3, 4].map((x) => ((x + y) % 2 ? "" : `<rect x="${x * 20}" y="${y * 20}" width="20" height="20" fill="${b}"/>`))).join("");
+  const bStr = (a, b) => `${bFl(a)}<g class="b-sl">${[-1, 0, 1, 2, 3].map((i) => `<rect x="${i * 25}" width="13" height="100" fill="${b}"/>`).join("")}</g>`;
+  const bBog = (a, l) => bFl(a) + l.map((c, i) => `<circle class="b-bo" style="--n:${i}" cx="50" cy="100" r="${88 - i * 22}" fill="${c}"/>`).join("");
+  const bAug = (x, an) => (an ? `<g class="b-bz"><ellipse cx="${x}" cy="50" rx="17" ry="27" fill="#fff" stroke="${B_K}" stroke-width="4"/><g class="b-gk"><ellipse cx="${x + 4}" cy="55" rx="8" ry="14" fill="${B_K}"/><circle cx="${x + 7}" cy="48" r="3" fill="#fff"/></g></g>` : `<path d="M${x - 16} 50q16 16 32 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`);
+  const BUNT = [
+    { f: ["#ffd900", B_K], g: ["#ff8a3d", B_K], re: /wohn|living|salon|s[ée]jour|woon|stube/i, m: [() => `${bFl("#ff4b3a")}<polygon class="b-dr" points="${bStern(12, 25, 47)}" fill="#ffd900"/><circle cx="50" cy="50" r="17" fill="${B_K}"/>`, () => bBog("#fff", ["#2b50ff", "#ff8fc7", "#ffd900", B_K]), () => bStr("#ff8fc7", B_K)] },
+    { f: ["#ff4b3a", B_K], g: ["#c9e84a", B_K], re: /k[üu]e?che|kitchen|cuisine|keuken|ess|dining|manger|eet/i, m: [() => `${bSch("#fff", B_K)}<circle cx="50" cy="50" r="30" fill="#1fc46b"/><path class="b-hd" d="M50 20a30 30 0 0 1 0 60z" fill="#ffd900"/>`, () => `${bFl("#ffd900")}<circle cx="50" cy="50" r="36" fill="#ff4b3a"/><path class="b-hd" d="M50 14a36 36 0 0 0 0 72z" fill="${B_K}"/>`, () => bStr("#1fc46b", "#fff")] },
+    { f: ["#54c4ff", B_K], g: ["#2fd6c3", B_K], re: /bad|bath|bain|\bwc\b|toilet|dusch|shower|douche|wasch|laundry|buanderie|pool/i, m: [() => bWel("#2b50ff", "#fff"), () => bFl("#54c4ff") + [[25, 30, 14], [66, 24, 18], [40, 70, 22], [80, 72, 11]].map(([x, y, r], i) => `<circle class="b-bu" style="--n:${i}" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${B_K}" stroke-width="4"/>`).join(""), () => bWel("#ffd900", B_K)] },
+    { f: ["#2b50ff", "#fff"], g: ["#b18cff", B_K], re: /schlaf|bedroom|chambre|slaap|g[äa]ste|guest/i, m: [(an) => bFl(an ? "#ff8fc7" : B_K) + bAug(30, an) + bAug(69, an), () => `${bFl("#2b50ff")}<path class="b-wi" d="M66 16a36 36 0 1 0 18 52 30 30 0 0 1-18-52z" fill="#ffd900"/>`, () => bFl(B_K) + [[22, 24], [70, 18], [48, 52], [20, 80], [80, 76]].map(([x, y], i) => `<path class="b-fu" style="--n:${i}" d="M${x} ${y - 13}l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>`).join("")] },
+    { f: ["#ff8fc7", B_K], g: ["#ffd900", B_K], re: /kind|child|kid|enfant|baby|spiel|play|jeu|speel|garten|garden|jardin|tuin|terras|balkon|balcon/i, m: [() => `${bFl("#54c4ff")}<g class="b-dr">${[0, 1, 2, 3, 4, 5].map((i) => `<ellipse cx="50" cy="25" rx="14" ry="21" fill="#ffd900" transform="rotate(${i * 60} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="13" fill="#ff4b3a"/>`, () => bBog("#ffd900", ["#ff4b3a", "#fff", "#1fc46b", "#2b50ff"]), () => `${bFl("#1fc46b")}<rect x="12" y="50" width="38" height="38" fill="#ff8fc7"/><rect x="50" y="50" width="38" height="38" fill="${B_K}"/><path d="M31 50 50 14l19 36z" fill="#ffd900"/>`] },
+    { f: ["#1fc46b", B_K], g: ["#ff8fc7", B_K], re: /b[üu]e?ro|office|bureau|arbeit|work|kantoor|studier|study|flur|diele|hall|gang|entr[ée]e|corridor|keller|cellar|cave|kelder|garage/i, m: [() => bFl("#ffd900") + [0, 1, 2].map((i) => `<ellipse cx="${18 + i * 32}" cy="50" rx="13" ry="46" fill="${B_K}"/><circle class="b-pe" style="--n:${i}" cx="${18 + i * 32}" cy="${[30, 62, 44][i]}" r="8" fill="#ff8fc7"/>`).join(""), () => bSch("#1fc46b", B_K), () => `${bFl("#ff8fc7")}<polygon class="b-dr" points="${bStern(8, 18, 46)}" fill="#2b50ff"/>`] },
+  ];
+  const bSvg = (x) => `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x}</svg>`;
+  const bGesicht = (c, da) => bSvg(bFl(da ? c : "#2a2a2a") + (da ? `<g class="b-bz"><ellipse cx="34" cy="42" rx="8" ry="13" fill="#fff"/><ellipse cx="66" cy="42" rx="8" ry="13" fill="#fff"/><ellipse cx="36" cy="45" rx="4" ry="7" fill="${B_K}"/><ellipse cx="68" cy="45" rx="4" ry="7" fill="${B_K}"/></g>` : `<path d="M25 44q9 9 18 0M57 44q9 9 18 0" fill="none" stroke="#d2d2d2" stroke-width="5" stroke-linecap="round"/>`) + `<path d="M34 68q16 ${da ? 14 : 0} 32 0" fill="none" stroke="${da ? B_K : "#d2d2d2"}" stroke-width="6" stroke-linecap="round"/>`);
+  const B_GRUND = { schwarz: ["Schwarz", "#0c0c0c"], blau: ["Nachtblau", "#0a1030"], pflaume: ["Pflaume", "#1d0c22"], tanne: ["Tannengrün", "#06170f"] };
   const STIL = `
 .neu{--ink:#f5f6f4;--ink2:#c6cccf;--licht:255,217,156;--glut:255,168,138;--gut:142,214,190;--s1:rgba(205,228,238,.13);--rand:inset 0 0 0 1px rgba(214,232,240,.13);--dicht:#10171c;--ease:cubic-bezier(.2,.8,.2,1);--glas:linear-gradient(rgba(196,226,238,.075),rgba(196,226,238,.03)),rgba(11,17,22,.74);--matt:blur(30px) saturate(.9);--kante:inset 0 0 0 1px rgba(214,232,240,.12),inset 0 1px 0 rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.16);color:var(--ink);font-size:16px;line-height:1.35}
 .neu.neu.neu.neu.neu.neu.neu{--c-amber:rgb(255,217,156);--c-green:rgb(142,214,190);--c-red:#ff9c8c;--c-orange:rgb(255,168,138);--c-blue:rgb(178,210,228);--soft:#c6cccf;--line:transparent;--tile:rgba(205,228,238,.085);--dim:rgba(205,228,238,.085);--card:rgba(205,228,238,.055);--rm:rgba(205,228,238,.055);--amber:rgba(255,217,156,.26);--blue:rgba(169,201,220,.26);--green:rgba(142,214,190,.22);--red:rgba(255,120,100,.3);--orange:rgba(255,168,138,.26)}
@@ -3532,6 +3625,110 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
 .n-gr .s-fbt:has(>.s-rs){margin-left:8px}.s-fgr:has(.s-fbt:empty){grid-template-columns:minmax(0,1fr);gap:9px}.s-fgr .s-fk:has(.s-fbt:empty) .z{flex-direction:row;align-items:center;padding:0 0 0 10px}.s-fgr .s-fk:has(.s-fbt:empty) .s-pf .n-rb{flex:none;width:44px;height:44px;border-radius:50%}
 .s-to{height:44px;width:calc(20px + var(--n)*20px);flex:none}.n-tr .s-to{height:26px;width:24px;margin-right:-4px}.s-tz[data-leer]{cursor:default}
 .s-tz .s-to{width:calc(34px + var(--n)*6px);height:40px;margin-left:-6px}
+/* ================= Stil „Bunt“ ================= */
+/* Ein Maß: Kasten 16, Rand 4, innen 12. Fenster 20, Rand 8, innen 12. */
+.neu.bunt.bunt.bunt.bunt.bunt{--f1:color-mix(in srgb,var(--grund,#0c0c0c) 92%,#fff);--f2:color-mix(in srgb,var(--grund,#0c0c0c) 86%,#fff);--k:#0c0c0c;--ink:#fff;--ink2:#d2d2d2;--soft:#d2d2d2;--licht:255,217,0;--glut:255,138,61;--gut:31,196,107;--s1:var(--f2);--rand:0 0 #0000;--kante:0 0 #0000;--glas:var(--f1);--dicht:color-mix(in srgb,var(--grund,#0c0c0c) 96%,#fff);--s-rot:#ff5b4a;--s-licht:#ffd900;--s-roll:#54c4ff;--s-schalt:#1fc46b;--s-klima:#ff8a3d;--s-warn:#ff9a4d;--s-musik:#ff8fc7;--s-dunkel:#0c0c0c;--s-karte:var(--f1);--s-linie:#0000;--c-amber:#ffd900;--c-green:#1fc46b;--c-red:#ff5b4a;--c-orange:#ff9a4d;--c-blue:#54c4ff;--tile:var(--f2);--dim:var(--f2);--card:var(--f2);--rm:var(--f2);--s-schrift:"Segoe UI Black",system-ui,-apple-system,Roboto,sans-serif;font-weight:500}
+.bunt.bunt.bunt.bunt.bunt :is(.s-zahl,.n-n){font-weight:900;letter-spacing:-.04em}.bunt.bunt.bunt.bunt.bunt .s-zahl small{font:inherit;color:inherit}
+.bunt.bunt.bunt.bunt.bunt :is(.s-kopf h1,.s-hin b,.s-seite h2,.s-raum h3,.b-hero h1,.bar h2,.n-ps h3,.n-kh h2){font-family:var(--s-schrift);font-weight:900;letter-spacing:-.035em}
+.bunt.bunt.bunt.bunt.bunt :is(h1,h2,h3,h4,p,small,b,button,span){text-shadow:none!important}.bunt.bunt.bunt.bunt.bunt small{color:var(--ink2);font-weight:500}.bunt.bunt.bunt.bunt.bunt .i{stroke-width:2.3}
+.bunt.bunt.bunt.bunt.bunt :is(button,label,.n-g,.n-gr,.n-gk,.s-karte){border-radius:12px}
+.bunt.bunt.bunt.bunt.bunt .n-rb{border-radius:12px;background:var(--f2);box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-rb.on{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-rb:active{transform:scale(.92)}
+.bunt.bunt.bunt.bunt.bunt .s-karte{background:var(--f1);border-radius:16px;box-shadow:none}
+.bunt.bunt.bunt.bunt.bunt .s-pille{border-radius:12px;background:var(--f2);font-weight:700}.bunt.bunt.bunt.bunt.bunt .s-pille.hell{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-pille.akt{background:var(--s-schalt);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-pille.frag{background:var(--s-warn);color:var(--k)}
+.wrap.bunt.bunt.bunt.bunt.bunt{max-width:1400px}
+/* Kopf */
+.bunt.bunt.bunt.bunt.bunt .s-kopf{margin-bottom:22px}.bunt.bunt.bunt.bunt.bunt .s-kopf h1{font-size:52px;line-height:1}.bunt.bunt.bunt.bunt.bunt .s-kopf p{margin-top:7px;color:var(--ink2)}.bunt.bunt.bunt.bunt.bunt .s-kopf .n-rb{width:48px;height:48px}
+.bunt.bunt.bunt.bunt.bunt .s-ausk{height:54px;border-radius:12px;padding:0 22px 0 18px;font-weight:800;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .s-ausk.an{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-ausk.heiss{background:var(--s-warn);color:var(--k)}
+.bunt.bunt.bunt.bunt.bunt .s-leute{gap:4px;border-radius:0}.bunt.bunt.bunt.bunt.bunt .n-av{width:48px;height:48px;border-radius:12px;margin:0;box-shadow:none;font-weight:800}.bunt.bunt.bunt.bunt.bunt .n-av.weg{background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .n-av svg{width:100%;height:100%;display:block}
+.bunt.bunt.bunt.bunt.bunt .s-menu{background:var(--f1);border:4px solid var(--f1);border-radius:16px;box-shadow:0 18px 50px #000c}.bunt.bunt.bunt.bunt.bunt .s-menu button{background:var(--f2);padding:12px 14px}.bunt.bunt.bunt.bunt.bunt .s-menu button+button{border:0;margin-top:4px}
+.bunt.bunt.bunt.bunt.bunt .b-schmal{margin-bottom:14px}.bunt.bunt.bunt.bunt.bunt .b-schmal .b-zu{font-size:17px;font-weight:700}
+/* Seite */
+.bunt.bunt.bunt.bunt.bunt :is(.s-haupt,.s-zwei){column-gap:24px}.bunt.bunt.bunt.bunt.bunt .s-seite h2{font-size:22px;margin:26px 0 12px;min-height:26px}.bunt.bunt.bunt.bunt.bunt .s-seite h2 button{font:600 14px/1.2 var(--ha-font-family-body,"Segoe UI"),system-ui,sans-serif;letter-spacing:0;color:var(--ink2)}.bunt.bunt.bunt.bunt.bunt .s-h{margin-top:26px}.bunt.bunt.bunt.bunt.bunt .s-h h2{margin:0 0 12px}.bunt.bunt.bunt.bunt.bunt .s-h>:not(h2){margin-bottom:12px}
+/* Aufgaben */
+.bunt.bunt.bunt.bunt.bunt .s-tun{background:none;border-radius:0;gap:4px;overflow:visible}.bunt.bunt.bunt.bunt.bunt .s-tun>*{background:var(--f2);border-radius:12px;padding:0;gap:14px;min-height:78px;box-shadow:none;align-items:stretch;flex-basis:330px}
+.bunt.bunt.bunt.bunt.bunt .s-tz{gap:14px;align-items:center;border-radius:0}.bunt.bunt.bunt.bunt.bunt .s-tun span:not(.s-ti){align-self:center;padding:10px 0}.bunt.bunt.bunt.bunt.bunt .s-tz>span:last-child:not(.s-ti){flex:1}
+.bunt.bunt.bunt.bunt.bunt .s-ti{width:78px;height:auto;align-self:stretch;border-radius:0;margin:0;background:var(--c)}.bunt.bunt.bunt.bunt.bunt .s-ti .i{width:36px;height:36px;stroke-width:2.4}
+.bunt.bunt.bunt.bunt.bunt .s-tz>:is(.s-paar,.s-bild,.s-to){box-sizing:border-box;width:78px;height:auto;min-height:78px;align-self:stretch;margin:0;padding:14px 12px;background:var(--c,var(--s-roll));color:var(--k);flex:none;justify-content:center;align-items:center}.bunt.bunt.bunt.bunt.bunt .s-tun>:has(.s-to){--c:var(--s-schalt)!important}.bunt.bunt.bunt.bunt.bunt .s-paar .s-bild{height:40px;max-width:100%}.bunt.bunt.bunt.bunt.bunt .s-tz .s-bild{color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-tz .s-bild .loch{fill:var(--k);fill-opacity:.85}.bunt.bunt.bunt.bunt.bunt .s-tz .s-bild .g{fill:#fff;fill-opacity:1}.bunt.bunt.bunt.bunt.bunt .s-tz .s-bild .g.zu{stroke:var(--k)}
+.bunt.bunt.bunt.bunt.bunt .s-tun .s-pille{border-radius:0;min-height:0;padding:0 18px;font-weight:800}.bunt.bunt.bunt.bunt.bunt .s-tun .s-pille.hell{background:var(--c)}.bunt.bunt.bunt.bunt.bunt .s-tun .weg .s-pille{background:var(--f1);color:var(--ink);font-weight:600}
+.bunt.bunt.bunt.bunt.bunt .s-haken{width:78px;height:auto;border-radius:0;margin:0}.bunt.bunt.bunt.bunt.bunt .s-haken .i{width:36px;height:36px}
+.bunt.bunt.bunt.bunt.bunt .s-hin{background:var(--s-warn);color:var(--k);border-radius:16px;box-shadow:none;margin:0 0 22px}.bunt.bunt.bunt.bunt.bunt .s-hin small{color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-hin .s-bild{color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-hin .s-bild .g{fill:#fff;fill-opacity:1}.bunt.bunt.bunt.bunt.bunt .s-hin .s-bild .loch{fill:var(--k);fill-opacity:.85}.bunt.bunt.bunt.bunt.bunt .s-hin .s-bild .g.zu{stroke:var(--k)}
+/* Werte und Szenen */
+.bunt.bunt.bunt.bunt.bunt .s-werte{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:4px;padding:0;margin-top:20px}.bunt.bunt.bunt.bunt.bunt .s-werte>button.s-werte>button,.bunt.bunt.bunt.bunt.bunt .s-werte>button,.bunt.bunt.bunt.bunt.bunt .s-werte>button:first-child{background:var(--f1);border:0;border-radius:12px;padding:12px 12px 13px}.bunt.bunt.bunt.bunt.bunt .s-werte .s-zahl{font-size:22px;display:block;margin-top:4px}.bunt.bunt.bunt.bunt.bunt .s-werte .s-zahl small{font-size:.75em}.bunt.bunt.bunt.bunt.bunt .s-werte>button>small{font-size:14px;font-weight:600}
+.bunt.bunt.bunt.bunt.bunt .s-szenen{gap:4px;margin-top:20px}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.s-bl .n-szn) button{height:50px;border:0;border-radius:12px;padding:0 17px 0 14px;font-weight:700;background:var(--sz);color:var(--k)}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) button{--sz:#ffd900}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) button:nth-child(4n+2){--sz:#ff8fc7}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) button:nth-child(4n+3){--sz:#54c4ff}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) button:nth-child(4n){--sz:#1fc46b}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) .los{background:#fff}.bunt.bunt.bunt.bunt.bunt :is(.s-szenen,.n-szn) :is(.frag,.heiss){background:var(--k);color:var(--s-warn);box-shadow:inset 0 0 0 3px var(--s-warn)}.bunt.bunt.bunt.bunt.bunt .n-szn{gap:4px}.bunt.bunt.bunt.bunt.bunt .n-szn button{background:var(--sz);color:var(--k);border-radius:12px;font-weight:700}.bunt.bunt.bunt.bunt.bunt .n-szn .i{color:inherit}
+/* Räume */
+.bunt.bunt.bunt.bunt.bunt .s-gross{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.bunt.bunt.bunt.bunt.bunt .s-gross:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.bunt.bunt.bunt.bunt.bunt .s-klein{gap:12px}.bunt.bunt.bunt.bunt.bunt .s-gross+.s-klein{margin-top:12px}
+.b-r,.b-hero{background:var(--f1);border-radius:16px;padding:4px!important;display:grid;gap:4px;align-content:start}
+.b-o{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px;position:relative}.b-mu{height:118px;border-radius:12px;overflow:hidden;filter:grayscale(1) brightness(.42);transition:filter .35s}:is(.an,.ohne)>.b-o>.b-mu,:is(.an,.ohne)>.b-mu,.s-nk>.b-mu{filter:none}.b-mu svg{width:100%;height:100%;display:block}
+.b-i{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:var(--f2);padding:14px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;transition:color .3s}.b-i::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a);transform:scaleX(0);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.an>.b-o>.b-i,.an>.b-i{color:var(--t)}.an>.b-o>.b-i::before,.an>.b-i::before{transform:none}
+.bunt.bunt.bunt.bunt.bunt .b-i h3{font-size:20px;line-height:1.15;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bunt.bunt.bunt.bunt.bunt .b-i small{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}.bunt.bunt.bunt.bunt.bunt .an .b-i :is(small,small.off.off){color:inherit}.bunt.bunt.bunt.bunt.bunt .b-i .s-zahl{font-size:38px;line-height:1}
+.bunt.bunt.bunt.bunt.bunt .s-pw,.bunt.bunt.bunt.bunt.bunt .s-pw.an{position:absolute;right:8px;bottom:8px;width:50px;height:50px;margin:0;border-radius:50%;background:var(--k);color:#fff}.bunt.bunt.bunt.bunt.bunt .s-pw .i{width:24px;height:24px}
+.bunt.bunt.bunt.bunt.bunt .s-nk{padding:4px 14px 4px 4px;border-radius:16px;gap:12px;min-height:66px}.bunt.bunt.bunt.bunt.bunt .s-nk>.b-mu{flex:none;width:58px;height:58px}.bunt.bunt.bunt.bunt.bunt .s-nk h3{font-size:16px}.bunt.bunt.bunt.bunt.bunt .s-nk .s-zahl{font-size:20px}
+.b-hero .b-mu{height:auto;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3}.b-hero .b-i{min-height:150px;padding:18px}.b-hero{margin-bottom:22px}.bunt.bunt.bunt.bunt.bunt .b-hero h1{font-size:33px;line-height:1.05;margin:0;overflow-wrap:anywhere}.bunt.bunt.bunt.bunt.bunt .b-hero small{font-size:16px;margin-top:5px;white-space:normal}.bunt.bunt.bunt.bunt.bunt .b-hero .s-zahl{font-size:60px}.bunt.bunt.bunt.bunt.bunt .b-hero .s-pw{width:64px;height:64px;right:12px;bottom:12px}
+@container(min-width:760px){.b-hero{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.b-hero .b-mu{max-height:240px;width:100%}}
+/* Licht */
+.bunt.bunt.bunt.bunt.bunt :is(.n-ls,.n-al){--h:56px;border-radius:12px;background:var(--f2);box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-ls>:is(span,i){padding:0 12px;gap:8px}.bunt.bunt.bunt.bunt.bunt .n-ls>i{color:#fff;background:var(--m,rgb(var(--f)));clip-path:inset(0 calc(100% - var(--v)) 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}.bunt.bunt.bunt.bunt.bunt .n-ls.aus>i{clip-path:inset(0 100% 0 0);opacity:1}.bunt.bunt.bunt.bunt.bunt .n-ls::after{display:block;content:"";left:calc(var(--v) - 6px);top:0;bottom:0;width:6px;border-radius:0;background:#fff;opacity:1;transition:left .45s cubic-bezier(.2,.8,.2,1)}.bunt.bunt.bunt.bunt.bunt .n-ls.aus::after{opacity:0}.bunt.bunt.bunt.bunt.bunt .n-ls>i>*{visibility:hidden}.bunt.bunt.bunt.bunt.bunt .n-ls>span{z-index:2}.bunt.bunt.bunt.bunt.bunt .n-ls.drag>i,.bunt.bunt.bunt.bunt.bunt .n-ls.drag::after{transition:none}
+.bunt.bunt.bunt.bunt.bunt .n-ls>:is(span,i)>.i,.bunt.bunt.bunt.bunt.bunt .n-al>.i{display:none}.bunt.bunt.bunt.bunt.bunt .n-ls :is(em,b),.bunt.bunt.bunt.bunt.bunt .n-al :is(.n-x,.z){flex:0 1 auto;background:var(--k);color:#fff;border-radius:8px;padding:6px 10px;font-size:15px;font-weight:700;opacity:1}.bunt.bunt.bunt.bunt.bunt .n-ls b,.bunt.bunt.bunt.bunt.bunt .n-al .z{flex:none;margin-left:auto}.bunt.bunt.bunt.bunt.bunt .n-ls em small{color:inherit;font-weight:600}.bunt.bunt.bunt.bunt.bunt .n-al{padding:0 12px}.bunt.bunt.bunt.bunt.bunt .n-al.on{color:#fff}
+.bunt.bunt.bunt.bunt.bunt .n-ls.zwei>:is(span,i){display:flex}.bunt.bunt.bunt.bunt.bunt .n-lr:has(>.fb){display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px}.bunt.bunt.bunt.bunt.bunt .n-lr:has(.fb) :is(.n-ls>span,.n-ls>i){padding-right:12px}.bunt.bunt.bunt.bunt.bunt .n-lr:has(.fb) .n-al{padding-right:12px}.bunt.bunt.bunt.bunt.bunt .n-lr>.fb{position:static;width:56px;height:56px;border-radius:12px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .fb::after{width:26px;height:26px;border-radius:8px;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .s-punkte i{width:14px;height:14px;border-radius:4px;box-shadow:0 0 0 2px var(--f2)}.bunt.bunt.bunt.bunt.bunt .s-stapel,.bunt.bunt.bunt.bunt.bunt .lampen{gap:4px}
+/* Rollläden */
+.b-gl{display:block;flex:none;width:40px;height:40px;border-radius:6px;overflow:hidden;background:#54c4ff}.b-gl i{display:block;height:var(--z);background:repeating-linear-gradient(#fff 0 5px,var(--k) 5px 8px);transition:height .9s linear}.b-gl.gr{width:100%;height:118px;border-radius:8px}.b-gl.gr i{background:repeating-linear-gradient(#fff 0 11px,var(--k) 11px 17px)}
+.bunt.bunt.bunt.bunt.bunt .s-roll{background:var(--f2);border-radius:12px;min-height:56px;box-sizing:border-box;padding:5px 5px 5px 8px;font-size:15px;font-weight:600;gap:12px;font-variant-numeric:tabular-nums}.bunt.bunt.bunt.bunt.bunt .s-roll>span{white-space:nowrap}.bunt.bunt.bunt.bunt.bunt .s-pf{gap:4px}.bunt.bunt.bunt.bunt.bunt .s-pf .n-rb{width:46px;height:46px;background:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-pf .n-rb .i{width:22px;height:22px;stroke-width:3}.bunt.bunt.bunt.bunt.bunt .s-pf .n-rb.run{background:var(--s-licht);color:var(--k)}
+.bunt.bunt.bunt.bunt.bunt .s-fgr{gap:4px;background:var(--f1);border-radius:16px;padding:4px}.bunt.bunt.bunt.bunt.bunt .s-fk,.bunt.bunt.bunt.bunt.bunt .s-fk.eins{display:block;padding:8px;background:var(--f2);border-radius:12px}.bunt.bunt.bunt.bunt.bunt .s-fk .z,.bunt.bunt.bunt.bunt.bunt .s-fk.eins .z{display:block;padding:10px 0 0}.bunt.bunt.bunt.bunt.bunt .s-fk .z>div:first-child{padding:0 6px}.bunt.bunt.bunt.bunt.bunt .s-fk.eins .s-fbt{width:100%}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pf{margin-top:10px}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pf .n-rb{flex:1;border-radius:8px}.bunt.bunt.bunt.bunt.bunt .s-fk small{font-size:14px;font-variant-numeric:tabular-nums}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pille{width:100%;margin-top:4px;background:var(--k);border-radius:8px}.bunt.bunt.bunt.bunt.bunt .s-rg .b-gl.gr{height:170px;border-radius:12px;border:8px solid var(--f2);box-sizing:border-box;width:100%}
+/* Listen */
+.bunt.bunt.bunt.bunt.bunt :is(.n-gr,.s-seite .n-gr){background:var(--f1);border-radius:16px;box-shadow:none;padding:4px;display:grid;gap:4px;margin:0 0 12px}.bunt.bunt.bunt.bunt.bunt .s-seite .n-gr{margin:0}.bunt.bunt.bunt.bunt.bunt .n-gr .n-gr{background:none;padding:0;margin:0}.bunt.bunt.bunt.bunt.bunt .n-gr>*+*:not(.kein){border:0}
+.bunt.bunt.bunt.bunt.bunt :is(.n-gr,.s-liste)>.n-tr{background:var(--f2);border-radius:12px;min-height:56px;padding:6px 6px 6px 14px;box-sizing:border-box;gap:12px;font-weight:600}.bunt.bunt.bunt.bunt.bunt .n-tr>:is(.re,.i,small,.n-schalter,[role=switch]):last-child{margin-right:8px}.bunt.bunt.bunt.bunt.bunt .n-tr .re{color:var(--ink);font-weight:700}.bunt.bunt.bunt.bunt.bunt .n-tr .n-rb{width:44px;height:44px;background:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-tr>.n-rb+.n-rb{margin-left:-8px}.bunt.bunt.bunt.bunt.bunt .n-v{font-weight:600}
+.bunt.bunt.bunt.bunt.bunt .s-liste{padding:4px;display:grid;gap:4px;overflow:visible}.bunt.bunt.bunt.bunt.bunt .s-liste>*+*{border:0}.bunt.bunt.bunt.bunt.bunt .s-liste>.n-tr>small{font-weight:700;color:var(--ink)}
+.bunt.bunt.bunt.bunt.bunt .s-ter{padding:4px;display:grid;gap:4px}.bunt.bunt.bunt.bunt.bunt .s-ter .te{background:var(--f2);border-radius:12px;padding:14px;border:0}.bunt.bunt.bunt.bunt.bunt .s-ter .te+.te{border:0}.bunt.bunt.bunt.bunt.bunt .s-ter p{margin:0;padding:14px;background:var(--f2);border-radius:12px}.bunt.bunt.bunt.bunt.bunt .s-ter i{font-weight:600}
+.bunt.bunt.bunt.bunt.bunt .s-li .hk{width:30px;height:30px;border-radius:8px;box-shadow:inset 0 0 0 3px #fff}.bunt.bunt.bunt.bunt.bunt .s-li .n-x small{color:var(--ink2);font-weight:500}
+.bunt.bunt.bunt.bunt.bunt .s-kams{gap:4px}.bunt.bunt.bunt.bunt.bunt .n-ka,.bunt.bunt.bunt.bunt.bunt .n-ka::after{border-radius:12px;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .s-kams .n-ka b{left:12px;bottom:12px}.bunt.bunt.bunt.bunt.bunt .n-ka b{font-weight:700}
+/* Geräte */
+.bunt.bunt.bunt.bunt.bunt .s-fz,.bunt.bunt.bunt.bunt.bunt .s-hh{gap:12px}.bunt.bunt.bunt.bunt.bunt .s-fzk{padding:4px 4px 8px}.bunt.bunt.bunt.bunt.bunt .s-fzb{border-radius:12px;background:var(--s-roll);margin-bottom:4px;padding:8px;box-sizing:border-box;height:124px}.bunt.bunt.bunt.bunt.bunt .s-fzk:nth-child(3n+2) .s-fzb{background:var(--s-musik)}.bunt.bunt.bunt.bunt.bunt .s-fzk:nth-child(3n) .s-fzb{background:var(--s-licht)}.bunt.bunt.bunt.bunt.bunt .s-lade{height:14px;border-radius:7px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .s-lade i{border-radius:0;border-right:4px solid #fff;box-sizing:border-box}.bunt.bunt.bunt.bunt.bunt .s-fzk>.s-lade{margin:0 0 12px}.bunt.bunt.bunt.bunt.bunt .s-fzk .o,.bunt.bunt.bunt.bunt.bunt .s-fzk>small{padding:0 10px}.bunt.bunt.bunt.bunt.bunt .s-kn2{gap:4px;padding:0 4px}.bunt.bunt.bunt.bunt.bunt .s-kn2 .s-pille{border-radius:8px}
+.bunt.bunt.bunt.bunt.bunt .s-hhk{padding:4px 16px 4px 4px;border-radius:16px;gap:14px;min-height:86px}.bunt.bunt.bunt.bunt.bunt .s-hhk>svg{align-self:stretch;width:78px;height:auto;min-height:78px;padding:8px;box-sizing:border-box;border-radius:12px;background:var(--s-licht)}.bunt.bunt.bunt.bunt.bunt .s-hhk>.s-topf{background:var(--s-musik)}.bunt.bunt.bunt.bunt.bunt .s-hhk:nth-child(2n)>.s-hg{background:var(--s-klima)}
+.bunt.bunt.bunt.bunt.bunt .s-gg,.bunt.bunt.bunt.bunt.bunt .s-pfk .s-topf{background:var(--s-licht);border-radius:12px;padding:12px}.bunt.bunt.bunt.bunt.bunt .s-pfk .s-topf{background:var(--s-musik)}
+/* Klima */
+.bunt.bunt.bunt.bunt.bunt .s-seite .n-kl,.bunt.bunt.bunt.bunt.bunt .n-kl{gap:4px}.bunt.bunt.bunt.bunt.bunt .n-me,.bunt.bunt.bunt.bunt.bunt .s-seite .n-me{background:var(--f1);border-radius:12px;box-shadow:none;font-weight:600}.bunt.bunt.bunt.bunt.bunt .n-me .n-n{font-size:23px}.bunt.bunt.bunt.bunt.bunt .n-me .l{font-size:14px}.bunt.bunt.bunt.bunt.bunt .n-th{background:var(--s-roll)!important;color:var(--k);--f:12,12,12!important;border-radius:16px!important}.bunt.bunt.bunt.bunt.bunt .n-th :is(.l,.l .i){color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-th .n-n{font-size:40px;line-height:1.1}.bunt.bunt.bunt.bunt.bunt .n-th .st{background:none!important;padding:0;gap:4px;font-weight:700}.bunt.bunt.bunt.bunt.bunt .n-th .st .n-rb{background:var(--k);color:#fff;width:46px;height:46px}.bunt.bunt.bunt.bunt.bunt .n-me.bad{background:var(--s-warn);color:var(--k);--f:12,12,12!important}.bunt.bunt.bunt.bunt.bunt .n-me.bad :is(.l,.l .i,.n-k){color:var(--k)}
+/* Musik */
+.bunt.bunt.bunt.bunt.bunt .n-mz,.wrap.bunt.bunt.bunt.bunt.bunt .n-mz{background:var(--s-musik);color:var(--k);border-radius:16px;padding:16px;display:block;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-mz::before{display:none}.bunt.bunt.bunt.bunt.bunt .n-mz .n-k{color:var(--k);font-weight:600}.bunt.bunt.bunt.bunt.bunt .n-mz .n-v{font:900 21px/1.1 var(--s-schrift);letter-spacing:-.035em;margin-bottom:3px}
+.bunt.bunt.bunt.bunt.bunt .n-mk>button:first-child{gap:20px;padding:10px 0 10px 10px}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co{width:74px;height:74px;overflow:visible;background:none;border-radius:50%;color:#fff;isolation:isolate}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co::before{content:"";position:absolute;inset:-13px;z-index:-2;background:var(--s-licht);clip-path:polygon(100.0% 50.0%,89.2% 57.8%,96.2% 69.1%,83.3% 72.2%,85.4% 85.4%,72.2% 83.3%,69.1% 96.2%,57.8% 89.2%,50.0% 100.0%,42.2% 89.2%,30.9% 96.2%,27.8% 83.3%,14.6% 85.4%,16.7% 72.2%,3.8% 69.1%,10.8% 57.8%,0.0% 50.0%,10.8% 42.2%,3.8% 30.9%,16.7% 27.8%,14.6% 14.6%,27.8% 16.7%,30.9% 3.8%,42.2% 10.8%,50.0% 0.0%,57.8% 10.8%,69.1% 3.8%,72.2% 16.7%,85.4% 14.6%,83.3% 27.8%,96.2% 30.9%,89.2% 42.2%)}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 8px var(--k),0 0 0 1px var(--k);background:radial-gradient(circle,#fff 0 13%,var(--k) 14% 17%,#0000 18%)}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co:not(:has(img)){background:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co>.i{opacity:0}.bunt.bunt.bunt.bunt.bunt .n-mz .n-co img{border-radius:50%}
+.bunt.bunt.bunt.bunt.bunt .n-mz .n-rb{background:var(--k);color:#fff}.bunt.bunt.bunt.bunt.bunt .n-mz .n-tr{background:#0c0c0c26;border-radius:12px;padding-left:14px;color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-mz .n-tr .i{color:inherit}.bunt.bunt.bunt.bunt.bunt .n-mz .n-tr .n-rb{color:#fff}.bunt.bunt.bunt.bunt.bunt .n-fo{height:8px;border-radius:4px;background:#0c0c0c33;overflow:hidden}.bunt.bunt.bunt.bunt.bunt .n-fo i{background:var(--k);border-radius:0}.bunt.bunt.bunt.bunt.bunt .n-mt{justify-content:flex-start;gap:4px}.bunt.bunt.bunt.bunt.bunt .n-mt .n-rb{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .n-mt .gr0{width:64px;height:50px;background:var(--k);color:#fff}
+.bunt.bunt.bunt.bunt.bunt .n-vr{height:50px;border-radius:12px;background:linear-gradient(90deg,var(--s-licht) var(--v),var(--f2) 0);font-weight:700}.bunt.bunt.bunt.bunt.bunt .n-vr .i{display:none}.bunt.bunt.bunt.bunt.bunt .n-vr :is(span,b){flex:0 1 auto;background:var(--k);color:#fff;border-radius:8px;padding:5px 10px}.bunt.bunt.bunt.bunt.bunt .n-vr b{flex:none}.bunt.bunt.bunt.bunt.bunt .n-mz .n-vr{background:linear-gradient(90deg,#fff var(--v),#0c0c0c33 0)}
+.bunt.bunt.bunt.bunt.bunt .n-chips{gap:4px}.bunt.bunt.bunt.bunt.bunt .n-chips button{border-radius:12px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .n-chips [aria-pressed=true]{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-mz .n-chips button{background:var(--k);color:#fff}.bunt.bunt.bunt.bunt.bunt .n-mz .n-chips [aria-pressed=true]{background:#fff;color:var(--k)}
+/* Knöpfe */
+.bunt.bunt.bunt.bunt.bunt .n-bt{border-radius:12px;background:var(--f2);font-weight:700;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-bt.an{background:var(--s-schalt);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-bt.heiss{background:var(--s-warn);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-gr .n-bt{background:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-gr .n-bt.heiss{background:var(--s-warn)}.bunt.bunt.bunt.bunt.bunt .n-gr .n-bt.an{background:var(--s-schalt)}.bunt.bunt.bunt.bunt.bunt .n-zw{gap:4px}
+.bunt.bunt.bunt.bunt.bunt .n-seg button{border-radius:12px;background:var(--f2);font-weight:700;text-align:center;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-seg button[aria-pressed=true]{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-seg.n-zwei{border-radius:16px;background:var(--f1);gap:4px}
+.bunt.bunt.bunt.bunt.bunt .n-schalter{border-radius:8px;background:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-schalter::after{border-radius:6px}.bunt.bunt.bunt.bunt.bunt [aria-checked=true] .n-schalter{background:var(--s-schalt)}.bunt.bunt.bunt.bunt.bunt [aria-checked=true] .n-schalter::after{background:#fff}.bunt.bunt.bunt.bunt.bunt .n-fv{gap:4px;margin:4px 0 14px}.bunt.bunt.bunt.bunt.bunt .n-fv button{border-radius:12px;border:0;width:52px;height:52px;box-shadow:none}.bunt.bunt.bunt.bunt.bunt .n-fv [aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--k),0 0 0 3px #fff}.bunt.bunt.bunt.bunt.bunt .n-wz{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .s-lacke button,.bunt.bunt.bunt.bunt.bunt .s-eigf{border-radius:12px;border:0}
+.neu.neu.bunt.bunt.bunt.bunt.bunt :is(.pill,.pill.ctl,.act,.room.note){border-radius:12px;box-shadow:none;background:var(--f2)}.neu.neu.bunt.bunt.bunt.bunt.bunt .act.blue{background:var(--s-licht);color:var(--k)}.neu.neu.bunt.bunt.bunt.bunt.bunt .act.orange{background:var(--s-warn);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .round{border-radius:12px}.wrap.neu.neu.bunt.bunt.bunt.bunt.bunt .pill:is(.amber,.blue,.green,.orange,.red){background:var(--f2)}
+/* Fenster */
+dialog.bunt.bunt.bunt.bunt.bunt:not(.idle,.ring,.n-voll,.alarm){border-radius:20px!important;background:var(--dicht);box-shadow:0 0 0 2px var(--f2),0 24px 70px #000c}dialog.bunt.bunt.bunt.bunt.bunt::backdrop{background:#000b}
+dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet{padding:0 8px 14px}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet .bar{padding:8px 0 10px 12px}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet .bar h2{font-size:25px;line-height:1.1}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet .bar .n-rb{width:46px;height:46px}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet .bar .n-rb:first-child{margin-left:-12px}
+dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet h3{margin:18px 12px 8px;font:900 18px/1.2 var(--s-schrift);letter-spacing:-.03em}dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-ko{margin:18px 0 8px}dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-ko>h3{margin:0 12px!important}dialog.bunt.bunt.bunt.bunt.bunt .sheet h3 small{letter-spacing:0;font-family:var(--ha-font-family-body,"Segoe UI"),system-ui,sans-serif}
+dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr.n-gr:not(.pad),dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr.n-gr.pad{background:var(--f1);border-radius:16px;padding:4px;box-shadow:none;gap:4px;margin:0 0 12px}dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr .n-gr.n-gr{padding:0;margin:0;background:none}
+dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.n-tr{min-height:58px;padding:6px 6px 6px 14px}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.n-tr>:is(.re,.i,.n-schalter,[role=switch]):last-child{margin-right:8px}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.n-tr>.n-rb+.n-rb{margin-left:-8px}
+dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.s-roll,dialog.bunt.bunt.bunt.bunt.bunt .n-gr>*>.s-roll{padding:6px 6px 6px 8px;gap:12px}dialog.bunt.bunt.bunt.bunt.bunt .s-pf{gap:4px}dialog.bunt.bunt.bunt.bunt.bunt .s-pf .n-rb{width:46px;height:46px}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.kein{padding:0;margin:0}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.kein .pill.pill.pill{border-radius:12px;background:var(--f2);padding:6px 6px 6px 14px;min-height:56px}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.kein .pill .track{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .n-gr>.kein{padding:0;margin:0}.bunt.bunt.bunt.bunt.bunt .n-gr>.kein .pill.pill.pill{border-radius:12px;background:var(--f2);padding:6px 6px 6px 14px;min-height:56px;font-weight:600}.bunt.bunt.bunt.bunt.bunt .kein .pill .track{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .kein .pill .fill{background:color-mix(in srgb,var(--s-schalt) 55%,#000)}.bunt.bunt.bunt.bunt.bunt .kein .pill .small{color:#fff}.bunt.bunt.bunt.bunt.bunt .kein .pill .round{background:var(--k)}
+dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-p{padding:0 12px 10px}dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.n-p{padding:10px}dialog.bunt.bunt.bunt.bunt.bunt .n-seg{gap:4px;padding:0 0 10px}dialog.bunt.bunt.bunt.bunt.bunt .pad .n-seg,dialog.bunt.bunt.bunt.bunt.bunt .n-gr>.n-seg,dialog.bunt.bunt.bunt.bunt.bunt .n-gr:not(.pad)>.n-seg{padding:0;margin:0}dialog.bunt.bunt.bunt.bunt.bunt .n-vr{height:52px;border-radius:12px}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet>.sub{padding:0 12px}dialog.bunt.bunt.bunt.bunt.bunt .s-ganz.s-roll{padding:6px 6px 6px 12px;margin-bottom:12px}
+dialog.bunt.bunt.bunt.bunt.bunt .month{background:var(--f1);border-radius:16px;box-shadow:none;padding:8px}.bunt.bunt.bunt.bunt.bunt .month .round{background:var(--f2);border-radius:12px}.bunt.bunt.bunt.bunt.bunt .day{border-radius:8px;width:auto;justify-self:stretch;margin:2px;font-weight:700}.bunt.bunt.bunt.bunt.bunt .day.today{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .day i b{background:var(--s-musik);border-radius:2px}.bunt.bunt.bunt.bunt.bunt .day.today i b{background:var(--k)}
+dialog.bunt.bunt.bunt.bunt.bunt :is(.todo-row,.wide .todo){border-radius:12px;background:var(--f2)}dialog.bunt.bunt.bunt.bunt.bunt .n-gk{background:var(--f2);border-radius:12px}dialog.bunt.bunt.bunt.bunt.bunt .s-fzb{height:180px;margin-bottom:8px}.bunt.bunt.bunt.bunt.bunt .n-pf{border-radius:12px;background:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-verl{border-radius:16px;background:var(--f1)}.bunt.bunt.bunt.bunt.bunt .sheet .s-karte.s-hhk{background:var(--f1)}
+dialog.bunt.bunt.bunt.bunt.bunt.n-voll:not(.idle){background:var(--grund,#0c0c0c);border-radius:0!important}.bunt.bunt.bunt.bunt.bunt .n-pl .n-co{border-radius:16px;box-shadow:none}dialog.bunt.bunt.bunt.bunt.bunt.n-voll:has(.n-pl){background:var(--s-musik);color:#0c0c0c}dialog.bunt.bunt.bunt.bunt.bunt.n-voll:has(.n-pl) :is(.bar h2,h3,p,small,.n-k){color:#0c0c0c}dialog.bunt.bunt.bunt.bunt.bunt.n-voll:has(.n-pl) .bar .n-rb.n-rb{background:#0c0c0c;color:#fff}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-gr.n-gr{background:none;padding:0}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-mt{justify-content:center;gap:6px}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-rb{background:#0c0c0c;color:#fff}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-vr{background:linear-gradient(90deg,#fff var(--v),#0c0c0c33 0)}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-chips button{background:#0c0c0c;color:#fff}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-pl .n-chips [aria-pressed=true]{background:#fff;color:#0c0c0c}dialog.bunt.bunt.bunt.bunt.bunt.n-voll .n-ps h3{font-size:clamp(30px,4.6vw,56px);line-height:1.02}.bunt.bunt.bunt.bunt.bunt .n-ps p{font-size:17px}.bunt.bunt.bunt.bunt.bunt .n-gro{border-radius:16px}.bunt.bunt.bunt.bunt.bunt .n-gro .n-live{border-radius:8px}.neu.ring.bunt.bunt.bunt.bunt.bunt:not(.alarm)[open]{background:var(--grund,#0c0c0c)}.bunt.bunt.bunt.bunt.bunt .n-kv .gross{border-radius:12px;font-weight:800;background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-kv .gross.heiss{background:var(--s-warn)}.bunt.bunt.bunt.bunt.bunt .n-kv .gross.an{background:var(--s-schalt)}
+.bunt.bunt.bunt.bunt.bunt :is(.new,.slide) input[type=text]{border-radius:12px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .new .act{border-radius:12px;font-weight:700}.bunt.bunt.bunt.bunt.bunt .todo i{border-radius:7px;border-width:3px;border-color:#fff}.bunt.bunt.bunt.bunt.bunt .todo.done i{background:var(--s-schalt);border-color:var(--s-schalt);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .todo-row{padding-right:6px}.bunt.bunt.bunt.bunt.bunt .n-tr>.auf{flex:1}.bunt.bunt.bunt.bunt.bunt .n-tw{border-radius:7px}
+.bunt.bunt.bunt.bunt.bunt .hours{gap:4px}.bunt.bunt.bunt.bunt.bunt .hours>div{border-radius:12px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .week>div{border:0;background:var(--f2);border-radius:12px;padding:12px 14px;margin-bottom:4px}
+dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr.n-mz.n-mz.n-mz{background:var(--s-musik);padding:16px}
+/* Warnungen */
+.bunt.bunt.bunt.bunt.bunt .s-alarm{background:#ff4b3a;color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-alarm.blau{background:#54c4ff}.bunt.bunt.bunt.bunt.bunt .s-alarm h1{font-weight:900;letter-spacing:-.04em;line-height:1.02;font-size:clamp(36px,7vw,76px)}.bunt.bunt.bunt.bunt.bunt .s-alarm :is(p,small){color:var(--k);opacity:1;font-weight:600}.bunt.bunt.bunt.bunt.bunt .s-puls,.bunt.bunt.bunt.bunt.bunt .blau .s-puls{background:var(--k);color:#fff;border-radius:28px}.bunt.bunt.bunt.bunt.bunt .s-puls::before,.bunt.bunt.bunt.bunt.bunt .s-puls::after{border-color:var(--k);border-radius:28px;border-width:5px}.bunt.bunt.bunt.bunt.bunt .s-kopfk .s-puls{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .s-at{gap:4px}.bunt.bunt.bunt.bunt.bunt .s-at button{border-radius:12px;background:#0c0c0c26;font-weight:800}.bunt.bunt.bunt.bunt.bunt .s-at .h1{background:var(--k);color:#fff}.bunt.bunt.bunt.bunt.bunt .s-ausser>div{border-radius:12px;background:#0c0c0c26}
+.bunt.bunt.bunt.bunt.bunt .s-streif{border-radius:12px;background:#ff4b3a;color:var(--k)}.bunt.bunt.bunt.bunt.bunt .s-streif.blau{background:#54c4ff}.bunt.bunt.bunt.bunt.bunt .s-streif.gut{background:var(--s-schalt)}.bunt.bunt.bunt.bunt.bunt .s-streif small{color:var(--k);font-weight:600}
+.tips.neu.bunt.bunt.bunt.bunt.bunt .tip{border-radius:16px;border:0;background:#262626;box-shadow:0 0 0 3px var(--c),0 14px 44px #000c}.tips.neu.bunt.bunt.bunt.bunt.bunt .tip>.i{border-radius:12px;width:46px;height:46px}.tips.neu.bunt.bunt.bunt.bunt.bunt .act.blue{background:var(--c);color:var(--k)}.tips.bunt.bunt.bunt.bunt.bunt{--k:#0c0c0c}
+/* Anordnen */
+.bunt.bunt.bunt.bunt.bunt .s-edl{border-radius:16px;background:var(--f2)}.bunt.bunt.bunt.bunt.bunt .s-bl.s-ed{border-radius:16px;border-color:#ffffff66;padding:8px}.bunt.bunt.bunt.bunt.bunt .s-raum>.grip.s-griff{background:var(--s-licht)}.edit.bunt.bunt.bunt.bunt.bunt .grip.s-griff.s-griff{border-radius:12px}.bunt.bunt.bunt.bunt.bunt .s-geist.s-geist{border-radius:16px;background:var(--f1)}
+/* Bewegung: Muster laufen nur, solange im Raum Licht an ist. Gestufte Schritte schonen schwache Tablets. */
+:is(.b-dr,.b-hd,.b-bo,.b-wi){transform-box:view-box;transform-origin:50% 50%}:is(.b-bz,.b-bu,.b-fu){transform-box:fill-box;transform-origin:center}.b-bo{transform-origin:50% 100%}
+.an .b-dr{animation:b-dr 40s steps(1000) infinite}.an .b-wl{animation:b-wl 7s steps(170) infinite}.an .b-wl.ru{animation-direction:reverse}.an .b-sl{animation:b-sl 5s steps(120) infinite}.an .b-hd{animation:b-hd 9s cubic-bezier(.7,0,.2,1) infinite}.an .b-bo{animation:b-bo 5s ease-in-out calc(var(--n)*.35s) infinite}.an .b-bu{animation:b-bu 4s ease-in-out calc(var(--n)*-1.1s) infinite}.an .b-gk{animation:b-gk 8s ease-in-out infinite}.an .b-wi{animation:b-wi 6s ease-in-out infinite}.an .b-fu{animation:b-fu 3.2s ease-in-out calc(var(--n)*-.7s) infinite}.an .b-pe{animation:b-pe 4.5s ease-in-out calc(var(--n)*-1.3s) infinite}.b-bz{animation:b-bz 6s infinite}
+@keyframes b-dr{to{transform:rotate(360deg)}}@keyframes b-wl{to{transform:translateX(56px)}}@keyframes b-sl{to{transform:translateX(25px)}}@keyframes b-hd{0%,38%{transform:none}50%,88%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}@keyframes b-bo{50%{transform:scale(1.07)}}@keyframes b-bu{50%{transform:translateY(-9px)}}@keyframes b-gk{0%,30%,100%{transform:none}38%,58%{transform:translateX(-8px)}66%,82%{transform:translate(-3px,-9px)}}@keyframes b-wi{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@keyframes b-fu{50%{transform:scale(.45)}}@keyframes b-pe{50%{transform:translateY(14px)}}@keyframes b-bz{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
+.b-r.an .b-mu>svg,.b-hero.an .b-mu>svg{animation:b-auf .6s cubic-bezier(.3,1.5,.5,1)}@keyframes b-auf{from{transform:scale(.55) rotate(-14deg)}}.bunt.bunt.bunt.bunt.bunt .n-mz.sp .n-co::before{animation:b-dr 24s steps(600) infinite}.bunt.bunt.bunt.bunt.bunt .n-mz.sp .n-co img{animation:b-dr 12s linear infinite}
+.bunt.bunt.bunt.bunt.bunt .s-seite{animation:b-rein .4s cubic-bezier(.2,.8,.2,1)}@keyframes b-rein{from{transform:translateY(16px);opacity:0}}.edit.bunt.bunt.bunt.bunt.bunt .s-seite{animation:none}
+.bg.calm+.bunt .b-mu *{animation-play-state:paused}.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *::before,.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *::after,.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *{animation:none!important}
+@container(max-width:1099px){.bunt.bunt.bunt.bunt.bunt .s-seite .s-haupt>aside>.s-bl:first-child>h2{margin-top:26px}}
+@container(max-width:760px){.bunt.bunt.bunt.bunt.bunt .s-gross:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}.bunt.bunt.bunt.bunt.bunt .s-kopf{gap:10px}.bunt.bunt.bunt.bunt.bunt .s-kopf h1{font-size:34px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal){display:flex;flex-wrap:wrap;gap:8px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal)>:first-child{flex:1 1 calc(100% - 60px);min-width:0;margin-bottom:6px}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-leute{order:2}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-ausk{order:3;flex:1 1 160px;width:auto;padding:0 12px;height:44px;margin:0}.bunt.bunt.bunt.bunt.bunt .n-av{width:44px;height:44px}.bunt.bunt.bunt.bunt.bunt .n-th{padding-bottom:16px}.bunt.bunt.bunt.bunt.bunt .b-hero .b-i{min-height:170px}.bunt.bunt.bunt.bunt.bunt .s-werte{grid-template-columns:repeat(3,1fr);gap:4px}.bunt.bunt.bunt.bunt.bunt .s-gross,.bunt.bunt.bunt.bunt.bunt .s-klein{gap:12px}.bunt.bunt.bunt.bunt.bunt .s-nk{padding:4px 10px 4px 4px}.bunt.bunt.bunt.bunt.bunt .s-nk .s-zahl{font-size:17px}.bunt.bunt.bunt.bunt.bunt .s-fgr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pf .n-rb,.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .s-pf .n-rb{border-radius:8px}.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .z>div:first-child{padding-left:6px}.bunt.bunt.bunt.bunt.bunt .s-fz{gap:8px}.bunt.bunt.bunt.bunt.bunt .s-fzb{height:88px}.bunt.bunt.bunt.bunt.bunt .b-schmal.s-kopf{flex-wrap:nowrap}}
+@media(max-width:600px){dialog.bunt.bunt.bunt.bunt.bunt:not(.idle,.ring,.n-voll,.alarm){border-radius:20px 20px 0 0!important}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet{padding:0 8px calc(14px + env(safe-area-inset-bottom))}}
+/* Aufgaben im Stil „Klassisch“ */
+.k-tun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.k-tun>.pill{padding:8px 9px 8px 0;gap:8px}.k-tun>.pill:not(:has(.k-t)){padding-left:18px}.k-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:46px;padding-left:18px;text-align:left}.k-t>.s-to{flex:none;width:auto;height:34px;margin:0 -3px}.k-tun .act{flex:none;min-height:46px;padding:0 17px;background:rgba(0,0,0,.3);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.k-tun .x{flex:1}
 `;
 
   // ---------------------------------------------------------------- Karte
@@ -3618,32 +3815,44 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
         background: "Hintergrund", background_palette: "Farbwelt", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
       };
-      const neu = { field: "style", value: "ruhig" }, alt = { field: "style", operator: "not_eq", value: "ruhig" }, wahl = (name, l, rest) => ({ name, ...rest, selector: { select: { mode: "dropdown", options: l.map(([value, x]) => ({ value, label: tr(x) })) } } });
-      Object.assign(labels, { waste_calendars: "Müllkalender", waste_off: "Nicht an die Müllabfuhr erinnern", style: "Stil", background_calm: "Hintergrund (Stil Sanft)", background_mood: "Farbstimmung", collect_quiet: "Ruhiges nicht in einer Zeile sammeln", shutter_view: "Anzeige der Rollläden", shutter_look: "Farbe der Rollläden", ...Object.fromEntries(Object.entries(WANN).map(([k, [n]]) => [`when_${k}`, n])) });
+      const neu = { field: "style", operator: "in", value: ["ruhig", "bunt"] }, sanft = { condition: "or", conditions: [{ field: "style", value: "ruhig" }, { field: "rooms_calm", operator: "exists" }] }, pop = { field: "style", value: "bunt" }, nichtbunt = { condition: "or", conditions: [{ field: "style", operator: "not_eq", value: "bunt" }, { field: "rooms_calm", operator: "exists" }, { field: "rooms_classic", operator: "exists" }] }, alt = { field: "style", operator: "not_in", value: ["ruhig", "bunt"] }, wahl = (name, l, rest) => ({ name, ...rest, selector: { select: { mode: "dropdown", options: l.map(([value, x]) => ({ value, label: tr(x) })) } } });
+      Object.assign(labels, { rooms_classic: "Diese Räume in „Klassisch“", rooms_calm: "Diese Räume in „Sanft“", rooms_pop: "Diese Räume in „Bunt“", pop_ground: "Grundfarbe", hide_tasks: "Aufgaben nicht zeigen", tasks_off: "Das nicht als Aufgabe zeigen", hide_plants: "Pflanzen nicht zeigen", pop_still: "Animationen ausschalten", pop_faces: "Gesichter statt Profilbilder", waste_calendars: "Müllkalender", waste_off: "Nicht an die Müllabfuhr erinnern", style: "Stil", background_calm: "Hintergrund (Stil Sanft)", background_mood: "Farbstimmung", collect_quiet: "Ruhiges nicht in einer Zeile sammeln", shutter_view: "Anzeige der Rollläden", shutter_look: "Farbe der Rollläden", ...Object.fromEntries(Object.entries(WANN).map(([k, [n]]) => [`when_${k}`, n])) });
+      const oder = (x, feld) => ({ condition: "or", conditions: [x, { field: feld, operator: "exists" }] }), bu = (visible) => [wahl("pop_ground", Object.entries(B_GRUND).map(([k, x]) => [k, x[0]]), { visible }), { name: "pop_still", visible, selector: { boolean: {} } }, { name: "pop_faces", visible, selector: { boolean: {} } }], nicht = (value) => ({ field: "style", operator: "not_eq", value });
       return {
         schema: [
-          { name: "style", selector: { select: { mode: "list", options: [{ value: "alt", label: tr("Klassisch"), description: tr("Das bisherige Aussehen, unverändert") }, { value: "ruhig", label: tr("Sanft"), description: tr("Ruhige Pastellfarben und gezeichnete Geräte") }] } } },
+          { name: "style", selector: { select: { mode: "list", options: [{ value: "alt", label: tr("Klassisch"), description: tr("Das bisherige Aussehen, unverändert") }, { value: "ruhig", label: tr("Sanft"), description: tr("Ruhige Pastellfarben und gezeichnete Geräte") }, { value: "bunt", label: tr("Bunt"), description: tr("Kräftige Farben und bewegte Muster auf dunklem Grund") }] } } },
           { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Ganzes Haus") }, { value: "room", label: tr("Ein Raum") }] } } },
           { name: "area", selector: { area: {} } },
           { type: "expandable", name: "", title: tr("Personalisieren (freiwillig)"), icon: "mdi:tune-variant", flatten: true, schema: [
             { type: "expandable", name: "", title: tr("Aussehen und Hintergrund"), icon: "mdi:palette", flatten: true, schema: [
               { name: "title", selector: { text: {} } },
               { name: "hide_greeting", selector: { boolean: {} } },
-              wahl("background_calm", GRUND.map(([k, n]) => [k, n]), { visible: neu }),
-              wahl("background_mood", Object.entries(STIMMUNG).map(([k, x]) => [k, x[0]]), { visible: neu }),
-              wahl("shutter_view", [["flaeche", "Fläche (runder Füllstand)"], ["saeule", "Säule (schmaler Füllstand)"], ["text", "Ohne Bild"], ["fenster", "Gezeichnetes Fenster"]], { visible: neu }),
-              wahl("shutter_look", [["hell", "Hell"], ["dunkel", "Dunkel"], ["holz", "Holz"]], { visible: neu }),
+              wahl("background_calm", GRUND.map(([k, n]) => [k, n]), { visible: sanft }),
+              wahl("background_mood", Object.entries(STIMMUNG).map(([k, x]) => [k, x[0]]), { visible: sanft }),
+              wahl("shutter_view", [["flaeche", "Fläche (runder Füllstand)"], ["saeule", "Säule (schmaler Füllstand)"], ["text", "Ohne Bild"], ["fenster", "Gezeichnetes Fenster"]], { visible: sanft }),
+              wahl("shutter_look", [["hell", "Hell"], ["dunkel", "Dunkel"], ["holz", "Holz"]], { visible: sanft }),
+              ...bu(oder(pop, "rooms_pop")),
               { name: "soft_look", visible: alt, selector: { boolean: {} } },
               { name: "background", visible: alt, selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
-              { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
+              { name: "background_image", visible: nichtbunt, selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
               { name: "background_palette", visible: alt, selector: { select: { mode: "dropdown", options: [{ value: "own", label: tr("Eigene Farben") }, { value: "nord", label: tr("Nordlicht") }, { value: "abend", label: tr("Abendrot") }, { value: "ozean", label: tr("Ozean") }, { value: "wald", label: tr("Wald") }, { value: "beere", label: tr("Beere") }, { value: "glut", label: tr("Glut") }] } } },
               { type: "grid", name: "", flatten: true, visible: alt, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
-              { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
-              { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_speed", visible: nichtbunt, selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_strength", visible: nichtbunt, selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
               { name: "background_angle", visible: alt, selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
-              { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_dim", visible: nichtbunt, selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
             ] },
-            { type: "expandable", name: "", title: tr("Startseite: Was ist zu sehen? (Stil Sanft)"), icon: "mdi:home-edit", flatten: true, visible: neu, schema: [
+            { type: "expandable", name: "rooms_group", title: tr("Eigener Stil für einzelne Räume"), icon: "mdi:floor-plan", flatten: true, visible: { field: "view", operator: "not_eq", value: "room" }, schema: [
+              { name: "rooms_classic", visible: { field: "style", operator: "in", value: ["ruhig", "bunt"] }, selector: { area: { multiple: true } } },
+              { name: "rooms_calm", visible: nicht("ruhig"), selector: { area: { multiple: true } } },
+              { name: "rooms_pop", visible: nicht("bunt"), selector: { area: { multiple: true } } },
+            ] },
+            { type: "expandable", name: "tasks_group", title: tr("Aufgaben und Pflanzen"), icon: "mdi:check-circle-outline", flatten: true, visible: alt, schema: [
+              { name: "hide_tasks", selector: { boolean: {} } },
+              { name: "tasks_off", selector: { select: { multiple: true, mode: "list", options: [["win", "Offene Fenster, Türen und Tore"], ["ger", "Geräte, die fertig sind oder Hilfe brauchen"], ["pfl", "Pflanzen, die Wasser brauchen"], ["muell", "Müllabfuhr"], ["tim", "Abgelaufene Timer"], ["akku", "Fast leere Akkus"]].map(([value, x]) => ({ value, label: tr(x) })) } } },
+              { name: "hide_plants", selector: { boolean: {} } },
+            ] },
+            { type: "expandable", name: "start_group", title: tr("Startseite: Was ist zu sehen? (Sanft und Bunt)"), icon: "mdi:home-edit", flatten: true, visible: neu, schema: [
               ...Object.keys(WANN).map((k) => wahl(`when_${k}`, [["always", "Immer"], ["key", "Nur wenn wichtig"], ["never", "Nie"]])),
               { name: "collect_quiet", selector: { boolean: {} } },
             ] },
@@ -3711,8 +3920,8 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
             ] },
             { type: "expandable", name: "", title: tr("Termine und Listen (nur Hausansicht)"), icon: "mdi:calendar-check", flatten: true, schema: [
               { name: "calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
-              { name: "waste_calendars", visible: neu, selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
-              { name: "waste_off", visible: neu, selector: { boolean: {} } },
+              { name: "waste_calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
+              { name: "waste_off", selector: { boolean: {} } },
               { name: "calendar_view", selector: { select: { mode: "dropdown", options: [{ value: "list", label: tr("Die nächsten fünf Termine") }, { value: "full", label: tr("Die nächsten fünf Termine mit Ort") }, { value: "next", label: tr("Nur der nächste Termin (kompakt)") }, { value: "month", label: tr("Ganzer Monat") }] } } },
               { name: "lists", selector: { entity: { filter: { domain: "todo" }, multiple: true, reorder: true } } },
               { name: "shopping_lists", selector: { entity: { filter: { domain: "todo" }, multiple: true } } },
@@ -3740,7 +3949,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => (WANN[s.name?.slice(5)] && s.name.startsWith("when_") ? tr("Wichtig heißt: {0}", tr(WANN[s.name.slice(5)][1])) : null) || tr(({ style: "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.", background_calm: "Nur im Stil „Sanft“.", shutter_view: "Ohne Auswahl: Fläche.", shutter_look: "Nur bei der Anzeige „Gezeichnetes Fenster“.", waste_calendars: "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.", waste_off: "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.", collect_quiet: "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.", no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => (WANN[s.name?.slice(5)] && s.name.startsWith("when_") ? tr("Wichtig heißt: {0}", tr(WANN[s.name.slice(5)][1])) : null) || tr(({ style: "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.", hide_tasks: "Sonst steht über der Hausansicht, was zu tun ist. Ohne Aufgaben ist dort nichts zu sehen.", rooms_pop: "Gilt, sobald du den Raum öffnest. Die Hausansicht bleibt einheitlich.", rooms_calm: "Gilt, sobald du den Raum öffnest. Die Hausansicht bleibt einheitlich.", pop_still: "Sonst bewegen sich die Muster, solange im Raum Licht an ist.", background_calm: "Nur im Stil „Sanft“.", shutter_view: "Ohne Auswahl: Fläche.", shutter_look: "Nur bei der Anzeige „Gezeichnetes Fenster“.", waste_calendars: "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.", waste_off: "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.", collect_quiet: "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.", no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -3802,7 +4011,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const blank = (id, name) => ({ cars: [], machines: [], id, name, scenes: [], lights: [], switches: [], covers: [], gates: [], climate: [], windows: [], detectors: [], robots: [], cameras: [], media: [], locks: [], alarms: [], more: [], helpers: [], air: [], batteries: [], sensors: [] });
       const rooms = new Map(Object.values(areas).map((a) => [a.area_id, Object.assign(blank(a.area_id, a.name), { area: a })]));
       const none = blank("", tr("Ohne Raum"));
-      this._plants = this._neu() ? this._nFindPflanzen(hide) : [];
+      this._plants = this._neuIrgend() || !this._config.hide_plants ? this._nFindPflanzen(hide) : [];
       for (const e of Object.values(entities)) {
         const id = e.entity_id, st = states[id];
         if (this._plants.length && e.platform === "blattwerk") continue; // Topffeuchte ist keine Raumluft
@@ -3853,7 +4062,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       this._index = { rooms, all, groups };
       const weather = Object.keys(states).filter((id) => id.startsWith("weather."));
       const cfg = Object.entries(this._config).filter(([k]) => !["type", "view", "area", "title", "hide", "hide_areas", "hide_cameras", "hide_cars", "cars", "hide_warnings", "show_people", "warn_off", "calendar_view", "list_view", "hide_media", "hide_offline", "offline_off", "hide_updates", "hide_machines", "no_popup_done", "no_popup_offline", "popup_updates", "charts", "charts_hours", "idle_after", "night_mode", "night_from", "night_to", "sound_bell", "sound_bell_file", "sound_warn", "sound_done", "sound_notice", "fitness_place", "fitness_area"].includes(k)).flatMap(([, v]) => list(v)).filter((v) => typeof v === "string");
-      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...[...this._machines.values()].flatMap((m) => [m.time, m.state]), ...weather, ...cfg, ...(this._config.show_people || this._neu() ? this._people() : []), ...this._plants.flatMap((p) => [p.state, p.moisture, p.next_watering])])].filter(Boolean);
+      this._watched = [...new Set([...all.flatMap((r) => [r.humidity, r.area?.temperature_entity_id, ...[...KINDS, "air", "batteries", "sensors"].flatMap((k) => r[k])]), ...inCar, ...[...this._machines.values()].flatMap((m) => [m.time, m.state]), ...weather, ...cfg, ...(this._config.show_people || this._neuIrgend() ? this._people() : []), ...this._plants.flatMap((p) => [p.state, p.moisture, p.next_watering])])].filter(Boolean);
     }
     // Ein Haushaltsgerät hat einen Sensor für die Restzeit und einen für den Zustand.
     _findMachines(hide) {
@@ -4120,7 +4329,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
     _now() { return this._time(new Date()); }
     _upName(id) { const a = this._s(id).attributes; return a.title || this._name(id); }
     _tipPut() {
-      this._tipBox.classList.toggle("neu", this._neu());
+      this._tipBox.classList.toggle("neu", this._neu()); this._tipBox.classList.toggle("bunt", this._bunt());
       const el = this._tipBox;
       morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].slice(-3).map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
       if (!el.showPopover) return;
@@ -4859,13 +5068,13 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const c = this._config, cals = list(c.calendars).filter((id) => this._s(id)), lists = list(c.lists).filter((id) => this._s(id));
       if (c.view !== "house" || !this.isConnected || !(cals.length + lists.length)) { clearInterval(this._feedTimer); this._feedTimer = null; return; }
       this._feedTimer ??= setInterval(() => { if (!document.hidden) this._feed(); }, 60000);
-      const now = Date.now(), key = cals.map((id) => `${id}${this._s(id).last_updated}`).join() + new Date().toDateString() + (this._neu() ? 60 : "");
+      const now = Date.now(), key = cals.map((id) => `${id}${this._s(id).last_updated}`).join() + new Date().toDateString() + (this._neuIrgend() ? 60 : "");
       if (cals.length && !this._evBusy) {
         const old = (v, k) => v?.key !== k || now - v.at > 9e5;
         if (c.calendar_view === "month") {
           const { days } = this._sheetDays(), k = key + this._iso(days[0]), end = new Date(days.at(-1)); end.setDate(end.getDate() + 1);
           if (old(this._monthEv, k)) this._loadEvents("_monthEv", cals, k, days[0], end);
-        } else if (old(this._events, key)) this._loadEvents("_events", cals, key, new Date(), new Date(now + (this._neu() ? 60 : 14) * 864e5));
+        } else if (old(this._events, key)) this._loadEvents("_events", cals, key, new Date(), new Date(now + (this._neuIrgend() ? 60 : 14) * 864e5));
       }
       for (const id of lists) { const l = this._lists.get(id); if (!l?.busy && (!l || l.seen !== this._s(id) && now - l.at > 1000 || now - l.at > 55000)) this._loadList(id); }
     }
@@ -5097,6 +5306,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const boxes = [], box = (kind, inner) => boxes.push([kind, `<section class="box" data-k="${kind}" ${this._spot(r.id, kind)}><h2>${icon(SECTION[kind][1], SECTION[kind][2])}${tr(SECTION[kind][0])}</h2><div class="stack" data-list="items:${esc(r.id)}:${kind}">${inner}</div></section>`]);
       for (const kind of ["scenes", "lights", "switches", "covers", "gates"]) if (r[kind].length) box(kind, r[kind].map((id) => this._item(kind, id, r)).join(""));
       if (r.cars.length) box("cars", this._sorted("cars", r.cars).map((id) => this._car(id)).join(""));
+      if (this._kPflanzen(r.id)) box("plants", this._kPflanzen(r.id));
       if (r.machines.length) box("machines", this._sorted("machines", r.machines).map((id) => this._machine(id)).join(""));
       const cl = r.climate.map((id) => [id, this._climate(id, r)]);
       if (r.air.length) {
@@ -5184,9 +5394,11 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const parts = [], part = (k, title, body, show = true) => { if (body) parts.push([k, `<section data-k="${esc(k)}">${show || this._edit ? `<h3>${esc(title)}</h3>` : ""}${body}</section>`]); };
       const wrapped = (cls, key, body) => body && `<div class="${cls}" data-list="${key}">${body}</div>`;
       if (c.show_people) part("people", tr("Personen"), wrapped("crowd", "people", this._sorted("people", this._people()).map((id) => this._person(id)).join("")), false);
+      part("tasks", tr("Aufgaben"), this._kTun(), false);
       part("top", tr("Überblick"), wrapped("top", "top", this._arrange("top", top)), false);
       part("cats", tr("Kategorien"), wrapped("cats", "cats", this._arrange("cats", cats)), false);
       part("machines", tr("Haushaltsgeräte"), wrapped("cats", "machines", this._sorted("machines", [...this._machines.keys()].filter((id) => this._machState(id) !== "idle")).map((id) => this._machine(id)).join("")));
+      part("plants", tr("Pflanzen"), wrapped("cats", "plants", this._kPflanzen()));
       const ticking = all.flatMap((r) => r.helpers).filter((id) => domain(id) === "timer" && ["active", "paused"].includes(this._s(id).state));
       part("timers", tr("Timer"), wrapped("cats", "timers", this._sorted("timers", ticking).map((id) => this._timer(id)).join("")));
       if (!c.hide_media) part("media", tr("Musik und TV"), wrapped("rooms", "media", this._sorted("media", med.filter((id) => this._busyMedia(id))).map((id) => this._media(id)).join("")));
@@ -5242,6 +5454,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
     }
     _viewPopup() {
       const neu = this._neu() ? this._nView(this._popup) : null; if (neu != null) return neu;
+      if (this._popup.kind === "plant") return this._kViewPflanze(this._popup.room);
       if (this._popup.kind === "start") return this._viewStart();
       if (this._popup.kind === "show") return this._viewShow();
       if (this._popup.kind === "showlist") return this._viewShowlist();
@@ -5283,8 +5496,8 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._shutResume(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
       const house = this._config.view === "house";
       if (house && !this._begun && this.isConnected) { this._begun = true; this._goStart(); }
-      const neu = this._neu(), offen = this._nOffen(), r = offen ? null : this._index.rooms.get(house ? this._room : this._config.area);
-      for (const el of [this._root, this._dlg, this._ringDlg, this._warnDlg]) el.classList.toggle("neu", neu);
+      const neu = this._neu(), bunt = this._bunt(), offen = this._nOffen(), r = offen ? null : this._index.rooms.get(house ? this._room : this._config.area);
+      for (const el of [this._root, this._dlg, this._ringDlg, this._warnDlg]) { el.classList.toggle("neu", neu); el.classList.toggle("bunt", bunt); el.classList.toggle("ruhe", bunt && (!!this._config.pop_still || this._eco > 0)); if (bunt) el.style.setProperty("--grund", (B_GRUND[this._config.pop_ground] || B_GRUND.schwarz)[1]); }
       this._inRoom = !!r;
       this._keepPlace();
       const html = r ? (neu ? this._nSeite(r) : this._viewRoom(r, house)) : house ? (neu ? this._nHaus() : this._viewHouse()) : `<p class="empty">${tr(this._config.area ? "Diesen Raum gibt es in Home Assistant nicht mehr. Wähle im Karteneditor einen anderen." : "Wähle im Karteneditor einen Raum aus.")}</p>`;
@@ -5309,7 +5522,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
         this._put(this._warnDlg, this._viewWarn());
         if (!this._warnDlg.open && this.isConnected) { this._warnDlg.showModal(); this._calmCheck(); }
       }
-      if (neu) { this._nNach(); this._nMuellLaden(); }
+      if (neu) this._nNach(); if (neu || !this._config.hide_tasks) this._nMuellLaden();
       this._camWatch(); this._feed(); this._extra();
     }
     // --- Blöcke im Raum gleichmäßig auf die Spalten verteilen.
@@ -6095,6 +6308,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
+      if (["s-ok", "s-undo", "s-giess"].includes(a) && this._nNeuKlick(a, v, x)) return;
       if (this._neu() && this._nClick(a, v, x, b)) return;
       switch (a) {
         case "room":
@@ -6294,6 +6508,12 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       return this._pending.get(id) ?? (on ? Math.max(1, Math.round((level || 255) / 2.55)) : 0);
     }
     _nDimmt(id) { return (this._s(id).attributes.supported_color_modes || []).some((m) => m !== "onoff"); }
+    // Farben eines Raums: hellste Lampe zuerst, dann die nächste mit anderer Farbe.
+    _nFarben(ids, glow) {
+      const on = ids.filter((id) => this._ok(id) && this._on(id)).sort((a, b) => this._nPct(b) - this._nPct(a)), f = (id) => { const t = this._tintNow(id); return !t ? "255,217,156" : glow && t[0] === "k" ? kelvin(Math.min(3000, Number(t.slice(1)))).join() : hell(t); };
+      const a = on.length ? f(on[0]) : "255,217,156", b = on.map(f).find((x) => x !== a);
+      return [a, b || a];
+    }
     _nLicht(id, room, o = {}) {
       const name = o.name ?? this._name(id, room), ic = o.ic || this._ic(id, "bulb"), k = `data-k="${esc(id)}"`;
       if (!this._ok(id)) return o.name != null ? `<div ${k} class="n-al">${icon(ic)}<span class="n-x">${tr("Nicht erreichbar")}</span></div>` : `<div class="n-lr" ${k}><button class="n-al off" ${this._nAt("info", id)}>${icon(ic)}<span class="n-x">${esc(name)}</span><span class="n-k">${tr("Nicht erreichbar")}</span></button></div>`;
@@ -6344,7 +6564,14 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const ids = this._nIds(kind, key), run = ids.map((id) => this._nFaehrt(id)), off = !ids.some((id) => this._ok(id));
       return ["open", "close"].map((x) => { const r = run.includes(x); return this._nRb(`${this._nAt("n-cov", key, r ? "stop" : x)} data-k="${x}" data-kind="${kind}"`, r ? "stop" : x === "open" ? "auf" : "zu", `${name}: ${tr(r ? "anhalten" : x === "open" ? "öffnen" : "schließen")}`, r ? "run" : "", off); }).join("");
     }
+    // Während der Fahrt die laufende Stellung, damit man im richtigen Moment anhalten kann
+    _nFahrText(ids) {
+      const l = ids.filter((id) => this._ok(id) && this._nFaehrt(id)); if (!l.length) return "";
+      const auf = this._nFaehrt(l[0]) === "open", v = l.map((id) => this._s(id).attributes.current_position).filter((p) => p != null);
+      return v.length ? tr(auf ? "Öffnet, {0} offen" : "Schließt, {0} offen", percent(Math.round(v.reduce((a, b) => a + b, 0) / v.length))) : tr(auf ? "Öffnet …" : "Schließt …");
+    }
     _nRollText(ids) {
+      if (ids.length === 1) { const f = this._nFahrText(ids); if (f) return f; }
       const ok = ids.filter((id) => this._ok(id)), open = ok.filter((id) => this._nPos(id) > 0), v = open.map((id) => this._nPos(id));
       if (!ok.length) return tr("Nicht erreichbar");
       if (ids.length === 1) return this._nPos(ids[0]) >= 100 ? tr("Offen") : v.length ? tr("{0} offen", percent(Math.round(v[0]))) : tr("Zu");
@@ -6441,7 +6668,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const name = this._name(id, room), tv = this._nTv(id), k = `data-k="${esc(id)}"`;
       if (!this._nLebt(id)) return this._nGr(this._nZeile(tv ? "tv" : "music", name, tr(this._ok(id) ? "Aus" : "Nicht erreichbar"), { at: this._nAt("info", id), ...(this._ok(id) && this._can(id, 128) && { x: this._nBt(this._nAt("media", id, "turn_on"), "power", tr("Einschalten"), "klein") }) }), "", id);
       const [title, who] = this._nTitel(id);
-      return `<div class="n-gr n-mz" ${k}><div class="n-mk"><button ${this._nPop("n-spielt", id)} aria-label="${esc(name)}: ${tr("groß anzeigen")}">${this._nBild(id)}<span class="n-x"><span class="n-v">${esc(title)}</span><span class="n-k">${esc([who, name].filter(Boolean).join(" · "))}</span></span></button>${this._can(id, 256) ? this._nRb(this._nAt("media", id, "turn_off"), "power", `${name}: ${tr("ausschalten")}`) : ""}</div>${this._nZeitbalken(id)}${this._nTasten(id)}${this._nLaut(id)}${this._nQuellen(id)}</div>`;
+      return `<div class="n-gr n-mz ${this._plays(id) ? "sp" : ""}" ${k}><div class="n-mk"><button ${this._nPop("n-spielt", id)} aria-label="${esc(name)}: ${tr("groß anzeigen")}">${this._nBild(id)}<span class="n-x"><span class="n-v">${esc(title)}</span><span class="n-k">${esc([who, name].filter(Boolean).join(" · "))}</span></span></button>${this._can(id, 256) ? this._nRb(this._nAt("media", id, "turn_off"), "power", `${name}: ${tr("ausschalten")}`) : ""}</div>${this._nZeitbalken(id)}${this._nTasten(id)}${this._nLaut(id)}${this._nQuellen(id)}</div>`;
     }
     _nSpielt(id) {
       if (!this._s(id) || !this._nLebt(id)) return this._sheet("spielt", [this._s(id) ? this._name(id) : "", "music"], this._s(id) ? this._nMusik(id) : "");
@@ -6884,8 +7111,71 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       }
     }
     // ================================================================ Stil „Sanft“
-    _neu() { return this._config?.style === "ruhig"; }
+    // Der Stil gilt für die ganze Karte, einzelne Räume dürfen davon abweichen.
+    _stil() {
+      const c = this._config || {}, id = c.view === "house" ? this._room : c.area;
+      if (id) for (const [k, s] of [["rooms_classic", "alt"], ["rooms_calm", "ruhig"], ["rooms_pop", "bunt"]]) if (list(c[k]).includes(id)) return s;
+      return c.style || "alt";
+    }
+    _neu() { return this._stil() !== "alt"; }
+    _bunt() { return this._stil() === "bunt"; }
+    _neuIrgend() { const c = this._config || {}; return (c.style || "alt") !== "alt" || list(c.rooms_calm).length > 0 || list(c.rooms_pop).length > 0; }
+    // Farbe und Muster eines Raums: erst nach dem Namen, der Rest der Reihe nach, was noch frei ist
+    _bRaum(r) {
+      let m = this._index.bunt;
+      if (!m) {
+        m = this._index.bunt = new Map(); const frei = Array.from({ length: Math.ceil((this._index.all.length + 6) / 6) * 6 }, (_, i) => i), nimm = (x, i) => { frei.splice(frei.indexOf(i), 1); m.set(x.id, i); };
+        for (const x of this._index.all) { const i = BUNT.findIndex((b) => b.re.test(x.name)), f = i < 0 ? null : frei.find((n) => n < 12 && n % 6 === i); if (f != null) nimm(x, f); }
+        for (const x of this._index.all) if (!m.has(x.id)) nimm(x, frei[0]);
+      }
+      const i = m.get(r?.id) ?? 0, b = BUNT[i % 6], runde = Math.floor(i / 6), [a, t] = runde % 2 ? b.g : b.f;
+      return { a, t, muster: (an, n = 0) => bSvg(b.m[(n + runde) % 3](an)) };
+    }
+    // --- Aufgaben und Pflanzen im Stil „Klassisch“
+    // Dieselben Aufgaben wie in den anderen Stilen, nur mit den Fenstern und Knöpfen von „Klassisch“.
+    _kAt(at) {
+      const [, v, x = ""] = /data-v="([^"]*)"(?: data-x="([^"]*)")?/.exec(at) || [], pop = (k, id = "") => `data-a="popup" data-v="${k}" data-x="${id}"`;
+      if (!/data-a="popup"/.test(at)) return at;
+      if (v === "n-mach") return `data-a="info" data-v="${esc(this._machines.get(x)?.state || x)}"`;
+      return v === "n-pflanze" ? pop("plant", x) : pop({ "n-sich": this._index.all.some((r) => r.gates.some((id) => this._isOpen(id))) ? "gates" : "locks", "n-robot": "robots", "n-akku": "batteries" }[v] || v, v.startsWith("n-") ? "" : x);
+    }
+    _kTun() {
+      if (this._config.hide_tasks) return "";
+      const l = this._nAufgaben(), ton = { warn: "orange", rot: "red", roll: "blue", schalt: "green", licht: "amber" };
+      if (!l.length) return this._edit ? `<div class="k-tun"><div class="pill">${icon("check", "green")}<span class="x"><span>${tr("Aufgaben")}</span><b>${tr("Alles erledigt")}</b></span></div></div>` : "";
+      return `<div class="k-tun">${l.map(([k, ic, f, a, b, at, ok, wort]) => {
+        if (this._fert.has(k)) return `<div class="pill weg" data-k="${esc(k)}">${icon("check", "green")}<span class="x"><span>${tr("Erledigt")}</span><b>${esc(a)}</b></span><button class="act" data-a="s-undo" data-v="${esc(k)}">${tr("Rückgängig")}</button></div>`;
+        const kopf = `${k === "muell" ? ic : icon(ic[0] === "<" ? "window" : ic, ton[f])}<span class="x"><b>${esc(a)}</b>${b ? `<span>${esc(b)}</span>` : ""}</span>`;
+        return `<div class="pill ${ton[f]}" data-k="${esc(k)}">${at ? `<button class="k-t" ${this._kAt(at)}>${kopf}</button>` : `<div class="k-t">${kopf}</div>`}${ok ? `<button class="act" data-a="s-ok" data-v="${esc(k)}" aria-label="${esc(a)}: ${tr(wort || "Erledigt")}">${tr(wort || "Erledigt")}</button>` : ""}</div>`;
+      }).join("")}</div>`;
+    }
+    _kPflanze(p) {
+      const f = this._nFeucht(p), z = this._s(p.state)?.state;
+      return this._pill({ tone: z === "thirsty" ? "orange" : "", ic: "leaf", icTone: z === "thirsty" ? "orange" : z === "check" ? "red" : "green", small: [p.name, f != null && tr("{0} feucht", percent(f))].filter(Boolean).join(" · "), big: this._nPflText(p), act: "popup", id: "plant", x: p.id, k: p.id });
+    }
+    _kPflanzen(room) { const l = this._config.hide_plants ? [] : this._plants.filter((p) => room == null || p.room === room); return l.map((p) => this._kPflanze(p)).join(""); }
+    _kViewPflanze(id) {
+      const p = this._plants.find((x) => x.id === id); if (!p) return this._sheet("plant", ["Pflanzen", "leaf", "green"], "");
+      const f = this._nFeucht(p), ent = p.moisture || p.state;
+      return this._sheet(`plant-${id}`, [p.name, "leaf", "green"], `<div class="pair wide">${this._pill({ ic: "drop", icTone: "blue", small: f == null ? tr("Pflanzen") : tr("{0} feucht", percent(f)), big: this._nPflText(p), act: "info", id: ent, extra: p.moisture ? this._curve(p.moisture) : "" })}${this._hass.areas[p.room] ? this._pill({ ic: "home", small: tr("Standort"), big: this._hass.areas[p.room].name }) : ""}</div>${p.watered ? `<div class="acts" style="margin-top:14px"><button class="act blue" data-a="s-giess" data-v="${esc(p.watered)}">${icon(this._ran === p.watered ? "check" : "drop")}${tr("Gegossen")}</button></div>` : ""}`);
+    }
+    _bHex(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(); }
+    _bKarte(r) {
+      const on = r.lights.some((id) => this._on(id)), [text, warm] = this._nStatus(r), t = this._temp(r), z = r.covers.filter((id) => this._ok(id)), f = this._bRaum(r);
+      const roll = !r.covers.length ? "" : r.covers.length === 1 ? this._nRollZeile(r.covers[0]) : `<div class="s-roll" data-k="roll"><button class="s-fbt" ${this._nPop("n-rollo", r.id)} aria-label="${esc(r.name)}: ${tr("Rollläden")}">${r.covers.slice(0, 2).map((id) => this._nFen(id)).join("")}</button><span>${esc(this._nFahrText(z) || this._nRollText(r.covers))}</span><div class="s-pf">${this._nPfeile("covers", r.id, r.name)}</div></div>`;
+      return `<article class="s-raum b-r ${on ? "an" : ""} ${r.lights.length ? "" : "ohne"}" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="rm"' : ""} style="--a:${f.a};--t:${f.t}"><button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div class="b-o" data-k="o"><div class="b-mu">${f.muster(on)}</div><div class="b-i"><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text || (r.lights.length ? tr(on ? "Licht an" : "Licht aus") : ""))}</small></div><span class="s-zahl">${t == null ? "" : `${this._num(t)}°`}</span></div>${r.lights.length ? `<button class="n-rb s-pw geht" ${this._nAt(on ? "lightsoff" : "lightson", r.id)} aria-label="${esc(r.name)}: ${tr(on ? "Licht aus" : "Licht wieder an")}">${icon("power")}</button>` : ""}</div>${r.lights.length ? `<div class="geht" data-k="li">${this._nRaumLicht(r)}</div>` : ""}${roll && `<div class="geht" data-k="ro">${roll}</div>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
+    }
+    _bHero(r, sub) {
+      const on = r.lights.some((id) => this._on(id)), [text, warm] = this._nStatus(r), t = this._temp(r), f = this._bRaum(r), haus = this._config.view === "house";
+      const kopf = this._nKopf(esc(haus ? this._config.title || tr("Zuhause") : ""), [], haus).replace("<h1>", '<b class="b-zu">').replace("</h1>", "</b>");
+      return `${kopf.replace('class="s-kopf"', 'class="s-kopf b-schmal"')}<section class="b-hero ${on ? "an" : ""} ${r.lights.length ? "" : "ohne"}" data-k="hero" style="--a:${f.a};--t:${f.t}"><div class="b-mu">${[0, 1, 2].map((n) => f.muster(on, n)).join("")}</div><div class="b-i"><div><h1>${esc((this._config.view === "room" && this._config.title) || r.name)}</h1><small class="${warm ? "off" : ""}">${esc([text || (r.lights.length ? tr(on ? "Licht an" : "Licht aus") : ""), sub].filter(Boolean).join(", "))}</small></div><span class="s-zahl">${t == null ? "" : `${this._num(t)}°`}</span>${r.lights.length ? `<button class="n-rb s-pw" ${this._nAt(on ? "lightsoff" : "lightson", r.id)} aria-label="${esc(r.name)}: ${tr(on ? "Licht aus" : "Licht wieder an")}">${icon("power")}</button>` : ""}</div></section>`;
+    }
     async _nGrund() {
+      if (this._bunt()) {
+        const f = (B_GRUND[this._config.pop_ground] || B_GRUND.schwarz)[1], key = `bunt|${f}`; if (key === this._bgKey || !this.isConnected) return;
+        this._bgKey = key; this._bgStop?.(); this._bgStop = null; this._bg.hidden = false; this._bg.classList.remove("xmas", "strong"); this._bg.classList.add("leise"); this._bg.replaceChildren();
+        const view = document.createElement("div"); view.className = "view"; view.style.background = f; this._bg.append(view); return;
+      }
       const c = this._config, art = GRUND.some(([k]) => k === c.background_calm) ? c.background_calm : "schein", mood = STIMMUNG[c.background_mood] ? c.background_mood : "nacht", st = STIMMUNG[mood].slice(1), key = `ruhig|${art}|${mood}`;
       if (key === this._bgKey || !this.isConnected) return;
       this._bgKey = key; this._bgStop?.(); this._bgStop = null;
@@ -6903,7 +7193,9 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const S = 0.4 + (s / 100) * 0.5, L = 0.84 - (s / 100) * 0.13, a = S * Math.min(L, 1 - L), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
       return [f(0), f(8), f(4)].join();
     }
-    _nHell(id) { return this._nPastell(this._tintNow(id)); }
+    _nHell(id) {
+      if (this._bunt()) { const t = this._tintNow(id), [h, s] = t.slice(1).split(",").map(Number); if (t[0] === "h" && s > 25) return echt(`h${h},${Math.min(90, s)}`).join(); return this._bHex(this._bRaum(this._index.all.find((r) => r.lights.includes(id))).a); }
+      return this._nPastell(this._tintNow(id)); }
     _nFarben(ids) {
       const on = ids.filter((id) => this._ok(id) && this._on(id)).sort((a, b) => this._nPct(b) - this._nPct(a)), a = on.length ? this._nHell(on[0]) : "240,207,138";
       return [a, on.map((id) => this._nHell(id)).find((x) => x !== a) || a];
@@ -6931,6 +7223,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
     }
     // --- Rollläden als Fenster mit Landschaft
     _nFen(id, g) {
+      if (this._bunt()) return `<span class="b-gl ${g ? "gr" : ""}" style="--z:${Math.round(100 - this._nPos(id))}%"><i></i></span>`;
       const w = this._config.shutter_view, art = ["saeule", "text", "fenster"].includes(w) ? w : "flaeche", z = Math.round(100 - this._nPos(id));
       if (art === "text") return g ? "" : `<span class="s-rt">${icon("blind")}</span>`;
       if (art === "saeule" || art === "flaeche") return `<span class="s-r${art[0]} ${g ? "gr" : ""}" style="--z:${z}%"><i></i></span>`;
@@ -7057,10 +7350,10 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const menu = this._edit ? "" : `<div class="s-mm" data-k="mm"><button class="n-rb" ${this._nAt("s-menue")} aria-label="${tr("Mehr")}" aria-expanded="${!!this._menue}">${icon("dots3")}</button>${this._menue ? `<div class="s-menu">${this._mayEdit() ? it(this._nAt("n-ordnen"), "move", "Anordnen", "Alles verschieben, ein- und ausblenden") + (haus ? it(this._nPop("n-werte"), "tune", "Werte auswählen", "Draußen, Solar, Speicher und mehr") : "") : ""}${it(this._nPop("n-toene"), "bell", "Töne", "Klingelton und Lautstärke")}${it(this._nPop("n-anpassen"), "home", "Dieses Gerät", "Klingelfenster, Startseite, Effekte")}</div>` : ""}</div>`;
       return `<header class="s-kopf" data-k="kopf">${back && !this._edit ? this._nRb(`${this._nAt("back")} data-k="zur"`, "back", tr("Zurück zur Hausübersicht")) : ""}<div data-k="t"><h1>${title}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${ppl.length && !this._edit ? `<button class="s-leute" data-k="leute" ${this._nPop("n-personen")} aria-label="${tr("Personen")}">${[...ppl].sort((a, b) => (this._s(b).state === "home") - (this._s(a).state === "home")).slice(0, 5).map((id) => this._nAvatar(id)).join("")}</button>` : ""}${this._nAusk(r ? r.id : "*", lights)}${menu}</header>`;
     }
-    _nAvatar(id) { const s = this._s(id), pic = s.attributes.entity_picture, i = this._people().indexOf(id); return `<span class="n-av ${s.state === "home" ? "" : "weg"}" style="--c:${["#f0cf8a", "#a9c8ec", "#c5b8ea", "#a8d8bd", "#efb0a6"][Math.max(0, i) % 5]}">${pic ? `<img src="${esc(this._hass.hassUrl?.(pic) ?? pic)}" alt="" draggable="false">` : esc(this._name(id).slice(0, 1).toUpperCase())}</span>`; }
+    _nAvatar(id) { const s = this._s(id), pic = s.attributes.entity_picture, i = this._people().indexOf(id); if (this._bunt() && (!pic || this._config.pop_faces)) return `<span class="n-av b-ge ${s.state === "home" ? "" : "weg"}">${bGesicht(["#ffd900", "#54c4ff", "#ff8fc7", "#1fc46b", "#ff8a3d"][Math.max(0, i) % 5], s.state === "home")}</span>`; return `<span class="n-av ${s.state === "home" ? "" : "weg"}" style="--c:${["#f0cf8a", "#a9c8ec", "#c5b8ea", "#a8d8bd", "#efb0a6"][Math.max(0, i) % 5]}">${pic ? `<img src="${esc(this._hass.hassUrl?.(pic) ?? pic)}" alt="" draggable="false">` : esc(this._name(id).slice(0, 1).toUpperCase())}</span>`; }
     // --- Aufgaben. [Schlüssel, Symbol oder Bild, Farbe, Titel, Text, Ziel, was „Erledigt“ tut, Beschriftung]
     _nAufgaben() {
-      const all = this._index.all, out = [], seit = (id) => tr("seit {0}", this._nSeit(this._s(id).last_changed)), an = (k) => this._ui(`m:${k}`) !== false;
+      const all = this._index.all, out = [], seit = (id) => tr("seit {0}", this._nSeit(this._s(id).last_changed)), an = (k) => this._ui(`m:${k}`) !== false && (this._neu() || !list(this._config.tasks_off).includes(k));
       const offen = all.map((r) => [r, r.windows.filter((id) => this._on(id))]).filter(([, l]) => l.length);
       if (an("win")) {
         if (offen.length > 3) out.push(["win", "window", "warn", tr("{0} Fenster/Türen offen", offen.reduce((s, [, l]) => s + l.length, 0)), offen.map(([r]) => r.name).join(", "), this._nPop("windows")]);
@@ -7085,7 +7378,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       const l = this._nAufgaben(), fert = this._fert;
       const row = ([k, ic, f, a, b, at, ok, wort]) => {
         if (fert.has(k)) return `<div class="weg" data-k="${esc(k)}"><div class="s-haken">${icon("check")}</div><span><b>${esc(a)}</b><small>${tr("Erledigt")}</small></span><button class="s-pille" ${this._nAt("s-undo", k)}>${tr("Rückgängig")}</button></div>`;
-        return `<div data-k="${esc(k)}"><button class="s-tz" ${at}>${ic[0] === "<" ? ic : `<span class="s-ti" style="--c:var(--s-${f})">${icon(ic)}</span>`}<span><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span></button>${ok ? `<button class="s-pille hell" ${this._nAt("s-ok", k)} aria-label="${esc(a)}: ${tr(wort || "Erledigt")}">${tr(wort || "Erledigt")}</button>` : ""}</div>`;
+        return `<div data-k="${esc(k)}" style="--c:var(--s-${f})"><button class="s-tz" ${at}>${ic[0] === "<" ? ic : `<span class="s-ti" style="--c:var(--s-${f})">${icon(ic)}</span>`}<span><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span></button>${ok ? `<button class="s-pille hell" ${this._nAt("s-ok", k)} aria-label="${esc(a)}: ${tr(wort || "Erledigt")}">${tr(wort || "Erledigt")}</button>` : ""}</div>`;
       };
       return `<section class="s-karte s-tun" aria-label="${tr("Aufgaben")}">${l.length ? l.map(row).join("") : `<div data-k="leer"><div class="s-haken">${icon("check")}</div><span><b>${tr("Alles erledigt")}</b></span></div>`}</section>`;
     }
@@ -7093,7 +7386,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
     _nErledigt(k) {
       const x = this._nAufgaben().find((t) => t[0] === k); if (!x?.[6] || this._fert.has(k)) return;
       this._fert.set(k, setTimeout(async () => {
-        const el = [...this._root.querySelectorAll(".s-tun>.weg")].find((e) => e.dataset.k === k);
+        const el = [...this._root.querySelectorAll(".s-tun>.weg,.k-tun>.weg")].find((e) => e.dataset.k === k);
         if (el && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
           const w = el.offsetWidth, h = el.offsetHeight, voll = w > el.parentElement.clientWidth - 4, o = { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" };
           const a = voll ? el.animate([{ height: `${h}px`, minHeight: `${h}px`, opacity: 1 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, opacity: 0 }], o) : el.animate([{ flexGrow: 0, flexBasis: `${w}px`, minWidth: 0, opacity: 1 }, { opacity: 0, offset: 0.5 }, { flexGrow: 0, flexBasis: "0px", minWidth: 0, paddingLeft: 0, paddingRight: 0, opacity: 0 }], o);
@@ -7130,13 +7423,14 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       return l.length ? `${this._nH(g.name)}<div data-etage="${esc(g.key)}">${gross.length ? `<div class="s-gross" data-k="gr">${gross.map((r) => this._nKarte(r)).join("")}</div>` : ""}${klein.length ? `<div class="s-klein" data-k="kl">${klein.map((r) => this._nKlein(r)).join("")}</div>` : ""}</div>` : "";
     }
     _nKarte(r) {
+      if (this._bunt()) return this._bKarte(r);
       const on = r.lights.filter((id) => this._on(id)), [text, warm] = this._nStatus(r), t = this._temp(r), f = on.length ? this._nFarben(r.lights)[0] : "", z = r.covers.filter((id) => this._ok(id));
-      const roll = !r.covers.length ? "" : r.covers.length === 1 ? this._nRollZeile(r.covers[0]) : `<div class="s-roll" data-k="roll"><button class="s-fbt" ${this._nPop("n-rollo", r.id)} aria-label="${esc(r.name)}: ${tr("Rollläden")}">${r.covers.slice(0, 2).map((id) => this._nFen(id)).join("")}</button><span>${esc(z.some((id) => this._nFaehrt(id)) ? tr("fährt gerade") : this._nRollText(r.covers))}</span><div class="s-pf">${this._nPfeile("covers", r.id, r.name)}</div></div>`;
+      const roll = !r.covers.length ? "" : r.covers.length === 1 ? this._nRollZeile(r.covers[0]) : `<div class="s-roll" data-k="roll"><button class="s-fbt" ${this._nPop("n-rollo", r.id)} aria-label="${esc(r.name)}: ${tr("Rollläden")}">${r.covers.slice(0, 2).map((id) => this._nFen(id)).join("")}</button><span>${esc(this._nFahrText(z) || this._nRollText(r.covers))}</span><div class="s-pf">${this._nPfeile("covers", r.id, r.name)}</div></div>`;
       return `<article class="s-karte s-raum" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="rm"' : ""} style="${f ? `background:linear-gradient(200deg,rgba(${f},.22),transparent 62%),var(--s-karte)` : ""}"><button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div class="o"><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text)}</small></div>${t == null ? "" : `<span class="s-zahl">${this._num(t)}°</span>`}${r.lights.length ? `<button class="n-rb s-pw geht ${on.length ? "an" : ""}" style="${f ? `--pf:rgb(${f})` : ""}" ${this._nAt(on.length ? "lightsoff" : "lightson", r.id)} aria-label="${esc(r.name)}: ${tr(on.length ? "Licht aus" : "Licht wieder an")}">${icon("power")}</button>` : ""}</div>${r.lights.length ? `<div class="geht">${this._nRaumLicht(r)}</div>` : ""}${roll && `<div class="geht">${roll}</div>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
     }
     _nKlein(r) {
       const t = this._temp(r); let [text, warm] = this._nStatus(r); if (!text) { const x = r.gates[0] ? this._coverText(r.gates[0]) : r.robots[0] ? this._robotText(r.robots[0]) : r.cars[0] ? this._cars.get(r.cars[0]).name : ""; text = x; }
-      return `<article class="s-karte s-nk s-raum" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="nb"' : ""}><button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text)}</small></div>${t == null ? "" : `<span class="s-zahl">${this._num(t)}°</span>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
+      return `<article class="s-karte s-nk s-raum" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="nb"' : ""}>${this._bunt() ? `<div class="b-mu">${this._bRaum(r).muster(true)}</div>` : ""}<button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text)}</small></div>${t == null ? "" : `<span class="s-zahl">${this._num(t)}°</span>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
     }
     // --- Liste „Im ganzen Haus“. Steht ein Bereich schon selbst auf der Seite, braucht er keine Zeile.
     _nHausliste() {
@@ -7283,7 +7577,7 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
       if (!def[0].length) def[0] = def[1].splice(0, Math.ceil(def[1].length / 2));
       const key = `cols:${r.id}:s`, plan = this._nPlan(key, def), bl = (k) => { const [, title, cls, h, extra] = T.get(k); return this._nBlock(key, k, title, `<div class="s-h">${this._nH(title)}${this._edit ? "" : extra}</div><div class="${cls}">${h}</div>`); };
       const g = this._index.groups.find((x) => x.rooms.includes(r)), sub = [g && this._index.groups.length > 1 && g.name, this._temp(r) != null && `${this._num(this._temp(r))}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(", ");
-      return `<div class="s-seite" data-k="r-${esc(r.id)}">${this._nStreifen()}${this._nKopf(esc((this._config.view === "room" && this._config.title) || r.name), r.lights, this._config.view === "house", sub)}${this._edit ? "" : this._nHin(r)}${this._nLeisteEd()}${alle.length ? `<div class="s-zwei ${plan[1].length ? "" : "ein"}" data-k="zwei"><div data-col="0" data-k="c0">${plan[0].map(bl).join("")}</div><div data-col="1" data-k="c1">${plan[1].map(bl).join("")}</div></div>` : `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
+      return `<div class="s-seite" data-k="r-${esc(r.id)}">${this._nStreifen()}${this._bunt() && !this._edit ? this._bHero(r, r.humidity && this._ok(r.humidity) ? tr("{0} Feuchte", this._val(r.humidity, 0)) : "") : this._nKopf(esc((this._config.view === "room" && this._config.title) || r.name), r.lights, this._config.view === "house", sub)}${this._edit ? "" : this._nHin(r)}${this._nLeisteEd()}${alle.length ? `<div class="s-zwei ${plan[1].length ? "" : "ein"}" data-k="zwei"><div data-col="0" data-k="c0">${plan[0].map(bl).join("")}</div><div data-col="1" data-k="c1">${plan[1].map(bl).join("")}</div></div>` : `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
     }
     _nHin(r) {
       const l = r.windows.filter((id) => this._on(id)); if (!l.length) return "";
