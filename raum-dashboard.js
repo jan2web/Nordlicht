@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.4
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.5
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -328,6 +328,24 @@
       "Die Alarmanlage hat ausgelöst.": "The alarm system has been triggered.",
       "Wasser ist abgestellt": "Water is shut off",
       "Hauptwasser abstellen": "Shut off main water",
+      "Alle Termine": "All events",
+      "bis {0}": "until {0}",
+      "Müll rausstellen": "Put the bins out",
+      "{0} rausstellen": "Put out: {0}",
+      "Abholung heute": "collection today",
+      "Abholung morgen": "collection tomorrow",
+      "Müllabfuhr": "Waste collection",
+      "Müllkalender": "Waste calendars",
+      "Nicht an die Müllabfuhr erinnern": "No waste collection reminders",
+      "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.": "Usually not needed: Nordlicht recognises events such as paper bin, general waste or recycling in your calendars by itself. In a calendar you select here, every event counts as a collection.",
+      "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.": "Otherwise the collection appears in your tasks from the afternoon before.",
+      "Anzeige der Rollläden": "Blind display",
+      "Fläche (runder Füllstand)": "Area (round fill level)",
+      "Säule (schmaler Füllstand)": "Column (narrow fill level)",
+      "Ohne Bild": "No picture",
+      "Gezeichnetes Fenster": "Drawn window",
+      "Ohne Auswahl: Fläche.": "If nothing is selected: area.",
+      "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Only for the “Drawn window” display.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
       "Start auf diesem Gerät": "Start on this device",
       "Start": "Start",
@@ -1202,6 +1220,24 @@
       "Die Alarmanlage hat ausgelöst.": "Le système d’alarme s’est déclenché.",
       "Wasser ist abgestellt": "L’eau est coupée",
       "Hauptwasser abstellen": "Couper l’eau générale",
+      "Alle Termine": "Tous les événements",
+      "bis {0}": "jusqu’au {0}",
+      "Müll rausstellen": "Sortir les poubelles",
+      "{0} rausstellen": "À sortir : {0}",
+      "Abholung heute": "collecte aujourd’hui",
+      "Abholung morgen": "collecte demain",
+      "Müllabfuhr": "Collecte des déchets",
+      "Müllkalender": "Calendriers des déchets",
+      "Nicht an die Müllabfuhr erinnern": "Pas de rappel pour les déchets",
+      "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.": "En général inutile : Nordlicht reconnaît lui-même les événements comme ordures ménagères ou bac jaune dans tes calendriers. Dans un calendrier choisi ici, chaque événement compte comme une collecte.",
+      "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.": "Sinon, la collecte apparaît dans les tâches dès l’après-midi précédent.",
+      "Anzeige der Rollläden": "Affichage des volets",
+      "Fläche (runder Füllstand)": "Surface (niveau rond)",
+      "Säule (schmaler Füllstand)": "Colonne (niveau étroit)",
+      "Ohne Bild": "Sans image",
+      "Gezeichnetes Fenster": "Fenêtre dessinée",
+      "Ohne Auswahl: Fläche.": "Sans choix : surface.",
+      "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Uniquement avec l’affichage « Fenêtre dessinée ».",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
       "Start auf diesem Gerät": "Démarrage sur cet appareil",
       "Start": "Démarrage",
@@ -2076,6 +2112,24 @@
       "Die Alarmanlage hat ausgelöst.": "Het alarmsysteem is afgegaan.",
       "Wasser ist abgestellt": "Water is afgesloten",
       "Hauptwasser abstellen": "Hoofdkraan afsluiten",
+      "Alle Termine": "Alle afspraken",
+      "bis {0}": "tot {0}",
+      "Müll rausstellen": "Afval buitenzetten",
+      "{0} rausstellen": "Buitenzetten: {0}",
+      "Abholung heute": "ophalen vandaag",
+      "Abholung morgen": "ophalen morgen",
+      "Müllabfuhr": "Afvalinzameling",
+      "Müllkalender": "Afvalkalenders",
+      "Nicht an die Müllabfuhr erinnern": "Niet aan de afvalinzameling herinneren",
+      "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.": "Meestal niet nodig: Nordlicht herkent afspraken zoals restafval, gft of oud papier zelf in je agenda’s. In een agenda die je hier kiest, telt elke afspraak als ophaalmoment.",
+      "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.": "Anders staat het ophalen vanaf de middag ervoor bij de taken.",
+      "Anzeige der Rollläden": "Weergave van de rolluiken",
+      "Fläche (runder Füllstand)": "Vlak (rond niveau)",
+      "Säule (schmaler Füllstand)": "Kolom (smal niveau)",
+      "Ohne Bild": "Zonder afbeelding",
+      "Gezeichnetes Fenster": "Getekend raam",
+      "Ohne Auswahl: Fläche.": "Zonder keuze: vlak.",
+      "Nur bei der Anzeige „Gezeichnetes Fenster“.": "Alleen bij de weergave ‘Getekend raam’.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
       "Start auf diesem Gerät": "Start op dit apparaat",
       "Start": "Start",
@@ -3172,6 +3226,11 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
   // Hintergründe und Farbstimmungen gehören zum Stil: a und b sind das Licht, c der Grund.
   const GRUND = [["schein", "Lichtschein"], ["satin", "Satin"], ["nebel", "Nebelhügel"], ["bogen", "Horizont"], ["aquarell", "Aquarell"], ["still", "Unbewegt"]];
   const STIMMUNG = { nacht: ["Nachtblau", "#2b3a52", "#3a3150", "#0f1219"], rose: ["Rosé", "#573641", "#3d2e4c", "#141015"], salbei: ["Salbei", "#2d4a41", "#2a3d4d", "#0e1413"], sand: ["Sand", "#58462f", "#4a3530", "#14110e"], graphit: ["Graphit", "#363c47", "#282d36", "#101217"] };
+  // Müllabfuhr: Tonnenart am Namen erkennen, in den vier Sprachen
+  const MUELL_KAL = /m[üu]e?ll(?!er)|abfall|abfuhr|waste|garbage|rubbish|trash|d[ée]chets|poubelle|ordures|afval/i;
+  const MUELL = [["papier", /papier(tonne|m[üu]e?ll|abfuhr|abfall|sammlung|container)|altpapier|blaue[rn]? tonne|(paper|cardboard) (bin|waste|collection|recycling)|(bac|poubelle|collecte).*papiers?|oud papier/i], ["bio", /bio(tonne|m[üu]e?ll|abfall|abfuhr|gut)|braune[rn]? tonne|gr[üu]e?n(schnitt|abfall|gut)|gartenabf[aä]ll|(food|garden|organic|green) (waste|bin)|biod[ée]chets|d[ée]chets verts|\bgft\b/i], ["gelb", /gelbe[rnm]? (sack|s[äa]cke|tonne)|wertstoff(tonne|sammlung|abfuhr)|leichtverpackung|recycling|(bac|poubelle) jaune|tri s[ée]lectif|\bpmd\b|plastic (afval|waste)/i], ["glas", /altglas|glas(tonne|container|abfuhr)|glass (collection|bin)/i], ["rest", /rest(m[üu]e?ll|abfall|tonne)|hausm[üu]e?ll|(schwarze|graue)[rn]? tonne|(general|residual|household) waste|^(garbage|rubbish|trash|refuse)$|(garbage|rubbish|trash|refuse) (day|bins?|collection|pickup)|ordures m[ée]nag|restafval/i], ["sonst", /m[üu]e?ll(abfuhr|abholung|tonne|tag)|sperrm[üu]e?ll|schadstoff(mobil|sammlung)|(christ|weihnachts|tannen)b[aä]um.*(abholung|abfuhr|sammlung)|bulky waste|encombrants|grof ?vuil/i]];
+  const muellArt = (t) => MUELL.find(([, re]) => re.test(t || ""))?.[0] || null;
+  const sTonnen = (l) => { const f = { papier: ["#8fb5e6", "#6f97cb"], bio: ["#b99a78", "#977a5a"], gelb: ["#f1d28d", "#d3b066"], glas: ["#a8d8bd", "#82b89a"], rest: ["#a9b1bd", "#88919e"], sonst: ["#c5b8ea", "#a294cd"] }, a = [...new Set(l)].slice(0, 3); return `<svg class="s-to" viewBox="0 0 ${20 + a.length * 20} 44" style="--n:${a.length}" aria-hidden="true">${a.map((k, i) => `<g transform="translate(${i * 20})"><path d="M7 13h26l-2.500 25a3 3 0 0 1-3 2.700h-15a3 3 0 0 1-3-2.700z" fill="${f[k][0]}"/><path d="M15 19l1 15M25 19l-1 15" stroke="${f[k][1]}" stroke-width="2" stroke-linecap="round"/><path d="M5 9.500A2.500 2.500 0 0 1 7.500 7H15l1-3h8l1 3h7.500A2.500 2.500 0 0 1 35 9.500V13H5z" fill="${f[k][1]}"/></g>`).join("")}</svg>`; };
   const WANN = { tun: ["Aufgaben", "Es gibt etwas zu tun."], licht: ["Lichter", "Ein Licht ist an."], rollo: ["Rollläden", "Nicht alle stehen gleich."], klima: ["Klima", "Es wird geheizt oder gekühlt."], schalter: ["Geräte und Schalter", "Etwas ist eingeschaltet."], fenster: ["Fenster und Türen", "Etwas steht offen."], sicher: ["Sicherheit", "Etwas ist nicht abgeschlossen."], hinweis: ["Hinweise", "Es gibt einen Hinweis."], pflanzen: ["Pflanzen", "Eine Pflanze braucht Wasser."], akku: ["Akkus", "Einer ist fast leer."], kam: ["Kameras", "Eine Kamera ist nicht erreichbar."], ter: ["Termine", "Heute oder morgen steht etwas an."], mus: ["Musik und Fernseher", "Etwas läuft."], listen: ["Listen", "Es steht etwas auf der Liste."], fahr: ["Autos und Roboter", "Etwas lädt, fährt, ist offen oder fast leer."], haushalt: ["Haushaltsgeräte", "Eins läuft oder ist fertig."] };
   const LACK = { "Weiß": "#eceff2", Silber: "#a9b2bc", Grau: "#626b77", Schwarz: "#2a2f38", Blau: "#3f6fa8", Rot: "#b23a40", "Grün": "#4d7561", Gelb: "#e0b04c" };
   const ALARME = "raum-dashboard:alarme";
@@ -3429,7 +3488,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
  .s-fgr{grid-template-columns:1fr 1fr;gap:12px}.s-fk:not(.eins) .z{flex-direction:column;align-items:stretch;padding:11px 0 0}.s-fk:not(.eins) .z>div:first-child{padding-left:8px}.s-fk:not(.eins) .s-pf .n-rb{flex:1;border-radius:21px}.s-fk.eins{gap:14px}.s-fk.eins .s-fen{height:118px}
  .s-fz{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-fzk{padding:14px 12px 12px}.s-fzb{height:74px}.s-fzb .s-rob{height:60px}.s-kn2{flex-direction:column}.s-kn2 .s-pille{flex:none}.s-hh{grid-template-columns:minmax(0,1fr);gap:12px}.s-hin{padding:16px 20px}
  .s-edl{padding:10px 10px 10px 18px;flex-wrap:wrap}.s-edl>span{flex:1 1 100%}.s-edl .s-pille{flex:1}}
-@media(max-width:600px){dialog.neu:not(.idle),dialog.neu.n-breit{border-radius:40px 40px 0 0}.s-at button{width:100%}.s-alk{gap:10px}}
+@media(max-width:600px){dialog.neu:not(.idle),dialog.neu.n-breit{width:100%;max-width:100%;border-radius:40px 40px 0 0}.s-at button{width:100%}.s-alk{gap:10px}}
 @media(prefers-reduced-motion:reduce){.neu *,.neu *::before,.neu *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 .wrap.neu .n-mz{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:36px;padding:14px;margin:0}
 @container(min-width:760px){.s-gross:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -3437,6 +3496,42 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
 .s-seite .n-gr{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:36px;margin:0}.s-seite .n-gr .n-gr{background:none;box-shadow:none}.s-seite .n-kl{gap:12px;margin:0}.s-seite .n-me{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:30px;padding:14px 20px 0}.s-seite .n-me .curve{margin:0 -20px}.s-seite .n-th .st{background:#ffffff0f}.n-me .n-n{font-size:26px}.s-seite .n-kg,.s-seite .n-zw{margin:0}.s-seite [data-col] .n-gr+.n-gr,.s-seite [data-col] .n-mz+.n-mz,.s-seite [data-col] .n-gr+.n-mz,.s-seite [data-col] .n-mz+.n-gr{margin-top:12px}
 .s-rg{text-align:center;margin-bottom:12px}.s-rg .s-fen{width:auto;height:190px;margin:0 auto;max-width:100%}.s-rg p{margin:12px 0 0;font-size:16px}.s-gg{display:grid;place-items:center;margin:0 0 14px}.s-gg .s-hg{width:112px;height:126px}
 .s-b-timers .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.n-tr>[role=switch]{flex:none;display:grid;place-items:center;min-height:46px}
+/* Menüs: ein Maß für alles. Blatt 44, Rand 12, Karte 32, Einzug 10, Knopf 44: alle Rundungen laufen parallel. */
+dialog.neu:not(.idle,.ring,.n-voll){border-radius:48px}dialog.neu:not(.ring,.n-voll) .sheet{padding:0 16px 22px}
+dialog.neu:not(.ring,.n-voll) .sheet .bar{padding:16px 10px 12px 20px}dialog.neu:not(.ring,.n-voll) .sheet .bar .n-rb{width:44px;height:44px}
+dialog.neu:not(.ring,.n-voll) .sheet h3{margin:22px 20px 10px;font-size:15px}dialog.neu .sheet .bar+section>h3:first-child,dialog.neu .sheet .bar+*>section:first-child>h3:first-child{margin-top:4px!important}
+dialog.neu .sheet h3 small{font-size:14px;font-weight:400;color:var(--ink2);margin-left:8px}
+dialog.neu .sheet .n-ko{padding:0;margin:22px 10px 10px 0}dialog.neu .sheet .n-ko>h3{margin:0 20px!important}
+dialog.neu .sheet .n-gr.n-gr:not(.pad){border-radius:32px;padding:0 10px 0 20px;margin:0 0 12px}dialog.neu .sheet .n-gr.n-gr.pad{border-radius:32px;padding:10px;margin:0 0 12px}
+dialog.neu .n-gr .n-gr.n-gr{padding:0;margin:0}
+dialog.neu .n-gr>.n-tr{min-height:64px;padding:10px 0;box-sizing:border-box}dialog.neu .n-gr>.n-tr .auf{min-height:44px}
+dialog.neu .n-gr>.n-tr>:is(.re,.i):last-child{margin-right:10px}dialog.neu .n-gr>.n-tr>:is(.n-schalter,[role=switch]):last-child{margin-right:7px}
+dialog.neu .n-gr>.n-tr :is(.n-rb,.n-bt.klein,.n-ok){height:44px;min-height:44px}dialog.neu .n-gr>.n-tr .n-rb{width:44px}dialog.neu .n-gr>.n-tr>.n-rb+.n-rb{margin-left:-6px}
+dialog.neu .n-gr:has(>.s-roll).n-gr.n-gr{padding:0 10px}dialog.neu .n-gr>.s-roll,dialog.neu .n-gr>*>.s-roll{padding:10px 0;gap:14px}dialog.neu .s-pf{gap:8px}dialog.neu .s-pf .n-rb{width:44px;height:44px}
+dialog.neu .n-gr>.kein{padding:10px 0;margin-left:-10px}dialog.neu .n-gr>.kein .pill.pill.pill{min-height:44px;border-radius:22px}dialog.neu .n-gr>.kein .pill .track{border-radius:22px}
+dialog.neu .sheet .n-p{padding:0 20px 10px;margin:0}dialog.neu .n-gr>.n-p{padding:10px 10px 14px 0}
+dialog.neu .n-zw:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}dialog.neu .n-zw:has(>:nth-child(3):last-child) .n-bt{padding:0 6px;gap:6px;font-size:14px}
+dialog.neu .n-seg{gap:8px;padding:0 0 12px}dialog.neu .pad .n-seg,dialog.neu .n-gr>.n-seg{padding:0}dialog.neu .n-gr:not(.pad)>.n-seg{padding:10px 0;margin-left:-10px}
+dialog.neu .n-seg:not(.n-zwei){display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}dialog.neu .n-seg:not(.n-zwei) button{padding:0 6px;font-size:14px;text-align:center}
+dialog.neu .n-seg:not(.n-zwei):has(>:nth-child(5):last-child){grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}dialog.neu .n-seg:has(>:nth-child(5):last-child)>*{grid-column:span 2}dialog.neu .n-seg:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+dialog.neu .n-seg:not(.n-zwei):has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+dialog.neu .n-vr{height:44px;border-radius:22px}
+dialog.neu .todo-row,dialog.neu .wide .todo{border-radius:32px}
+dialog.neu .month{background:#ffffff0a;border:0;box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:32px;padding:10px 10px 14px;margin-bottom:12px}dialog.neu .month .r1{padding-left:10px}dialog.neu .month .r1>.i{display:none}dialog.neu .month .round{width:44px;height:44px}dialog.neu .month .days{margin:6px 0 0}.neu .day{border-radius:50%;width:42px;justify-self:center}.neu .day i b{background:var(--s-musik)}
+/* Rollläden ohne Fenster */
+.s-rs,.s-rf,.s-rt{display:block;flex:none;position:relative;overflow:hidden;background:#ffffff17}.s-rs i,.s-rf i{position:absolute;inset:0 0 auto;height:max(var(--z),var(--min,0px));background:var(--s-roll);transition:height .9s linear}
+.s-rs{width:16px;height:44px;border-radius:8px}.s-rs.gr{width:64px;height:150px;border-radius:32px;margin:0 auto}.s-rs i{border-radius:0 0 8px 8px}
+.s-rf{width:44px;height:44px;border-radius:50%}.s-rf.gr{width:100%;height:112px;border-radius:24px}.s-rf i{background:repeating-linear-gradient(#0000 0 6px,#181b2226 6px 7px),var(--s-roll)}.s-rf.gr i{background:repeating-linear-gradient(#0000 0 13px,#181b2224 13px 14px),var(--s-roll)}
+.s-rt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--s-roll)}.s-rt .i{width:22px;height:22px}
+.s-fbt:empty{display:none}.s-fk.eins .s-fbt:has(.s-rf){width:42%}.s-fk.eins .s-rf.gr{height:120px}.s-rg .s-rf.gr{height:150px;border-radius:32px}
+@media(max-width:600px){dialog.neu:not(.idle,.ring,.n-voll){border-radius:44px 44px 0 0}dialog.neu:not(.ring,.n-voll) .sheet{padding:0 12px calc(16px + env(safe-area-inset-bottom))}}
+.s-rs{--min:8px}.s-rf{--min:9px}.s-rf.gr,.s-rs.gr{--min:14px}
+dialog.neu .n-gr.pad>.n-seg.n-seg{padding:0;margin:0}
+dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) .sheet>.sub{padding:0 20px;margin:0 0 12px}
+.n-gr .s-fbt:has(>.s-rs){margin-left:8px}.s-fgr:has(.s-fbt:empty){grid-template-columns:minmax(0,1fr);gap:9px}.s-fgr .s-fk:has(.s-fbt:empty) .z{flex-direction:row;align-items:center;padding:0 0 0 10px}.s-fgr .s-fk:has(.s-fbt:empty) .s-pf .n-rb{flex:none;width:44px;height:44px;border-radius:50%}
+.s-to{height:44px;width:calc(20px + var(--n)*20px);flex:none}.n-tr .s-to{height:26px;width:24px;margin-right:-4px}.s-tz[data-leer]{cursor:default}
+.s-tz .s-to{width:calc(34px + var(--n)*6px);height:40px;margin-left:-6px}
 `;
 
   // ---------------------------------------------------------------- Karte
@@ -3524,7 +3619,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
       };
       const neu = { field: "style", value: "ruhig" }, alt = { field: "style", operator: "not_eq", value: "ruhig" }, wahl = (name, l, rest) => ({ name, ...rest, selector: { select: { mode: "dropdown", options: l.map(([value, x]) => ({ value, label: tr(x) })) } } });
-      Object.assign(labels, { style: "Stil", background_calm: "Hintergrund (Stil Sanft)", background_mood: "Farbstimmung", collect_quiet: "Ruhiges nicht in einer Zeile sammeln", shutter_look: "Farbe der Rollläden", ...Object.fromEntries(Object.entries(WANN).map(([k, [n]]) => [`when_${k}`, n])) });
+      Object.assign(labels, { waste_calendars: "Müllkalender", waste_off: "Nicht an die Müllabfuhr erinnern", style: "Stil", background_calm: "Hintergrund (Stil Sanft)", background_mood: "Farbstimmung", collect_quiet: "Ruhiges nicht in einer Zeile sammeln", shutter_view: "Anzeige der Rollläden", shutter_look: "Farbe der Rollläden", ...Object.fromEntries(Object.entries(WANN).map(([k, [n]]) => [`when_${k}`, n])) });
       return {
         schema: [
           { name: "style", selector: { select: { mode: "list", options: [{ value: "alt", label: tr("Klassisch"), description: tr("Das bisherige Aussehen, unverändert") }, { value: "ruhig", label: tr("Sanft"), description: tr("Ruhige Pastellfarben und gezeichnete Geräte") }] } } },
@@ -3536,6 +3631,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
               { name: "hide_greeting", selector: { boolean: {} } },
               wahl("background_calm", GRUND.map(([k, n]) => [k, n]), { visible: neu }),
               wahl("background_mood", Object.entries(STIMMUNG).map(([k, x]) => [k, x[0]]), { visible: neu }),
+              wahl("shutter_view", [["flaeche", "Fläche (runder Füllstand)"], ["saeule", "Säule (schmaler Füllstand)"], ["text", "Ohne Bild"], ["fenster", "Gezeichnetes Fenster"]], { visible: neu }),
               wahl("shutter_look", [["hell", "Hell"], ["dunkel", "Dunkel"], ["holz", "Holz"]], { visible: neu }),
               { name: "soft_look", visible: alt, selector: { boolean: {} } },
               { name: "background", visible: alt, selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
@@ -3615,6 +3711,8 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
             ] },
             { type: "expandable", name: "", title: tr("Termine und Listen (nur Hausansicht)"), icon: "mdi:calendar-check", flatten: true, schema: [
               { name: "calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
+              { name: "waste_calendars", visible: neu, selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
+              { name: "waste_off", visible: neu, selector: { boolean: {} } },
               { name: "calendar_view", selector: { select: { mode: "dropdown", options: [{ value: "list", label: tr("Die nächsten fünf Termine") }, { value: "full", label: tr("Die nächsten fünf Termine mit Ort") }, { value: "next", label: tr("Nur der nächste Termin (kompakt)") }, { value: "month", label: tr("Ganzer Monat") }] } } },
               { name: "lists", selector: { entity: { filter: { domain: "todo" }, multiple: true, reorder: true } } },
               { name: "shopping_lists", selector: { entity: { filter: { domain: "todo" }, multiple: true } } },
@@ -3642,7 +3740,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => (WANN[s.name?.slice(5)] && s.name.startsWith("when_") ? tr("Wichtig heißt: {0}", tr(WANN[s.name.slice(5)][1])) : null) || tr(({ style: "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.", background_calm: "Nur im Stil „Sanft“.", collect_quiet: "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.", no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => (WANN[s.name?.slice(5)] && s.name.startsWith("when_") ? tr("Wichtig heißt: {0}", tr(WANN[s.name.slice(5)][1])) : null) || tr(({ style: "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.", background_calm: "Nur im Stil „Sanft“.", shutter_view: "Ohne Auswahl: Fläche.", shutter_look: "Nur bei der Anzeige „Gezeichnetes Fenster“.", waste_calendars: "Meist nicht nötig: Termine wie Papiertonne, Restmüll oder Gelber Sack erkennt Nordlicht in deinen Kalendern selbst. Aus einem Kalender, den du hier auswählst, zählt jeder Termin als Abholung.", waste_off: "Sonst steht die Abholung ab dem Nachmittag davor bei den Aufgaben.", collect_quiet: "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.", no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -5211,7 +5309,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         this._put(this._warnDlg, this._viewWarn());
         if (!this._warnDlg.open && this.isConnected) { this._warnDlg.showModal(); this._calmCheck(); }
       }
-      if (neu) this._nNach();
+      if (neu) { this._nNach(); this._nMuellLaden(); }
       this._camWatch(); this._feed(); this._extra();
     }
     // --- Blöcke im Raum gleichmäßig auf die Spalten verteilen.
@@ -6714,7 +6812,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         case "n-sich": case "gates": case "locks": case "alarms": case "cameras": return this._nSicherheit();
         case "n-pflanzen": return this._nPflanzen();
         case "n-zustand": return this._nZustand();
-        case "windows": return this._nFenster();
+        case "windows": return this._nFenster(); case "events": return this._nTermine2(x);
         case "n-wetter": case "forecast": return this._nWetter();
         case "n-solar": return this._nEnergie("solar"); case "n-speicher": return this._nEnergie("speicher"); case "n-verbrauch": return this._nEnergie("verbrauch");
         case "n-personen": return this._nPersonen(); case "n-alles": return this._nAlles(); case "n-anpassen": return this._nAnpassen(); case "n-leiste": return this._nViewLeiste(); case "n-toene": return this._nToene();
@@ -6832,7 +6930,12 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
       return !ids.length || this._edit ? "" : `<button class="s-ausk ${on ? "an" : ""} ${heiss ? "heiss" : ""}" data-k="ausk" ${this._nAt(on ? "lightsoff" : "lightson", key)}>${icon("power")}<span>${tr(heiss ? "Nochmal tippen" : on ? (haus ? "Alle Lichter aus" : "Licht aus") : haus ? "Lichter wieder an" : "Licht wieder an")}</span></button>`;
     }
     // --- Rollläden als Fenster mit Landschaft
-    _nFen(id, g) { return sFen(id, g, this._nPos(id), /doppel|double|dubbel/i.test(this._name(id)), S_PANZER[this._config.shutter_look] ? this._config.shutter_look : "hell"); }
+    _nFen(id, g) {
+      const w = this._config.shutter_view, art = ["saeule", "text", "fenster"].includes(w) ? w : "flaeche", z = Math.round(100 - this._nPos(id));
+      if (art === "text") return g ? "" : `<span class="s-rt">${icon("blind")}</span>`;
+      if (art === "saeule" || art === "flaeche") return `<span class="s-r${art[0]} ${g ? "gr" : ""}" style="--z:${z}%"><i></i></span>`;
+      return sFen(id, g, this._nPos(id), /doppel|double|dubbel/i.test(this._name(id)), S_PANZER[this._config.shutter_look] ? this._config.shutter_look : "hell");
+    }
     _nRollZeile(id, name) { return `<div class="s-roll" data-k="${esc(id)}"><button class="s-fbt" ${this._nPop("n-roll", id)} aria-label="${esc(this._name(id))}">${this._nFen(id)}</button><span>${name ? `<b>${esc(name)}</b>` : ""}<span class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</span></span><div class="s-pf">${this._nPfeile("covers", id, this._name(id))}</div></div>`; }
     _nRollGross(id, r, eins) {
       const n = this._name(id, r).replace(/^Roll?l?laden\s+(?=\S)/i, ""), halb = this._can(id, 4) && !this._asks(id) && !this._config.hide_cover_position, p = Math.round(this._nPos(id));
@@ -6869,7 +6972,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         case "pflanzen": return this._plants.some((p) => ["thirsty", "check"].includes(this._s(p.state)?.state));
         case "akku": { const l = this._lowest(flat("batteries")); return l != null && l <= 15; }
         case "kam": return this._nAlleKams().some((id) => !this._ok(id));
-        case "ter": { const t = new Date(); t.setHours(48, 0, 0, 0); const v = this._events; return !!v?.bad || !!v?.items?.some((e) => e.a < t); }
+        case "ter": { const t = new Date(); t.setHours(48, 0, 0, 0); const v = this._nTerm(); return !!v?.bad || !!v?.items?.some((e) => e.a < t); }
         case "mus": return flat("media").some((id) => this._plays(id) || (this._nTv(id) && this._nLebt(id)));
         case "listen": return this._nListen().some((id) => { const l = this._lists.get(id); return l?.bad || l?.items?.some((i) => i.status !== "completed"); });
         case "fahr": return [...this._cars.values()].some((c) => { const [, p] = this._nAutoWert(c); return this._carCharges(c) || this._carLocked(c) === false || (p != null && p <= 15); }) || flat("robots").some((id) => this._robotRuns(id) || !this._ok(id) || this._s(id).state === "error" || (this._nAkku(id) ?? 100) <= 15);
@@ -6895,7 +6998,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
       if (this._plants.length) { const d = this._nDurst().length; out.pflanzen = ["leaf", d ? "warn" : "schalt", "Pflanzen", d ? (d === 1 ? tr("Eine braucht Wasser") : tr("{0} brauchen Wasser", d)) : tr("Alles gut"), "n-pflanzen"]; }
       if (n("batteries")) { const l = flat("batteries").filter((id) => this._has(id) && Number(this._s(id).state) <= 15).length; out.akku = ["battery", l ? "rot" : "schalt", "Akkus", l ? tr("{0} fast leer", l) : tr("Alle gut"), "n-akku"]; }
       if (!c.hide_cameras && this._nAlleKams().length) out.kam = ["camera", "roll", "Kameras", String(this._nAlleKams().length), "n-kameras"];
-      if (list(c.calendars).length) { const e = this._events?.items?.[0]; out.ter = ["calendar", "musik", "Termine", e ? `${this._day(e.a)}${e.all ? "" : ` ${this._time(e.a)}`}` : tr(this._events?.items ? "Keine Termine" : "Lädt …"), "events"]; }
+      if (list(c.calendars).length) { const e = this._nTerm()?.items?.[0]; out.ter = ["calendar", "musik", "Termine", e ? `${this._day(e.a)}${e.all ? "" : ` ${this._time(e.a)}`}` : tr(this._nTerm()?.items ? "Keine Termine" : "Lädt …"), "events"]; }
       if (n("media") && !c.hide_media) { const l = flat("media").find((id) => this._plays(id)); out.mus = ["music", "musik", "Musik und Fernseher", l ? this._name(l) : tr("Aus"), "n-media"]; }
       const li = this._nListen(); if (li.length) { const o = li.reduce((s, id) => s + (this._lists.get(id)?.items || []).filter((i) => i.status !== "completed").length, 0); out.listen = ["cart", "schalt", "Listen", o ? tr("{0} offen", o) : tr("Leer"), li.length > 1 ? "n-listen" : "list", li.length > 1 ? "" : li[0]]; }
       for (const k in out) if (this._nWann(k) === "never") delete out[k];
@@ -6970,6 +7073,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         for (const id of all.flatMap((r) => r.robots).filter((x) => this._s(x).state === "error")) out.push([id, "robot", "licht", tr("{0} braucht Hilfe|Gerät", this._name(id)), this._robotText(id), this._nPop("n-robot", id)]);
       }
       if (an("pfl")) for (const p of this._nDurst()) out.push([`p-${p.id}`, "leaf", "schalt", tr("{0} gießen", p.name), this._hass.areas[p.room]?.name || tr("heute fällig"), this._nPop("n-pflanze", p.id), p.watered && (() => this._call("button", "press", { entity_id: p.watered })), "Gegossen"]);
+      if (an("muell")) { const m = this._nMuell(); if (m) out.push(["muell", sTonnen(m.l.map((x) => x.art)), "roll", tr(m.l.length > 1 ? "Müll rausstellen" : "{0} rausstellen", m.l[0].title), (m.l.length > 1 ? `${m.l.map((x) => x.title).join(", ")}, ` : "") + tr(m.heute ? "Abholung heute" : "Abholung morgen"), list(this._config.calendars).length ? this._nPop("events") : "", () => { this._snaps["ok:muell"] = { t: m.t, l: {} }; this._saveSnaps(); }]); }
       if (an("tim")) for (const [id, t] of TIMER_AB) if (Date.now() - t < 36e5 && this._s(id)) out.push([`t-${id}`, "timer", "licht", tr("{0} ist abgelaufen", this._name(id)), this._time(new Date(t)), this._nAt("info", id), () => TIMER_AB.delete(id)]);
       const low = all.flatMap((r) => r.batteries).filter((id) => this._has(id) && Number(this._s(id).state) <= 10); if (an("akku")) {
         if (low.length > 2) out.push(["akku", "battery", "rot", tr("{0} schwache Batterien", low.length), low.slice(0, 3).map((id) => this._name(id)).join(", "), this._nPop("n-akku")]);
@@ -7046,6 +7150,51 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
         h = laut.map((k) => zl(k, doppelt(k))).join("") + (still.length && !this._config.collect_quiet ? `<button class="n-tr" data-k="rest" ${this._nAt("s-rest")} aria-expanded="${!!this._rest}">${icon("check", "s-c-schalt")}<span class="n-x">${tr(laut.some((k) => !doppelt(k)) ? "Sonst alles ruhig" : "Alles in Ordnung")}</span><small>${this._rest ? tr("Weniger") : tr("{0} mehr", still.length)}</small></button>${this._rest ? still.map((k) => zl(k, 0)).join("") : ""}` : !laut.length ? `<div class="n-tr" data-k="gut">${icon("check", "s-c-schalt")}<span class="n-x">${tr("Alles in Ordnung")}</span></div>` : "");
       }
       return `${this._nH(tr("Im ganzen Haus"))}<section class="s-karte s-liste">${h}</section>`;
+    }
+    // In der Monatsansicht liegen die Termine in _monthEv, sonst in _events.
+    _nTerm() { const n = Date.now(), v = this._monthEv; return this._config.calendar_view === "month" ? v && { ...v, items: v.items?.filter((e) => +e.b > n || (+e.a === +e.b && +e.a >= n)) } : this._events; }
+    // --- Müllabfuhr. Erkannt wird sie am Namen des Termins oder des Kalenders; in den Karteneinstellungen lassen sich Kalender fest dazunehmen.
+    _nMuellKal() {
+      const c = this._config; if (c.waste_off || c.view !== "house") return [];
+      const weg = new Set(list(c.hide)), fest = new Set(list(c.waste_calendars)), zeigt = new Set(list(c.calendars));
+      return Object.keys(this._hass.states).filter((id) => id.startsWith("calendar.")).map((id) => [id, fest.has(id) || (!weg.has(id) && MUELL_KAL.test(`${id} ${this._name(id)}`))]).filter(([id, alles]) => alles || (zeigt.has(id) && !weg.has(id)));
+    }
+    async _nMuellLaden() {
+      const kal = this._nMuellKal(), alt = this._muell, now = Date.now();
+      if (!kal.length) { this._muell = null; return; }
+      const von = new Date(); von.setHours(0, 0, 0, 0); const bis = new Date(von); bis.setDate(bis.getDate() + 3);
+      const key = kal.map(([id, a]) => `${id}${a}${this._s(id).last_updated}`).join() + this._iso(von);
+      if (this._muellLaeuft || (alt?.key === key && now - alt.at < 9e5)) return;
+      this._muellLaeuft = true;
+      const got = await Promise.allSettled(kal.map(([id]) => this._hass.callApi("GET", `calendars/${id}?start=${encodeURIComponent(von.toISOString())}&end=${encodeURIComponent(bis.toISOString())}`)));
+      const da = new Set(), items = got.flatMap((g, i) => (g.status === "fulfilled" ? g.value : []).map((e) => ({ title: (e.summary || "").trim(), a: new Date(e.start.dateTime || `${e.start.date}T00:00:00`), alles: kal[i][1] })))
+        .map((e) => ({ ...e, art: muellArt(e.title) || (e.alles && e.title ? "sonst" : null) })).filter((e) => { const k = `${this._iso(e.a)}${e.title.toLowerCase()}`; return e.art && !da.has(k) && da.add(k); });
+      // Fällt ein Abruf aus, bleibt der bekannte Stand; nach einer Minute kommt der nächste Versuch.
+      const bad = got.some((g) => g.status !== "fulfilled");
+      this._muell = { key, at: bad ? now - 84e4 : now, items: bad && alt?.items.length > items.length ? alt.items : items };
+      this._muellLaeuft = false; this._schedule();
+    }
+    // Ab 15 Uhr am Vortag und am Abholtag bis 12 Uhr. „Erledigt“ gilt für den ganzen Abholtag.
+    _nMuell() {
+      const n = new Date(), h = n.getHours(), heute = this._iso(n), m = new Date(n); m.setDate(m.getDate() + 1); const morgen = this._iso(m);
+      for (const [tag, d, geht] of [[heute, n, h < 12], [morgen, m, h >= 15]]) {
+        const l = geht ? (this._muell?.items || []).filter((e) => this._iso(e.a) === tag) : [], t = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        if (l.length && !(this._snaps?.["ok:muell"]?.t >= t)) return { l, t, heute: tag === heute };
+      }
+      return null;
+    }
+    _nTermZeile(e, i, tag) {
+      const n = new Date(), ende = new Date(+e.b - (e.all ? 1 : 0)), lang2 = this._iso(ende) !== this._iso(e.a), bis = (d) => tr("bis {0}", d.toLocaleDateString(lang, { weekday: "short", day: "numeric", month: "short" }));
+      const zeit = e.all ? (lang2 && this._iso(ende) !== this._iso(tag) ? bis(ende) : tr("ganztägig")) : e.a < (tag > n ? tag : n) ? (lang2 ? bis(ende) : tr("läuft bis {0}", this._time(e.b))) : this._time(e.a);
+      return `<div class="n-tr" data-k="e${i}"><span class="n-x"><span class="n-v">${esc(e.title)}</span>${e.place ? `<span class="n-k">${esc(e.place)}</span>` : ""}</span>${this._config.waste_off || !muellArt(e.title) ? "" : sTonnen([muellArt(e.title)])}<span class="re">${esc(zeit)}</span></div>`;
+    }
+    _nTermine2(iso) {
+      const monat = this._config.calendar_view === "month", v = this._nTerm(), heute = new Date(); heute.setHours(0, 0, 0, 0);
+      const datum = (d) => d.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" });
+      if (iso) { const d = new Date(`${iso}T00:00:00`), l = this._onDay(d); return this._sheet(`day-${iso}`, [datum(d), "calendar"], (l.length ? this._nGr(l.map((e, i) => this._nTermZeile(e, i, d)).join("")) : `<p class="n-p">${tr("Keine Termine an diesem Tag.")}</p>`) + (monat ? `<div class="n-zw">${this._nBt(this._nPop("events"), "calendar", tr("Alle Termine"))}</div>` : "")); }
+      const tage = new Map(); (v?.items || []).slice(0, 60).forEach((e, i) => { const d = e.a < heute ? heute : new Date(e.a.getFullYear(), e.a.getMonth(), e.a.getDate()), k = this._iso(d); (tage.get(k) || tage.set(k, { d, l: [] }).get(k)).l.push(this._nTermZeile(e, i, d)); });
+      const teile = [...tage].map(([k, { d, l }]) => { const nah = Math.round((d - heute) / 864e5); return `<section data-k="${k}"><h3>${nah < 2 ? `${tr(nah ? "Morgen" : "Heute")}<small>${esc(datum(d))}</small>` : esc(datum(d))}</h3>${this._nGr(l.join(""))}</section>`; }).join("");
+      return this._sheet("events", ["Termine", "calendar"], (monat ? this._monthCard() : "") + (teile || `<p class="n-p">${tr(v?.bad ? "Die Termine sind gerade nicht erreichbar." : v?.items ? "Keine Termine" : "Lädt …")}</p>`));
     }
     _nTermine() {
       if (this._config.calendar_view === "month") return this._monthCard();
@@ -7159,7 +7308,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#fffff
     _nAnpassen() {
       const house = this._config.view === "house", st = this._start(), go = (ic, a, at, re = "") => this._nZeile(ic, tr(a), "", { at, go: true, re });
       return this._sheet("anpassen", ["Dieses Gerät", "tune"], this._nGr(`<button class="n-tr" data-k="bell" ${this._nAt("bell")} role="switch" aria-checked="${this._bellOn()}"><span class="n-x"><span class="n-v">${tr("Dashboard-Gerät")}</span><span class="n-k">${tr("Klingelfenster, Töne und die Uhr im Ruhezustand")}</span></span><span class="n-schalter"></span></button>` + (this._bellOn() && this._bells?.length ? go("bell", "Klingel testen", this._nAt("belltest")) : "") + (this._bellOn() && this._tonArt("warn") !== "off" ? go("warn", "Warnton testen", this._nAt("warntest")) : "") + (house ? go("home", "Start", this._nAt("startopen"), st.mode === "room" ? this._index.rooms.get(st.room)?.name || tr("Hausansicht") : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")) : "") + this._nZeile("spark", tr("Effekte"), "", { at: this._nAt("effects"), re: tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch")) }))
-        + (house ? this._nTeil(tr("Als Aufgabe zeigen"), this._nWofuer() + this._nGr([["win", "Offene Fenster, Türen und Tore"], ["ger", "Geräte, die fertig sind oder Hilfe brauchen"], ["pfl", "Pflanzen, die Wasser brauchen"], ["tim", "Abgelaufene Timer"], ["akku", "Fast leere Akkus"]].filter(([k]) => k !== "pfl" || this._plants.length).map(([k, n]) => this._nFlip(`m:${k}`, tr(n))).join("")), "auf") : "") + `<p class="n-p">${tr("Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.")}</p>`);
+        + (house ? this._nTeil(tr("Als Aufgabe zeigen"), this._nWofuer() + this._nGr([["win", "Offene Fenster, Türen und Tore"], ["ger", "Geräte, die fertig sind oder Hilfe brauchen"], ["pfl", "Pflanzen, die Wasser brauchen"], ["muell", "Müllabfuhr"], ["tim", "Abgelaufene Timer"], ["akku", "Fast leere Akkus"]].filter(([k]) => (k !== "pfl" || this._plants.length) && (k !== "muell" || this._nMuellKal().length)).map(([k, n]) => this._nFlip(`m:${k}`, tr(n))).join("")), "auf") : "") + `<p class="n-p">${tr("Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.")}</p>`);
     }
     // --- Warnungen: großes Fenster, danach Streifen, danach „Vorbei“
     _nVorbei() {
