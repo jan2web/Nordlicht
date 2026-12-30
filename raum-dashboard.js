@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.2.0-beta.15
+/* Nordlicht für Home Assistant – Version 1.2.0-beta.16
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -221,6 +221,9 @@
       "+ {0} mehr": "+ {0} more",
       "Hinzufügen": "Add",
       "Was fehlt?": "What's missing?",
+      "Neuer Eintrag": "New entry",
+      "Details (freiwillig)": "Details (optional)",
+      "Diese als Einkaufslisten anzeigen": "Show these as shopping lists",
       "Zuletzt erledigt": "Recently done",
       "Noch offen": "Still open",
       "{0} abhaken": "Tick off {0}",
@@ -776,6 +779,9 @@
       "+ {0} mehr": "+ {0} de plus",
       "Hinzufügen": "Ajouter",
       "Was fehlt?": "Que manque-t-il ?",
+      "Neuer Eintrag": "Nouvelle entrée",
+      "Details (freiwillig)": "Détails (facultatif)",
+      "Diese als Einkaufslisten anzeigen": "Afficher celles-ci comme listes de courses",
       "Zuletzt erledigt": "Faits récemment",
       "Noch offen": "À faire",
       "{0} abhaken": "Cocher {0}",
@@ -1331,6 +1337,9 @@
       "+ {0} mehr": "+ {0} meer",
       "Hinzufügen": "Toevoegen",
       "Was fehlt?": "Wat ontbreekt er?",
+      "Neuer Eintrag": "Nieuw item",
+      "Details (freiwillig)": "Details (optioneel)",
+      "Diese als Einkaufslisten anzeigen": "Deze als boodschappenlijst tonen",
       "Zuletzt erledigt": "Laatst afgevinkt",
       "Noch offen": "Nog open",
       "{0} abhaken": "{0} afvinken",
@@ -1801,6 +1810,7 @@
     washer: '<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="13.500" r="4.500"/><path d="M7.500 6.200h2M15.500 6.200h1"/>',
     warn: '<path d="M12 4 2.500 20h19ZM12 10v4.500M12 17.300v.2"/>',
     calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',
+    tasks: '<path d="M10.500 6.500H20M10.500 12H20M10.500 17.500H20"/><path d="m3.500 6.500 1.300 1.300L7.300 5.300M3.500 12l1.300 1.300 2.500-2.500M3.500 17.500l1.300 1.300 2.500-2.500"/>',
     cart: '<path d="M3 4.500h2.500l2.200 10.500h10l2-7.500H6.300"/><circle cx="9" cy="19" r="1.400"/><circle cx="16.500" cy="19" r="1.400"/>',
     check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
     person: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.500-6 7.500-6s6.900 2 7.500 6"/>',
@@ -2246,7 +2256,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
         cameras: "Angepinnte Kameras (bis zu 4)", hide_cameras: "Kameras nicht in der Hausansicht zeigen",
         warn_off: "Für diese Melder kein Warnfenster", warn_more: "Weitere Melder mit Warnfenster", hide_warnings: "Kein Warnfenster zeigen", show_people: "Zeigen, wer zu Hause ist", people: "Nur diese Personen", no_popup_done: "Kein Pop-up, wenn ein Haushaltsgerät fertig ist", no_popup_offline: "Kein Pop-up bei nicht erreichbaren Geräten", popup_updates: "Pop-up bei neuen Updates", idle_after: "Uhr und Wetter anzeigen, wenn niemand tippt", idle_temperature: "Temperatur auf der Uhr", idle_humidity: "Luftfeuchtigkeit auf der Uhr", night_mode: "Nachts", night_from: "Nacht beginnt um", night_to: "Nacht endet um", night_switch: "Nacht über einen Schalter steuern",
         sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_bell_volume: "Lautstärke der Klingel", sound_warn_volume: "Lautstärke der Warnungen", sound_volume: "Lautstärke der anderen Töne", sound_quiet: "Nachts nur bei Warnungen",
-        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", no_swipe_close: "Fenster nicht durch Runterwischen schließen", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
+        always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", no_swipe_close: "Fenster nicht durch Runterwischen schließen", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", shopping_lists: "Diese als Einkaufslisten anzeigen", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
         background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
@@ -2333,6 +2343,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
               { name: "calendars", selector: { entity: { filter: { domain: "calendar" }, multiple: true } } },
               { name: "calendar_view", selector: { select: { mode: "dropdown", options: [{ value: "list", label: tr("Die nächsten fünf Termine") }, { value: "full", label: tr("Die nächsten fünf Termine mit Ort") }, { value: "next", label: tr("Nur der nächste Termin (kompakt)") }, { value: "month", label: tr("Ganzer Monat") }] } } },
               { name: "lists", selector: { entity: { filter: { domain: "todo" }, multiple: true, reorder: true } } },
+              { name: "shopping_lists", selector: { entity: { filter: { domain: "todo" }, multiple: true } } },
               { name: "list_view", selector: { select: { mode: "dropdown", options: [{ value: "items", label: tr("Mit Einträgen") }, { value: "count", label: tr("Nur die Anzahl (kompakt)") }] } } },
             ] },
             { type: "expandable", name: "", title: tr("Musik und Fernseher (nur Hausansicht)"), icon: "mdi:music", flatten: true, schema: [
@@ -3510,10 +3521,16 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       const done = it.status === "completed", can = Number(this._s(id).attributes.supported_features) & 4;
       return `<button class="todo ${done ? "done" : ""}" data-k="${esc(it.uid)}" data-a="todo" data-v="${esc(id)}" data-x="${esc(it.uid)}" ${can ? "" : "disabled"} aria-label="${esc(tr(done ? "{0} wieder auf die Liste" : "{0} abhaken", it.summary))}"><i>${icon("check")}</i><span><b>${esc(it.summary)}</b>${it.description ? `<span>${esc(it.description)}</span>` : ""}</span></button>`;
     }
+    // Einkaufsliste oder andere Liste: erst die eigene Wahl, dann der Dienst dahinter, dann der Name.
+    _shop(id) {
+      return list(this._config.shopping_lists).includes(id) || /^(bring|shopping_list|anylist|ourgroceries|mealie|grocy|picnic|cookidoo)$/.test(this._hass.entities[id]?.platform || "")
+        || /einkauf|lebensmittel|shopping|grocer|courses|boodschap/i.test(`${id} ${this._name(id)}`);
+    }
+    _listLook(id) { return this._shop(id) ? ["cart", "green"] : ["tasks", "blue"]; }
     _listCard(id) {
-      const l = this._lists.get(id), open = l?.items?.filter((i) => i.status !== "completed");
+      const l = this._lists.get(id), open = l?.items?.filter((i) => i.status !== "completed"), [ic, tone] = this._listLook(id);
       const body = !open ? `<p class="sub">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : "Lädt …")}</p>` : open.length ? `<div class="todos">${open.slice(0, 5).map((i) => this._todo(id, i)).join("")}</div>${open.length > 5 ? `<p class="sub">${tr("+ {0} mehr", open.length - 5)}</p>` : ""}` : `<p class="sub">${tr("Alles erledigt")}</p>`;
-      return this._noteCard(id, this._ic(id, "cart"), "green", this._name(id), open?.length, "list", id, body);
+      return this._noteCard(id, this._ic(id, ic), tone, this._name(id), open?.length, "list", id, body);
     }
     _notes() {
       const c = this._config, hide = new Set(list(c.hide)), ok = (id) => this._s(id) && !hide.has(id), out = [], small = [];
@@ -3525,8 +3542,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
       return [this._arrange("today", out), this._arrange("today-small", small)];
     }
     _listPill(id) {
-      const l = this._lists.get(id), n = l?.items?.filter((i) => i.status !== "completed").length;
-      return this._pill({ ic: this._ic(id, "cart"), icTone: n ? "green" : "mute", small: this._name(id), big: n == null ? tr(l?.bad ? "Nicht erreichbar" : "Lädt …") : n ? tr("{0} offen|Liste", n) : tr("Alles erledigt"), act: "popup", id: "list", x: id, k: id });
+      const l = this._lists.get(id), n = l?.items?.filter((i) => i.status !== "completed").length, [ic, tone] = this._listLook(id);
+      return this._pill({ ic: this._ic(id, ic), icTone: n ? tone : "mute", small: this._name(id), big: n == null ? tr(l?.bad ? "Nicht erreichbar" : "Lädt …") : n ? tr("{0} offen|Liste", n) : tr("Alles erledigt"), act: "popup", id: "list", x: id, k: id });
     }
     _nextPill() {
       const v = this._events, e = v?.items?.[0], time = e && !e.all && (e.a < new Date() ? tr("läuft bis {0}", this._time(e.b)) : this._time(e.a));
@@ -3562,14 +3579,14 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
     _viewList(id) {
       const l = this._lists.get(id), all = l?.items || [], open = all.filter((i) => i.status !== "completed"), done = all.filter((i) => i.status === "completed").slice(0, 12), add = Number(this._s(id)?.attributes.supported_features) & 1, edit = Number(this._s(id)?.attributes.supported_features) & 4;
       // Details wie Menge oder Sorte gibt es nur bei Listen, die sie kennen, zum Beispiel Bring.
-      const notes = Number(this._s(id)?.attributes.supported_features) & 64, pen = (i) => `<div class="todo-row" data-k="${esc(i.uid)}">${this._todo(id, i)}<button class="round" data-a="item" data-v="${esc(id)}" data-x="${esc(i.uid)}" aria-label="${esc(tr("Details zu {0}", i.summary))}">${icon("pencil")}</button></div>`;
+      const more = this._shop(id) ? "Details, z. B. 2 Packungen" : "Details (freiwillig)", notes = Number(this._s(id)?.attributes.supported_features) & 64, pen = (i) => `<div class="todo-row" data-k="${esc(i.uid)}">${this._todo(id, i)}<button class="round" data-a="item" data-v="${esc(id)}" data-x="${esc(i.uid)}" aria-label="${esc(tr("Details zu {0}", i.summary))}">${icon("pencil")}</button></div>`;
       const part = (k, title, items) => items.length ? `<section data-k="${k}"><h3>${tr(title)}</h3><div class="todos wide">${items.map((i) => (notes && edit && k === "open" ? pen(i) : this._todo(id, i))).join("")}</div></section>` : "";
-      return this._sheet(`list-${id}`, [this._name(id), "cart", "green"], (add ? `<div class="new" data-k="new"><input type="text" data-new="${esc(id)}" placeholder="${tr("Was fehlt?")}" aria-label="${tr("Hinzufügen")}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="todoadd" data-v="${esc(id)}">${tr("Hinzufügen")}</button>${notes ? `<input type="text" data-new="${esc(id)}" data-more placeholder="${tr("Details, z. B. 2 Packungen")}" aria-label="${tr("Details, z. B. 2 Packungen")}" autocomplete="off" enterkeyhint="done">` : ""}</div>` : "")
+      return this._sheet(`list-${id}`, [this._name(id), ...this._listLook(id)], (add ? `<div class="new" data-k="new"><input type="text" data-new="${esc(id)}" placeholder="${tr(this._shop(id) ? "Was fehlt?" : "Neuer Eintrag")}" aria-label="${tr("Hinzufügen")}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="todoadd" data-v="${esc(id)}">${tr("Hinzufügen")}</button>${notes ? `<input type="text" data-new="${esc(id)}" data-more placeholder="${tr(more)}" aria-label="${tr(more)}" autocomplete="off" enterkeyhint="done">` : ""}</div>` : "")
         + (l?.items ? part("open", "Noch offen", open) || `<p class="sub" data-k="open">${tr("Alles erledigt")}</p>` : `<p class="sub" data-k="open">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : "Lädt …")}</p>`) + part("done", "Zuletzt erledigt", done));
     }
     _viewItem(id, uid) {
       const it = this._lists.get(id)?.items?.find((i) => i.uid === uid);
-      return this._sheet(`item-${uid}`, [it?.summary || this._name(id), "cart", "green"], it ? `<div class="new" data-k="note"><input type="text" data-note="${esc(id)}" data-x="${esc(uid)}" value="${esc(it.description || "")}" placeholder="${tr("Details, z. B. 2 Packungen")}" aria-label="${esc(tr("Details zu {0}", it.summary))}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="itemsave">${tr("Speichern")}</button></div>` : `<p class="sub">${tr("Dieser Eintrag steht nicht mehr auf der Liste.")}</p>`);
+      return this._sheet(`item-${uid}`, [it?.summary || this._name(id), ...this._listLook(id)], it ? `<div class="new" data-k="note"><input type="text" data-note="${esc(id)}" data-x="${esc(uid)}" value="${esc(it.description || "")}" placeholder="${tr(this._shop(id) ? "Details, z. B. 2 Packungen" : "Details (freiwillig)")}" aria-label="${esc(tr("Details zu {0}", it.summary))}" autocomplete="off" enterkeyhint="done"><button class="act blue" data-a="itemsave">${tr("Speichern")}</button></div>` : `<p class="sub">${tr("Dieser Eintrag steht nicht mehr auf der Liste.")}</p>`);
     }
     _itemSave() {
       const box = this._dlg.querySelector("[data-note]"); if (!box) return;

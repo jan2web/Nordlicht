@@ -34,7 +34,7 @@ The card follows the language set in Home Assistant: German, English, French and
 - **Forecast:** the next day is shown below the weather. Tap it to see the coming hours and days.
 - **Energy today:** yield, use and grid import since midnight. The values come from the Home Assistant energy dashboard or are calculated from your power sensors.
 - **People:** shows who is at home, if you want it to.
-- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. Lists that support details show them, and you can edit them, such as the quantity. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
+- **Events and lists:** the next events from your calendars, and shopping lists to tick off and add to, for example from Bring. Lists that support details show them, and you can edit them, such as the quantity. Shopping lists get a shopping cart, all other lists a checklist. You choose how much is shown: only the next event, five events or a whole month; lists with their items or just the count.
 - **Doorbell:** when someone rings, a large window shows the doorbell's live video, or single pictures if the camera has no video stream. You turn it on separately on each device. It only appears while the dashboard is open and the screen is on, and it makes no sound.
 - **Cars:** charge or fuel level, range, lock and climate. The card finds common car integrations by itself, such as Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault and Ford. Only checked with simulated data so far, feedback is welcome.
 - **Scenes:** every room shows its scenes in a section of its own. One tap starts them. The card only asks if gates, doors, locks or the alarm system are part of the scene.
@@ -273,6 +273,7 @@ To ring only where someone is, replace the part under `actions:` and repeat it f
 | `calendars` | Calendars whose events are shown |
 | `calendar_view` | `list` (next five events, default), `full` (the same five with location), `next` (only the next event) or `month` (whole month) |
 | `lists` | Shopping and to-do lists (`todo` entities) |
+| `shopping_lists` | Lists to show as shopping lists. Lists from Bring and similar services, or with "shopping" in the name, are recognised on their own |
 | `list_view` | `items` (with items, default) or `count` (only the count) |
 | `hide_media` | `true` hides playing devices in the house view |
 | `doorbells` | More doorbells that are not found automatically (list of `event` or `binary_sensor` entities) |

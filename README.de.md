@@ -34,7 +34,7 @@ Die Karte richtet sich nach der Sprache in Home Assistant: Deutsch, Englisch, Fr
 - **Vorhersage:** Unter dem Wetter steht der nächste Tag. Ein Tipp zeigt die nächsten Stunden und Tage.
 - **Energie von heute:** Ertrag, Verbrauch und Netzbezug seit Mitternacht. Die Werte kommen aus dem Energie-Dashboard von Home Assistant oder werden aus deinen Leistungssensoren berechnet.
 - **Personen:** zeigt auf Wunsch, wer zu Hause ist.
-- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Listen, die Details kennen, zeigen sie an, und du kannst sie ändern, etwa die Menge. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
+- **Termine und Listen:** die nächsten Termine aus deinen Kalendern und Einkaufslisten zum Abhaken und Ergänzen, zum Beispiel aus Bring. Listen, die Details kennen, zeigen sie an, und du kannst sie ändern, etwa die Menge. Einkaufslisten haben einen Einkaufswagen, alle anderen eine Checkliste. Du bestimmst, wie viel zu sehen ist: nur der nächste Termin, fünf Termine oder der ganze Monat; Listen mit Einträgen oder nur mit der Anzahl.
 - **Türklingel:** Klingelt es, erscheint ein großes Fenster mit dem Livevideo der Klingel, oder mit einzelnen Bildern, wenn die Kamera kein Video liefert. Du schaltest es auf jedem Gerät einzeln ein. Es erscheint nur, solange das Dashboard geöffnet und der Bildschirm an ist, und bleibt stumm.
 - **Autos:** Ladestand oder Tank, Reichweite, Verriegelung und Klima. Gängige Auto-Integrationen wie Tesla, VW, Audi, Škoda, BMW, Mercedes, Hyundai/Kia, Volvo, Renault und Ford erkennt die Karte von selbst. Bisher nur mit nachgebauten Daten geprüft, Rückmeldungen sind willkommen.
 - **Szenen:** Jeder Raum zeigt seine Szenen in einem eigenen Bereich. Ein Tipp startet sie. Nur wenn Tore, Türen, Schlösser oder die Alarmanlage dazugehören, fragt die Karte nach.
@@ -273,6 +273,7 @@ Soll es nur dort klingeln, wo gerade jemand ist, ersetze den Teil unter `actions
 | `calendars` | Kalender, deren Termine erscheinen |
 | `calendar_view` | `list` (die nächsten fünf Termine, Standard), `full` (dieselben fünf mit Ort), `next` (nur der nächste Termin) oder `month` (ganzer Monat) |
 | `lists` | Einkaufs- und Aufgabenlisten (`todo`-Entitäten) |
+| `shopping_lists` | Listen, die als Einkaufsliste erscheinen sollen. Listen aus Bring und ähnlichen Diensten oder mit „Einkauf“ im Namen werden von selbst erkannt |
 | `list_view` | `items` (mit Einträgen, Standard) oder `count` (nur die Anzahl) |
 | `hide_media` | `true` blendet laufende Geräte in der Hausansicht aus |
 | `doorbells` | Weitere Klingeln, die nicht von selbst erkannt werden (Liste von `event`- oder `binary_sensor`-Entitäten) |
