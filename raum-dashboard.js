@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.1
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.2
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -190,6 +190,9 @@
       "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "To return to the new design, tap “New design” at the bottom of the previous one.",
       "{0} unterwegs|Personen": "{0} away",
       "{0} unbekannt": "{0} unknown",
+      "Alle Kameras": "All cameras",
+      "Alle ansehen": "View all",
+      "Keine Termine in den nächsten 60 Tagen.": "No events in the next 60 days.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
       "Start auf diesem Gerät": "Start on this device",
       "Start": "Start",
@@ -926,6 +929,9 @@
       "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "Pour revenir au nouveau design, touche « Nouveau design » en bas du précédent.",
       "{0} unterwegs|Personen": "{0} en déplacement",
       "{0} unbekannt": "{0} inconnus",
+      "Alle Kameras": "Toutes les caméras",
+      "Alle ansehen": "Tout voir",
+      "Keine Termine in den nächsten 60 Tagen.": "Aucun événement dans les 60 prochains jours.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
       "Start auf diesem Gerät": "Démarrage sur cet appareil",
       "Start": "Démarrage",
@@ -1662,6 +1668,9 @@
       "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "Terug naar het nieuwe ontwerp kan met “Nieuw ontwerp” onderaan het vorige.",
       "{0} unterwegs|Personen": "{0} onderweg",
       "{0} unbekannt": "{0} onbekend",
+      "Alle Kameras": "Alle camera's",
+      "Alle ansehen": "Alles bekijken",
+      "Keine Termine in den nächsten 60 Tagen.": "Geen afspraken in de komende 60 dagen.",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
       "Start auf diesem Gerät": "Start op dit apparaat",
       "Start": "Start",
@@ -2740,7 +2749,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
   const echt = (x) => { const [a, b] = x.slice(1).split(",").map(Number); return x[0] === "k" ? kelvin(a) : rgb(a, b).map(Math.round); };
   const hell = (x) => { let q = echt(x); const y = () => q.reduce((s, v, i) => s + (v / 255) ** 2.2 * [0.2126, 0.7152, 0.0722][i], 0); while (y() < 0.42) q = q.map((v) => v + (255 - v) * 0.06); return q.map(Math.round).join(); };
   const STIL = `
-.neu{--ink:#f5f6f4;--ink2:#c6cccf;--licht:255,217,156;--glut:255,168,138;--gut:142,214,190;--s1:rgba(205,228,238,.1);--dicht:#10171c;--ease:cubic-bezier(.2,.8,.2,1);--glas:linear-gradient(rgba(196,226,238,.13),rgba(196,226,238,.055)),rgba(9,16,21,.4);--matt:blur(28px) saturate(1.2);--kante:inset 0 1px 0 rgba(255,255,255,.17);color:var(--ink);font-size:16px;line-height:1.35}
+.neu{--ink:#f5f6f4;--ink2:#c6cccf;--licht:255,217,156;--glut:255,168,138;--gut:142,214,190;--s1:rgba(205,228,238,.13);--rand:inset 0 0 0 1px rgba(214,232,240,.13);--dicht:#10171c;--ease:cubic-bezier(.2,.8,.2,1);--glas:linear-gradient(rgba(196,226,238,.075),rgba(196,226,238,.03)),rgba(11,17,22,.74);--matt:blur(30px) saturate(.9);--kante:inset 0 0 0 1px rgba(214,232,240,.12),inset 0 1px 0 rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.16);color:var(--ink);font-size:16px;line-height:1.35}
 .neu.neu.neu.neu.neu.neu.neu{--c-amber:rgb(255,217,156);--c-green:rgb(142,214,190);--c-red:#ff9c8c;--c-orange:rgb(255,168,138);--c-blue:rgb(178,210,228);--soft:#c6cccf;--line:transparent;--tile:rgba(205,228,238,.085);--dim:rgba(205,228,238,.085);--card:rgba(205,228,238,.055);--rm:rgba(205,228,238,.055);--amber:rgba(255,217,156,.26);--blue:rgba(169,201,220,.26);--green:rgba(142,214,190,.22);--red:rgba(255,120,100,.3);--orange:rgba(255,168,138,.26)}
 .bg:is(.calm,.eco)+.neu{--matt:none;--glas:linear-gradient(rgba(196,226,238,.1),rgba(196,226,238,.04)),rgba(18,27,33,.86)}
 .wrap.neu{padding:22px 32px 40px}.neu .i{width:22px;height:22px;stroke-width:1.6}.neu ha-icon.i{--mdc-icon-size:22px}.neu .i.mute{color:var(--ink2)}
@@ -2764,9 +2773,9 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .n-ov{padding:9px 14px;overflow:hidden}.n-fg{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px}.n-fg button{padding:9px;border-radius:20px;min-width:0;transition:background .2s}.n-fg .n-n{display:block;font-size:25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n-sky{display:block;width:100%;height:170px}.n-ov .n-sky{pointer-events:none;width:calc(100% + 28px);height:60px;margin:-10px -14px -9px}.n-himmel{border-radius:26px;overflow:hidden;background:rgba(255,255,255,.045);margin-bottom:12px}
 @media(hover:hover){.n-fg button:hover{background:var(--s1)}}
 /* Bereiche: auf dem Handy eine Leiste unten, sonst Kacheln */
-.n-nav{order:var(--o,0);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.n-nav button{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 10px 0 17px;border-radius:30px;font-weight:600;background:var(--glas);box-shadow:var(--kante);min-width:0}.n-nav button>span{min-width:0;text-align:left}.n-nav span span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n-nav .mh{display:none}
+.n-nav{order:var(--o,0);display:grid;grid-template-columns:repeat(var(--m,4),minmax(0,1fr));gap:12px;margin-top:12px}.n-nav button{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 10px 0 17px;border-radius:30px;font-weight:600;background:var(--glas);box-shadow:var(--kante);min-width:0}.n-nav button>span{min-width:0;text-align:left}.n-nav span span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n-nav .mh{display:none}
 /* Raumkarten */
-.n-ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.n-ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .n-rm{padding:18px;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}.n-rm:active:not(:has(button:not(.n-alles):active)){transform:scale(.985)}.n-rm::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:var(--on,0);transition:opacity .6s var(--ease);background:radial-gradient(115% 95% at 100% 0,rgba(var(--c1),.42),rgba(var(--c1),.12) 46%,transparent 78%),radial-gradient(80% 70% at 0 100%,rgba(var(--c2),.13),transparent 70%)}
 .n-alles{position:absolute;inset:0;border-radius:inherit}.n-rm>*:not(.n-alles){position:relative;pointer-events:none}.n-rm :is(.n-ls,.n-al,.n-rb){pointer-events:auto}
 .n-rh{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 8px;margin-bottom:12px}.n-rh b{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n-rh .n-n{font-size:25px}.n-rh .n-k{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:18px}
@@ -2801,8 +2810,8 @@ dialog.neu :is(.n-gk,.n-gr){border-radius:26px;background:rgba(205,228,238,.055)
 .n-vr{position:relative;display:flex;align-items:center;gap:10px;height:46px;padding:0 15px 0 13px;border-radius:23px;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.2) var(--v),rgba(255,255,255,.075) 0);font-size:15px}.n-vr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n-vr b{font-weight:600;margin-left:auto;font-variant-numeric:tabular-nums}.n-vr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.n-vr:has(input:focus-visible){outline:2px solid #fff}
 .n-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.n-chips button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:22px;background:rgba(255,255,255,.08);font-weight:600;font-size:14px}.n-chips [aria-pressed=true]{background:rgba(255,255,255,.24)}.n-chips .i{width:18px;height:18px}
 /* Kameras */
-.n-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}.n-ka{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#20262a;transition:transform .15s}.n-ka:active{transform:scale(.98)}.n-ks .n-ka{max-height:190px}.n-ka img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.n-ka::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 50%,rgba(6,9,11,.78));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}.n-ka b{position:absolute;z-index:1;left:13px;right:10px;bottom:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n-ka .leer{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;color:var(--ink2);font-size:13.5px;padding-bottom:20px}.n-ka[aria-current=true]{box-shadow:0 0 0 2px #fff}.n-kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
-.n-kv{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;min-height:0}.n-kv>*{width:100%;max-width:min(100%,calc((100dvh - 330px)*var(--ar,1.78)),1100px);margin:0}.n-gro{position:relative;aspect-ratio:var(--ar,1.78);border-radius:26px;overflow:hidden;background:#000;display:grid}.n-gro>*{grid-area:1/1}.n-gro img{width:100%;height:100%;object-fit:contain}.n-gro .lv{width:100%;height:100%;aspect-ratio:auto}.n-gro .n-live{place-self:start;z-index:1;margin:12px;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:15px;background:rgba(8,11,13,.7);font-size:13px;font-weight:600}.n-gro.on .n-live::before{content:"";width:8px;height:8px;border-radius:50%;background:rgb(var(--gut))}.n-gro.wait .lv{opacity:0}.n-gro.wait img{opacity:.4}.n-gro .leer{place-self:center;color:var(--ink2);display:grid;justify-items:center;gap:6px}.n-kw{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.n-kw .n-ka{border-radius:18px;max-width:260px}
+.n-ks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.n-duo .n-ks{grid-template-columns:repeat(min(var(--k,1),2),minmax(0,1fr))}.n-ka{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#20262a;transition:transform .15s}.n-ka:active{transform:scale(.98)}.n-ka img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.n-ka::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent 50%,rgba(6,9,11,.78));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}.n-ka b{position:absolute;z-index:1;left:13px;right:10px;bottom:9px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.n-ka .leer{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;color:var(--ink2);font-size:13.5px;padding-bottom:20px}.n-kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.n-kv{flex:1;display:grid;align-content:center;justify-items:center;gap:14px;min-height:0}.n-kv>*{width:100%;max-width:min(100%,calc((100dvh - 330px)*var(--ar,1.78)),1100px);margin:0}.n-gro{position:relative;aspect-ratio:var(--ar,1.78);border-radius:26px;overflow:hidden;background:#000;display:grid}.n-gro>*{grid-area:1/1}.n-gro img{width:100%;height:100%;object-fit:contain}.n-gro .lv{width:100%;height:100%;aspect-ratio:auto}.n-gro .n-live{place-self:start;z-index:1;margin:12px;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:15px;background:rgba(8,11,13,.7);font-size:13px;font-weight:600}.n-gro.on .n-live::before{content:"";width:8px;height:8px;border-radius:50%;background:rgb(var(--gut))}.n-gro.wait .lv{opacity:0}.n-gro.wait img{opacity:.4}.n-gro .leer{place-self:center;color:var(--ink2);display:grid;justify-items:center;gap:6px}
 .n-kv .gross{min-height:62px;border-radius:31px;font-size:17px;background:rgba(205,228,238,.17)}.n-kv .gross.heiss{background:rgba(var(--glut),.26)}.n-kv .gross.an{background:rgba(var(--gut),.24)}.n-gro.laeutet{animation:n-laeutet 2.4s ease-in-out infinite}@keyframes n-laeutet{50%{box-shadow:0 0 0 7px rgba(var(--licht),.18)}}
 /* Farbscheibe */
 .neu .wheel{width:min(248px,66vw);box-shadow:0 0 70px rgba(var(--f),.28),inset 0 0 0 1px rgba(255,255,255,.14)}.neu .wheel i{width:40px;height:40px;margin:-20px}.n-dn{text-align:center;color:var(--ink2);font-size:15px;margin:16px 0 14px}.n-mi{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px}.n-mi button{justify-content:center;padding:0 4px;font-size:14px}
@@ -2821,20 +2830,20 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
 .neu.neu .pill{border:0;border-radius:24px;min-height:62px;padding:8px 16px;gap:12px;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.wrap.neu.neu .pill{background:var(--glas);box-shadow:var(--kante)}.wrap.neu.neu .pill:is(.amber,.blue,.green,.orange,.red){background:linear-gradient(var(--t),var(--t)),var(--glas)}.neu .pill.amber{--t:var(--amber)}.neu .pill.blue{--t:var(--blue)}.neu .pill.green{--t:var(--green)}.neu .pill.orange{--t:var(--orange)}.neu .pill.red{--t:var(--red)}
 .neu .x span{font-size:13.5px;color:var(--ink2)}.neu .x b{font-size:16px}.neu.neu .pill.ctl{border-radius:26px;padding:8px 8px 8px 14px;min-height:64px}.neu .round{width:44px;height:44px;background:var(--s1)}
 .neu.neu :is(.act){border:0;box-shadow:none;background:rgba(255,255,255,.09);min-height:46px;font-size:15px;-webkit-backdrop-filter:none;backdrop-filter:none}.neu.neu .act.orange{background:rgba(var(--glut),.26)}.neu.neu .act.blue{background:rgba(255,255,255,.24)}.wrap.neu.neu .act{background:var(--glas);box-shadow:var(--kante)}.wrap.neu.neu .act.blue{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2)),var(--glas)}.wrap.neu.neu .act.orange{background:linear-gradient(rgba(var(--glut),.3),rgba(var(--glut),.3)),var(--glas)}
-.neu.neu .room.note{border:0;border-radius:28px;padding:16px 18px;background:var(--glas);box-shadow:var(--kante);-webkit-backdrop-filter:var(--matt);backdrop-filter:var(--matt)}.neu .note .n{font-size:16px;font-weight:600}.neu .cats{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.neu .rooms{gap:12px}.neu .day.today{background:rgba(255,255,255,.22)}
+.neu.neu .room.note{border:0;border-radius:28px;padding:16px 18px;background:var(--glas);box-shadow:var(--kante);-webkit-backdrop-filter:var(--matt);backdrop-filter:var(--matt)}.neu .note .n{font-size:16px;font-weight:600}.neu .cats{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.neu .cats:has(>:nth-child(3)),.neu .cats[data-list=today-small]{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.neu .rooms{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.neu .day.today{background:rgba(255,255,255,.22)}
 .neu .todo i{border-width:1.6px}.neu .todo-row,.neu .wide .todo{background:rgba(205,228,238,.055)}.neu .todo-row .todo{background:none}.neu .new input,.neu .slide input[type=text]{border:0;background:rgba(205,228,238,.1);outline-offset:-2px}
 .neu .hours>div{background:rgba(205,228,238,.055)}.neu .week>div{border-color:rgba(255,255,255,.07)}.neu .sheet .pair{gap:8px}
 .wrap.neu.edit .n-flow>section{position:relative;margin-top:20px;padding:4px;border-radius:30px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}.edit .n-flow>section>.grip{top:4px;right:4px}.edit :is(.n-rm,.n-gk,.n-ka)>.grip{pointer-events:auto;position:absolute}.edit .n-flow>section>.eye{left:auto;right:54px;top:4px;width:44px;height:44px;background:rgba(0,0,0,.38)}.edit .n-flow>section>h3:first-child{margin-top:12px}
 .edit .n-teil{position:relative;border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.14);padding:4px 8px;margin-top:14px}.edit .n-teil>.grip{top:4px;right:4px}
 .neu .tr0{margin:10px 0 0}
 @container(min-width:1100px){.wrap.neu{padding-inline:44px}}
-@container(min-width:1000px){.n-nav{grid-template-columns:repeat(var(--m,8),1fr);gap:8px}.n-nav button{padding:0 8px 0 13px;gap:9px;font-size:15px}.n-nav .n-k{font-size:12.5px}}
+@container(min-width:1000px){.n-nav button{padding:0 8px 0 13px;gap:9px;font-size:15px}.n-nav .n-k{font-size:12.5px}}
 @container(max-width:699px){
  .n-hd h1{font-size:30px}.n-up{display:grid;gap:10px}.n-nt{display:block;position:relative;border-radius:28px;background:var(--glas);-webkit-backdrop-filter:var(--matt);backdrop-filter:var(--matt);box-shadow:var(--kante);overflow:hidden}.n-nt>.n-nz{background:none;box-shadow:none;border-radius:0}.n-nt>.n-nz.rot{background:rgba(255,120,100,.34)}.n-nt>.n-nz+.n-nz,.n-fu{border-top:1px solid rgba(255,255,255,.08)}.n-nt:not(.mehr)>.n-nz.vers{display:none}.n-fu{display:flex}.n-fu .mehr{flex:1;min-height:46px;padding:0 18px;color:var(--ink2);font-size:15px;text-align:left}
  .n-ov{padding:7px 9px}.n-fg{grid-template-columns:repeat(min(var(--n),3),1fr)}.n-fg .w{display:none}.n-fg .n-n{font-size:21px}.n-ov .n-sky{width:calc(100% + 18px);margin:-12px -9px -7px}
  .n-ga{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.n-ga>:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}.n-rm{padding:14px}.n-rh{display:flex;flex-wrap:wrap}.n-rh b{flex:1 1 100%;font-size:16.5px}.n-rh .n-n{font-size:21px;order:1}.n-rh .n-k{flex:1;min-width:0;order:2;text-align:right}.n-rm :is(.n-bl){display:none}.n-sr{gap:8px}
  .n-gk{padding:14px;min-height:126px}.n-flow>section>h3:first-child{margin-top:24px}
- .n-ks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:12px -16px 0;padding:0 16px;scroll-padding:16px}.n-ks>*{scroll-snap-align:start}.n-ks>:only-child{grid-column:1/span 2}
+ .n-ks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 -16px;padding:0 16px;scroll-padding:16px}.n-ks>*{scroll-snap-align:start}.n-ks:has(>:only-child){grid-auto-columns:100%}.n-ks:has(>:nth-child(2):last-child){grid-auto-columns:calc(50% - 5px)}
  .n-nav{order:999;position:sticky;z-index:5;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin:26px -4px 0;padding:6px;border-radius:34px;background:rgba(22,28,32,.82);-webkit-backdrop-filter:var(--matt);backdrop-filter:var(--matt);box-shadow:var(--kante),0 8px 26px rgba(0,0,0,.35)}.n-nav button,.n-nav .mh{display:grid;justify-items:center;align-content:center;gap:3px;min-height:56px;padding:0 2px;border-radius:28px;background:none;box-shadow:none;font-size:13px;font-weight:400}.n-nav button>span{max-width:100%}.n-nav .nl,.n-nav .n-k{display:none!important}
  .neu .cats{grid-template-columns:repeat(2,minmax(0,1fr))}.neu .rooms{grid-template-columns:minmax(0,1fr)}
 }
@@ -2852,8 +2861,31 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
 .neu.ring .sheet{min-height:calc(100dvh - 44px);display:flex;flex-direction:column;padding:0}
 .n-mi button{text-align:center}
 @container (max-width:480px){.n-hd.lang .n-hl>.i+span{display:none}.n-hd.lang .n-hl:has(.i+span){width:46px;padding:0;justify-content:center}}
-.n-ks .n-ka{max-width:560px}
 .n-al .z{flex:none;padding-left:4px}.n-al .n-x{overflow:hidden;text-overflow:ellipsis}
+
+/* Kamera und Termine nebeneinander */
+.n-duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 12px}.n-duo.um{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.n-duo>section{display:flex;flex-direction:column}.n-duo>section>:is(h3,.n-ko){margin:20px 4px 8px;min-height:44px;display:flex;align-items:center}.n-duo .n-ko h3{margin:0}.n-duo .n-ks,.n-duo .rooms{flex:1}.n-duo .n-ks{grid-auto-rows:1fr}.n-duo .n-ka{height:100%;min-height:100%}
+.n-flow>section>.n-ko{margin:20px 4px 8px}.n-flow .n-ko{padding:0}.n-flow .n-ko h3{margin:0}
+.n-lk{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 6px 0 14px;font-size:14.5px;font-weight:600;color:var(--ink2);text-shadow:0 1px 5px rgba(0,0,0,.65)}.n-lk .i{width:17px;height:17px}
+.n-kg.gross0{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.neu .brief{columns:3 280px;margin-top:4px}
+/* Ränder, damit sich jeder Knopf von seiner Fläche abhebt */
+.n-rb:not(.on,.run,.heiss,.gr0),.n-ls,.n-al,.n-bt:not(.heiss),.n-szn button:not(.heiss),.n-chips button,.n-seg button,.neu .pill.pill,.neu .round,.n-ok,.n-vr{box-shadow:var(--rand)}.n-hd .n-rb.n-rb,.wrap.neu.neu .cats .pill{box-shadow:var(--kante)}.n-al.on{box-shadow:none}.neu.neu .n-pi .pill{background:rgba(205,228,238,.085)}
+dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(205,228,238,.07);box-shadow:inset 0 0 0 1px rgba(214,232,240,.08)}.n-box .n-gr.n-gr{background:none;box-shadow:none}
+.n-ls:not(.zwei) em+b,.n-al .z{margin-left:auto}
+/* Klima im Zimmer */
+.n-kl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.n-me{position:relative;flex:1 1 140px;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:104px;padding:12px 14px 0;border-radius:22px;overflow:hidden;text-align:left;background:linear-gradient(rgba(var(--f),.1),rgba(var(--f),.03)),rgba(205,228,238,.05);box-shadow:inset 0 0 0 1px rgba(var(--f),.24)}
+.n-me .l{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.25;color:var(--ink2)}.n-me .l>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:break-word}.n-me .l .i{width:18px;height:18px;flex:none;color:rgb(var(--f))}.n-me .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:auto;padding-bottom:4px}.n-me .n-n{font-size:22px;white-space:nowrap}.n-me.bad .n-k{color:rgb(var(--f));font-weight:600}.n-me:not(:has(.curve)) .w{padding-bottom:12px}
+.n-me .curve{position:relative;inset:auto;display:block;height:30px;margin:0 -14px;border-radius:0}.n-me .curve svg{height:100%;-webkit-mask-image:none;mask-image:none}.n-me .curve path{fill:rgb(var(--f));opacity:.16}.n-me .curve path+path{fill:none;stroke:rgb(var(--f));opacity:.9}
+.n-th{flex-basis:100%}.n-th .z{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}.n-th .auf{flex:1 1 120px;min-width:0;text-align:left;display:grid;gap:4px}.n-th .n-n{font-size:28px}.n-th .st{display:flex;align-items:center;gap:6px;padding:4px;border-radius:28px;background:rgba(0,0,0,.22);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.n-th .st>span{min-width:64px;text-align:center}
+/* Zimmer als Fenster: auf großen Bildschirmen zwei Spalten */
+.n-sp>section>h3{margin-top:20px}.n-sp>section:first-child>h3{margin-top:0}.n-sp .n-ko{padding-right:6px}
+@media(min-width:900px){dialog.neu.n-breit:has(.n-sp.zwei,.gross0){width:min(1080px,calc(100vw - 48px))}.n-sp.zwei{columns:2;column-gap:22px}.n-sp.zwei>section{break-inside:avoid;display:inline-block;width:100%;margin:0 0 8px}.n-sp.zwei>section>h3{margin:0 4px;min-height:44px;display:flex;align-items:center}.n-sp.zwei>section>.n-ko{margin:0}}
+.n-ls.eng::after{opacity:0}.n-gr .kein .pill{overflow:hidden}.n-gr .kein .pill .track{border-radius:18px}
+@container(max-width:1099px){.n-duo.n-duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.n-ls.zwei>:is(span,i){row-gap:0}
+.n-kl.stack{display:flex;flex-direction:row}.n-kl.stack>*{flex:1 1 136px;width:auto;min-width:0}.n-kl.stack>.n-th{flex-basis:100%}.n-szn.stack{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.n-th:not(:has(.curve)){padding-bottom:12px}.n-me.n-th:not(:has(.curve)) .w{padding-bottom:0}
 `;
 
   // ---------------------------------------------------------------- Karte
@@ -4165,13 +4197,13 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       const c = this._config, cals = list(c.calendars).filter((id) => this._s(id)), lists = list(c.lists).filter((id) => this._s(id));
       if (c.view !== "house" || !this.isConnected || !(cals.length + lists.length)) { clearInterval(this._feedTimer); this._feedTimer = null; return; }
       this._feedTimer ??= setInterval(() => { if (!document.hidden) this._feed(); }, 60000);
-      const now = Date.now(), key = cals.map((id) => `${id}${this._s(id).last_updated}`).join() + new Date().toDateString();
+      const now = Date.now(), key = cals.map((id) => `${id}${this._s(id).last_updated}`).join() + new Date().toDateString() + (this._neu() ? 60 : "");
       if (cals.length && !this._evBusy) {
         const old = (v, k) => v?.key !== k || now - v.at > 9e5;
         if (c.calendar_view === "month") {
           const { days } = this._sheetDays(), k = key + this._iso(days[0]), end = new Date(days.at(-1)); end.setDate(end.getDate() + 1);
           if (old(this._monthEv, k)) this._loadEvents("_monthEv", cals, k, days[0], end);
-        } else if (old(this._events, key)) this._loadEvents("_events", cals, key, new Date(), new Date(now + 14 * 864e5));
+        } else if (old(this._events, key)) this._loadEvents("_events", cals, key, new Date(), new Date(now + (this._neu() ? 60 : 14) * 864e5));
       }
       for (const id of lists) { const l = this._lists.get(id); if (!l?.busy && (!l || l.seen !== this._s(id) && now - l.at > 1000 || now - l.at > 55000)) this._loadList(id); }
     }
@@ -4204,7 +4236,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       const v = this._events;
       if (!v?.items) return `<p class="sub">${tr(v?.bad ? "Die Termine sind gerade nicht erreichbar." : "Lädt …")}</p>`;
       const rows = v.items.slice(0, n).map((e, i) => this._event(e, i, brief)).join("");
-      return rows ? (brief ? `<div class="brief">${rows}</div>` : rows) : `<p class="sub">${tr("Keine Termine in den nächsten 14 Tagen.")}</p>`;
+      return rows ? (brief ? `<div class="brief">${rows}</div>` : rows) : `<p class="sub">${tr(this._neu() ? "Keine Termine in den nächsten 60 Tagen." : "Keine Termine in den nächsten 14 Tagen.")}</p>`;
     }
     _noteCard(k, ic, tone, title, count, kind, x, body) {
       return `<article class="room note" data-k="${esc(k)}"><button class="open" data-a="popup" data-v="${kind}" data-x="${esc(x)}" aria-label="${esc(tr("{0} öffnen", title))}"></button><div class="r1">${icon(ic, tone)}<span class="n">${esc(title)}</span>${count ? `<span class="cnt">${count}</span>` : ""}</div>${body}</article>`;
@@ -4229,7 +4261,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       const tom = new Date(); tom.setHours(48, 0, 0, 0);
       const soon = [(c.calendar_view === "month" ? this._monthEv : this._events)?.items?.some((e) => e.a < tom && (e.b > new Date() || +e.a === +e.b)), "Heute oder morgen steht ein Termin an"];
       const todo = (id) => { const l = this._lists.get(id); return [l?.bad || l?.items?.some((i) => i.status !== "completed"), "Es steht etwas auf der Liste"]; };
-      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill(), soon]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows(5, c.calendar_view !== "full")), c.calendar_view === "month" ? null : soon]);
+      if (list(c.calendars).some(ok)) c.calendar_view === "next" ? small.push(["calendar", this._nextPill(), soon]) : out.push(["calendar", c.calendar_view === "month" ? this._monthCard() : this._noteCard("calendar", "calendar", "blue", tr("Termine"), 0, "events", "", this._eventRows((this._neu() && this._evN) || 5, c.calendar_view !== "full")), c.calendar_view === "month" ? null : soon]);
       for (const id of new Set(list(c.lists).filter(ok))) c.list_view === "count" ? small.push([id, this._listPill(id), todo(id)]) : out.push([id, this._listCard(id), todo(id)]);
       return [this._arrange("today", out), this._arrange("today-small", small)];
     }
@@ -4598,7 +4630,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       this._dlg.classList.toggle("noswipe", !!this._config.no_swipe_close);
       if (this._kam && this._popup?.kind !== "n-kamera") this._nKamEnd();
       if (this._popup || offen) {
-        if (neu) for (const [c, on] of [["n-voll", ["n-kamera", "n-spielt"].includes(this._popup?.kind)], ["n-breit", !this._popup]]) this._dlg.classList.toggle(c, on);
+        if (neu) for (const [c, on] of [["n-voll", ["n-kamera", "n-spielt"].includes(this._popup?.kind)], ["n-breit", !this._popup || this._popup.kind === "n-kameras"]]) this._dlg.classList.toggle(c, on);
         if (!this._popup) this._inRoom = true;
         const h = this._popup ? this._viewPopup() : this._nRaum(offen);
         if (!this._popup) this._inRoom = false;
@@ -4814,7 +4846,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       const light = Math.max(...col.map(([r, g, b]) => 0.2126 * (r / 255) ** 2.2 + 0.7152 * (g / 255) ** 2.2 + 0.0722 * (b / 255) ** 2.2));
       const auto = mode === "image" ? 50 : ["gradient", "silk"].includes(mode) && light > 0.17 ? Math.ceil((1 - (0.17 / light) ** (1 / 2.2)) * 100) : 0;
       const dim = c.background_dim == null || c.background_dim === "" ? auto : Number(c.background_dim) || 0;
-      shade.style.opacity = Math.min(90, Math.max(0, dim)) / 100;
+      shade.style.opacity = neu && mode !== "nord" ? 1 - (1 - Math.min(90, Math.max(0, dim)) / 100) * (mode === "christmas" ? 0.85 : 0.6) : Math.min(90, Math.max(0, dim)) / 100;
       if (mode === "gradient") view.style.backgroundImage = `linear-gradient(${angle}deg,${css.join()})`;
       // Leuchtendes auf dunklem Grund braucht kräftige Farben: dunkle werden aufgehellt.
       const vivid = col.map((x) => { const k = Math.max(1, 235 / Math.max(1, ...x)); return x.map((v) => Math.round(v * k)); }), tint = vivid.map((x) => `rgb(${x.join()})`);
@@ -5941,9 +5973,9 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
     }
     _nBar(all = this._nBereiche(), from = this._ui("bar")) { const l = list(from).filter((k) => all[k] != null).slice(0, 4); return l.length ? l : Object.keys(all).slice(0, 4); }
     _nLeiste() {
-      const all = this._nBereiche(), bar = this._nBar(all), rest = Object.keys(all).filter((k) => !bar.includes(k)), n = bar.length + rest.length;
+      const all = this._nBereiche(), bar = this._nBar(all), rest = Object.keys(all).filter((k) => !bar.includes(k)), n = bar.length + rest.length, je = Math.max(3, Math.floor((this._root.clientWidth - 40) / 158));
       if (!n) return "";
-      return `<nav class="n-nav" data-k="nav" style="--m:${n <= 8 ? n : Math.ceil(n / 2)}">${[...bar, ...rest].map((k, i) => `<button data-k="${k}" ${i < bar.length ? "" : 'class="nl"'} ${this._nPop(`n-${k}`)}>${icon(BEREICH[k][1])}<span><span>${tr(BEREICH[k][0])}</span><span class="n-k">${esc(all[k])}</span></span></button>`).join("")}<button class="mh" data-k="mh" ${this._nPop("n-alles")}>${icon("dots")}<span><span>${tr("Mehr")}</span></span></button></nav>`;
+      return `<nav class="n-nav" data-k="nav" style="--m:${n <= je ? n : Math.ceil(n / Math.ceil(n / je))}">${[...bar, ...rest].map((k, i) => `<button data-k="${k}" ${i < bar.length ? "" : 'class="nl"'} ${this._nPop(`n-${k}`)}>${icon(BEREICH[k][1])}<span><span>${tr(BEREICH[k][0])}</span><span class="n-k">${esc(all[k])}</span></span></button>`).join("")}<button class="mh" data-k="mh" ${this._nPop("n-alles")}>${icon("dots")}<span><span>${tr("Mehr")}</span></span></button></nav>`;
     }
     // Ein Satz zum Raum: das Wichtigste zuerst
     _nStatus(r) {
@@ -5977,26 +6009,36 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       while (rows.length < 2 && more.length) { const [ic, x] = more.shift(); rows.push(sr(`${icon(ic, "mute")}<span class="t">${esc(x)}</span>`, `m${rows.length}`)); }
       return `<article class="n-g n-rm" data-k="${esc(r.id)}" style="--on:${lv ? (0.5 + lv / 200).toFixed(2) : 0};--c1:${a};--c2:${b};--i:${i}"><button class="n-alles" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div class="n-rh"><b>${esc(r.name)}</b><span class="n-n">${t == null ? "&nbsp;" : `${this._num(t)}°`}</span><span class="n-k ${warm ? "n-warm" : ""}">${esc(text)}</span></div>${rows.join("")}</article>`;
     }
-    _nKa(id, now) {
+    _nKa(id) {
       const name = this._name(id), url = this._ok(id) && !this._camBad.has(id) && this._camUrl(id);
-      return `<button class="n-ka cam0" data-k="${esc(id)}" ${this._nPop("n-kamera", id)} ${now ? 'aria-current="true"' : ""} aria-label="${esc(tr("{0}, Kamera öffnen", name))}">${url ? `<img data-cam="${esc(id)}" src="${esc(url)}" alt="" loading="lazy" draggable="false">` : `<span class="leer">${icon("camera")}${tr(this._ok(id) ? "Kein Bild" : "Nicht erreichbar")}</span>`}<b>${esc(name)}</b></button>`;
+      return `<button class="n-ka cam0" data-k="${esc(id)}" ${this._nPop("n-kamera", id)} aria-label="${esc(tr("{0}, Kamera öffnen", name))}">${url ? `<img data-cam="${esc(id)}" src="${esc(url)}" alt="" loading="lazy" draggable="false">` : `<span class="leer">${icon("camera")}${tr(this._ok(id) ? "Kein Bild" : "Nicht erreichbar")}</span>`}<b>${esc(name)}</b></button>`;
     }
     _nKams() { const hide = new Set(list(this._config.hide)), pins = [...new Set(list(this._config.cameras))].filter((id) => this._s(id) && !hide.has(id)); return this._config.hide_cameras ? [] : (pins.length ? pins : this._index.all.flatMap((r) => r.cameras)).slice(0, 4); }
+    _nAlleKams() { return [...new Set([...this._nKams(), ...this._index.all.flatMap((r) => r.cameras)])]; }
+    _nViewKameras() { return this._sheet("kameras", ["Alle Kameras", "camera"], `<div class="n-kg gross0">${this._nAlleKams().map((id) => this._nKa(id)).join("")}</div>`); }
     _nHaus() {
       const c = this._config, { all, groups } = this._index, flat = (k) => all.flatMap((r) => r[k]), parts = [], part = (k, title, body, imp) => { if (body) parts.push([k, `<section data-k="${esc(k)}"><h3>${esc(title)}</h3>${body}</section>`, imp]); }, wrap = (cls, key, body) => body && `<div class="${cls}" data-list="${esc(key)}">${body}</div>`;
       this._must = null; let i = 0;
-      const kam = this._ui("kam"), w = this._root.clientWidth, cams = kam === "aus" ? [] : this._nKams(), oben = kam === "oben" || (kam !== "unten" && (w < 700 || w >= 1100));
-      const cam = cams.length ? `<div class="n-ks">${cams.map((id) => this._nKa(id)).join("")}</div>` : "";
-      if (cam && oben) parts.push(["cameras", `<section data-k="cameras">${this._edit ? `<h3>${tr("Kameras")}</h3>` : ""}${cam}</section>`]);
-      part("quick", tr("Schnellzugriff"), wrap("cats", "quick", this._quickAccess()));
+      const kam = this._ui("kam"), w = this._root.clientWidth, cams = kam === "aus" ? [] : this._nKams(), oben = kam !== "unten", breit = w >= 700 && !this._edit;
+      const cam = cams.length ? `<div class="n-ks" style="--k:${cams.length}">${cams.map((id) => this._nKa(id)).join("")}</div>` : "";
+      const kams = cam && `<section data-k="cameras"><div class="n-ko"><h3>${tr("Kameras")}</h3><span class="n-k"></span>${this._nAlleKams().length > 1 && !this._edit ? `<button class="n-lk" ${this._nPop("n-kameras")}>${tr("Alle ansehen")}${icon("next")}</button>` : ""}</div>${cam}</section>`, schnell = () => part("quick", tr("Schnellzugriff"), wrap("cats", "quick", this._quickAccess()));
+      if (breit) schnell();
+      if (kams && oben) parts.push(["cameras", kams]);
+      if (!breit) schnell();
+      // Auf großen Bildschirmen ist Platz für mehr Termine, neben der Kamera etwas weniger als allein.
+      const duo = breit && oben && cams.length === 1, voll = c.calendar_view === "full", weit = w >= 1100, platz = (((w * (weit ? 5 : 6)) / 12) * 9) / 16 - (list(c.lists).length && c.list_view === "count" ? 74 : 0) - 66;
+      this._evN = !breit ? 5 : duo ? Math.min(9, Math.max(5, Math.floor(platz / (voll ? 50 : 27)))) * (voll ? 1 : Math.max(1, Math.floor((w * (weit ? 0.58 : 0.5) - 64) / 280))) : voll ? 5 : 5 * Math.max(1, Math.floor(w / 320));
       const [cards, small] = this._notes(); part("today", tr("Termine und Listen"), wrap("cats", "today-small", small) + wrap("rooms", "today", cards));
       for (const g of groups) part(`g-${g.key}`, g.name, wrap("n-ga", `rooms:${g.key}`, g.rooms.filter((r) => this._shown(`rooms:${g.key}`, r.id)).map((r) => this._nKarte(r, i++)).join("")));
-      if (cam && !oben) part("cameras", tr("Kameras"), cam);
+      if (kams && !oben) parts.push(["cameras", kams]);
       part("geraete", tr("Geräte"), wrap("n-ga", "n:geraete", this._sorted("n:geraete", this._nGeraete().filter(([id, , da]) => da && this._nAn(`g:${id}`)), ([id]) => id).map(([, , , f]) => f()).join("")));
       const ticking = flat("helpers").filter((id) => domain(id) === "timer" && ["active", "paused"].includes(this._s(id).state)); part("timers", tr("Timer"), wrap("cats", "timers", this._sorted("timers", ticking).map((id) => this._timer(id)).join("")));
       part("status", tr("Status"), wrap("cats", "n:status", this._sorted("n:status", [...new Set(list(c.status))].filter((id) => this._s(id))).map((id) => (domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id))).join("")));
       part("fitness", tr("Fitness"), wrap("cats", "fitness", this._fitness("house")));
-      const z = this._nZahlen(), body = this._arrange("n:house", parts);
+      const z = this._nZahlen(), lage = this._sorted("n:house", parts, ([k]) => k), a = lage.findIndex(([k]) => k === "cameras"), b = lage.findIndex(([k]) => k === "today");
+      // Kamera und Termine nebeneinander, wenn sie aufeinander folgen.
+      if (duo && a >= 0 && b >= 0 && Math.abs(a - b) === 1) { const [x, y] = [Math.min(a, b), Math.max(a, b)]; lage.splice(x, 2, ["duo", `<div class="n-duo ${a > b ? "um" : ""}" data-k="duo">${lage[x][1]}${lage[y][1]}</div>`]); }
+      const body = lage.map(([, h]) => h).join("");
       return `<div class="n-bau" data-k="bau">${this._nKopf(esc(c.title || tr("Unser Haus")), flat("lights"))}${this._edit ? "" : this._nOben()}${z.length ? `<div class="n-g n-ov" data-k="ov"><div class="n-fg" style="--n:${Math.min(6, z.length)}">${z.map(([k, a, b, kind], j) => `<button data-k="${k}" ${j > 2 ? `class="w${j}"` : ""} ${this._nPop(kind)}><span class="n-k">${esc(a)}</span><span class="n-n">${esc(b)}</span></button>`).join("")}</div>${this._nTag() ? this._nSkyBox("klein") : ""}</div>` : ""}${this._edit ? "" : this._nLeiste()}<div class="n-flow" data-k="flow" data-list="n:house">${body}</div></div>`;
     }
     _nKopf(title, lights, back, sub = "") {
@@ -6014,10 +6056,9 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       add("lights", "Licht", "n-gr pad", r.lights.map((id) => this._nLicht(id, r)), n("lights") > 1 ? `<span class="n-k">${esc(this._nLichtText(r.lights))}</span>${this._nPower(r.id, r.lights, r.name)}` : "");
       add("covers", "Rollläden", "n-gr", r.covers.map((id) => this._nRoll(id, r)), n("covers") > 1 ? `<span class="n-k">${esc(this._nRollText(r.covers))}</span>${this._nPfeile("covers", r.id, r.name)}` : "");
       add("gates", "Tore", "n-gr", r.gates.map((id) => this._nTor(id, r)));
-      const kein = (h) => `<div class="kein">${h}</div>`, cl = r.climate.map((id) => [id, this._curveOn(id) ? kein(this._climate(id, r)).replace(">", ` data-k="${esc(id)}">`) : this._nHeiz(id, this._name(id, r))]);
-      for (const id of r.air) cl.push([id, this._curveOn(id) ? kein(this._airPill(id, r)).replace(">", ` data-k="${esc(id)}">`) : this._nLuft(id, r)]);
-      for (const id of list(this._config.charts_on)) if (this._curveOn(id) && r.sensors.includes(id)) cl.push([id, kein(this._more(id, r)).replace(">", ` data-k="${esc(id)}">`)]);
-      add("climate", "Klima", "n-gr", this._sorted(`items:${r.id}:climate`, cl, ([k]) => k).map(([, h]) => h));
+      const cl = r.climate.map((id) => [id, this._nThermo(id, r)]);
+      for (const id of [...r.air, ...list(this._config.charts_on).filter((x) => this._curveOn(x) && r.sensors.includes(x))]) cl.push([id, this._nMess(id, r)]);
+      add("climate", "Klima", "n-kl", this._sorted(`items:${r.id}:climate`, cl, ([k]) => k).map(([, h]) => h));
       add("media", n("media") > 1 ? "Medien" : "Musik", "", r.media.map((id) => this._nMusik(id, r)));
       add("locks", "Schlösser", "n-gr", r.locks.map((id) => this._nSchloss(id, r)));
       add("alarms", "Alarmanlage", "", r.alarms.map((id) => this._nAlarm(id, r)));
@@ -6045,7 +6086,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
     _nSeit(t) { const d = new Date(t || Date.now()); return Date.now() - d > 72e6 ? `${d.toLocaleDateString(lang, { weekday: "short" })} ${this._time(d)}` : this._time(d); }
     _nRaum(r) {
       const teile = this._nTeile(r), body = this._arrange(`room:${r.id}`, teile.map(([k, title, cls, h, extra]) => [k, this._nTeil(title, `<div class="${cls}">${h}</div>`, k, extra)])), t = this._temp(r), sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(" · ");
-      return this._sheet(`raum-${r.id}`, [r.name, "home"], (sub ? `<p class="n-p" data-k="sub">${esc(sub)}</p>` : "") + this._nWichtig(r) + (body || `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`) + (this._mayEdit() && body ? `<button class="n-bt" style="width:100%;margin-top:12px" data-k="ed" ${this._nAt("n-ordnen")}>${icon("move")}<span>${tr("Raum anordnen")}</span></button>` : ""));
+      return this._sheet(`raum-${r.id}`, [r.name, "home"], (sub ? `<p class="n-p" data-k="sub">${esc(sub)}</p>` : "") + this._nWichtig(r) + (body ? `<div class="n-sp ${teile.length > 2 ? "zwei" : ""}" data-k="sp">${body}</div>` : `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`) + (this._mayEdit() && body ? `<button class="n-bt" style="width:100%;margin-top:12px" data-k="ed" ${this._nAt("n-ordnen")}>${icon("move")}<span>${tr("Raum anordnen")}</span></button>` : ""));
     }
     _nSeite(r) {
       const boxes = this._nTeile(r).map(([k, title, cls, h, extra, key]) => [k, `<section class="box n-g n-box" data-k="${k}" ${this._spot(r.id, k)}><div class="n-ko"><h3>${esc(title)}</h3>${extra}</div><div class="stack ${cls}" data-list="${esc(key)}">${h}</div></section>`]), t = this._temp(r), sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(" · ");
@@ -6069,9 +6110,15 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       const text = no ? tr("Nicht erreichbar") : [a.current_temperature != null && `${this._num(a.current_temperature)}°`, off ? tr("Aus") : goal != null && tr("Ziel {0}", `${this._num(goal)}${gap ? `–${this._num(goal + gap)}` : ""}°`), sub].filter(Boolean).join(" · ");
       return this._nZeile(this._ic(id, "thermo"), name, text, { k: id, warm: bad, at: this._nAt(!this._config.hide_climate_mode && (list(a.hvac_modes).length > 1 || list(a.preset_modes).length) ? "heat" : "info", id), x: b(-1, "minus", "kälter") + b(1, "plus", "wärmer") });
     }
-    _nLuft(id, r) {
-      const dc = this._s(id).attributes.device_class, bad = dc === "carbon_dioxide" && Number(this._s(id).state) > 1000;
-      return this._nZeile(this._ic(id, dc === "humidity" ? "drop" : dc === "temperature" ? "thermo" : "air"), { carbon_dioxide: "CO₂", humidity: tr("Luftfeuchte"), pm25: tr("Feinstaub") }[dc] || this._name(id, r), bad ? tr("Bitte lüften") : "", { k: id, at: this._nAt("info", id), warm: bad, re: this._ok(id) ? this._val(id) : tr("Nicht erreichbar") });
+    // Klima im Zimmer: je Messwert eine Kachel mit eigener Farbe, die Kurve steht frei darunter.
+    _nMess(id, r) {
+      const s = this._s(id), dc = s.attributes.device_class, v = Number(s.state), co2 = dc === "carbon_dioxide", bad = co2 && v > 1000, [ic, f] = dc === "temperature" ? ["thermo", "255,188,140"] : dc === "humidity" ? ["drop", "140,198,240"] : bad ? ["air", "255,150,120"] : ["air", "142,214,190"];
+      return `<button class="n-me ${bad ? "bad" : ""}" data-k="${esc(id)}" style="--f:${f}" ${this._nAt("info", id)}><span class="l">${icon(this._ic(id, ic))}<span>${esc({ carbon_dioxide: "CO₂", humidity: tr("Luftfeuchte"), pm25: tr("Feinstaub") }[dc] || this._name(id, r))}</span></span><span class="w"><span class="n-n">${this._ok(id) ? esc(this._val(id, dc === "humidity" ? 0 : 1)) : "–"}</span>${bad || !this._ok(id) ? `<span class="n-k">${tr(bad ? "Bitte lüften" : "Nicht erreichbar")}</span>` : ""}</span>${this._curve(id)}</button>`;
+    }
+    _nThermo(id, r) {
+      const s = this._s(id), a = s.attributes, gap = this._gap(a), goal = this._pending.get(id) ?? (gap ? a.target_temp_low : a.temperature), no = !this._ok(id), off = s.state === "off" && !this._pending.has(id), name = this._name(id, r), b = (x, ic, l) => this._nRb(this._nAt("temp", id, x), ic, `${name}: ${tr(l)}`, "", no);
+      const ziel = no ? tr("Nicht erreichbar") : off ? tr("Aus") : goal != null ? tr("Ziel {0}", `${this._num(goal)}${gap ? `–${this._num(goal + gap)}` : ""}°`) : "";
+      return `<div class="n-me n-th" data-k="${esc(id)}" style="--f:255,168,138"><div class="z"><button class="auf" ${this._nAt(!this._config.hide_climate_mode && (list(a.hvac_modes).length > 1 || list(a.preset_modes).length) ? "heat" : "info", id)}><span class="l">${icon(this._ic(id, "thermo"))}<span>${esc(name)}</span></span><span class="w"><span class="n-n">${a.current_temperature == null ? "–" : `${this._num(a.current_temperature)}${this._deg()}`}</span></span></button><div class="st">${b(-1, "minus", "kälter")}<span>${esc(ziel)}</span>${b(1, "plus", "wärmer")}</div></div>${this._curve(id)}</div>`;
     }
     _nKlima() {
       const dc = (r, x) => r.air.find((id) => this._s(id).attributes.device_class === x && this._ok(id));
@@ -6157,8 +6204,8 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
     _nKamera(id) {
       if (!this._s(id)) return this._sheet("kamera", ["Kamera", "camera"], "");
       if (this._kam?.id !== id) this._nKamStart(id);
-      const g = this._kam, all = [...new Set([...this._nKams(), ...this._index.all.flatMap((r) => r.cameras)])], bell = list(this._bells).some((b) => this._ringCam(b) === id), op = bell ? this._openers() : [];
-      return this._sheet(`kamera-${id}`, [this._name(id), "camera"], `<div class="n-kv" data-k="kv">${this._nGrossbild(g, tr(g.live === "wait" ? "Livebild wird geladen …" : g.live === "on" ? "Live" : g.tick ? "Einzelbilder" : "Live"), "data-kam0")}${op.length ? `<div class="n-zw">${op.map((x) => this._nTuer(x)).join("")}</div>` : ""}${all.length > 1 ? `<div class="n-kw" data-k="kw">${all.map((x) => this._nKa(x, x === id)).join("")}</div>` : ""}</div>`, this._nRb(this._nAt("info", id), "list", tr("Details und Verlauf")));
+      const g = this._kam, bell = list(this._bells).some((b) => this._ringCam(b) === id), op = bell ? this._openers() : [];
+      return this._sheet(`kamera-${id}`, [this._name(id), "camera"], `<div class="n-kv" data-k="kv">${this._nGrossbild(g, tr(g.live === "wait" ? "Livebild wird geladen …" : g.live === "on" ? "Live" : g.tick ? "Einzelbilder" : "Live"), "data-kam0")}${op.length ? `<div class="n-zw">${op.map((x) => this._nTuer(x)).join("")}</div>` : ""}${this._nAlleKams().length > 1 ? `<div class="n-zw" data-k="alle">${this._nBt(this._nPop("n-kameras"), "camera", tr("Alle Kameras"))}</div>` : ""}</div>`, this._nRb(this._nAt("info", id), "list", tr("Details und Verlauf")));
     }
     // --- Es klingelt: nur die Haustür und was dazu gehört
     _nRingLicht() {
@@ -6259,7 +6306,7 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
         case "n-wetter": case "forecast": return this._nWetter();
         case "n-solar": return this._nEnergie("solar"); case "n-speicher": return this._nEnergie("speicher"); case "n-verbrauch": return this._nEnergie("verbrauch");
         case "n-personen": return this._nPersonen(); case "n-alles": return this._nAlles(); case "n-anpassen": return this._nAnpassen(); case "n-leiste": return this._nViewLeiste(); case "n-toene": return this._nToene();
-        case "n-roll": return this._nViewRoll(x); case "n-robot": return this._s(x) ? this._nViewRobot(x) : null; case "n-mach": return this._nViewMach(x); case "n-spielt": return this._nSpielt(x); case "n-kamera": return this._nKamera(x);
+        case "n-roll": return this._nViewRoll(x); case "n-robot": return this._s(x) ? this._nViewRobot(x) : null; case "n-mach": return this._nViewMach(x); case "n-spielt": return this._nSpielt(x); case "n-kamera": return this._nKamera(x); case "n-kameras": return this._nViewKameras();
         case "car": return this._nViewAuto(x); case "lamp": return this._nLampe(x);
         default: return null;
       }
@@ -6284,9 +6331,12 @@ dialog.neu.alarm{border:2px solid rgb(var(--glut));background:#2a1512;padding:24
       this._popup = s.popup; if (s.room) this._room = s.room; this._render();
     }
     _nNach() {
-      this.shadowRoot.querySelectorAll(".n-ls").forEach((e) => { const w = e.clientWidth, h = e.clientHeight, g = Math.max(h, (Number(e.dataset.dim) * w) / 100) - 13, end = Math.max(0, ...[...e.firstElementChild.querySelectorAll("em,b")].map((c) => c.offsetLeft + c.offsetWidth)); e.classList.toggle("eng", g > 8 && g < end + 5); });
+      this.shadowRoot.querySelectorAll(".n-ls").forEach((e) => { const w = e.clientWidth, h = e.clientHeight, g = Math.max(h, (Number(e.dataset.dim) * w) / 100) - 13, eng = [...e.firstElementChild.querySelectorAll("em,b")].some((c) => g > c.offsetLeft - 8 && g < c.offsetLeft + c.offsetWidth + 5); e.classList.toggle("eng", g > 8 && eng); });
       if (Date.now() - (this._slideAt || 0) > 1500) for (const el of this.shadowRoot.querySelectorAll('input[data-s="vol"],input[data-s="cov"],input[data-s="kl"]')) el.value = el.getAttribute("value");
       this._nSky(); this._nKamPut();
+      // Wird das Fenster breiter oder schmaler, passt sich die Zahl der Termine und Spalten an.
+      this._breite ??= new ResizeObserver(() => { const w = Math.round(this._root.clientWidth / 30); if (w && w !== this._breiteW) { this._breiteW = w; if (this._neu()) this._schedule(); } });
+      if (!this._breiteAn) { this._breiteAn = true; this._breite.observe(this._root); }
     }
     // Häkchen, dann gleitet die Zeile hinaus und die Lücke schließt sich.
     async _nHinaus(b, fn) {
