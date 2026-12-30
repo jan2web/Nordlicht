@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.2
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.3
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -187,12 +187,23 @@
       "Die Leiste ist voll. Nimm erst etwas heraus.": "The bar is full. Remove something first.",
       "In die Leiste passen bis zu vier Bereiche.": "The bar holds up to four areas.",
       "Licht im Klingelfenster": "Light in the doorbell window",
-      "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "To return to the new design, tap “New design” at the bottom of the previous one.",
       "{0} unterwegs|Personen": "{0} away",
       "{0} unbekannt": "{0} unknown",
       "Alle Kameras": "All cameras",
       "Alle ansehen": "View all",
       "Keine Termine in den nächsten 60 Tagen.": "No events in the next 60 days.",
+      "Im bisherigen Design kommst du über „Anordnen“ und „Neues Design“ wieder hierher.": "In the previous design, get back here via “Arrange” and “New design”.",
+      "Ein- und ausblenden": "Show and hide",
+      "Bereiche": "Sections",
+      "Was soll in der Hausansicht zu sehen sein? Gilt für alle Geräte. Warnungen erscheinen trotzdem.": "What should the house view show? Applies to all devices. Warnings still appear.",
+      "Farbwelt": "Colour theme",
+      "Eigene Farben": "Own colours",
+      "Nordlicht": "Northern lights",
+      "Abendrot": "Sunset",
+      "Ozean": "Ocean",
+      "Wald": "Forest",
+      "Beere": "Berry",
+      "Glut": "Embers",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
       "Start auf diesem Gerät": "Start on this device",
       "Start": "Start",
@@ -926,12 +937,23 @@
       "Die Leiste ist voll. Nimm erst etwas heraus.": "La barre est pleine. Retire d’abord un élément.",
       "In die Leiste passen bis zu vier Bereiche.": "La barre accueille jusqu’à quatre rubriques.",
       "Licht im Klingelfenster": "Lumière dans la fenêtre de sonnette",
-      "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "Pour revenir au nouveau design, touche « Nouveau design » en bas du précédent.",
       "{0} unterwegs|Personen": "{0} en déplacement",
       "{0} unbekannt": "{0} inconnus",
       "Alle Kameras": "Toutes les caméras",
       "Alle ansehen": "Tout voir",
       "Keine Termine in den nächsten 60 Tagen.": "Aucun événement dans les 60 prochains jours.",
+      "Im bisherigen Design kommst du über „Anordnen“ und „Neues Design“ wieder hierher.": "Dans l’ancien design, reviens ici via « Organiser » puis « Nouveau design ».",
+      "Ein- und ausblenden": "Afficher et masquer",
+      "Bereiche": "Sections",
+      "Was soll in der Hausansicht zu sehen sein? Gilt für alle Geräte. Warnungen erscheinen trotzdem.": "Que doit montrer la vue maison ? Vaut pour tous les appareils. Les alertes apparaissent quand même.",
+      "Farbwelt": "Palette de couleurs",
+      "Eigene Farben": "Couleurs personnelles",
+      "Nordlicht": "Aurore boréale",
+      "Abendrot": "Coucher de soleil",
+      "Ozean": "Océan",
+      "Wald": "Forêt",
+      "Beere": "Baies",
+      "Glut": "Braises",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
       "Start auf diesem Gerät": "Démarrage sur cet appareil",
       "Start": "Démarrage",
@@ -1665,12 +1687,23 @@
       "Die Leiste ist voll. Nimm erst etwas heraus.": "De balk is vol. Haal er eerst iets uit.",
       "In die Leiste passen bis zu vier Bereiche.": "In de balk passen maximaal vier onderdelen.",
       "Licht im Klingelfenster": "Licht in het deurbelvenster",
-      "Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.": "Terug naar het nieuwe ontwerp kan met “Nieuw ontwerp” onderaan het vorige.",
       "{0} unterwegs|Personen": "{0} onderweg",
       "{0} unbekannt": "{0} onbekend",
       "Alle Kameras": "Alle camera's",
       "Alle ansehen": "Alles bekijken",
       "Keine Termine in den nächsten 60 Tagen.": "Geen afspraken in de komende 60 dagen.",
+      "Im bisherigen Design kommst du über „Anordnen“ und „Neues Design“ wieder hierher.": "In het vorige ontwerp kom je hier terug via ‘Indelen’ en ‘Nieuw ontwerp’.",
+      "Ein- und ausblenden": "Tonen en verbergen",
+      "Bereiche": "Onderdelen",
+      "Was soll in der Hausansicht zu sehen sein? Gilt für alle Geräte. Warnungen erscheinen trotzdem.": "Wat moet het huisoverzicht tonen? Geldt voor alle apparaten. Waarschuwingen verschijnen toch.",
+      "Farbwelt": "Kleurenpalet",
+      "Eigene Farben": "Eigen kleuren",
+      "Nordlicht": "Noorderlicht",
+      "Abendrot": "Avondrood",
+      "Ozean": "Oceaan",
+      "Wald": "Bos",
+      "Beere": "Bes",
+      "Glut": "Gloed",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
       "Start auf diesem Gerät": "Start op dit apparaat",
       "Start": "Start",
@@ -2410,8 +2443,8 @@ return o*(1.-.35*length(u-vec2(.5,.7)));}`,
     // Schleier mit weicher Unterkante, die nach oben auslaufen und seitlich wehen
     aurora: `vec3 scene(vec2 u,float q){vec3 o=mix(vec3(.012,.03,.07),vec3(.02,.02,.05),u.y)+a*.05;
 for(int i=0;i<3;i++){float f=float(i),x=u.x*q;float e=.30+.17*f+.30*(m(vec2(x*.9+f*5.3+t*.06,t*.11+f*3.))-.5);float d=u.y-e;
-float v=smoothstep(-.07,.05,d)*exp(-max(d,0.)*(3.6-.5*f));float s=.25+1.05*n(vec2(x*12.+f*11.+t*.35+3.*n(vec2(x*2.,t*.2)),t*.25+u.y*.6));
-vec3 w=i==0?a:(i==1?b:c);o+=w*v*s*(.35+.75*n(vec2(x*1.1-t*.13+f*9.,t*.09)))*.62*k;}return o;}`,
+float v=smoothstep(-.34,.12,d)*exp(-max(d,0.)*(2.6-.4*f));float s=.5+.65*n(vec2(x*4.2+f*11.+t*.16+2.*n(vec2(x*1.4,t*.12)),t*.14+u.y*.5));
+vec3 w=i==0?a:(i==1?b:c);o+=w*v*s*(.35+.75*n(vec2(x*1.1-t*.13+f*9.,t*.09)))*.5*k;}o+=(a+b+c)*.012;return o/(1.+1.1*max(o.r,max(o.g,o.b)));}`,
     // Stoffbahnen: gefaltete Wellen mit Glanz auf den Kanten
     silk: `vec3 scene(vec2 u,float q){vec2 p=(u-.5)*vec2(q,1.);p=mat2(cos(g),-sin(g),sin(g),cos(g))*p*1.5;
 float w=p.x+.38*sin(p.y*1.9+t*.32)+.5*(m(p*.9+vec2(t*.07,-t*.05))-.5);float f=.5+.5*sin(w*7.+3.*m(p*1.1-t*.06)+t*.35);float e=.5+.5*sin(w*21.+6.*m(p*1.5+t*.05)+t*.4);
@@ -2437,6 +2470,8 @@ vec3 o=three(clamp(.5+w*.75,0.,1.));return o*.05+o*s*exp(-l*1.05)*(.3+.7*smooths
   };
   const MODES = { off: ["Aus", "power"], heat: ["Heizen", "thermo"], cool: ["Kühlen", "drop"], heat_cool: ["Heizen/Kühlen", "thermo"], auto: ["Automatik", "update"], dry: ["Entfeuchten", "drop"], fan_only: ["Nur Lüften", "air"] };
   const HINT = "Am Griff ziehen, um etwas zu verschieben.", HINT_HOUSE = "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.";
+  // Fertig abgestimmte Farben für Verlauf und bewegte Hintergründe
+  const WELT = { nord: [[38, 166, 140], [44, 110, 178], [104, 78, 168]], abend: [[196, 84, 58], [158, 54, 84], [92, 48, 104]], ozean: [[24, 120, 160], [28, 78, 146], [30, 142, 150]], wald: [[52, 128, 84], [34, 96, 92], [122, 138, 62]], beere: [[150, 52, 112], [98, 54, 146], [52, 62, 140]], glut: [[204, 112, 46], [170, 62, 40], [112, 42, 52]] };
   const START = "raum-dashboard:start", PLACE = "raum-dashboard:ort", KEEP = { hour: 36e5, day: 864e5, always: Infinity };
   const KINDS = ["scenes", "lights", "switches", "covers", "gates", "climate", "media", "locks", "alarms", "windows", "detectors", "robots", "cameras", "more", "helpers"];
   const CAM_EVERY = 30000; // So oft erneuern sich die kleinen Kamerabilder (Millisekunden)
@@ -2517,7 +2552,7 @@ button:disabled{cursor:default}
 .bg:not([hidden])+.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.07)}
 .bg:not([hidden])+.wrap :is(h1,h2,h3,.hi,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .wrap{container-type:inline-size;padding:24px 20px 40px;border-radius:var(--ha-card-border-radius,12px);
-  background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
+  background:radial-gradient(circle at 15% 0,#28313d,transparent 48%),radial-gradient(circle at 88% 70%,#232a38,transparent 50%),#0f1217}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .box[data-k=scenes] .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -2599,6 +2634,7 @@ h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;fo
 .sheet .car{margin-top:8px}
 .empty{color:var(--soft);padding:20px 4px;max-width:60ch}
 dialog{width:min(760px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;border:1px solid var(--line);border-radius:38px;padding:0;background:#1c1c20;color:inherit;overflow:auto;overscroll-behavior:contain}
+dialog{scrollbar-color:rgba(255,255,255,.3) transparent}
 dialog::backdrop{background:rgba(5,5,7,.72)}
 /* Personen, Termine, Listen */
 .crowd{display:flex;flex-wrap:wrap;gap:10px}.who{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 18px 5px 6px;border-radius:28px;border:1px solid var(--line);background:var(--tile)}
@@ -2660,6 +2696,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .sheet .pair.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
 .grip{display:none}
 .edit [data-sort]{position:relative;cursor:grab;user-select:none;-webkit-user-select:none}
+.edit .head:has(.note2) .t{flex-basis:100%}
 .edit .grip{display:grid;place-items:center;position:absolute;z-index:3;right:8px;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);cursor:grab;touch-action:none}
 .edit .grip:focus-visible{outline:3px solid #9fd0ff}
 .edit .pill[data-sort]{padding-right:56px;border-style:dashed}
@@ -2688,8 +2725,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .bg.xmas+.wrap .head .round::after{content:"";position:absolute;pointer-events:none;left:2px;right:2px;top:-5px;height:18px;background:url("${SNOWBALL}") center/100% 100% no-repeat}
 /* Einheitlicher Look bei jedem Hintergrund und in den Fenstern: klare Farben für alles, was an ist, und
    dunkle neutrale Flächen. Mit soft_look: true gelten stattdessen die durchsichtigeren Farben von oben. */
-.bg.strong+.wrap.wrap,.bg.strong~dialog{--amber:rgba(148,99,4,.92);--blue:rgba(34,84,150,.82);--green:rgba(22,104,66,.82);--red:rgba(146,40,62,.82);--orange:rgba(158,70,22,.86)}
-.bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.62);--rm:rgba(13,14,19,.62);--tile:rgba(26,28,35,.66);--dim:rgba(26,28,35,.66)}
+.bg.strong+.wrap.wrap,.bg.strong~dialog{--amber:rgba(158,100,14,.94);--blue:rgba(38,86,146,.94);--green:rgba(24,106,84,.94);--red:rgba(146,46,78,.94);--orange:rgba(170,72,38,.94)}
+.bg.strong:not([hidden])+.wrap.wrap{--blur:blur(28px) saturate(.75) brightness(.7);--card:rgba(17,20,27,.72);--rm:rgba(17,20,27,.72);--tile:rgba(29,33,42,.74);--dim:rgba(29,33,42,.74)}
 .bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.08)}
 .bg.strong+.wrap :is(.pill.amber,.act.amber,.room.lit),.bg.strong~dialog :is(.pill.amber,.act.amber){border-color:rgba(255,208,92,.6)}
 /* Fenster offen oder Sparmodus: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
@@ -2733,7 +2770,7 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
   // ---------------------------------------------------------------- Neues Design (1.3)
   // Alles hierfür beginnt mit „_n“ oder „n-“. Das bisherige Design bleibt daneben unverändert bestehen.
   const EIGEN = "raum-dashboard:eigen", TIMER_AB = new Map();
-  const UI = { design: "neu", ans: "", kam: "auto", per: "", mal: 10, bar: ["lights", "covers", "scenes", "climate"], "m:ups": false, "m:bat": false };
+  const UI = { design: "alt", ans: "", kam: "auto", per: "", mal: 10, bar: ["lights", "covers", "scenes", "climate"], "m:ups": false, "m:bat": false };
   const MELD = { who: "Wer zu Hause ist", win: "Offene Fenster, Türen und Tore", ger: "Geräte, die fertig sind oder Hilfe brauchen", pfl: "Pflanzen, die Wasser brauchen", tim: "Abgelaufene Timer", out: "Nicht erreichbare Geräte", bat: "Schwache Batterien", ups: "Verfügbare Updates" };
   const BEREICH = { lights: ["Lichter", "bulb"], covers: ["Rollläden", "blind"], scenes: ["Szenen", "spark"], climate: ["Klima", "thermo"], media: ["Medien", "music"], geraete: ["Geräte", "robot"], sich: ["Sicherheit", "shield"], pflanzen: ["Pflanzen", "leaf"], switches: ["Schalter", "plug"], zustand: ["Zustand", "check"] };
   // Echte Aufnahmen, gemeinfrei (CC0). Name: [Titel, Beschreibung, Abstand der Wiederholung in Sekunden, Anschläge je Durchgang, Lautstärke]
@@ -2968,7 +3005,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         doorbell_light: "Licht im Klingelfenster", sound_bell: "Klingel", sound_bell_file: "Eigener Ton für die Klingel", sound_warn: "Warnungen (Rauch, Wasser …)", sound_done: "Haushaltsgerät fertig", sound_notice: "Andere Hinweise", sound_bell_volume: "Lautstärke der Klingel", sound_warn_volume: "Lautstärke der Warnungen", sound_volume: "Lautstärke der anderen Töne", sound_quiet: "Nachts nur bei Warnungen",
         always_ask: "Vor dem Schalten immer nachfragen", hide_light_color: "Knopf für Lampenfarbe ausblenden", hide_climate_mode: "Knopf für den Klima-Modus ausblenden", hide_cover_position: "Rollläden nicht durch Wischen einstellen", hide_helpers: "Timer, Auswahllisten und Zahlenwerte nicht zeigen", no_balance: "Blöcke im Raum nicht gleichmäßig verteilen", weather: "Wetterdienst", hide_forecast: "Vorhersage nicht zeigen", hide_energy: "Energie von heute nicht zeigen", no_popup_timer: "Kein Pop-up, wenn ein Timer abgelaufen ist", no_swipe_close: "Fenster nicht durch Runterwischen schließen", charts: "Kurven zeigen für", charts_hours: "Zeitraum", charts_on: "Diese immer mit Kurve zeigen", charts_off: "Diese nie mit Kurve zeigen", door_openers: "Türöffner", door_seconds: "Schalter nach so vielen Sekunden ausschalten", door_direct: "Ohne Nachfrage öffnen", door_in_house: "Türöffner auch in der Hausansicht zeigen", offline_off: "Diese Geräte nie als Ausfall melden", hide_offline: "Nicht erreichbare Geräte nicht zeigen", hide_updates: "Updates nicht zeigen", hide_machines: "Restzeit von Haushaltsgeräten nicht zeigen", calendars: "Kalender", calendar_view: "Kalender anzeigen als", list_view: "Listen anzeigen als", hide_media: "Laufende Geräte nicht in der Hausansicht zeigen", lists: "Einkaufs- und Aufgabenlisten", shopping_lists: "Diese als Einkaufslisten anzeigen", doorbells: "Weitere Klingeln", doorbell_camera: "Kamera zur Klingel", cars: "Weitere Autos", hide_cars: "Autos nicht in der Hausansicht zeigen", buttons: "Eigene Knöpfe (mehrere möglich)", buttons_direct: "Ohne Nachfrage starten",
         fitness: "Fitnesswerte (mehrere möglich)", fitness_place: "Wo anzeigen (nur Hausansicht)", fitness_area: "In diesem Raum",
-        background: "Hintergrund", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
+        background: "Hintergrund", background_palette: "Farbwelt", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
       };
       return {
@@ -2982,6 +3019,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
               { name: "soft_look", selector: { boolean: {} } },
               { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
               { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
+              { name: "background_palette", selector: { select: { mode: "dropdown", options: [{ value: "own", label: tr("Eigene Farben") }, { value: "nord", label: tr("Nordlicht") }, { value: "abend", label: tr("Abendrot") }, { value: "ozean", label: tr("Ozean") }, { value: "wald", label: tr("Wald") }, { value: "beere", label: tr("Beere") }, { value: "glut", label: tr("Glut") }] } } },
               { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
               { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
               { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
@@ -4582,6 +4620,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const neu = this._neu() ? this._nView(this._popup) : null; if (neu != null) return neu;
       if (this._popup.kind === "start") return this._viewStart();
       if (this._popup.kind === "show") return this._viewShow();
+      if (this._popup.kind === "showlist") return this._viewShowlist();
       if (this._popup.kind === "offline" || this._popup.kind === "updates") return this._viewHints(this._popup.kind);
       if (this._popup.kind === "car") return this._viewCar(this._popup.room);
       if (this._popup.kind === "lamp") return this._viewLamp(this._popup.room);
@@ -4825,7 +4864,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     // Liegt in einer eigenen Ebene hinter der Karte und wird nur neu gebaut, wenn sich die Einstellung ändert.
     async _background() {
       const c = this._config, neu = this._neu(), mode = (c.background || "default") === "default" ? (neu ? "nord" : "default") : c.background, image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
-      const own = [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
+      const own = WELT[c.background_palette] || [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
       const num = (v, d, lo, hi) => (v == null || v === "" || isNaN(v) ? d : Math.min(hi, Math.max(lo, Number(v)))) / 100;
       const speed = num(c.background_speed, 100, 0, 300), power = num(c.background_strength, 100, 20, 200);
       const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power, !!c.soft_look, neu]);
@@ -5058,14 +5097,13 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Dashboard-Gerät")}: ${tr(on ? "An" : "Aus")}</button>${on ? `${this._bells?.length ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}<button class="act" data-k="tiptest" data-a="tiptest">${tr("Pop-up testen")}</button>${(this._config.sound_warn || "off") !== "off" ? `<button class="act" data-k="warntest" data-a="warntest">${tr("Warnton testen")}</button>` : ""}` : ""}`;
     }
     _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}${this._idleAfter() ? ` ${tr("Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.", this._idleAfter())}` : ""}</p>`; }
-    _fxButton() { const st = this._start(); return this._bellButton() + (this._config.view === "house" ? `<button class="act" data-k="start" data-a="startopen" title="${tr("Gilt nur für dieses Gerät")}">${tr("Start")}: ${st.mode === "room" ? esc(this._index.rooms.get(st.room)?.name || tr("Hausansicht")) : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")}</button>` : "") + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
+    _fxButton() { const st = this._start(); return this._bellButton() + (this._config.view === "house" ? `<button class="act" data-k="start" data-a="startopen" title="${tr("Gilt nur für dieses Gerät")}">${tr("Start")}: ${st.mode === "room" ? esc(this._index.rooms.get(st.room)?.name || tr("Hausansicht")) : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")}</button>` : "") + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button><button class="act" data-k="neu" data-a="n-design" title="${tr("Gilt nur für dieses Gerät")}">${tr("Neues Design")}</button>`; }
     _tools(quick, any) {
-      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
+      if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._config.view === "house" && !this._inRoom ? `<button class="act" data-k="showlist" data-a="showlist">${tr("Ein- und ausblenden")}</button>` : ""}${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
       if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`;
       // Wer nicht anordnen darf, kann wenigstens die Effekte für sein Gerät einstellen.
-      const neu = `<button class="act blue" data-k="neu" data-a="n-design">${tr("Neues Design")}</button>`;
-      if (!this._mayEdit()) return neu + `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Einstellungen für dieses Gerät")}" title="${tr("Einstellungen für dieses Gerät")}">${icon("tune")}</button>` + quick();
-      return neu + (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
+      if (!this._mayEdit()) return `<button class="round" data-k="fx" data-a="fx" aria-label="${tr("Einstellungen für dieses Gerät")}" title="${tr("Einstellungen für dieses Gerät")}">${icon("tune")}</button>` + quick();
+      return (any ? `<button class="round" data-k="edit" data-a="edit" aria-label="${tr("Anordnen")}" title="${tr("Anordnen")}">${icon("move")}</button>` : "") + quick();
     }
     _cachedLayout() { try { return JSON.parse(localStorage.getItem("raum-dashboard:anordnung")) || {}; } catch { return {}; } }
     _useLayout(v) { this._layout = v || {}; this._index = null; if (!this._drag) this._plan = null; try { localStorage.setItem("raum-dashboard:anordnung", JSON.stringify(this._layout)); } catch { /* Speicher gesperrt */ } }
@@ -5340,16 +5378,25 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       this._popup = { kind: "show", room: `${l}/${el.dataset.k}`, title: el.getAttribute("aria-label") || name?.textContent || tr("Bereich") };
       this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0;
     }
+    // Beim Anordnen ist auch Ausgeblendetes gezeichnet, deshalb steht hier wirklich alles zur Auswahl.
+    _viewShowlist() {
+      const name = (el) => { const l = el.parentElement.dataset.list; return (el.getAttribute("aria-label") || ((l === "media" && el.querySelector(".now>div>span")) || el.querySelector(":scope>h3>button>:first-child,:scope>h3,.n") || el.querySelector(l === "cats" ? ".x>b" : ".x>span,.x b") || el.querySelector("b"))?.textContent || tr("Bereich")).trim(); };
+      const groups = [...this._root.querySelectorAll("[data-list]")].filter((l) => l.children.length && !/^(room|items):/.test(l.dataset.list)).map((l) => {
+        const own = l.dataset.list === "house" ? null : l.parentElement.closest("[data-sort]") || l.closest("[data-sort]");
+        return [l.dataset.list, own ? name(l.matches("[data-sort]") ? l : own) : tr("Bereiche"), [...l.children].filter((el) => el.dataset.k).map((el) => [`${l.dataset.list}/${el.dataset.k}`, name(el)])];
+      }).reduce((out, g) => { const last = out.at(-1); if (last?.[1] === g[1]) last[2].push(...g[2]); else out.push(g); return out; }, []);
+      return `<div class="sheet" data-k="showlist"><div class="bar">${icon("eye", "blue")}<h2>${tr("Ein- und ausblenden")}</h2><button class="round" data-a="close" aria-label="${tr("Schließen")}">${icon("close")}</button></div><p class="sub">${tr("Was soll in der Hausansicht zu sehen sein? Gilt für alle Geräte. Warnungen erscheinen trotzdem.")}</p>${groups.map(([key, title, els]) => `<section data-k="${esc(key)}"><h3>${esc(title)}</h3><div class="todos wide">${els.map(([k, n]) => { const m = this._layout.show?.[k]; return this._pick(m !== "never", "showset", k, n, m === "key" ? tr("Nur wenn es wichtig ist") : ""); }).join("")}</div></section>`).join("")}</div>`;
+    }
     _viewShow() {
       const { room: key, title } = this._popup, m = this._layout.show?.[key] || "always", imp = this._imps.get(key);
       return `<div class="sheet" data-k="show"><div class="bar">${icon("eye", "blue")}<h2>${esc(title)}</h2><button class="round" data-a="close" aria-label="${tr("Schließen")}">${icon("close")}</button></div><p class="sub">${tr("Wann soll das in der Hausansicht zu sehen sein? Gilt für alle.")}</p>
         <div class="picks" data-k="p">${this._pick(m === "always", "show", "always", tr("Immer zeigen"))}${imp ? this._pick(m === "key", "show", "key", tr("Nur wenn es wichtig ist"), tr(imp)) : ""}${this._pick(m === "never", "show", "never", tr("Nie zeigen"))}</div>
         <p class="sub">${tr("Beim Anordnen bleibt alles blass sichtbar, damit du es wiederfindest. Warnungen erscheinen trotzdem.")}</p></div>`;
     }
-    _setShow(x) {
-      const key = this._popup.room, { [key]: _, ...show } = this._layout.show || {}, { show: _old, ...rest } = this._layout;
+    _setShow(x, key = this._popup.room, bleibt) {
+      const { [key]: _, ...show } = this._layout.show || {}, { show: _old, ...rest } = this._layout;
       if (x !== "always") show[key] = x;
-      this._closePopup();
+      if (!bleibt) this._closePopup();
       this._saveLayout(Object.keys(show).length ? { ...rest, show } : rest, "Die Einstellung konnte nicht gespeichert werden.");
     }
 
@@ -5418,7 +5465,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "n-design", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
+      if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "n-design", "showlist", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       if (this._neu() && this._nClick(a, v, x, b)) return;
@@ -5437,6 +5484,8 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         case "startkeep": this._setStart({ keep: x }); break;
         case "startroom": this._setStart({ room: x }); break;
         case "show": this._setShow(x); break;
+        case "showlist": this._popup = { kind: "showlist" }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
+        case "showset": this._setShow(this._layout.show?.[x] === "never" ? "always" : "never", x, true); break;
         case "effects": this._applyFx({ mode: { auto: "eco", eco: "full", full: "auto" }[this._fx.mode] || "auto", level: 0, until: 0 }); this._render(); break;
         case "media": this._call("media_player", x, { entity_id: v }); break;
         case "mute": this._call("media_player", "volume_mute", { entity_id: v, is_volume_muted: !this._s(v).attributes.is_volume_muted }); break;
@@ -5588,7 +5637,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         if (String(v) === String(this._nAlle(k))) delete this._own[k]; else this._own[k] = v;
         this._nOwnSave();
       } else this._saveLayout({ ...this._layout, ui: { ...this._layout.ui, [k]: v } }, "Die Einstellung konnte nicht gespeichert werden.");
-      if (k === "design") this._nDesign();
+      if (k === "design") { if (!hier && this._own.design) { delete this._own.design; this._nOwnSave(); } this._nDesign(); }
       this._render();
     }
     _nOwnSave() { try { localStorage.setItem(EIGEN, JSON.stringify(this._own)); } catch { /* Speicher gesperrt */ } }
@@ -6273,7 +6322,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     _nFlip(k, name) { const on = this._nZeig(k) !== false; return `<button class="n-tr" data-k="${esc(k)}" ${this._nAt("n-flip", k, on ? "0" : "1")} role="switch" aria-checked="${on}"><span class="n-x"><span class="n-v" style="white-space:normal;font-weight:400">${esc(name)}${this._nAbw(k)}</span></span><span class="n-schalter"></span></button>`; }
     _nAnpassen() {
       const house = this._config.view === "house", ton = this._tonArt("bell"), ger = house ? this._nGeraete() : [], go = (ic, a, at, re = "") => this._nZeile(ic, tr(a), "", { at, go: true, re }), st = this._start();
-      return this._sheet("anpassen", ["Anpassen", "tune"], `${this._nWofuer()}${this._nTeil(tr("Design"), this._nGr(this._nSeg("design", [["neu", tr("Neu")], ["alt", tr("Bisher")]], this._nZeig("design"))) + `<p class="n-p">${tr("Im bisherigen Design kommst du unten mit „Neues Design“ wieder hierher.")}</p>`, "design", this._nAbw("design"))}
+      return this._sheet("anpassen", ["Anpassen", "tune"], `${this._nWofuer()}${this._nTeil(tr("Design"), this._nGr(this._nSeg("design", [["neu", tr("Neu")], ["alt", tr("Bisher")]], this._nZeig("design"))) + `<p class="n-p">${tr("Im bisherigen Design kommst du über „Anordnen“ und „Neues Design“ wieder hierher.")}</p>`, "design", this._nAbw("design"))}
         ${house && list(this._config.solar).length ? this._nTeil(tr("Anzeige"), this._nGr(this._nSeg("ans", [["", tr("Vertraut")], ["tag", tr("Tageslicht")]], this._nZeig("ans"))), "ans", this._nAbw("ans")) : ""}
         ${house ? this._nTeil(tr("Aufbau"), this._nGr((this._mayEdit() ? go("move", "Startseite anordnen", this._nAt("n-ordnen")) : "") + go("list", "Leiste bearbeiten", this._nPop("n-leiste"))), "bau") : this._mayEdit() ? this._nTeil(tr("Aufbau"), this._nGr(go("move", "Raum anordnen", this._nAt("n-ordnen"))), "bau") : ""}
         ${this._nTeil(tr("Töne"), this._nGr(go("bell", "Klingelton und Lautstärke", this._nPop("n-toene"), ton === "off" ? tr("Kein Ton") : ton === "own" ? tr("Eigener Ton") : tr(REC[ton][0]))), "ton")}
@@ -6375,7 +6424,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         case "n-set": this._nSetz(v, x === "-" ? "" : v === "mal" ? Number(x) : x); return true;
         case "n-flip": this._nSetz(v, x === "1"); return true;
         case "n-fuer": this._fuer = v; this._render(); return true;
-        case "n-gleich": { const d = this._own.design; this._own = {}; this._nOwnSave(); if (d) this._nDesign(); this._render(); return true; }
+        case "n-gleich": { const d = this._own.design; this._own = d ? { design: d } : {}; this._nOwnSave(); this._render(); return true; }
         case "n-bar": this._nBarDo(v, x); return true;
         case "n-design": this._edit = false; this._nSetz("design", "neu", true); return true;
         case "n-ordnen": this._armed = null; this._popup = null; if (this._dlg.open) this._dlg.close(); this._edit = true; this._render(); this._loadLayout(); window.scrollTo?.(0, 0); return true;
