@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.3
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.4
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -204,6 +204,130 @@
       "Wald": "Forest",
       "Beere": "Berry",
       "Glut": "Embers",
+      "Das bisherige Aussehen, unverändert": "The familiar look, unchanged",
+      "Ruhige Pastellfarben und gezeichnete Geräte": "Calm pastel colours and drawn devices",
+      "Startseite: Was ist zu sehen? (Stil Sanft)": "Home page: what is shown? (Soft style)",
+      "Wichtig heißt: {0}": "Important means: {0}",
+      "Lampen einzeln": "Individual lamps",
+      "Rollladen": "Blind",
+      "Halb": "Half",
+      "in einem Raum": "in one room",
+      "in {0} Räumen": "in {0} rooms",
+      "Keine|Hinweise": "None",
+      "Eine braucht Wasser": "One needs water",
+      "{0} brauchen Wasser": "{0} need water",
+      "{0} fast leer": "{0} almost empty",
+      "Leer": "Empty",
+      "Aufgaben": "To-dos",
+      "Szenen und Schnellzugriff": "Scenes and shortcuts",
+      "Autos und Roboter": "Cars and robots",
+      "Im ganzen Haus": "Around the house",
+      "Alle {0}|Kameras": "All {0}",
+      "Musik und Fernseher": "Music and TV",
+      "Licht in einem Raum": "Light on in one room",
+      "Licht in {0} Räumen": "Light on in {0} rooms",
+      "Hallo, {0}": "Hello, {0}",
+      "Diese Spalte steht nur auf breiten Bildschirmen. Am Handy bleibt davon die Liste „Im ganzen Haus“.": "This column only appears on wide screens. On a phone, only the “Around the house” list remains.",
+      "An den Punkten ziehen, das Auge blendet aus": "Drag the dots to move, tap the eye to hide",
+      "{0} ausräumen": "Empty: {0}",
+      "fertig seit {0}": "finished at {0}",
+      "heute fällig": "due today",
+      "Akku fast leer": "Battery almost empty",
+      "{0} zeigen": "Show {0}",
+      "Welche Sensoren dahinterstehen, stellst du in den Karteneinstellungen von Home Assistant ein.": "You choose the sensors behind these in the card settings in Home Assistant.",
+      "Nur wenn wichtig": "Only when important",
+      "Eigener Bereich": "Own section",
+      "Weniger": "Less",
+      "{0} mehr": "{0} more",
+      "Zeichnung": "Drawing",
+      "Hintergrund entfernen": "Remove background",
+      "Am besten ein Foto von der Seite vor einer ruhigen Fläche. Der Hintergrund wird dann von selbst entfernt.": "A photo from the side against a plain surface works best. The background is then removed automatically.",
+      "Eigene Farbe": "Custom colour",
+      "Das Bild konnte nicht gespeichert werden.": "The picture could not be saved.",
+      "Braucht Wasser": "Needs water",
+      "% feucht": "% moist",
+      "Verlauf der Feuchte": "Moisture history",
+      "Standort": "Location",
+      "Kein Gerät meldet einen Akkustand.": "No device reports a battery level.",
+      "Frühere Warnungen": "Earlier warnings",
+      "vorbei seit {0}": "over since {0}",
+      "Leeren": "Clear",
+      "Keine Hinweise": "No notices",
+      "draußen sind es {0}": "it is {0} outside",
+      "Als Aufgabe zeigen": "Show as a to-do",
+      "Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.": "You set the style, background and what the home page shows in the card settings in Home Assistant.",
+      "Der Melder schlägt noch an. Verschwindet von selbst, sobald er ruhig ist.": "The detector is still going off. This disappears by itself once it is quiet.",
+      "Vorbei: {0}": "Over: {0}",
+      "{0} ist seit {1} wieder ruhig. Steht noch unter Hinweise.": "{0} has been quiet again since {1}. Still listed under Notices.",
+      "Kameras schließen": "Close cameras",
+      "Kameras ansehen": "View cameras",
+      "Überall Licht an": "All lights on",
+      "Lichtschein": "Glow",
+      "Satin": "Satin",
+      "Nebelhügel": "Misty hills",
+      "Horizont": "Horizon",
+      "Aquarell": "Watercolour",
+      "Unbewegt": "Still",
+      "Nachtblau": "Midnight blue",
+      "Rosé": "Rosé",
+      "Salbei": "Sage",
+      "Sand": "Sand",
+      "Graphit": "Graphite",
+      "Es gibt etwas zu tun.": "There is something to do.",
+      "Ein Licht ist an.": "A light is on.",
+      "Nicht alle stehen gleich.": "They are not all in the same position.",
+      "Es wird geheizt oder gekühlt.": "Heating or cooling is running.",
+      "Geräte und Schalter": "Devices and switches",
+      "Etwas ist eingeschaltet.": "Something is switched on.",
+      "Etwas steht offen.": "Something is open.",
+      "Etwas ist nicht abgeschlossen.": "Something is not locked.",
+      "Es gibt einen Hinweis.": "There is a notice.",
+      "Eine Pflanze braucht Wasser.": "A plant needs water.",
+      "Einer ist fast leer.": "One is almost empty.",
+      "Eine Kamera ist nicht erreichbar.": "A camera is unavailable.",
+      "Heute oder morgen steht etwas an.": "There is something on today or tomorrow.",
+      "Etwas läuft.": "Something is playing.",
+      "Listen": "Lists",
+      "Es steht etwas auf der Liste.": "There is something on the list.",
+      "Etwas lädt, fährt, ist offen oder fast leer.": "Something is charging, moving, open or almost empty.",
+      "Eins läuft oder ist fertig.": "One is running or finished.",
+      "Stil": "Style",
+      "Hintergrund (Stil Sanft)": "Background (Soft style)",
+      "Farbstimmung": "Colour mood",
+      "Ruhiges nicht in einer Zeile sammeln": "Do not collect quiet topics in one line",
+      "Farbe der Rollläden": "Colour of the blinds",
+      "Hell": "Light",
+      "Dunkel": "Dark",
+      "Holz": "Wood",
+      "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.": "The style sets how everything looks and which backgrounds are available. Devices and rooms stay the same.",
+      "Nur im Stil „Sanft“.": "Only in the Soft style.",
+      "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.": "Otherwise everything that is not important right now sits behind one line, “Everything else is quiet”.",
+      "Kamera": "Camera",
+      "aus der Leiste nehmen": "remove from the bar",
+      "in die Leiste": "add to the bar",
+      "Licht wieder an": "Light back on",
+      "Keine Termine": "No events",
+      "Alles verschieben, ein- und ausblenden": "Move, show and hide everything",
+      "Werte auswählen": "Choose values",
+      "Draußen, Solar, Speicher und mehr": "Outside, solar, battery and more",
+      "Dieses Gerät": "This device",
+      "Klingelfenster, Startseite, Effekte": "Doorbell window, home page, effects",
+      "Sonst alles ruhig": "Everything else is quiet",
+      "Nichts offen": "Nothing open",
+      "Weiter": "Next",
+      "Farbe oder Bild ändern": "Change colour or picture",
+      "Bild ändern": "Change picture",
+      "Von selbst freigestellt": "Cut out automatically",
+      "Hier klappt das nicht. Stell das Motiv vorher am Handy frei.": "This does not work here. Cut out the subject on your phone first.",
+      "Raumtemperatur": "Room temperature",
+      "Fast leere Akkus": "Almost empty batteries",
+      "Bring dich und andere zuerst in Sicherheit und ruf dann die Feuerwehr.": "Get yourself and others to safety first, then call the fire brigade.",
+      "Das Gas ist giftig und nicht zu riechen. Geht sofort ins Freie und ruft dort die Feuerwehr.": "The gas is toxic and has no smell. Go outside immediately and call the fire brigade from there.",
+      "Kein Licht schalten, keine Flamme. Geht ins Freie und ruft dort Hilfe.": "Do not touch light switches, no flames. Go outside and call for help from there.",
+      "Dreh den Wasserhahn zu. Steht das Wasser hoch, geh nicht hinein, bevor der Strom aus ist.": "Turn off the water. If the water is deep, do not step in before the power is off.",
+      "Die Alarmanlage hat ausgelöst.": "The alarm system has been triggered.",
+      "Wasser ist abgestellt": "Water is shut off",
+      "Hauptwasser abstellen": "Shut off main water",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Drag the handles to move things. Tap something to choose when it is shown.",
       "Start auf diesem Gerät": "Start on this device",
       "Start": "Start",
@@ -954,6 +1078,130 @@
       "Wald": "Forêt",
       "Beere": "Baies",
       "Glut": "Braises",
+      "Das bisherige Aussehen, unverändert": "L’apparence habituelle, inchangée",
+      "Ruhige Pastellfarben und gezeichnete Geräte": "Couleurs pastel douces et appareils dessinés",
+      "Startseite: Was ist zu sehen? (Stil Sanft)": "Accueil : que voit-on ? (style Doux)",
+      "Wichtig heißt: {0}": "Important signifie : {0}",
+      "Lampen einzeln": "Lampes une par une",
+      "Rollladen": "Volet",
+      "Halb": "Moitié",
+      "in einem Raum": "dans une pièce",
+      "in {0} Räumen": "dans {0} pièces",
+      "Keine|Hinweise": "Aucune",
+      "Eine braucht Wasser": "Une a soif",
+      "{0} brauchen Wasser": "{0} ont soif",
+      "{0} fast leer": "{0} presque vides",
+      "Leer": "Vide",
+      "Aufgaben": "À faire",
+      "Szenen und Schnellzugriff": "Scènes et raccourcis",
+      "Autos und Roboter": "Voitures et robots",
+      "Im ganzen Haus": "Dans toute la maison",
+      "Alle {0}|Kameras": "Toutes ({0})",
+      "Musik und Fernseher": "Musique et télévision",
+      "Licht in einem Raum": "Lumière dans une pièce",
+      "Licht in {0} Räumen": "Lumière dans {0} pièces",
+      "Hallo, {0}": "Bonjour, {0}",
+      "Diese Spalte steht nur auf breiten Bildschirmen. Am Handy bleibt davon die Liste „Im ganzen Haus“.": "Cette colonne n’apparaît que sur les grands écrans. Sur un téléphone, il reste la liste « Dans toute la maison ».",
+      "An den Punkten ziehen, das Auge blendet aus": "Tire sur les points pour déplacer, l’œil masque",
+      "{0} ausräumen": "À vider : {0}",
+      "fertig seit {0}": "terminé à {0}",
+      "heute fällig": "pour aujourd’hui",
+      "Akku fast leer": "Batterie presque vide",
+      "{0} zeigen": "Afficher {0}",
+      "Welche Sensoren dahinterstehen, stellst du in den Karteneinstellungen von Home Assistant ein.": "Tu choisis les capteurs utilisés dans les réglages de la carte dans Home Assistant.",
+      "Nur wenn wichtig": "Seulement si c’est important",
+      "Eigener Bereich": "Section à part",
+      "Weniger": "Moins",
+      "{0} mehr": "{0} de plus",
+      "Zeichnung": "Dessin",
+      "Hintergrund entfernen": "Supprimer l’arrière-plan",
+      "Am besten ein Foto von der Seite vor einer ruhigen Fläche. Der Hintergrund wird dann von selbst entfernt.": "Le mieux : une photo de côté devant une surface unie. L’arrière-plan est alors supprimé automatiquement.",
+      "Eigene Farbe": "Couleur personnalisée",
+      "Das Bild konnte nicht gespeichert werden.": "L’image n’a pas pu être enregistrée.",
+      "Braucht Wasser": "A besoin d’eau",
+      "% feucht": "% d’humidité",
+      "Verlauf der Feuchte": "Historique de l’humidité",
+      "Standort": "Emplacement",
+      "Kein Gerät meldet einen Akkustand.": "Aucun appareil n’indique son niveau de batterie.",
+      "Frühere Warnungen": "Alertes précédentes",
+      "vorbei seit {0}": "terminée depuis {0}",
+      "Leeren": "Effacer",
+      "Keine Hinweise": "Aucune notification",
+      "draußen sind es {0}": "il fait {0} dehors",
+      "Als Aufgabe zeigen": "Afficher dans « À faire »",
+      "Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.": "Le style, l’arrière-plan et le contenu de l’accueil se règlent dans les réglages de la carte dans Home Assistant.",
+      "Der Melder schlägt noch an. Verschwindet von selbst, sobald er ruhig ist.": "Le détecteur est toujours déclenché. Ce message disparaît tout seul dès qu’il se calme.",
+      "Vorbei: {0}": "Terminé : {0}",
+      "{0} ist seit {1} wieder ruhig. Steht noch unter Hinweise.": "{0} est de nouveau calme depuis {1}. Reste visible dans Notifications.",
+      "Kameras schließen": "Fermer les caméras",
+      "Kameras ansehen": "Voir les caméras",
+      "Überall Licht an": "Allumer partout",
+      "Lichtschein": "Lueur",
+      "Satin": "Satin",
+      "Nebelhügel": "Collines brumeuses",
+      "Horizont": "Horizon",
+      "Aquarell": "Aquarelle",
+      "Unbewegt": "Immobile",
+      "Nachtblau": "Bleu nuit",
+      "Rosé": "Rosé",
+      "Salbei": "Sauge",
+      "Sand": "Sable",
+      "Graphit": "Graphite",
+      "Es gibt etwas zu tun.": "Il y a quelque chose à faire.",
+      "Ein Licht ist an.": "Une lumière est allumée.",
+      "Nicht alle stehen gleich.": "Ils ne sont pas tous dans la même position.",
+      "Es wird geheizt oder gekühlt.": "Le chauffage ou la climatisation fonctionne.",
+      "Geräte und Schalter": "Appareils et interrupteurs",
+      "Etwas ist eingeschaltet.": "Quelque chose est allumé.",
+      "Etwas steht offen.": "Quelque chose est ouvert.",
+      "Etwas ist nicht abgeschlossen.": "Quelque chose n’est pas verrouillé.",
+      "Es gibt einen Hinweis.": "Il y a une notification.",
+      "Eine Pflanze braucht Wasser.": "Une plante a besoin d’eau.",
+      "Einer ist fast leer.": "L’une est presque vide.",
+      "Eine Kamera ist nicht erreichbar.": "Une caméra est injoignable.",
+      "Heute oder morgen steht etwas an.": "Quelque chose est prévu aujourd’hui ou demain.",
+      "Etwas läuft.": "Quelque chose est en lecture.",
+      "Listen": "Listes",
+      "Es steht etwas auf der Liste.": "Il y a quelque chose sur la liste.",
+      "Etwas lädt, fährt, ist offen oder fast leer.": "Quelque chose charge, roule, est ouvert ou presque vide.",
+      "Eins läuft oder ist fertig.": "L’un fonctionne ou a terminé.",
+      "Stil": "Style",
+      "Hintergrund (Stil Sanft)": "Arrière-plan (style Doux)",
+      "Farbstimmung": "Ambiance de couleur",
+      "Ruhiges nicht in einer Zeile sammeln": "Ne pas regrouper ce qui est calme sur une ligne",
+      "Farbe der Rollläden": "Couleur des volets",
+      "Hell": "Clair",
+      "Dunkel": "Foncé",
+      "Holz": "Bois",
+      "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.": "Le style définit l’apparence et les arrière-plans disponibles. Les appareils et les pièces restent les mêmes.",
+      "Nur im Stil „Sanft“.": "Uniquement avec le style Doux.",
+      "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.": "Sinon, tout ce qui n’est pas important en ce moment se trouve derrière une ligne « Tout le reste est calme ».",
+      "Kamera": "Caméra",
+      "aus der Leiste nehmen": "retirer de la barre",
+      "in die Leiste": "ajouter à la barre",
+      "Licht wieder an": "Rallumer",
+      "Keine Termine": "Aucun événement",
+      "Alles verschieben, ein- und ausblenden": "Tout déplacer, afficher et masquer",
+      "Werte auswählen": "Choisir les valeurs",
+      "Draußen, Solar, Speicher und mehr": "Extérieur, solaire, batterie et plus",
+      "Dieses Gerät": "Cet appareil",
+      "Klingelfenster, Startseite, Effekte": "Fenêtre de sonnette, accueil, effets",
+      "Sonst alles ruhig": "Tout le reste est calme",
+      "Nichts offen": "Rien en attente",
+      "Weiter": "Suivant",
+      "Farbe oder Bild ändern": "Changer la couleur ou l’image",
+      "Bild ändern": "Changer l’image",
+      "Von selbst freigestellt": "Détouré automatiquement",
+      "Hier klappt das nicht. Stell das Motiv vorher am Handy frei.": "Cela ne marche pas ici. Détoure d’abord le sujet sur ton téléphone.",
+      "Raumtemperatur": "Température de la pièce",
+      "Fast leere Akkus": "Batteries presque vides",
+      "Bring dich und andere zuerst in Sicherheit und ruf dann die Feuerwehr.": "Mets-toi d’abord en sécurité avec les autres, puis appelle les pompiers.",
+      "Das Gas ist giftig und nicht zu riechen. Geht sofort ins Freie und ruft dort die Feuerwehr.": "Ce gaz est toxique et inodore. Sortez immédiatement et appelez les pompiers une fois dehors.",
+      "Kein Licht schalten, keine Flamme. Geht ins Freie und ruft dort Hilfe.": "Ne touchez à aucun interrupteur, pas de flamme. Sortez et appelez les secours une fois dehors.",
+      "Dreh den Wasserhahn zu. Steht das Wasser hoch, geh nicht hinein, bevor der Strom aus ist.": "Ferme l’arrivée d’eau. Si l’eau est haute, n’y entre pas avant d’avoir coupé le courant.",
+      "Die Alarmanlage hat ausgelöst.": "Le système d’alarme s’est déclenché.",
+      "Wasser ist abgestellt": "L’eau est coupée",
+      "Hauptwasser abstellen": "Couper l’eau générale",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Faites glisser les poignées pour déplacer. Appuyez sur un élément pour choisir quand il s'affiche.",
       "Start auf diesem Gerät": "Démarrage sur cet appareil",
       "Start": "Démarrage",
@@ -1704,6 +1952,130 @@
       "Wald": "Bos",
       "Beere": "Bes",
       "Glut": "Gloed",
+      "Das bisherige Aussehen, unverändert": "Het vertrouwde uiterlijk, ongewijzigd",
+      "Ruhige Pastellfarben und gezeichnete Geräte": "Rustige pasteltinten en getekende apparaten",
+      "Startseite: Was ist zu sehen? (Stil Sanft)": "Startpagina: wat is te zien? (stijl Zacht)",
+      "Wichtig heißt: {0}": "Belangrijk betekent: {0}",
+      "Lampen einzeln": "Lampen apart",
+      "Rollladen": "Rolluik",
+      "Halb": "Half",
+      "in einem Raum": "in één kamer",
+      "in {0} Räumen": "in {0} kamers",
+      "Keine|Hinweise": "Geen",
+      "Eine braucht Wasser": "Eén heeft water nodig",
+      "{0} brauchen Wasser": "{0} hebben water nodig",
+      "{0} fast leer": "{0} bijna leeg",
+      "Leer": "Leeg",
+      "Aufgaben": "Taken",
+      "Szenen und Schnellzugriff": "Scènes en snelkoppelingen",
+      "Autos und Roboter": "Auto’s en robots",
+      "Im ganzen Haus": "In het hele huis",
+      "Alle {0}|Kameras": "Alle {0}",
+      "Musik und Fernseher": "Muziek en tv",
+      "Licht in einem Raum": "Licht aan in één kamer",
+      "Licht in {0} Räumen": "Licht aan in {0} kamers",
+      "Hallo, {0}": "Hallo, {0}",
+      "Diese Spalte steht nur auf breiten Bildschirmen. Am Handy bleibt davon die Liste „Im ganzen Haus“.": "Deze kolom staat alleen op brede schermen. Op een telefoon blijft de lijst ‘In het hele huis’ over.",
+      "An den Punkten ziehen, das Auge blendet aus": "Sleep aan de puntjes, het oog verbergt",
+      "{0} ausräumen": "{0} leegmaken",
+      "fertig seit {0}": "klaar sinds {0}",
+      "heute fällig": "vandaag te doen",
+      "Akku fast leer": "Batterij bijna leeg",
+      "{0} zeigen": "{0} tonen",
+      "Welche Sensoren dahinterstehen, stellst du in den Karteneinstellungen von Home Assistant ein.": "Welke sensoren hierbij horen, stel je in bij de kaartinstellingen van Home Assistant.",
+      "Nur wenn wichtig": "Alleen als het belangrijk is",
+      "Eigener Bereich": "Eigen onderdeel",
+      "Weniger": "Minder",
+      "{0} mehr": "Nog {0}",
+      "Zeichnung": "Tekening",
+      "Hintergrund entfernen": "Achtergrond verwijderen",
+      "Am besten ein Foto von der Seite vor einer ruhigen Fläche. Der Hintergrund wird dann von selbst entfernt.": "Het best is een foto van opzij voor een effen vlak. De achtergrond wordt dan vanzelf verwijderd.",
+      "Eigene Farbe": "Eigen kleur",
+      "Das Bild konnte nicht gespeichert werden.": "De afbeelding kon niet worden opgeslagen.",
+      "Braucht Wasser": "Heeft water nodig",
+      "% feucht": "% vochtig",
+      "Verlauf der Feuchte": "Verloop van de vochtigheid",
+      "Standort": "Locatie",
+      "Kein Gerät meldet einen Akkustand.": "Geen apparaat meldt een batterijniveau.",
+      "Frühere Warnungen": "Eerdere waarschuwingen",
+      "vorbei seit {0}": "voorbij sinds {0}",
+      "Leeren": "Wissen",
+      "Keine Hinweise": "Geen meldingen",
+      "draußen sind es {0}": "buiten is het {0}",
+      "Als Aufgabe zeigen": "Als taak tonen",
+      "Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.": "Stijl, achtergrond en wat er op de startpagina staat, stel je in bij de kaartinstellingen van Home Assistant.",
+      "Der Melder schlägt noch an. Verschwindet von selbst, sobald er ruhig ist.": "De melder gaat nog af. Dit verdwijnt vanzelf zodra hij stil is.",
+      "Vorbei: {0}": "Voorbij: {0}",
+      "{0} ist seit {1} wieder ruhig. Steht noch unter Hinweise.": "{0} is sinds {1} weer rustig. Staat nog bij Meldingen.",
+      "Kameras schließen": "Camera’s sluiten",
+      "Kameras ansehen": "Camera’s bekijken",
+      "Überall Licht an": "Overal licht aan",
+      "Lichtschein": "Lichtschijn",
+      "Satin": "Satijn",
+      "Nebelhügel": "Mistige heuvels",
+      "Horizont": "Horizon",
+      "Aquarell": "Aquarel",
+      "Unbewegt": "Stilstaand",
+      "Nachtblau": "Nachtblauw",
+      "Rosé": "Rosé",
+      "Salbei": "Salie",
+      "Sand": "Zand",
+      "Graphit": "Grafiet",
+      "Es gibt etwas zu tun.": "Er is iets te doen.",
+      "Ein Licht ist an.": "Er brandt een lamp.",
+      "Nicht alle stehen gleich.": "Ze staan niet allemaal gelijk.",
+      "Es wird geheizt oder gekühlt.": "Er wordt verwarmd of gekoeld.",
+      "Geräte und Schalter": "Apparaten en schakelaars",
+      "Etwas ist eingeschaltet.": "Er staat iets aan.",
+      "Etwas steht offen.": "Er staat iets open.",
+      "Etwas ist nicht abgeschlossen.": "Iets is niet op slot.",
+      "Es gibt einen Hinweis.": "Er is een melding.",
+      "Eine Pflanze braucht Wasser.": "Een plant heeft water nodig.",
+      "Einer ist fast leer.": "Er is er één bijna leeg.",
+      "Eine Kamera ist nicht erreichbar.": "Een camera is niet bereikbaar.",
+      "Heute oder morgen steht etwas an.": "Er staat vandaag of morgen iets gepland.",
+      "Etwas läuft.": "Er speelt iets.",
+      "Listen": "Lijsten",
+      "Es steht etwas auf der Liste.": "Er staat iets op de lijst.",
+      "Etwas lädt, fährt, ist offen oder fast leer.": "Er laadt of rijdt iets, of iets is open of bijna leeg.",
+      "Eins läuft oder ist fertig.": "Er draait er één of is er één klaar.",
+      "Stil": "Stijl",
+      "Hintergrund (Stil Sanft)": "Achtergrond (stijl Zacht)",
+      "Farbstimmung": "Kleurstemming",
+      "Ruhiges nicht in einer Zeile sammeln": "Rustige onderwerpen niet op één regel verzamelen",
+      "Farbe der Rollläden": "Kleur van de rolluiken",
+      "Hell": "Licht",
+      "Dunkel": "Donker",
+      "Holz": "Hout",
+      "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.": "De stijl bepaalt hoe alles eruitziet en welke achtergronden er zijn. Apparaten en kamers blijven gelijk.",
+      "Nur im Stil „Sanft“.": "Alleen in de stijl Zacht.",
+      "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.": "Anders staat alles wat nu niet belangrijk is achter één regel ‘Verder alles rustig’.",
+      "Kamera": "Camera",
+      "aus der Leiste nehmen": "uit de balk halen",
+      "in die Leiste": "in de balk zetten",
+      "Licht wieder an": "Licht weer aan",
+      "Keine Termine": "Geen afspraken",
+      "Alles verschieben, ein- und ausblenden": "Alles verplaatsen, tonen en verbergen",
+      "Werte auswählen": "Waarden kiezen",
+      "Draußen, Solar, Speicher und mehr": "Buiten, zon, batterij en meer",
+      "Dieses Gerät": "Dit apparaat",
+      "Klingelfenster, Startseite, Effekte": "Deurbelvenster, startpagina, effecten",
+      "Sonst alles ruhig": "Verder alles rustig",
+      "Nichts offen": "Niets open",
+      "Weiter": "Verder",
+      "Farbe oder Bild ändern": "Kleur of afbeelding wijzigen",
+      "Bild ändern": "Afbeelding wijzigen",
+      "Von selbst freigestellt": "Automatisch vrijgemaakt",
+      "Hier klappt das nicht. Stell das Motiv vorher am Handy frei.": "Dat lukt hier niet. Maak het onderwerp eerst op je telefoon vrij.",
+      "Raumtemperatur": "Kamertemperatuur",
+      "Fast leere Akkus": "Bijna lege batterijen",
+      "Bring dich und andere zuerst in Sicherheit und ruf dann die Feuerwehr.": "Breng eerst jezelf en anderen in veiligheid en bel dan de brandweer.",
+      "Das Gas ist giftig und nicht zu riechen. Geht sofort ins Freie und ruft dort die Feuerwehr.": "Het gas is giftig en niet te ruiken. Ga meteen naar buiten en bel daar de brandweer.",
+      "Kein Licht schalten, keine Flamme. Geht ins Freie und ruft dort Hilfe.": "Geen licht schakelen, geen vuur. Ga naar buiten en bel daar om hulp.",
+      "Dreh den Wasserhahn zu. Steht das Wasser hoch, geh nicht hinein, bevor der Strom aus ist.": "Draai de kraan dicht. Staat het water hoog, ga er dan niet in voordat de stroom uit is.",
+      "Die Alarmanlage hat ausgelöst.": "Het alarmsysteem is afgegaan.",
+      "Wasser ist abgestellt": "Water is afgesloten",
+      "Hauptwasser abstellen": "Hoofdkraan afsluiten",
       "Am Griff ziehen, um etwas zu verschieben. Antippen, um festzulegen, wann es zu sehen ist.": "Sleep aan de greep om te verplaatsen. Tik op iets om te kiezen wanneer het zichtbaar is.",
       "Start auf diesem Gerät": "Start op dit apparaat",
       "Start": "Start",
@@ -2407,6 +2779,8 @@
     mower: '<path d="M3 15.500V13a6 6 0 0 1 6-6h6.500a5 5 0 0 1 5 5v3.500h-2M3 15.500h9.500"/><circle cx="15.500" cy="15.500" r="3"/><path d="M12 7V4.500M4 21v-2M8 21v-2M12 21v-1M19 21v-1"/>',
     pause: '<path d="M9 7v10M15 7v10" stroke-width="3"/>',
     camera: '<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3.500v9L15 13"/>',
+    auf: '<path d="m6 15 6-6 6 6"/>',
+    zu: '<path d="m6 9 6 6 6-6"/>',
     up: '<path d="M12 7l6 9H6Z" fill="currentColor"/>',
     down: '<path d="M12 17 6 8h12Z" fill="currentColor"/>',
     stop: '<path d="M8 8h8v8H8Z" fill="currentColor"/>',
@@ -2435,16 +2809,27 @@ vec3 three(float x){return x<.5?mix(a,b,x*2.):mix(b,c,x*2.-1.);}
 vec3 scene(vec2 u,float q);
 void main(){vec2 u=gl_FragCoord.xy/r;gl_FragColor=vec4(scene(u,r.x/r.y)+(h(gl_FragCoord.xy+fract(t))-.5)*.012,1.);}`;
   const SHADER = {
-    // Neues Design: ruhige Schleier in kühlem Grün und Blau
-    nord: `vec3 scene(vec2 u,float q){float x=u.x*max(q,.8);vec3 o=mix(vec3(.024,.038,.048),vec3(.034,.076,.092),smoothstep(0.,1.,u.y));
-for(int i=0;i<3;i++){float f=float(i);float e=.26+.2*f+.42*(n(vec2(x*1.1+f*4.7+t*.025,t*.03+f))-.5)+.1*(n(vec2(x*2.7-t*.03,f*7.))-.5);float d=u.y-e;
-float v=smoothstep(-.16,.1,d)*exp(-max(d,0.)*(3.-.5*f));float s=.5+.7*n(vec2(x*3.6+f*9.+1.5*n(vec2(x,t*.04)),t*.05+u.y*.5));o+=mix(vec3(.22,.56,.47),vec3(.17,.33,.5),f*.5)*v*s*k*(.62-.12*f);}
-return o*(1.-.35*length(u-vec2(.5,.7)));}`,
+    // Stil „Sanft“: a und b sind die Lichtfarben der Stimmung, c der dunkle Grund. Alles bewegt sich nur ganz langsam.
+    schein: `float g2(vec2 p,vec2 o,float s){vec2 d=p-o;return exp(-dot(d,d)*s);}
+vec3 scene(vec2 u,float q){vec2 p=vec2(u.x*q,u.y);
+float A=g2(p,vec2(q*(.16+.12*sin(t*.050)),1.0+.12*sin(t*.037)),1.5),B=g2(p,vec2(q*(.9+.1*cos(t*.043)),.8+.16*sin(t*.051+1.)),1.7),C=g2(p,vec2(q*(.5+.3*sin(t*.031+2.)),-.02+.12*cos(t*.04)),2.2);
+return c+a*A*.8*k+b*B*.78*k+mix(a,b,.5)*C*.34*k;}`,
+    satin: `vec3 scene(vec2 u,float q){vec2 p=(u-.5)*vec2(q,1.);p=mat2(.82,-.57,.57,.82)*p;
+float w=p.x*1.1+.34*sin(p.y*1.5+t*.05)+.55*(m(p*.75+vec2(t*.016,-t*.012))-.5);float f=.5+.5*sin(w*5.2+t*.05);float z=.5+.5*sin(w*10.4+2.*m(p+t*.02)+1.);
+vec3 l=mix(a,b,smoothstep(-.6,.6,p.y+.3*p.x));return c+l*(.12+.58*pow(f,2.4)*(.75+.25*z))*k+l*pow(f,14.)*.2*k;}`,
+    nebel: `vec3 scene(vec2 u,float q){float x=u.x*max(q,.7);vec3 l=mix(a,b,u.x);vec3 o=mix(l*1.15*k,c,smoothstep(.3,1.1,u.y+.1*(n(vec2(x*.8+t*.01,1.))-.5)));
+for(int i=0;i<4;i++){float f=float(i);float e=.52-.125*f+.17*(m(vec2(x*(.9+.35*f)+f*7.3,f*3.1))-.5);float d=e-u.y;
+vec3 w=mix(l*.72*k,c*.62,.18+.27*f);w+=l*.34*k*smoothstep(.0,.2,d)*(.4+.9*n(vec2(x*1.6+t*(.02+.008*f)+f*4.,u.y*5.)));o=mix(o,w,smoothstep(0.,.006,d));}return o;}`,
+    bogen: `vec3 scene(vec2 u,float q){vec2 p=vec2((u.x-.5)*q,u.y);float R=1.9+q*.35;float d=length(p-vec2(.1*q*sin(t*.02),.3-R))-R;float s=exp(-pow(abs(u.x-.5-.16*sin(t*.03))*1.9,2.));
+float y=n(vec2(p.x*2.2+t*.05,t*.03));vec3 o=c;if(d>0.)o+=a*exp(-d*5.5)*(.55+.8*s)*k*(.75+.5*y)+b*exp(-d*1.7)*.75*k*(.5+.6*s);else o=c*.55+b*exp(d*9.)*.3*s*k;
+return o+mix(a,b,.3)*1.5*exp(-abs(d)*120.)*s*k;}`,
+    aquarell: `vec3 scene(vec2 u,float q){vec2 p=u*vec2(q,1.)*1.15;vec2 w=vec2(m(p+vec2(t*.013,4.)),m(p+vec2(7.,-t*.011)));float f=m(p*1.1+2.6*w),h2=m(p*.8+1.9*w.yx+3.);
+f=smoothstep(.28,.78,f);h2=smoothstep(.3,.8,h2);return c+a*f*f*1.05*k+b*h2*h2*.95*k+mix(a,b,.5)*.35*k*smoothstep(.42,.5,f)*(1.-smoothstep(.5,.62,f));}`,
     // Schleier mit weicher Unterkante, die nach oben auslaufen und seitlich wehen
     aurora: `vec3 scene(vec2 u,float q){vec3 o=mix(vec3(.012,.03,.07),vec3(.02,.02,.05),u.y)+a*.05;
 for(int i=0;i<3;i++){float f=float(i),x=u.x*q;float e=.30+.17*f+.30*(m(vec2(x*.9+f*5.3+t*.06,t*.11+f*3.))-.5);float d=u.y-e;
-float v=smoothstep(-.34,.12,d)*exp(-max(d,0.)*(2.6-.4*f));float s=.5+.65*n(vec2(x*4.2+f*11.+t*.16+2.*n(vec2(x*1.4,t*.12)),t*.14+u.y*.5));
-vec3 w=i==0?a:(i==1?b:c);o+=w*v*s*(.35+.75*n(vec2(x*1.1-t*.13+f*9.,t*.09)))*.5*k;}o+=(a+b+c)*.012;return o/(1.+1.1*max(o.r,max(o.g,o.b)));}`,
+float v=smoothstep(-.07,.05,d)*exp(-max(d,0.)*(3.6-.5*f));float s=.25+1.05*n(vec2(x*12.+f*11.+t*.35+3.*n(vec2(x*2.,t*.2)),t*.25+u.y*.6));
+vec3 w=i==0?a:(i==1?b:c);o+=w*v*s*(.35+.75*n(vec2(x*1.1-t*.13+f*9.,t*.09)))*.62*k;}return o;}`,
     // Stoffbahnen: gefaltete Wellen mit Glanz auf den Kanten
     silk: `vec3 scene(vec2 u,float q){vec2 p=(u-.5)*vec2(q,1.);p=mat2(cos(g),-sin(g),sin(g),cos(g))*p*1.5;
 float w=p.x+.38*sin(p.y*1.9+t*.32)+.5*(m(p*.9+vec2(t*.07,-t*.05))-.5);float f=.5+.5*sin(w*7.+3.*m(p*1.1-t*.06)+t*.35);float e=.5+.5*sin(w*21.+6.*m(p*1.5+t*.05)+t*.4);
@@ -2552,7 +2937,7 @@ button:disabled{cursor:default}
 .bg:not([hidden])+.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.07)}
 .bg:not([hidden])+.wrap :is(h1,h2,h3,.hi,.sub,.empty){text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .wrap{container-type:inline-size;padding:24px 20px 40px;border-radius:var(--ha-card-border-radius,12px);
-  background:radial-gradient(circle at 15% 0,#28313d,transparent 48%),radial-gradient(circle at 88% 70%,#232a38,transparent 50%),#0f1217}
+  background:radial-gradient(circle at 18% 8%,#2c2d32,transparent 42%),radial-gradient(circle at 85% 75%,#25272b,transparent 45%),#101012}
 .wrap.panel{border-radius:0;min-height:calc(100vh - var(--header-height,56px))}
 .i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .box[data-k=scenes] .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -2634,7 +3019,6 @@ h3.go .i{width:20px;height:20px;color:var(--soft)}h3.go span{margin-left:auto;fo
 .sheet .car{margin-top:8px}
 .empty{color:var(--soft);padding:20px 4px;max-width:60ch}
 dialog{width:min(760px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;border:1px solid var(--line);border-radius:38px;padding:0;background:#1c1c20;color:inherit;overflow:auto;overscroll-behavior:contain}
-dialog{scrollbar-color:rgba(255,255,255,.3) transparent}
 dialog::backdrop{background:rgba(5,5,7,.72)}
 /* Personen, Termine, Listen */
 .crowd{display:flex;flex-wrap:wrap;gap:10px}.who{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 18px 5px 6px;border-radius:28px;border:1px solid var(--line);background:var(--tile)}
@@ -2696,7 +3080,6 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .sheet .pair.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
 .grip{display:none}
 .edit [data-sort]{position:relative;cursor:grab;user-select:none;-webkit-user-select:none}
-.edit .head:has(.note2) .t{flex-basis:100%}
 .edit .grip{display:grid;place-items:center;position:absolute;z-index:3;right:8px;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.38);cursor:grab;touch-action:none}
 .edit .grip:focus-visible{outline:3px solid #9fd0ff}
 .edit .pill[data-sort]{padding-right:56px;border-style:dashed}
@@ -2725,8 +3108,8 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .bg.xmas+.wrap .head .round::after{content:"";position:absolute;pointer-events:none;left:2px;right:2px;top:-5px;height:18px;background:url("${SNOWBALL}") center/100% 100% no-repeat}
 /* Einheitlicher Look bei jedem Hintergrund und in den Fenstern: klare Farben für alles, was an ist, und
    dunkle neutrale Flächen. Mit soft_look: true gelten stattdessen die durchsichtigeren Farben von oben. */
-.bg.strong+.wrap.wrap,.bg.strong~dialog{--amber:rgba(158,100,14,.94);--blue:rgba(38,86,146,.94);--green:rgba(24,106,84,.94);--red:rgba(146,46,78,.94);--orange:rgba(170,72,38,.94)}
-.bg.strong:not([hidden])+.wrap.wrap{--blur:blur(28px) saturate(.75) brightness(.7);--card:rgba(17,20,27,.72);--rm:rgba(17,20,27,.72);--tile:rgba(29,33,42,.74);--dim:rgba(29,33,42,.74)}
+.bg.strong+.wrap.wrap,.bg.strong~dialog{--amber:rgba(148,99,4,.92);--blue:rgba(34,84,150,.82);--green:rgba(22,104,66,.82);--red:rgba(146,40,62,.82);--orange:rgba(158,70,22,.86)}
+.bg.strong:not([hidden])+.wrap.wrap{--card:rgba(13,14,19,.62);--rm:rgba(13,14,19,.62);--tile:rgba(26,28,35,.66);--dim:rgba(26,28,35,.66)}
 .bg.strong:not([hidden])+.wrap.wrap .box{--tile:rgba(255,255,255,.1);--dim:rgba(255,255,255,.08)}
 .bg.strong+.wrap :is(.pill.amber,.act.amber,.room.lit),.bg.strong~dialog :is(.pill.amber,.act.amber){border-color:rgba(255,208,92,.6)}
 /* Fenster offen oder Sparmodus: ohne Weichzeichner, dafür dichtere Flächen. Siehe _calmCheck. */
@@ -2785,6 +3168,46 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
   const kelvin = (k) => { let i = KELVIN.findIndex((q) => q[0] >= k); i = Math.max(1, i < 0 ? 3 : i); const a = KELVIN[i - 1], b = KELVIN[i], p = Math.max(0, Math.min(1, (k - a[0]) / (b[0] - a[0]))); return [1, 2, 3].map((n) => Math.round(a[n] + (b[n] - a[n]) * p)); };
   const echt = (x) => { const [a, b] = x.slice(1).split(",").map(Number); return x[0] === "k" ? kelvin(a) : rgb(a, b).map(Math.round); };
   const hell = (x) => { let q = echt(x); const y = () => q.reduce((s, v, i) => s + (v / 255) ** 2.2 * [0.2126, 0.7152, 0.0722][i], 0); while (y() < 0.42) q = q.map((v) => v + (255 - v) * 0.06); return q.map(Math.round).join(); };
+  // ---------------------------------------------------------------- Stil „Sanft“
+  // Hintergründe und Farbstimmungen gehören zum Stil: a und b sind das Licht, c der Grund.
+  const GRUND = [["schein", "Lichtschein"], ["satin", "Satin"], ["nebel", "Nebelhügel"], ["bogen", "Horizont"], ["aquarell", "Aquarell"], ["still", "Unbewegt"]];
+  const STIMMUNG = { nacht: ["Nachtblau", "#2b3a52", "#3a3150", "#0f1219"], rose: ["Rosé", "#573641", "#3d2e4c", "#141015"], salbei: ["Salbei", "#2d4a41", "#2a3d4d", "#0e1413"], sand: ["Sand", "#58462f", "#4a3530", "#14110e"], graphit: ["Graphit", "#363c47", "#282d36", "#101217"] };
+  const WANN = { tun: ["Aufgaben", "Es gibt etwas zu tun."], licht: ["Lichter", "Ein Licht ist an."], rollo: ["Rollläden", "Nicht alle stehen gleich."], klima: ["Klima", "Es wird geheizt oder gekühlt."], schalter: ["Geräte und Schalter", "Etwas ist eingeschaltet."], fenster: ["Fenster und Türen", "Etwas steht offen."], sicher: ["Sicherheit", "Etwas ist nicht abgeschlossen."], hinweis: ["Hinweise", "Es gibt einen Hinweis."], pflanzen: ["Pflanzen", "Eine Pflanze braucht Wasser."], akku: ["Akkus", "Einer ist fast leer."], kam: ["Kameras", "Eine Kamera ist nicht erreichbar."], ter: ["Termine", "Heute oder morgen steht etwas an."], mus: ["Musik und Fernseher", "Etwas läuft."], listen: ["Listen", "Es steht etwas auf der Liste."], fahr: ["Autos und Roboter", "Etwas lädt, fährt, ist offen oder fast leer."], haushalt: ["Haushaltsgeräte", "Eins läuft oder ist fertig."] };
+  const LACK = { "Weiß": "#eceff2", Silber: "#a9b2bc", Grau: "#626b77", Schwarz: "#2a2f38", Blau: "#3f6fa8", Rot: "#b23a40", "Grün": "#4d7561", Gelb: "#e0b04c" };
+  const ALARME = "raum-dashboard:alarme";
+  // Zeichnungen. Beim Auto steht §i für die Kennung und §l für den Lack.
+  const S_WAGEN = "<svg class=\"s-auto\" viewBox=\"-30 0 500 213\" aria-hidden=\"true\"><defs><linearGradient id=\"ko-§i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".62\"/><stop offset=\".2\" stop-color=\"#fff\" stop-opacity=\".2\"/><stop offset=\".46\" stop-color=\"#fff\" stop-opacity=\".07\"/><stop offset=\".6\" stop-color=\"#000\" stop-opacity=\".08\"/><stop offset=\".84\" stop-color=\"#000\" stop-opacity=\".42\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".7\"/></linearGradient><linearGradient id=\"gl-§i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7f95a8\"/><stop offset=\".35\" stop-color=\"#3f4f5e\"/><stop offset=\"1\" stop-color=\"#1b242e\"/></linearGradient><linearGradient id=\"rl-§i\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ee4a4d\"/><stop offset=\"1\" stop-color=\"#86141c\"/></linearGradient><radialGradient id=\"sc-§i\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".75\"/><stop offset=\".7\" stop-color=\"#000\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><clipPath id=\"cl-§i\"><path d=\"M10 183Q3 179 2,160C2.2 155.5 1.2 142.0 3 135C4.8 128.0 2.8 126.2 12 121C21.2 115.8 37.4 110.3 54 106C70.6 101.7 82.4 106.4 104 97C125.6 87.6 149.9 63.4 174 54C198.1 44.6 210.6 46.1 238 45C265.4 43.9 297.2 44.9 326 48C354.8 51.1 380.4 53.5 398 62C415.6 70.5 417.5 84.9 424 95C430.5 105.1 432.2 106.7 434 118C435.8 129.3 434.0 150.8 434 158Q437 179 430 183Z\"/></clipPath><clipPath id=\"cg-§i\"><path d=\"M121,97C127.0 93.3 169.1 64.4 181 60C192.9 55.6 225.3 53.4 240 53C254.7 52.6 314.6 54.4 328 56C341.4 57.6 367.2 65.5 374 69C380.8 72.5 393.8 88.8 396 91Z\"/></clipPath></defs><ellipse cx=\"220\" cy=\"204\" rx=\"228\" ry=\"8\" fill=\"url(#sc-§i)\"/><path d=\"M10 183Q3 179 2,160C2.2 155.5 1.2 142.0 3 135C4.8 128.0 2.8 126.2 12 121C21.2 115.8 37.4 110.3 54 106C70.6 101.7 82.4 106.4 104 97C125.6 87.6 149.9 63.4 174 54C198.1 44.6 210.6 46.1 238 45C265.4 43.9 297.2 44.9 326 48C354.8 51.1 380.4 53.5 398 62C415.6 70.5 417.5 84.9 424 95C430.5 105.1 432.2 106.7 434 118C435.8 129.3 434.0 150.8 434 158Q437 179 430 183Z\" fill=\"§l\"/><path d=\"M10 183Q3 179 2,160C2.2 155.5 1.2 142.0 3 135C4.8 128.0 2.8 126.2 12 121C21.2 115.8 37.4 110.3 54 106C70.6 101.7 82.4 106.4 104 97C125.6 87.6 149.9 63.4 174 54C198.1 44.6 210.6 46.1 238 45C265.4 43.9 297.2 44.9 326 48C354.8 51.1 380.4 53.5 398 62C415.6 70.5 417.5 84.9 424 95C430.5 105.1 432.2 106.7 434 118C435.8 129.3 434.0 150.8 434 158Q437 179 430 183Z\" fill=\"url(#ko-§i)\"/><g clip-path=\"url(#cl-§i)\"><path d=\"M0 122C132 113 308 115 440 125V160C308 153 132 155 0 160Z\" fill=\"#000\" opacity=\"0.17\"/><path d=\"M14 120C110 102 308 102 434 111\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"2\"/><path d=\"M14 123C110 106 308 106 434 115\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".28\" stroke-width=\"3\"/><path d=\"M130 158Q220 152 311 158\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".32\" stroke-width=\"2.50\"/><path d=\"M0 171H440V213H0z\" fill=\"#14181e\"/><path d=\"M0 171H440\" stroke=\"#fff\" stroke-opacity=\".16\" stroke-width=\"1\"/><path d=\"M0 153L42 159V172H0z\" fill=\"#12161b\" opacity=\"0.9\"/><path d=\"M4 164h26\" stroke=\"#4e5863\" stroke-width=\"1.50\"/><path d=\"M440 158L399 163V172H440z\" fill=\"#12161b\" opacity=\".85\"/><path d=\"M60 121Q72.6 98 123 95\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".38\" stroke-width=\"1.50\"/><path d=\"M104,97C116.6 89.3 149.9 63.4 174 54C198.1 44.6 210.6 46.1 238 45C265.4 43.9 310.2 47.5 326 48\" transform=\"translate(0 3)\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"2.50\"/><circle cx=\"87\" cy=\"170\" r=\"41\" fill=\"#07090c\"/><circle cx=\"87\" cy=\"170\" r=\"40\" fill=\"#07090c\"/><path d=\"M45 167A42 42 0 0 1 129 167\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"1.50\"/><circle cx=\"354\" cy=\"170\" r=\"41\" fill=\"#07090c\"/><circle cx=\"354\" cy=\"170\" r=\"40\" fill=\"#07090c\"/><path d=\"M312 167A42 42 0 0 1 396 167\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"1.50\"/><path d=\"M0 140L36 132Q58 125 62 118Q30 119 0 126Z\" fill=\"#1a2028\"/><path d=\"M4 136L35 129Q46 125 56 120\" fill=\"none\" stroke=\"#f7fbff\" stroke-width=\"2.60\"/><circle cx=\"19\" cy=\"128\" r=\"3.60\" fill=\"#b9cad8\"/><circle cx=\"31\" cy=\"125\" r=\"3.20\" fill=\"#b9cad8\"/><circle cx=\"18\" cy=\"127\" r=\"1.30\" fill=\"#fff\"/><path d=\"M442 94L408 97Q394 102 402 108L442 114Z\" fill=\"url(#rl-§i)\"/><path d=\"M402 102L442 103\" stroke=\"#ffb3ac\" stroke-width=\"1.80\"/></g><path d=\"M121,97C127.0 93.3 169.1 64.4 181 60C192.9 55.6 225.3 53.4 240 53C254.7 52.6 314.6 54.4 328 56C341.4 57.6 367.2 65.5 374 69C380.8 72.5 393.8 88.8 396 91Z\" fill=\"url(#gl-§i)\"/><g clip-path=\"url(#cg-§i)\"><g fill=\"#0b0f14\" opacity=\".82\"><rect x=\"204\" y=\"78\" width=\"15\" height=\"13\" rx=\"5\"/><path d=\"M199 103l3 -11q12-7 21 0l3 11z\"/><rect x=\"300\" y=\"78\" width=\"15\" height=\"13\" rx=\"5\"/><path d=\"M295 103l3 -11q12-7 21 0l3 11z\"/><path d=\"M0 92H440V101H0z\"/><path d=\"M169 95l12-13\" stroke=\"#0b0f14\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><path d=\"M189 49h30L193 100h-30zM229 49h10L213 100h-10z\" fill=\"#fff\" opacity=\".17\"/><path d=\"M264 49h44l-34 108h-44z\" fill=\"#fff\" opacity=\".08\"/><path d=\"M238 100L234 49\" stroke=\"#090c10\" stroke-width=\"9\"/><path d=\"M362 100L352 49\" stroke=\"#090c10\" stroke-width=\"5\"/></g><path d=\"M121,97C127.0 93.3 169.1 64.4 181 60C192.9 55.6 225.3 53.4 240 53C254.7 52.6 314.6 54.4 328 56C341.4 57.6 367.2 65.5 374 69C380.8 72.5 393.8 88.8 396 91Z\" fill=\"none\" stroke=\"#090c10\" stroke-width=\"3.50\" stroke-linejoin=\"round\"/><path d=\"M121 99L396 93\" stroke=\"#d5dbe1\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M320 49q8-9 13-9l3 12z\" fill=\"#15191f\"/><path d=\"M134 99C127 117 127 145 129.8 165\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".5\" stroke-width=\"1.5\"/><path d=\"M135.6 99C128.6 117 128.6 145 131.4 165\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".22\" stroke-width=\"1\"/><path d=\"M237 99C238 117 238 145 237.6 165\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".5\" stroke-width=\"1.5\"/><path d=\"M238.6 99C239.6 117 239.6 145 239.2 165\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".22\" stroke-width=\"1\"/><path d=\"M348 99C344 117 311 136 308 163\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".5\" stroke-width=\"1.50\"/><ellipse cx=\"215\" cy=\"112\" rx=\"10\" ry=\"4\" fill=\"#000\" opacity=\".22\"/><rect x=\"204\" y=\"109\" width=\"23\" height=\"4.60\" rx=\"2.30\" fill=\"§l\"/><rect x=\"204\" y=\"109\" width=\"23\" height=\"1.70\" rx=\".8\" fill=\"#fff\" opacity=\".6\"/><ellipse cx=\"329\" cy=\"112\" rx=\"10\" ry=\"4\" fill=\"#000\" opacity=\".22\"/><rect x=\"318\" y=\"109\" width=\"23\" height=\"4.60\" rx=\"2.30\" fill=\"§l\"/><rect x=\"318\" y=\"109\" width=\"23\" height=\"1.70\" rx=\".8\" fill=\"#fff\" opacity=\".6\"/><rect x=\"360\" y=\"106\" width=\"15\" height=\"14\" rx=\"4\" fill=\"none\" stroke=\"#000\" stroke-opacity=\".32\" stroke-width=\"1.30\"/><path d=\"M136 96q-4-17-18-15q-9 2-7 9q2 7 25 6z\" fill=\"§l\"/><path d=\"M134 96q-20 1-23-6q0 7 5 8q8 1 18 0z\" fill=\"#0b0e12\" opacity=\".75\"/><path d=\"M114 85q7-4 14 0\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"1.50\" fill=\"none\"/><g transform=\"translate(87 170)\" stroke-linecap=\"round\"><circle r=\"35\" fill=\"#14171c\"/><circle r=\"33.3\" fill=\"none\" stroke=\"#343a43\" stroke-width=\"1.2\"/><circle r=\"27.3\" fill=\"#0b0d11\"/><circle r=\"17.5\" fill=\"#59616c\"/><circle r=\"16.1\" fill=\"none\" stroke=\"#7b848f\" stroke-width=\"1.1\"/><g transform=\"rotate(0.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(72.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(144.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(216.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(288.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><circle r=\"26.4\" fill=\"none\" stroke=\"#e9edf1\" stroke-width=\"1.9\"/><circle r=\"28.0\" fill=\"none\" stroke=\"#5d6671\" stroke-width=\"1.1\"/><circle r=\"4.9\" fill=\"#aeb6c0\"/><circle r=\"2.8\" fill=\"#3b424c\"/><path d=\"M-24.5 -21.0A32.2 32.2 0 0 1 17.5 -26.9\" stroke=\"#fff\" stroke-opacity=\".16\" stroke-width=\"2.5\" fill=\"none\"/></g><g transform=\"translate(354 170)\" stroke-linecap=\"round\"><circle r=\"35\" fill=\"#14171c\"/><circle r=\"33.3\" fill=\"none\" stroke=\"#343a43\" stroke-width=\"1.2\"/><circle r=\"27.3\" fill=\"#0b0d11\"/><circle r=\"17.5\" fill=\"#59616c\"/><circle r=\"16.1\" fill=\"none\" stroke=\"#7b848f\" stroke-width=\"1.1\"/><g transform=\"rotate(0.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(72.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(144.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(216.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><g transform=\"rotate(288.0)\"><path d=\"M-3.5 -3.5L-6.0 -25.2M3.5 -3.5L6.0 -25.2\" stroke=\"#e4e8ed\" stroke-width=\"3.5\"/><path d=\"M-1.8 -4.9L-4.2 -24.5\" stroke=\"#8e97a3\" stroke-width=\"1.1\"/></g><circle r=\"26.4\" fill=\"none\" stroke=\"#e9edf1\" stroke-width=\"1.9\"/><circle r=\"28.0\" fill=\"none\" stroke=\"#5d6671\" stroke-width=\"1.1\"/><circle r=\"4.9\" fill=\"#aeb6c0\"/><circle r=\"2.8\" fill=\"#3b424c\"/><path d=\"M-24.5 -21.0A32.2 32.2 0 0 1 17.5 -26.9\" stroke=\"#fff\" stroke-opacity=\".16\" stroke-width=\"2.5\" fill=\"none\"/></g></svg>";
+  const S_ROB = {maeher:`<svg class="s-rob" viewBox="0 0 130 58" aria-hidden="true"><path d="M2 54.500h126" stroke="#7fa084" stroke-width="2.500" stroke-linecap="round"/><path d="M12 54v-7M17 54v-9M22 54v-6M116 54v-4" stroke="#7fa084" stroke-width="2" stroke-linecap="round"/><path d="M24 43c-3-6 1-11 8-13l24-7c8-6 18-9 30-9 16 0 26 9 29 22 1 5-1 8-5 8z" fill="#6f7b8b"/><path d="M34 29l24-6c8-6 17-8 28-8 9 0 16 3 21 8-20-3-46 1-73 6z" fill="#a9b5c4"/><path d="M28 39h52" stroke="#e6a24a" stroke-width="3" stroke-linecap="round"/><circle cx="95" cy="41" r="13" fill="#1b2027"/><circle cx="95" cy="41" r="7" fill="#6f7b8b"/><circle cx="38" cy="47" r="6.500" fill="#1b2027"/></svg>`,saug:`<svg class="s-rob" viewBox="0 0 130 58" aria-hidden="true"><ellipse cx="65" cy="52" rx="40" ry="4" fill="#0006"/><path d="M25 33v9c0 7 18 12 40 12s40-5 40-12v-9z" fill="#8b95a3"/><ellipse cx="65" cy="33" rx="40" ry="14" fill="#e4e8ed"/><ellipse cx="65" cy="32" rx="33" ry="10.500" fill="#f5f7f9"/><ellipse cx="65" cy="26" rx="11" ry="4" fill="#59636f"/><path d="M54 21v5c0 2 5 4 11 4s11-2 11-4v-5z" fill="#3c4550"/><ellipse cx="65" cy="21" rx="11" ry="4" fill="#717c89"/><circle cx="65" cy="37" r="1.800" fill="#7fd0a4"/></svg>`};
+  const geh=(c,x)=>`<svg class="s-hg" viewBox="0 0 64 72" aria-hidden="true"><rect x="4" y="2" width="56" height="67" rx="8" fill="${c}"/><path d="M4 16h56" stroke="#0003" stroke-width="1.500"/>${x}</svg>`, S_GB = {wasch:l=>geh("#e6eaef",`<rect x="9" y="6" width="14" height="6" rx="2" fill="#b9c2cd"/><circle cx="52" cy="9" r="3" fill="#8b96a4"/><circle cx="32" cy="42" r="20" fill="#aeb8c4"/><circle cx="32" cy="42" r="16" fill="#23405f"/><g class="${l?"s-trommel":""}"><path d="M20 37c4-7 10-9 15-6l-4 9z" fill="#f0a893"/><path d="M42 36c4 5 3 11-2 14l-6-8z" fill="#f1d28d"/></g><path d="M16.300 45c5-4 8 3 15.500 0s9-3 15.900 0a16 16 0 0 1-31.400 0z" fill="#6cb0ea" opacity=".9"/><circle cx="25" cy="38" r="2" fill="#fff" opacity=".8"/><circle cx="37" cy="40" r="1.500" fill="#fff" opacity=".8"/>`),
+trockner:l=>geh("#59616e",`<rect x="9" y="6" width="22" height="6" rx="2" fill="#ffb56b"/><circle cx="52" cy="9" r="3" fill="#c2c9d2"/><circle cx="32" cy="42" r="20" fill="#3b424d"/><circle cx="32" cy="42" r="16" fill="#8a4a24"/><g class="${l?"s-trommel":""}"><path d="m24 37 5-3q3 3 6 0l5 3 3 6-4 1v9H25v-9l-4-1z" fill="#ffe3c2"/></g><path d="M25 31c-2-2 2-3 0-5M32 30c-2-2 2-3 0-5M39 31c-2-2 2-3 0-5" stroke="#ffb56b" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+spuel:()=>geh("#cfd8dc",`<circle cx="32" cy="9" r="2.500" fill="#6fae9c"/><rect x="10" y="20" width="44" height="43" rx="4" fill="#27474a"/><path d="M14 38h36M14 58h36" stroke="#b9ccd0" stroke-width="2" stroke-linecap="round"/><path d="M17 27h7l-1 10h-5zM29 27h7l-1 10h-5zM41 27h7l-1 10h-5z" fill="#a9e0e8"/><g fill="#fff"><ellipse cx="20" cy="50" rx="3.500" ry="7.500"/><ellipse cx="29" cy="50" rx="3.500" ry="7.500"/><ellipse cx="38" cy="50" rx="3.500" ry="7.500"/><ellipse cx="46" cy="50" rx="3" ry="7.500"/></g>`),
+sonst:()=>geh("#c3cad3",`<rect x="9" y="6" width="16" height="6" rx="2" fill="#6d7886"/><circle cx="52" cy="9" r="3" fill="#6d7886"/><rect x="11" y="23" width="42" height="36" rx="5" fill="#2b333e"/><path d="M15 29h34" stroke="#aab4c0" stroke-width="2.5" stroke-linecap="round"/><path d="M18 50l14-14M27 53l17-17" stroke="#fff" stroke-opacity=".16" stroke-width="4" stroke-linecap="round"/>`)};
+  const sTopf = (k, durst)=>{const m='<path d="M0 0C-9-6-15-17-10-27C-6-33 2-34 9-29C16-23 13-9 0 0Z"/>',bl=(x,y,w,q,c)=>`<g transform="translate(${x} ${y}) rotate(${w}) scale(${q})" fill="${c}">${m}<path d="M0-2C-1-12 0-20 1-28M-1-10-9-15M0-10 9-15M0-18-7-23M0-18 8-22" stroke="#0003" stroke-width="1.300" fill="none"/></g>`,h={monstera:`<path d="M40 60Q38 44 24 34M40 60Q42 40 40 24M40 60Q46 44 58 36M40 60Q36 52 20 50M40 60Q48 52 62 52" stroke="#5c8f6b" stroke-width="2" fill="none"/>${bl(25,40,-38,.74,"#5f9c75")}${bl(57,41,40,.74,"#69a87f")}${bl(20,54,-72,.6,"#4e8a65")}${bl(62,55,72,.6,"#4e8a65")}${bl(40,34,2,.94,"#7dbb91")}`,basilikum:`<path d="M40 60V34M40 60 28 40M40 60 53 40" stroke="#6b9d5a" stroke-width="2"/><g fill="#7cb868">${[[28,38],[53,38],[40,30],[34,48],[47,48],[23,46],[58,46],[33,28],[48,27],[40,42]].map(([x,y],j)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="5.500" transform="rotate(${j%2?28:-28} ${x} ${y})" fill="${j%3?"#7cb868":"#93cc7c"}"/>`).join("")}</g>`,bogenhanf:[[31,-13,38],[36,-5,50],[42,2,56],[47,8,46],[52,16,34]].map(([x,w,l],j)=>`<g transform="translate(${x} 62) rotate(${w})"><path d="M-4 0Q-6 ${-l*.6} 0 ${-l}Q6 ${-l*.6} 4 0Z" fill="#d6c878"/><path d="M-2.400 0Q-4 ${-l*.6} 0 ${-l+4}Q4 ${-l*.6} 2.400 0Z" fill="${j%2?"#5f8f6d":"#4d7d5e"}"/></g>`).join("")}[k];return `<svg class="s-topf" viewBox="0 0 80 88" aria-hidden="true"><ellipse cx="40" cy="84" rx="20" ry="3" fill="#0005"/><g ${durst?'transform="rotate(4 40 60)" opacity=".86"':""}>${h}</g><path d="M23 59h34l-4 22a4 4 0 0 1-4 3H31a4 4 0 0 1-4-3z" fill="#c98f74"/><path d="M21 56h38a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H21a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z" fill="#dba588"/></svg>`};
+  const sBild = (t="fenster",auf)=>{const f=t==="fenster",g=t==="terrasse";return `<svg class="s-bild ${auf?"auf":""}" viewBox="0 0 ${f?52:38} 58" aria-hidden="true">`+(f?`<rect class="loch" x="3" y="6" width="46" height="40" rx="4"/><path class="d" d="M1.500 52h49"/>`+(auf?`<path class="g" d="M7 10 31 4v46L7 42z"/><path d="M7 10 31 4v46L7 42z"/><path class="h" d="M27.500 24v7"/>`:`<rect class="g" x="7" y="10" width="38" height="32" rx="2"/><path class="h" d="M41.500 23v7"/>`):`<path class="loch" d="M4 55V6a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v49"/><path class="d" d="M1.500 55.500h35"/>`+(auf?`<path class="g" d="M7.500 7 24 2.500V57.500L7.500 55z"/><path d="M7.500 7 24 2.500V57.500L7.500 55z"/>${g?`<path d="M11 12.500 19.500 10.500v40L11 49z"/>`:`<path d="M11 14l8-2v9l-8 1zM11 30l8-.500v19L11 47z"/>`}<path class="h" d="M21.800 28v7"/>`:`<path d="M8 55V8h22v47"/>${g?`<rect class="g" x="11" y="11.500" width="14" height="38" rx="1.500"/>`:`<rect class="g" x="12" y="12.500" width="12" height="10" rx="2"/><rect x="12" y="29" width="12" height="19" rx="2"/>`}<path class="h" d="M27.600 28v7"/>`))+`</svg>`};
+  const sDoppel = (l,re)=>`<svg class="s-bild ${l||re?"auf":""}" viewBox="0 0 86 58" aria-hidden="true"><rect class="loch" x="3" y="6" width="80" height="40" rx="4"/><path class="d" d="M1.500 52h83"/>${l?`<path class="g" d="M7 10 26 4v46L7 42z"/><path d="M7 10 26 4v46L7 42z"/><path class="h" d="M22.500 24v7"/>`:`<rect class="g zu" x="7" y="10" width="35" height="32" rx="2"/><path class="h" d="M38.500 23v7"/>`}${re?`<path class="g" d="M79 10 60 4v46l19-8z"/><path d="M79 10 60 4v46l19-8z"/><path class="h" d="M63.500 24v7"/>`:`<rect class="g zu" x="44" y="10" width="35" height="32" rx="2"/><path class="h" d="M47.500 23v7"/>`}</svg>`;
+  const S_PANZER = { hell: ["#d9dfe6", "#bcc5d0", "#8f9aa9"], dunkel: ["#76818f", "#586271", "#39414d"], holz: ["#dcb48c", "#c0936a", "#8d6748"] };
+  const sFen = (k, g, pos, dop, farbe) => { const b = { z: 100 - pos, d: dop }, w=g?(b.d?238:172):(b.d?66:46),h=g?146:46,R=g?8:3.5,iw=w-2*R,ih=h-2*R,n=g?8:4,sh=ih/n,id=(g?"g":"k")+k.replace(/\W/g,"_")+farbe,P=S_PANZER[farbe],m=w/2;
+return `<svg class="s-fen" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="hi${id}" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset=".75" stop-color="#e3eff8"/></linearGradient><linearGradient id="la${id}" x2="0" y2="1"><stop offset="0" stop-color="${P[1]}"/><stop offset=".22" stop-color="${P[0]}"/><stop offset="${g?.6:.84}" stop-color="${P[1]}"/><stop offset="1" stop-color="${P[2]}"/></linearGradient><radialGradient id="so${id}"><stop offset="0" stop-color="#fffbe6"/><stop offset=".38" stop-color="#fff2bf"/><stop offset=".42" stop-color="#fff2bf" stop-opacity=".45"/><stop offset="1" stop-color="#fff2bf" stop-opacity="0"/></radialGradient><clipPath id="cl${id}"><rect x="${R}" y="${R}" width="${iw}" height="${ih}" rx="${g?14:9.5}"/></clipPath></defs>
+<rect width="${w}" height="${h}" rx="${g?22:13}" fill="#eef1f5"/><g clip-path="url(#cl${id})"><rect width="${w}" height="${h}" fill="url(#hi${id})"/><circle cx="${w*.74}" cy="${h*.3}" r="${h*.24}" fill="url(#so${id})"/>${g?`<g fill="#fff" opacity=".85"><ellipse cx="${w*.25}" cy="44" rx="20" ry="6"/><ellipse cx="${w*.29}" cy="39" rx="11" ry="7"/></g>`:""}
+<path d="M0 ${h*.72}Q${w*.3} ${h*.52} ${w*.6} ${h*.7}T${w} ${h*.64}V${h}H0z" fill="#a8c9b4"/><path d="M0 ${h*.86}Q${w*.4} ${h*.7} ${w} ${h*.84}V${h}H0z" fill="#7fae90"/>${g?`<g fill="#5f9276"><path d="M34 118l9-26 9 26zM48 121l7-20 7 20z"/><path d="M${w-52} 120l8-24 8 24z"/></g>`:""}
+<g class="s-panz" style="transform:translateY(${((b.z-100)/100*ih).toFixed(2)}px)">${Array.from({length:n},(_,j)=>`<rect x="${R}" y="${(R+j*sh).toFixed(2)}" width="${iw}" height="${(sh+.3).toFixed(2)}" fill="url(#la${id})"/>`).join("")}<rect x="${R}" y="${R+ih-(g?7:3)}" width="${iw}" height="${g?7:3}" fill="${P[0]}"/><rect x="${R}" y="${R+ih}" width="${iw}" height="${g?6:2.5}" fill="#0b1a2c" opacity=".2"/></g>
+<path d="M${w*.12} ${h}L${w*.42} 0h${w*.13}L${w*.25} ${h}z" fill="#fff" opacity=".1"/></g>
+${b.d?`<rect x="${m-(g?6:2.5)}" y="${R-1}" width="${g?12:5}" height="${ih+2}" fill="#eef1f5"/><path d="M${m} ${R}V${h-R}" stroke="#b9c2cd" stroke-width="${g?1.5:.8}"/>`:""}${g?(b.d?[m-3.5,m+3.5]:[w-4]).map(x=>`<rect x="${x-1.7}" y="${h/2-9}" width="3.400" height="18" rx="1.700" fill="#7d8896"/>`).join(""):""}</svg>`};
+  // Hintergrund eines Fotos entfernen, ganz im Browser: vom Rand her alles wegnehmen, was zur Randfarbe passt.
+  const sFrei = async (datei) => {const b=await createImageBitmap(datei),m=Math.min(1,560/Math.max(b.width,b.height)),w=Math.round(b.width*m),h=Math.round(b.height*m),c=document.createElement("canvas"),x=c.getContext("2d",{willReadFrequently:true});c.width=w;c.height=h;x.drawImage(b,0,0,w,h);
+const bild=x.getImageData(0,0,w,h),p=bild.data,rand=[],web=(q)=>{const d=q.toDataURL("image/webp",.86);return d.startsWith("data:image/webp")?d:q.toDataURL("image/png")},voll=web(c);for(let j=0;j<w;j++)rand.push(j,(h-1)*w+j);for(let j=0;j<h;j++)rand.push(j*w,j*w+w-1);
+const zu=async()=>{let l=w,r=0,o=h,u=0;for(let j=0;j<w*h;j++)if(p[j*4+3]>40){const a=j%w,y=j/w|0;if(a<l)l=a;if(a>r)r=a;if(y<o)o=y;if(y>u)u=y}const z=document.createElement("canvas");z.width=r-l+1;z.height=u-o+1;x.putImageData(bild,0,0);z.getContext("2d").drawImage(c,-l,-o);return web(z)};
+if(rand.filter(j=>p[j*4+3]<30).length>rand.length*.5)return {frei:await zu(),voll};
+const mitte=[0,1,2].map(q=>rand.map(j=>p[j*4+q]).sort((a,b)=>a-b)[rand.length>>1]),grob=j=>Math.hypot(p[j*4]-mitte[0],p[j*4+1]-mitte[1],p[j*4+2]-mitte[2]),nein={voll};
+if(rand.filter(j=>grob(j)<70).length<rand.length*.8)return nein;
+// Erwartete Wandfarbe je Stelle: zwischen linkem und rechtem Rand derselben Zeile, damit Helligkeitsverläufe nicht stören.
+const weit=j=>{const a=j%w/(w-1),y=j-j%w;let d=0;for(let c=0;c<3;c++){const e=p[(y)*4+c]*(1-a)+p[(y+w-1)*4+c]*a-p[j*4+c];d+=e*e}return Math.sqrt(d)};
+const da=new Uint8Array(w*h),q=[];for(const j of rand)if(!da[j]&&weit(j)<26){da[j]=1;q.push(j)}
+for(let n=0;n<q.length;n++){const j=q[n],a=j%w;for(const y of [a?j-1:-1,a<w-1?j+1:-1,j-w,j+w])if(y>=0&&y<w*h&&!da[y]&&weit(y)<26){da[y]=1;q.push(y)}}
+const teil=q.length/(w*h);let kante=0,l=w,re=0,o=h,u=0;for(let j=w;j<w*h-w;j++)if(!da[j]){const a=j%w,y=j/w|0;if(a<l)l=a;if(a>re)re=a;if(y<o)o=y;if(y>u)u=y;if(da[j-1]||da[j+1]||da[j-w]||da[j+w])kante++}
+const mass=kante/(2*(re-l+u-o));if(teil<.12||teil>.96||mass>1.4)return nein;
+for(let j=0;j<w*h;j++)if(da[j])p[j*4+3]=0;else{const a=j%w,n=(a&&da[j-1])+(a<w-1&&da[j+1])+(da[j-w]||0)+(da[j+w]||0);if(n)p[j*4+3]=n>1?70:150}
+return {frei:await zu(),voll}};
   const STIL = `
 .neu{--ink:#f5f6f4;--ink2:#c6cccf;--licht:255,217,156;--glut:255,168,138;--gut:142,214,190;--s1:rgba(205,228,238,.13);--rand:inset 0 0 0 1px rgba(214,232,240,.13);--dicht:#10171c;--ease:cubic-bezier(.2,.8,.2,1);--glas:linear-gradient(rgba(196,226,238,.075),rgba(196,226,238,.03)),rgba(11,17,22,.74);--matt:blur(30px) saturate(.9);--kante:inset 0 0 0 1px rgba(214,232,240,.12),inset 0 1px 0 rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.16);color:var(--ink);font-size:16px;line-height:1.35}
 .neu.neu.neu.neu.neu.neu.neu{--c-amber:rgb(255,217,156);--c-green:rgb(142,214,190);--c-red:#ff9c8c;--c-orange:rgb(255,168,138);--c-blue:rgb(178,210,228);--soft:#c6cccf;--line:transparent;--tile:rgba(205,228,238,.085);--dim:rgba(205,228,238,.085);--card:rgba(205,228,238,.055);--rm:rgba(205,228,238,.055);--amber:rgba(255,217,156,.26);--blue:rgba(169,201,220,.26);--green:rgba(142,214,190,.22);--red:rgba(255,120,100,.3);--orange:rgba(255,168,138,.26)}
@@ -2923,6 +3346,97 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
 .n-ls.zwei>:is(span,i){row-gap:0}
 .n-kl.stack{display:flex;flex-direction:row}.n-kl.stack>*{flex:1 1 136px;width:auto;min-width:0}.n-kl.stack>.n-th{flex-basis:100%}.n-szn.stack{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 .n-th:not(:has(.curve)){padding-bottom:12px}.n-me.n-th:not(:has(.curve)) .w{padding-bottom:0}
+/* ================= Stil „Sanft“ ================= */
+.neu{--ink:#f3f2ef;--ink2:#b6b8c1;--licht:240,207,138;--glut:243,185,138;--gut:168,216,189;--s1:#ffffff14;--rand:0 0 #0000;--dicht:#191c24;--matt:none;--glas:rgba(20,23,31,.72);--kante:inset 0 0 0 1px #ffffff17;--s-rot:#f2948f;--s-licht:#f0cf8a;--s-roll:#a9c8ec;--s-schalt:#a8d8bd;--s-klima:#efb0a6;--s-warn:#f3b98a;--s-musik:#c5b8ea;--s-dunkel:#181b22;--s-karte:rgba(20,23,31,.72);--s-linie:#ffffff17;--s-schrift:"Segoe UI Variable Display",var(--ha-font-family-body,"Segoe UI"),system-ui,-apple-system,Roboto,sans-serif;font-size:15px}
+.neu.neu.neu.neu.neu.neu.neu{--c-amber:var(--s-licht);--c-green:var(--s-schalt);--c-red:var(--s-rot);--c-orange:var(--s-warn);--c-blue:var(--s-roll);--soft:#b6b8c1;--tile:#ffffff12;--dim:#ffffff12;--card:#ffffff0d;--rm:#ffffff0d;--amber:rgba(240,207,138,.24);--blue:rgba(169,200,236,.22);--green:rgba(168,216,189,.2);--red:rgba(242,148,143,.3);--orange:rgba(243,185,138,.24)}
+.bg:is(.calm,.eco)+.neu{--glas:rgba(20,23,31,.72)}
+.neu small{font-size:13px;color:var(--ink2);font-weight:400}.neu b{font-weight:600}.neu .i{stroke-width:1.7}
+.wrap.neu{max-width:1548px;margin-inline:auto;padding:32px 34px 60px}
+.n-g,.n-gk,.n-gr{border-radius:32px}.n-rb{width:46px;height:46px}.n-k{font-size:13px}.n-v{font-size:15px}.n-n{font-family:var(--s-schrift);font-weight:400}
+.s-c-rot{color:var(--s-rot)!important}.s-c-licht{color:var(--s-licht)!important}.s-c-roll{color:var(--s-roll)!important}.s-c-schalt{color:var(--s-schalt)!important}.s-c-klima{color:var(--s-klima)!important}.s-c-warn{color:var(--s-warn)!important}.s-c-musik{color:var(--s-musik)!important}
+.neu .off.off{color:var(--s-warn);font-weight:600}
+.s-karte{background:var(--s-karte);border-radius:36px;box-shadow:inset 0 0 0 1px var(--s-linie)}
+.s-pille{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;min-height:42px;padding:0 18px;font-weight:600;font-size:14px;background:var(--s1);white-space:nowrap;flex:none;text-align:center;transition:background .2s,color .2s}.s-pille .i{width:18px;height:18px}.s-pille.hell{background:var(--ink);color:var(--s-dunkel)}.s-pille.akt{background:var(--s-schalt);color:var(--s-dunkel)}.s-pille.frag{background:var(--s-warn);color:var(--s-dunkel)}.s-pille:disabled{opacity:.45}label.s-pille{cursor:pointer}.s-pille.s-weit{width:100%;min-height:52px;margin-bottom:8px}
+.s-zahl{font:400 26px/1.2 var(--s-schrift);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}.s-zahl small{display:inline!important;font-size:.6em;margin-left:3px;letter-spacing:0}
+/* Kopf */
+.s-kopf{display:flex;align-items:center;gap:14px;margin-bottom:26px}.s-kopf>[data-k=t]{flex:1;min-width:0}.s-kopf h1{font:600 32px/1.15 var(--s-schrift);letter-spacing:-.015em;margin:0;overflow-wrap:anywhere}.s-kopf p{color:var(--ink2);margin:3px 0 0;font-size:15px}
+.s-leute{display:flex}.s-leute .n-av{width:42px;height:42px;margin-left:-8px;box-shadow:0 0 0 3px #171b25}.n-av{background:var(--c);color:var(--s-dunkel)}.n-av.weg{background:#333843;color:var(--ink2)}
+.s-ausk{display:flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 15px;border-radius:23px;background:var(--s1);font-weight:600;flex:none;transition:background .25s,color .25s}.s-ausk.an{background:var(--s-licht);color:var(--s-dunkel)}.s-ausk.heiss{position:relative;overflow:hidden;background:rgba(var(--glut),.26)}.s-ganz{margin-bottom:6px}.s-ganz .s-ausk{width:100%;justify-content:center}
+.s-mm{position:relative}.s-menu{position:absolute;right:0;top:56px;z-index:9;width:290px;max-width:calc(100vw - 32px);background:#1d2029;border:1px solid var(--s-linie);border-radius:30px;box-shadow:0 18px 50px #0009;overflow:hidden;animation:n-rein .2s var(--ease)}.s-menu button{display:flex;gap:14px;align-items:center;width:100%;padding:14px 20px;text-align:left}.s-menu button+button{border-top:1px solid var(--s-linie)}.s-menu span{flex:1}.s-menu small{display:block}
+/* Seite */
+.s-haupt{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 32px;align-items:start}.s-zwei{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 32px;align-items:start}.s-zwei.ein{grid-template-columns:minmax(0,1fr)}.s-haupt>*,.s-zwei>*{min-width:0}
+.s-seite h2{font:600 17px/1.3 inherit;font-size:17px;font-weight:600;margin:32px 0 13px 6px;display:flex;align-items:center;gap:10px;min-height:30px;letter-spacing:0}.s-seite h2 button{margin-left:auto;font-size:14px;font-weight:400;color:var(--ink2);min-height:40px;margin-block:-5px;padding:0 8px}.s-h{display:flex;align-items:center;gap:10px;margin-top:32px}.s-h h2{margin:0 0 13px 6px;flex:1}.s-h>:not(h2){margin-bottom:13px}
+.s-seite [data-col]>.s-bl:first-child>h2,.s-seite [data-col]>.s-bl:first-child>.s-h{margin-top:0}
+.s-bl .cats{display:grid}
+/* Aufgaben */
+.s-tun{display:flex;flex-wrap:wrap;overflow:hidden}.s-tun>*{flex:1 1 280px;overflow:hidden;display:flex;align-items:center;gap:14px;padding:15px 16px 15px 20px;box-shadow:-1px 0 0 var(--s-linie),0 -1px 0 var(--s-linie);min-height:80px;box-sizing:border-box}.s-tun span{flex:1;min-width:0}.s-tun :is(b,small){display:block;overflow-wrap:break-word}.s-tz{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left}.s-ti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none!important;background:var(--c);color:var(--s-dunkel);margin-left:-8px}
+.s-haken{width:34px;height:34px;border-radius:50%;background:var(--s-schalt);color:var(--s-dunkel);display:grid;place-items:center;flex:none;margin:0 -6px}.weg .s-haken{animation:s-pop .35s cubic-bezier(.3,1.5,.5,1)}.s-haken path{stroke-width:2.4}.weg .s-haken path{stroke-dasharray:24;animation:s-zeich .4s .12s both}.s-tun>.weg{gap:14px}.weg .s-pille{padding:0 13px;font-weight:400;color:var(--ink2)}.s-tun .weg b{color:var(--ink2);background:linear-gradient(currentColor,currentColor) 0 55%/100% 1.5px no-repeat;display:inline;animation:s-strich .35s .1s both}@keyframes s-pop{from{transform:scale(.3);opacity:0}}@keyframes s-zeich{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}@keyframes s-strich{from{background-size:0 1.5px}}
+.s-bild{width:auto;height:46px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;color:#dfe5ec;overflow:visible;flex:none;display:block}.s-bild .g{fill:#9cc0e6;fill-opacity:.32;stroke-width:1.4}.s-bild .d{stroke-width:3}.s-bild .h{stroke-width:2.6}.s-bild.auf{color:var(--s-warn)}.s-bild.auf .loch{fill:var(--s-warn);fill-opacity:.2}.s-bild .g.zu{stroke:#dfe5ec}.s-hin .s-bild{height:78px}.s-tun .s-bild{height:40px}.s-paar{display:flex;gap:9px;flex:none}.s-fb0{width:56px;display:grid;place-items:center;flex:none}
+.s-hin{display:flex;align-items:center;gap:20px;padding:18px 26px;margin-bottom:24px;background:linear-gradient(rgba(243,185,138,.16),rgba(243,185,138,.16)),var(--s-karte);box-shadow:inset 0 0 0 1px rgba(243,185,138,.45)}.s-hin b{font-size:19px;display:block}.s-hin small{font-size:15px}
+/* Werte und Szenen */
+.s-werte{display:flex;margin-top:26px;padding-left:6px}.s-werte>button{flex:1;padding:4px 14px 4px 18px;border-left:1px solid var(--s-linie);min-width:0;text-align:left}.s-werte>button:first-child{padding-left:0;border:0}.s-werte>button>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-szenen{display:flex;gap:9px;margin-top:26px;flex-wrap:wrap}.s-szenen button,.s-bl .n-szn button{display:flex;gap:9px;align-items:center;min-height:44px;height:44px;padding:0 18px 0 14px;border:1px solid #ffffff38;border-radius:22px;background:none;font-weight:600;font-size:14px;flex:none;white-space:nowrap;transition:background .2s,color .2s}.s-szenen .i,.s-bl .n-szn .i{width:19px;height:19px;color:inherit}.s-szenen .los,.s-bl .n-szn .los{background:var(--ink);color:var(--s-dunkel)}.s-szenen .frag,.s-bl .n-szn .heiss{background:var(--s-warn);color:var(--s-dunkel);border-color:transparent;box-shadow:none}.s-bl .n-szn,.s-bl .n-szn.stack{display:flex;flex-wrap:wrap;gap:9px}
+/* Räume */
+.s-gross{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.s-klein{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.s-gross+.s-klein{margin-top:16px}
+.s-raum{padding:14px;position:relative;transition:background .4s;min-width:0}.s-auf0{position:absolute;inset:0;border-radius:inherit}.s-raum>:not(.s-auf0),.s-fzk>:not(.s-auf0){position:relative;pointer-events:none}:is(.s-raum,.s-fzk) :is(.geht,.geht *){pointer-events:auto}.geht i{pointer-events:none!important}
+.s-raum .o{display:flex;align-items:flex-start;gap:8px;padding:6px 10px 16px}.s-raum .o>div,.s-nk>div{flex:1;min-width:0}.s-raum h3{font-size:17px;font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.s-raum .o small,.s-nk>div small{display:block;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-pw{width:42px;height:42px;margin:-4px -5px 0 4px}.s-pw.an{background:var(--pf);color:var(--s-dunkel)}
+.s-nk{border-radius:33px;padding:12px 20px;display:flex;align-items:center;min-height:66px;box-sizing:border-box}.s-nk h3{font-size:15px}.s-nk .s-zahl{font-size:19px}
+/* Licht */
+.n-ls,.n-al{--h:52px;height:var(--h);border-radius:99px;font-size:15px}.n-ls>span,.n-ls>i{gap:11px;padding:0 20px 0 17px}.n-ls>i{background:var(--m,rgb(var(--f,var(--licht))));color:var(--s-dunkel);clip-path:inset(0 calc(100% - max(var(--h),var(--v))) 0 0 round 99px)}.n-ls.aus>i{clip-path:inset(0 calc(100% - var(--h)) 0 0 round 99px);opacity:0}.n-ls::after{display:none}.n-ls .i,.n-al .i{width:22px;height:22px}.n-ls em{font-weight:600}.n-ls b{font-weight:600;font-size:14px;opacity:1}.n-ls em small{font-weight:400;margin-left:4px;color:inherit;opacity:.8}.n-al{padding:0 20px 0 17px;gap:11px}.n-al.on{color:var(--s-dunkel)}.n-al .z{font-size:14px;font-weight:600;opacity:1}.n-ls>i>*{flex:none}.n-ls>i>em{flex:0 1 auto;min-width:0}
+.n-lr>.fb{right:6px;top:6px;width:40px;height:40px;background:#1b1e26;z-index:1}.n-lr>.fb .i{width:20px;height:20px}.n-lr>.fb:has(>*)::after{display:none}.fb::after{width:20px;height:20px;box-shadow:none}.n-lr:has(.fb) .n-ls>:is(span,i),.n-lr:has(.fb) .n-al{padding-right:60px}.s-punkte{display:flex}.s-punkte i{width:11px;height:11px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 1.5px #1b1e26}.s-punkte i:first-child{margin:0}
+.s-stapel{display:grid;gap:9px;margin-bottom:12px}.s-bl .s-stapel{margin:0}.n-ls.s-akku{--h:44px}.n-ls.zwei em{font-size:12px;font-weight:400}
+/* Rollläden */
+.s-fen{flex:none;display:block;height:46px;width:auto;stroke:none;overflow:visible}.s-panz{transition:transform .9s linear}.s-roll{display:flex;align-items:center;gap:11px;padding:9px 5px 0;font-size:14px}.n-gr .s-roll{padding:9px 0}.s-roll>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.s-roll>span :is(b,span){display:block}.s-roll>span b+span{color:var(--ink2)}.s-fbt{display:flex;gap:5px;flex:none}
+.s-pf{display:flex;gap:7px;flex:none}.s-pf .n-rb{width:42px;height:42px}.s-pf .n-rb .i{width:18px;height:18px}.n-rb.run{background:var(--s-roll);color:var(--s-dunkel);box-shadow:none}.s-pf .n-rb:disabled{opacity:.32}
+.s-fgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px}.s-fk{padding:12px}.s-fk .s-fbt{width:100%}.s-fk .s-fen{width:100%;height:150px}.s-fk .z{display:flex;align-items:center;gap:8px;padding:11px 2px 1px 9px}.s-fk .z>div:first-child{flex:1;min-width:0}.s-fk :is(b,small){display:block}.s-fk.eins{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:14px}.s-fk.eins .s-fbt{width:auto}.s-fk.eins .s-fen{width:auto;height:146px}.s-fk.eins .z{flex:1;flex-wrap:wrap;gap:14px;padding:0 8px 0 0}.s-fk.eins .z>div:first-child{flex:1 0 100%}.s-fk.eins b{font-size:18px}
+/* Listen */
+.n-gr{padding:0 20px}.n-tr{min-height:58px;gap:14px}.n-gr>*+*:not(.kein){border-color:var(--s-linie)}.s-liste{overflow:hidden}.s-liste>.n-tr{padding:8px 20px;box-sizing:border-box}.s-liste>*+*{border-top:1px solid var(--s-linie)}.s-liste>.n-tr>small{font-size:14px;text-align:right;max-width:58%}.s-liste .n-x{font-size:15px}.s-liste .n-x small{display:block}
+@media(hover:hover){.s-liste>button:hover,.s-menu button:hover{background:#ffffff08}.s-pille:hover:not(.hell,.akt,.frag,:disabled),.s-ausk:not(.an):hover{background:#ffffff21}}
+.s-ter{display:block;width:100%;box-sizing:border-box;padding:8px 24px;text-align:left}.s-ter p{margin:12px 0;color:var(--ink2)}.s-ter .te{display:grid;grid-template-columns:72px 1fr auto;gap:10px;padding:12px 0}.s-ter .te+.te{border-top:1px solid var(--s-linie)}.s-ter i{font-style:normal;color:var(--ink2)}.s-ter b{overflow:hidden;text-overflow:ellipsis}
+.s-li>.n-tr{padding:9px 18px 9px 13px;min-height:52px}.s-li .hk{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff55;flex:none;display:grid;place-items:center;transition:background .2s}.s-li .hk .i{width:18px;height:18px;opacity:0}.s-li .fert .hk{background:var(--s-schalt);box-shadow:none;color:var(--s-dunkel)}.s-li .fert .hk .i{opacity:1}.s-li .fert .n-x{color:var(--ink2);text-decoration:line-through}
+.s-kams{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.n-ka{border-radius:30px}.s-kams .n-ka b{left:20px;bottom:14px}
+/* Autos, Roboter, Haushalt, Pflanzen */
+.s-fz{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}.s-fzk{padding:18px 16px 14px;position:relative;display:flex;flex-direction:column}.s-fzb{height:112px;margin-bottom:8px;display:grid;place-items:center}.s-fzb svg,.s-fzb img{width:100%;height:100%;object-fit:contain;display:block;stroke-width:initial;overflow:visible}.s-fzb .s-rob{height:78px}.s-lade{display:block;height:6px;border-radius:3px;background:#ffffff1f;overflow:hidden}.s-lade i{display:block;height:100%;border-radius:3px;transition:width .5s}.s-fzk>.s-lade{margin:0 6px 13px}.s-lade.laedt i{animation:s-laedt 1.8s ease-in-out infinite}@keyframes s-laedt{50%{opacity:.45}}
+.s-fzk .o{display:flex;align-items:baseline;gap:8px;padding:0 6px}.s-fzk .o b{flex:1;min-width:0}.s-fzk .s-zahl{font-size:22px}.s-fzk>small{display:block;padding:0 6px;min-height:36px;flex:1}.s-kn2{display:flex;gap:8px;margin-top:8px}.s-kn2 .s-pille{flex:1;padding:0 8px;min-width:0}
+.sheet .s-fzb{height:170px}.sheet .s-fzb .s-rob{height:120px}.sheet .s-fzb+.s-lade{margin:0 6px 16px}.s-aend{display:flex;align-items:center;gap:10px;margin:14px auto 2px;min-height:44px;padding:0 16px;color:var(--ink2);font-size:14px}.s-aend .i{width:18px;height:18px}
+.s-wahlr,.s-lacke{display:flex;gap:8px;flex-wrap:wrap}.s-lacke{gap:12px;padding:4px}.s-lacke button,.s-eigf{width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid #ffffff40;box-sizing:border-box}.s-lacke [aria-pressed=true],.s-eigf.an{outline:3px solid #fff;outline-offset:3px}.s-eigf{border-style:dashed;display:grid;place-items:center;position:relative;cursor:pointer}.s-eigf .i{width:20px;height:20px}.s-eigf input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.s-hh{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.s-hhk{display:flex;align-items:center;gap:16px;border-radius:32px;padding:14px 20px 14px 16px;text-align:left;min-width:0}.s-hhk>span{flex:1;min-width:0}.s-hhk :is(b,small){display:block}.s-hhk .s-lade{margin-top:10px}.s-hg{width:62px;height:70px;stroke:none;fill:none;flex:none}.s-topf{width:62px;height:68px;stroke:none;fill:none;flex:none}.s-trommel{transform-origin:32px 42px;animation:s-dreht 3.5s linear infinite}@keyframes s-dreht{to{transform:rotate(1turn)}}
+.s-pfk{display:flex;align-items:center;gap:20px;margin:0 6px 16px}.s-pfk .s-topf{width:124px;height:136px}.s-pfk .s-zahl{font-size:38px}.s-pfk p{margin:2px 0}.s-verl{position:relative;height:110px;overflow:hidden;border-radius:26px}.s-verl .curve{position:absolute;inset:14px 0 0;display:block}.s-verl .curve svg{width:100%;height:100%;-webkit-mask-image:none;mask-image:none}.s-verl .curve path{fill:var(--s-roll);opacity:.16;stroke:none}.s-verl .curve path+path{fill:none;stroke:var(--s-roll);opacity:1;stroke-width:2;vector-effect:non-scaling-stroke}
+/* Fenster */
+dialog.neu:not(.idle){width:min(480px,calc(100vw - 32px));border-radius:40px}dialog.neu.n-breit{width:min(760px,calc(100vw - 32px))}dialog.neu::backdrop{background:#07080cb8}.neu .sheet .bar h2{font-size:20px;letter-spacing:0}
+.n-seg [aria-pressed=true].n-seg [aria-pressed=true],.n-seg button[aria-pressed=true],.n-chips button[aria-pressed=true]{background:var(--ink);color:var(--s-dunkel)}.n-schalter{background:#ffffff2b}[aria-checked=true] .n-schalter{background:var(--s-schalt)}[aria-checked=true] .n-schalter::after{background:var(--s-dunkel)}.n-bt.heiss,.n-kv .gross.heiss{background:var(--s-warn);color:var(--s-dunkel);box-shadow:none}.n-bt.an{background:var(--s-schalt);color:var(--s-dunkel)}.n-mt .gr0{background:var(--s-musik);color:var(--s-dunkel)}.n-pf{background:radial-gradient(closest-side,#23272f 84%,transparent 86%),conic-gradient(var(--f,var(--s-schalt)) var(--p),#ffffff21 0)}
+dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:30px}dialog.neu .n-gr:has(>.s-roll){padding:0 14px}
+/* Warnungen */
+.neu.alarm:not(.idle)[open]{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#a3282a;overflow:auto;animation:s-auf .3s}@keyframes s-auf{from{opacity:0}}.s-alarm{min-height:100dvh;box-sizing:border-box;display:grid;place-items:center;padding:24px;background:linear-gradient(#b53234,#8d1f24);color:#fff}.s-alarm.blau{background:linear-gradient(#2a6cb0,#1d4d87)}.s-alarm .ai{width:min(860px,100%);text-align:center}.s-alarm .ai.weit{width:min(1080px,100%)}.s-alarm h1{font:600 clamp(30px,5vw,50px)/1.15 var(--s-schrift);margin:22px 0 8px}.s-alarm p{text-wrap:balance;font-size:19px;max-width:34em;margin:0 auto 6px}.s-alarm .wann{font-size:15px;opacity:.88}.s-alarm small{color:#fff}
+.s-puls{width:128px;height:128px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#fff;color:#b53234;position:relative}.blau .s-puls{color:#2a6cb0}.s-puls .i{width:64px;height:64px}.s-puls::before,.s-puls::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:s-puls 2s ease-out infinite}.s-puls::after{animation-delay:1s}.s-puls.still::before,.s-puls.still::after{animation:none;opacity:0}@keyframes s-puls{from{transform:scale(1);opacity:.7}to{transform:scale(1.75);opacity:0}}
+.s-at{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}.s-at button{min-height:62px;border-radius:31px;padding:0 30px;font-weight:600;font-size:17px;background:#ffffff26;display:flex;align-items:center;justify-content:center;gap:11px}.s-at .h1{background:#fff;color:var(--s-dunkel)}.s-at .frag{background:var(--s-warn);color:var(--s-dunkel)}.s-at button:disabled{opacity:.75}
+.s-ausser{margin:26px auto 0;display:grid;gap:8px;max-width:520px}.s-ausser>div{background:#0003;border-radius:24px;padding:12px 20px;display:flex;gap:12px;align-items:center;text-align:left}.s-ausser :is(b,small){display:block}.s-kopfk{display:flex;align-items:center;gap:18px;text-align:left;margin-bottom:20px}.s-kopfk h1{margin:0;font-size:clamp(26px,4vw,40px)}.s-kopfk .s-puls{width:68px;height:68px;margin:0;flex:none}.s-kopfk .s-puls .i{width:34px;height:34px}.s-alk{display:grid;grid-template-columns:1fr 1fr;gap:14px}.s-alk .n-ka{max-height:32vh}.s-alk.eine{grid-template-columns:repeat(3,1fr)}.s-alk .gross{grid-column:1/-1;order:-1;max-height:46vh}
+.s-streif{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;background:#b53234;color:#fff;border-radius:30px;padding:14px 22px;margin-bottom:14px;text-align:left}.s-streif.blau{background:#2a6cb0}.s-streif.gut{background:#33493f}.s-streif>span{flex:1}.s-streif :is(b,small){display:block}.s-streif small{color:#fff}
+.tips.neu .tip{--c:var(--s-schalt);border-radius:36px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:color-mix(in srgb,var(--c) 14%,#20242f);box-shadow:0 14px 44px #000a;animation:n-rein .35s var(--ease)}.tips.neu .tip:has(>.red){--c:var(--s-rot)}.tips.neu .tip:has(>.orange){--c:var(--s-warn)}.tips.neu .tip:has(>.amber){--c:var(--s-licht)}.tips.neu .tip:has(>.blue){--c:var(--s-roll)}.tips.neu .tip>.i{box-sizing:border-box;width:42px;height:42px;padding:10px;border-radius:50%;background:var(--c);color:var(--s-dunkel)}.tips.neu .tip b{font-size:15px}.tips.neu .tip span{font-size:13px}.tips.neu .act.blue{background:var(--ink);color:var(--s-dunkel)}
+/* Anordnen */
+.s-edl{position:sticky;top:calc(var(--header-height,56px) + 10px);z-index:12;display:flex;align-items:center;gap:10px;background:#242936f5;box-shadow:inset 0 0 0 1px #ffffff3a,0 12px 34px #0009;border-radius:34px;padding:12px 14px 12px 24px;margin-bottom:18px}.s-edl>span{flex:1;min-width:0}.s-edl :is(b,small){display:block}
+.s-bl.s-ed{border:1.5px dashed #ffffff4d;border-radius:34px;padding:10px 12px 14px;margin-bottom:14px;background:#ffffff05}.s-bk{display:flex;align-items:center;gap:8px;min-height:44px}.s-bk b{flex:1;min-width:0}.s-in{margin-top:6px;pointer-events:none}.s-in>h2:first-child,.s-in>.s-h:first-child{display:none}.s-in :is(.s-griff,.s-aug){pointer-events:auto!important}.s-in :is(.geht,.geht *){pointer-events:none}.s-in>:is(.s-werte,.s-szenen){margin-top:8px}.s-bh{margin:0 6px 12px;font-size:14px;color:var(--ink2)}.weg0{opacity:.45}.weg0 .weg0{opacity:1}
+.edit .grip.s-griff.s-griff{position:static;width:44px;height:44px;inset:auto;margin:0;border-radius:50%;display:grid;place-items:center;flex:none;background:#ffffff1c;cursor:grab;touch-action:none}.s-raum>.grip.s-griff.s-griff.s-griff{position:absolute;right:10px;top:50%;bottom:auto;margin-top:-22px;background:#eef0f4;color:var(--s-dunkel);box-shadow:0 4px 14px #0008;z-index:3}.s-raum:not(.s-nk)>.grip.s-griff.s-griff.s-griff{top:auto;bottom:12px;right:calc(50% - 22px);margin:0}
+.s-aug.s-aug{width:40px;height:40px;background:none;opacity:.6;box-shadow:none}.s-aug.an.an{opacity:1;color:var(--s-schalt)}.zieht{opacity:.28}.s-geist.s-geist{position:fixed;left:0;top:0;z-index:60;pointer-events:none;margin:0;padding:0;max-width:none;max-height:340px;overflow:hidden;opacity:.96;background:#1d212b;border-radius:34px;box-shadow:0 24px 60px #000c}.s-geist>*{margin:0!important}
+.bg.leise .shade{opacity:0}
+@container(min-width:1100px){.nurklein{display:none!important}.wrap.neu{padding-inline:34px}[data-col="0"] .s-kams.breit{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}[data-col="0"]>.s-b-mus .s-stapel{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}[data-col="1"] :is(.s-fz,.s-hh,.s-gross){grid-template-columns:minmax(0,1fr)}[data-col="1"] .s-klein{grid-template-columns:1fr 1fr}aside .s-werte{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 0;padding:0}aside .s-werte>button.s-werte>button,aside .s-werte>button{padding:0 0 0 12px;border-left:1px solid var(--s-linie)}}
+@container(max-width:1099px){.s-haupt{grid-template-columns:minmax(0,1fr)}.nurgross:not(.s-ed){display:none}.s-seite .s-haupt>aside>.s-bl:first-child>h2{margin-top:32px}}
+@container(max-width:760px){.wrap.neu{padding:20px 16px 40px}.s-zwei{grid-template-columns:minmax(0,1fr)}.s-seite .s-zwei>div+div>.s-bl:first-child>.s-h{margin-top:26px}.s-seite h2{margin-top:26px}.s-h{margin-top:26px}.s-h h2{margin-top:0}
+ .s-kopf{flex-wrap:wrap;gap:12px;margin-bottom:20px}.s-kopf h1{font-size:27px}.s-kopf>[data-k=t]{flex:1 1 40%}.s-kopf .s-ausk{order:9;width:100%;justify-content:center}.s-leute .n-av{width:38px;height:38px}
+ .s-klein{grid-template-columns:1fr 1fr;gap:12px}.s-gross+.s-klein{margin-top:12px}.s-gross{grid-template-columns:minmax(0,1fr);gap:12px}.s-nk{padding:12px 17px}.s-zahl{font-size:22px}
+ .s-werte{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 0;padding:0}.s-werte>button,.s-werte>button:first-child{padding:0 0 0 12px;border-left:1px solid var(--s-linie)}
+ .s-szenen{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.s-in .s-szenen{margin-inline:0;padding-inline:0}
+ .s-fgr{grid-template-columns:1fr 1fr;gap:12px}.s-fk:not(.eins) .z{flex-direction:column;align-items:stretch;padding:11px 0 0}.s-fk:not(.eins) .z>div:first-child{padding-left:8px}.s-fk:not(.eins) .s-pf .n-rb{flex:1;border-radius:21px}.s-fk.eins{gap:14px}.s-fk.eins .s-fen{height:118px}
+ .s-fz{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.s-fzk{padding:14px 12px 12px}.s-fzb{height:74px}.s-fzb .s-rob{height:60px}.s-kn2{flex-direction:column}.s-kn2 .s-pille{flex:none}.s-hh{grid-template-columns:minmax(0,1fr);gap:12px}.s-hin{padding:16px 20px}
+ .s-edl{padding:10px 10px 10px 18px;flex-wrap:wrap}.s-edl>span{flex:1 1 100%}.s-edl .s-pille{flex:1}}
+@media(max-width:600px){dialog.neu:not(.idle),dialog.neu.n-breit{border-radius:40px 40px 0 0}.s-at button{width:100%}.s-alk{gap:10px}}
+@media(prefers-reduced-motion:reduce){.neu *,.neu *::before,.neu *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.wrap.neu .n-mz{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:36px;padding:14px;margin:0}
+@container(min-width:760px){.s-gross:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.n-tr:has(>[role=switch]){gap:6px}
+.s-seite .n-gr{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:36px;margin:0}.s-seite .n-gr .n-gr{background:none;box-shadow:none}.s-seite .n-kl{gap:12px;margin:0}.s-seite .n-me{background:var(--s-karte);box-shadow:inset 0 0 0 1px var(--s-linie);border-radius:30px;padding:14px 20px 0}.s-seite .n-me .curve{margin:0 -20px}.s-seite .n-th .st{background:#ffffff0f}.n-me .n-n{font-size:26px}.s-seite .n-kg,.s-seite .n-zw{margin:0}.s-seite [data-col] .n-gr+.n-gr,.s-seite [data-col] .n-mz+.n-mz,.s-seite [data-col] .n-gr+.n-mz,.s-seite [data-col] .n-mz+.n-gr{margin-top:12px}
+.s-rg{text-align:center;margin-bottom:12px}.s-rg .s-fen{width:auto;height:190px;margin:0 auto;max-width:100%}.s-rg p{margin:12px 0 0;font-size:16px}.s-gg{display:grid;place-items:center;margin:0 0 14px}.s-gg .s-hg{width:112px;height:126px}
+.s-b-timers .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 `;
 
   // ---------------------------------------------------------------- Karte
@@ -2956,6 +3470,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         // Ein Finger weckt erst beim Loslassen, sonst träfe das Tippen gleich etwas auf dem Dashboard.
         if (this._idleDlg.open && ["pointermove", "keydown"].includes(e.type)) { if (e.type === "keydown") e.preventDefault(); this._idleClose(); }
       };
+      this._fotos = new Map(); this._fert = new Map(); this._wach = new Map(); this._alarmAn = new Map(); this._vorbei = []; this._hist = [];
       this._tipBox = this.shadowRoot.querySelector(".tips"); this._tips = new Map(); this._outAt = 0; this._out = []; this._ups = [];
       try { this._tipBox.popover = "manual"; } catch { /* alter Browser */ }
       try { this._seen = JSON.parse(localStorage.getItem("raum-dashboard:gesehen")) || {}; } catch { this._seen = {}; }
@@ -2979,7 +3494,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       this.shadowRoot.addEventListener("click", (e) => this._click(e));
       this.shadowRoot.addEventListener("pointerdown", (e) => this._down(e));
       this.shadowRoot.addEventListener("keydown", (e) => this._key(e));
-      for (const ev of ["input", "change"]) this.shadowRoot.addEventListener(ev, (e) => this._slide(e));
+      for (const ev of ["input", "change"]) this.shadowRoot.addEventListener(ev, (e) => (e.target.dataset?.foto || e.target.dataset?.lackf ? ev === "change" && this._nWahl(e) : this._slide(e)));
       this.shadowRoot.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-e]")) e.preventDefault(); });
       // Browser melden das Schließen manchmal verspätet. Ist das Fenster dann schon wieder offen, gilt die Meldung nicht mehr.
       this._dlg.addEventListener("cancel", (e) => { if (this._neu() && (this._popup?.back || (this._popup && this._nOffen()))) { e.preventDefault(); this._back(); } });
@@ -3008,23 +3523,33 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         background: "Hintergrund", background_palette: "Farbwelt", background_image: "Bild", background_color_1: "Farbe 1", background_color_2: "Farbe 2", background_color_3: "Farbe 3 (freiwillig)",
         background_angle: "Richtung", background_speed: "Tempo", background_strength: "Stärke", background_dim: "Abdunkeln",
       };
+      const neu = { field: "style", value: "ruhig" }, alt = { field: "style", operator: "not_eq", value: "ruhig" }, wahl = (name, l, rest) => ({ name, ...rest, selector: { select: { mode: "dropdown", options: l.map(([value, x]) => ({ value, label: tr(x) })) } } });
+      Object.assign(labels, { style: "Stil", background_calm: "Hintergrund (Stil Sanft)", background_mood: "Farbstimmung", collect_quiet: "Ruhiges nicht in einer Zeile sammeln", shutter_look: "Farbe der Rollläden", ...Object.fromEntries(Object.entries(WANN).map(([k, [n]]) => [`when_${k}`, n])) });
       return {
         schema: [
+          { name: "style", selector: { select: { mode: "list", options: [{ value: "alt", label: tr("Klassisch"), description: tr("Das bisherige Aussehen, unverändert") }, { value: "ruhig", label: tr("Sanft"), description: tr("Ruhige Pastellfarben und gezeichnete Geräte") }] } } },
           { name: "view", required: true, selector: { select: { mode: "dropdown", options: [{ value: "house", label: tr("Ganzes Haus") }, { value: "room", label: tr("Ein Raum") }] } } },
           { name: "area", selector: { area: {} } },
           { type: "expandable", name: "", title: tr("Personalisieren (freiwillig)"), icon: "mdi:tune-variant", flatten: true, schema: [
             { type: "expandable", name: "", title: tr("Aussehen und Hintergrund"), icon: "mdi:palette", flatten: true, schema: [
               { name: "title", selector: { text: {} } },
               { name: "hide_greeting", selector: { boolean: {} } },
-              { name: "soft_look", selector: { boolean: {} } },
-              { name: "background", selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
+              wahl("background_calm", GRUND.map(([k, n]) => [k, n]), { visible: neu }),
+              wahl("background_mood", Object.entries(STIMMUNG).map(([k, x]) => [k, x[0]]), { visible: neu }),
+              wahl("shutter_look", [["hell", "Hell"], ["dunkel", "Dunkel"], ["holz", "Holz"]], { visible: neu }),
+              { name: "soft_look", visible: alt, selector: { boolean: {} } },
+              { name: "background", visible: alt, selector: { select: { mode: "dropdown", options: [{ value: "default", label: tr("Standard") }, { value: "image", label: tr("Eigenes Bild") }, { value: "gradient", label: tr("Eigener Farbverlauf") }, { value: "aurora", label: tr("Bewegt: Polarlicht") }, { value: "silk", label: tr("Bewegt: Seide") }, { value: "rays", label: tr("Bewegt: Lichtstrahlen") }, { value: "waves", label: tr("Bewegt: Wellenlinien") }, { value: "points", label: tr("Bewegt: Lichtpunkte") }, { value: "christmas", label: tr("Weihnachten: Winternacht und Schnee") }] } } },
               { name: "background_image", selector: { media: { accept: ["image/*"], clearable: true, image_upload: true, hide_content_type: true } } },
-              { name: "background_palette", selector: { select: { mode: "dropdown", options: [{ value: "own", label: tr("Eigene Farben") }, { value: "nord", label: tr("Nordlicht") }, { value: "abend", label: tr("Abendrot") }, { value: "ozean", label: tr("Ozean") }, { value: "wald", label: tr("Wald") }, { value: "beere", label: tr("Beere") }, { value: "glut", label: tr("Glut") }] } } },
-              { type: "grid", name: "", flatten: true, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
+              { name: "background_palette", visible: alt, selector: { select: { mode: "dropdown", options: [{ value: "own", label: tr("Eigene Farben") }, { value: "nord", label: tr("Nordlicht") }, { value: "abend", label: tr("Abendrot") }, { value: "ozean", label: tr("Ozean") }, { value: "wald", label: tr("Wald") }, { value: "beere", label: tr("Beere") }, { value: "glut", label: tr("Glut") }] } } },
+              { type: "grid", name: "", flatten: true, visible: alt, schema: [1, 2, 3].map((n) => ({ name: `background_color_${n}`, selector: { color_rgb: {} } })) },
               { name: "background_speed", selector: { number: { min: 0, max: 300, step: 10, mode: "slider", unit_of_measurement: "%" } } },
               { name: "background_strength", selector: { number: { min: 20, max: 200, step: 10, mode: "slider", unit_of_measurement: "%" } } },
-              { name: "background_angle", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
+              { name: "background_angle", visible: alt, selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } },
               { name: "background_dim", selector: { number: { min: 0, max: 90, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+            ] },
+            { type: "expandable", name: "", title: tr("Startseite: Was ist zu sehen? (Stil Sanft)"), icon: "mdi:home-edit", flatten: true, visible: neu, schema: [
+              ...Object.keys(WANN).map((k) => wahl(`when_${k}`, [["always", "Immer"], ["key", "Nur wenn wichtig"], ["never", "Nie"]])),
+              { name: "collect_quiet", selector: { boolean: {} } },
             ] },
             { type: "expandable", name: "", title: tr("Kameras (nur Hausansicht)"), icon: "mdi:cctv", flatten: true, schema: [
               { name: "cameras", selector: { entity: { filter: { domain: "camera" }, multiple: true, reorder: true } } },
@@ -3117,7 +3642,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
           ] },
         ],
         computeLabel: (s) => (labels[s.name] && tr(labels[s.name])) || s.title || s.name,
-        computeHelper: (s) => tr(({ no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
+        computeHelper: (s) => (WANN[s.name?.slice(5)] && s.name.startsWith("when_") ? tr("Wichtig heißt: {0}", tr(WANN[s.name.slice(5)][1])) : null) || tr(({ style: "Der Stil bestimmt, wie alles aussieht und welche Hintergründe es gibt. Geräte und Räume bleiben gleich.", background_calm: "Nur im Stil „Sanft“.", collect_quiet: "Sonst steht alles, was gerade nicht wichtig ist, hinter einer Zeile „Sonst alles ruhig“.", no_balance: "Sonst füllt die Karte die Spalten so, dass möglichst wenig Lücken bleiben. Schalte das hier ein, wenn du eine feste Reihenfolge willst.", hide_helpers: "Laufende Timer erscheinen sonst auch in der Hausansicht.", hide_energy: "Die Werte kommen aus dem Energie-Dashboard von Home Assistant. Ist keins eingerichtet, rechnet die Karte mit den Sensoren von hier.", weather: "Ohne Auswahl gilt der erste gefundene Wetterdienst.", charts_on: "Sie bekommen in ihrem Raum eine eigene Kachel, egal was oben eingestellt ist, außer bei „Aus“.", sound_bell_volume: "Ohne Auswahl so laut wie die anderen Töne.", sound_warn_volume: "Ohne Auswahl 100 %.", sound_volume: "Ohne Auswahl 70 %. Stelle das Gerät selbst auf volle Lautstärke, dann bestimmen diese Regler, wie laut die Töne sind.", always_ask: "Für Geräte, die niemand aus Versehen auslösen soll, zum Beispiel ein Tor, das als Schalter eingebunden ist. „Alle Rollläden“ lässt sie aus.", idle_temperature: "Ohne Auswahl gilt die Außentemperatur der Karte, sonst der Wetterdienst.", night_switch: "Freiwillig, zum Beispiel ein Helfer. Ist er gewählt, gelten die Uhrzeiten nicht.", sound_bell: "Töne spielen nur Dashboard-Geräte ab. Browser erlauben Töne erst, nachdem die Seite einmal angetippt wurde.", sound_bell_file: "Nur für „Eigener Ton“.", sound_quiet: "Die Nachtzeit stellst du unter „Ruhebildschirm“ ein.", door_openers: "Erscheint als Knopf im Klingel-Fenster. Am besten ist eine Taste oder ein Skript. Einen Schalter schaltet die Karte nach kurzer Zeit wieder aus.", idle_after: "Erscheint nur auf Dashboard-Geräten. Ein Tippen bringt das Dashboard zurück. Klingel und Warnungen gehen immer vor.", warn_off: "Rauch, Gas, Kohlenmonoxid und Wasser lösen von selbst ein Warnfenster aus.", warn_more: "Regenmelder von Wetterstationen sind schon ausgenommen. Hier kannst du sie trotzdem hinzufügen.", people: "Leer lassen, um alle zu zeigen.", lists: "Zum Beispiel Listen aus Bring.", doorbells: "Klingeln erkennt die Karte meist von selbst. Das Fenster erscheint auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", no_popup_done: "Pop-ups erscheinen nur auf Geräten, die du neben „Effekte“ als Dashboard-Gerät einschaltest.", offline_off: "Zum Beispiel ein Drucker, der meistens aus ist.", doorbell_camera: "Nur nötig, wenn die Kamera nicht zum selben Gerät wie die Klingel gehört.", cars: "Gängige Auto-Integrationen erkennt die Karte von selbst. Fehlt dein Auto, wähle hier sein Gerät.", buttons: "Zum Beispiel Szenen, Skripte, Lampen oder Steckdosen.", buttons_direct: "Skripte und Tasten starten dann schon beim ersten Tippen. Szenen tun das immer, außer es stecken Tore, Türen oder Schlösser darin.", cameras: "Diese erscheinen direkt mit Bild, in der gewählten Reihenfolge. Alle anderen öffnest du über „Kameras“.", soft_look: "Durchsichtigere Karten und blassere Farben, dafür weniger Kontrast.", background_image: "Nur für „Eigenes Bild“.", background_color_3: "Farben gelten für den Farbverlauf und alle bewegten Hintergründe außer Weihnachten.", background_speed: "Für bewegte Hintergründe, normal sind 100 %. Ist im Gerät „Bewegung reduzieren“ eingeschaltet, stehen sie still.", background_strength: "Leuchtkraft von Polarlicht, Seide, Lichtstrahlen und Wellenlinien, normal sind 100 %.", background_angle: "Für Farbverlauf und Seide.", background_dim: "Ohne Angabe wählt die Karte einen Wert, bei dem die Schrift lesbar bleibt." })[s.name] || ""),
       };
     }
     setConfig(config) {
@@ -3388,7 +3913,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       if (!n || busy || this._edit || this._fxOpen || this._drag || (IDLE && IDLE !== this) || !this.getClientRects().length || Date.now() - this._idleAt < n * 6e4 * (this._calm ? 6 : 1)) return;
       IDLE = this; this._idleDraw(); this._idleDlg.showModal(); this._calmCheck();
       // Offene Hinweise bleiben über der Uhr sichtbar.
-      if (this._tipList().length && this._tipBox.showPopover) { if (this._tipBox.matches(":popover-open")) this._tipBox.hidePopover(); this._tipBox.showPopover(); }
+      if (this._tips.size && this._tipBox.showPopover) { if (this._tipBox.matches(":popover-open")) this._tipBox.hidePopover(); this._tipBox.showPopover(); }
     }
     _idleClose() {
       if (IDLE === this) IDLE = null;
@@ -3496,14 +4021,13 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     }
     _now() { return this._time(new Date()); }
     _upName(id) { const a = this._s(id).attributes; return a.title || this._name(id); }
-    // Im neuen Design stehen Hinweise oben auf der Startseite. Als Fenster kommt nur noch, was sonst niemand sähe.
-    _tipList() { return [...this._tips].filter(([k]) => !this._neu() || k === "mute" || k === "test"); }
     _tipPut() {
-      const el = this._tipBox, tips = this._tipList();
-      morph(el, Object.assign(document.createElement("template"), { innerHTML: tips.slice(-3).map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
+      this._tipBox.classList.toggle("neu", this._neu());
+      const el = this._tipBox;
+      morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].slice(-3).map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
       if (!el.showPopover) return;
       const open = el.matches(":popover-open");
-      if (tips.length && this.isConnected ? !open : false) el.showPopover(); else if (!tips.length && open) el.hidePopover();
+      if (this._tips.size && this.isConnected ? !open : false) el.showPopover(); else if (!this._tips.size && open) el.hidePopover();
     }
     _tipOk(k) {
       if (k === "offline") this._mark("offline", [...(this._seen.offline || []), ...this._out.map((d) => d.id)]);
@@ -4203,6 +4727,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     _danger(id) { return DANGER[this._s(id).attributes.device_class] || ["Alarm ausgelöst", "warn"]; }
     _warnCheck() {
       if (!this.isConnected) return;
+      if (this._neu()) this._nVorbei();
       for (const id of SEEN) if (this._s(id) && this._ok(id) && this._s(id).state !== "unknown" && !this._alert(id)) SEEN.delete(id);
       const now = this._alarms.filter((id) => this._alert(id) && !SEEN.has(id));
       if (now.join() === this._warn.join()) return;
@@ -4214,9 +4739,10 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       for (const id of this._warn) SEEN.add(id);
       this._warn = []; this._hush("warn");
       if (this._warnDlg.open) this._warnDlg.close();
-      this._warnDlg.replaceChildren(); this._calmCheck();
+      this._warnDlg.replaceChildren(); this._calmCheck(); this._almk = null; if (this._neu()) this._schedule();
     }
     _viewWarn() {
+      if (this._neu()) return this._nWarn();
       const ids = this._warn, one = ids.length === 1, flee = ids.some((id) => ["smoke", "gas", "carbon_monoxide"].includes(this._s(id).attributes.device_class));
       const since = (id) => tr("seit {0}", this._time(new Date(this._s(id).last_changed || Date.now())));
       return `<div class="rh"><span class="rb">${icon(one ? this._danger(ids[0])[1] : "warn")}</span><div><h2>${one ? tr("Achtung: {0}", tr(this._danger(ids[0])[0])) : tr("Achtung, {0} Warnungen", ids.length)}</h2>${flee ? `<p>${tr("Bring dich und andere zuerst in Sicherheit.")}</p>` : ""}</div></div>
@@ -4659,7 +5185,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       if (!this._index) { this._build(); this._bells = this._findBells(); this._ringCheck(); this._ringWarm(); this._shutResume(); this._alarms = this._findAlarms(); this._warnCheck(); this._tipCheck(); }
       const house = this._config.view === "house";
       if (house && !this._begun && this.isConnected) { this._begun = true; this._goStart(); }
-      const neu = this._neu(), offen = this._nOffen(), r = offen || (neu && house && !this._edit) ? null : this._index.rooms.get(house ? this._room : this._config.area);
+      const neu = this._neu(), offen = this._nOffen(), r = offen ? null : this._index.rooms.get(house ? this._room : this._config.area);
       for (const el of [this._root, this._dlg, this._ringDlg, this._warnDlg]) el.classList.toggle("neu", neu);
       this._inRoom = !!r;
       this._keepPlace();
@@ -4863,20 +5389,22 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     // --- Hintergrund
     // Liegt in einer eigenen Ebene hinter der Karte und wird nur neu gebaut, wenn sich die Einstellung ändert.
     async _background() {
-      const c = this._config, neu = this._neu(), mode = (c.background || "default") === "default" ? (neu ? "nord" : "default") : c.background, image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
+      if (this._neu()) return this._nGrund();
+      this._bg.classList.remove("leise");
+      const c = this._config, mode = c.background || "default", image = typeof c.background_image === "string" ? c.background_image : c.background_image?.media_content_id;
       const own = WELT[c.background_palette] || [1, 2, 3].map((n) => this._rgb(c[`background_color_${n}`])), angle = Number(c.background_angle ?? 145) || 0;
       const num = (v, d, lo, hi) => (v == null || v === "" || isNaN(v) ? d : Math.min(hi, Math.max(lo, Number(v)))) / 100;
       const speed = num(c.background_speed, 100, 0, 300), power = num(c.background_strength, 100, 20, 200);
-      const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power, !!c.soft_look, neu]);
+      const key = JSON.stringify([mode, image, own, angle, c.background_dim, speed, power, !!c.soft_look]);
       if (key === this._bgKey || !this.isConnected) return;
       this._bgKey = key;
       this._bgStop?.(); this._bgStop = null;
-      const on = ["gradient", "aurora", "silk", "rays", "waves", "points", "christmas", "nord"].includes(mode) || (mode === "image" && !!image);
+      const on = ["gradient", "aurora", "silk", "rays", "waves", "points", "christmas"].includes(mode) || (mode === "image" && !!image);
       this._bg.hidden = !on;
-      this._bg.classList.toggle("xmas", mode === "christmas"); this._bg.classList.toggle("strong", !c.soft_look && !neu);
+      this._bg.classList.toggle("xmas", mode === "christmas"); this._bg.classList.toggle("strong", !c.soft_look);
       this._bg.replaceChildren();
       if (!on) return;
-      const base = mode === "nord" ? [[12, 26, 32], [18, 44, 52], [26, 70, 68]] : [[27, 58, 107], [91, 45, 110], [20, 92, 88]];
+      const base = [[27, 58, 107], [91, 45, 110], [20, 92, 88]];
       const col = own.some(Boolean) ? own.filter(Boolean) : base;
       if (col.length === 1) col.push(col[0].map((v) => Math.round(v * 0.35)));
       const css = col.map((x) => `rgb(${x.join()})`), view = document.createElement("div"), shade = document.createElement("div");
@@ -4885,7 +5413,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const light = Math.max(...col.map(([r, g, b]) => 0.2126 * (r / 255) ** 2.2 + 0.7152 * (g / 255) ** 2.2 + 0.0722 * (b / 255) ** 2.2));
       const auto = mode === "image" ? 50 : ["gradient", "silk"].includes(mode) && light > 0.17 ? Math.ceil((1 - (0.17 / light) ** (1 / 2.2)) * 100) : 0;
       const dim = c.background_dim == null || c.background_dim === "" ? auto : Number(c.background_dim) || 0;
-      shade.style.opacity = neu && mode !== "nord" ? 1 - (1 - Math.min(90, Math.max(0, dim)) / 100) * (mode === "christmas" ? 0.85 : 0.6) : Math.min(90, Math.max(0, dim)) / 100;
+      shade.style.opacity = Math.min(90, Math.max(0, dim)) / 100;
       if (mode === "gradient") view.style.backgroundImage = `linear-gradient(${angle}deg,${css.join()})`;
       // Leuchtendes auf dunklem Grund braucht kräftige Farben: dunkle werden aufgehellt.
       const vivid = col.map((x) => { const k = Math.max(1, 235 / Math.max(1, ...x)); return x.map((v) => Math.round(v * k)); }), tint = vivid.map((x) => `rgb(${x.join()})`);
@@ -5097,7 +5625,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return `<button class="act" data-k="bell" data-a="bell" title="${tr("Gilt nur für dieses Gerät")}">${tr("Dashboard-Gerät")}: ${tr(on ? "An" : "Aus")}</button>${on ? `${this._bells?.length ? `<button class="act" data-k="belltest" data-a="belltest">${tr("Klingel testen")}</button>` : ""}<button class="act" data-k="tiptest" data-a="tiptest">${tr("Pop-up testen")}</button>${(this._config.sound_warn || "off") !== "off" ? `<button class="act" data-k="warntest" data-a="warntest">${tr("Warnton testen")}</button>` : ""}` : ""}`;
     }
     _bellNote() { return `<p class="sub note2" data-k="note">${tr(this._bellOn() ? "Dashboard-Gerät an: Klingel und Hinweise öffnen sich hier von selbst als Pop-up." : "Dashboard-Gerät aus: Hier erscheinen keine Pop-ups für Klingel und Hinweise. Gedacht zum Beispiel für ein Tablet an der Wand.")}${this._idleAfter() ? ` ${tr("Nach {0} min ohne Berührung erscheint eine Uhr mit Wetter.", this._idleAfter())}` : ""}</p>`; }
-    _fxButton() { const st = this._start(); return this._bellButton() + (this._config.view === "house" ? `<button class="act" data-k="start" data-a="startopen" title="${tr("Gilt nur für dieses Gerät")}">${tr("Start")}: ${st.mode === "room" ? esc(this._index.rooms.get(st.room)?.name || tr("Hausansicht")) : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")}</button>` : "") + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button><button class="act" data-k="neu" data-a="n-design" title="${tr("Gilt nur für dieses Gerät")}">${tr("Neues Design")}</button>`; }
+    _fxButton() { const st = this._start(); return this._bellButton() + (this._config.view === "house" ? `<button class="act" data-k="start" data-a="startopen" title="${tr("Gilt nur für dieses Gerät")}">${tr("Start")}: ${st.mode === "room" ? esc(this._index.rooms.get(st.room)?.name || tr("Hausansicht")) : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")}</button>` : "") + `<button class="act" data-k="effects" data-a="effects" title="${tr("Gilt nur für dieses Gerät")}">${tr("Effekte")}: ${tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch"))}</button>`; }
     _tools(quick, any) {
       if (this._edit) { const armed = this._armed === "reset"; return `<div class="acts" data-k="tools">${this._config.view === "house" && !this._inRoom ? `<button class="act" data-k="showlist" data-a="showlist">${tr("Ein- und ausblenden")}</button>` : ""}${this._fxButton()}<button class="act ${armed ? "orange" : ""}" data-k="reset" data-a="reset">${tr(armed ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`; }
       if (this._fxOpen) return `<div class="acts" data-k="tools">${this._fxButton()}<button class="act blue" data-k="done" data-a="done">${tr("Fertig")}</button>${this._bellNote()}</div>`;
@@ -5460,24 +5988,23 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     // Vom Benutzer gewählt: Diese Geräte fragen immer nach.
     _asks(id) { return list(this._config.always_ask).includes(id); }
     _click(e) {
+      if (this._neu() && this._nVorher(e)) return;
       const inDlg = this._dlg.contains(e.target), tile = this._edit && !inDlg && !this._inRoom && this._config.view === "house" && e.target.closest("[data-sort]");
       if (tile) { if (Date.now() - (this._movedAt || 0) > 300) this._openShow(tile); return; }
       const b = e.target.closest("[data-a]");
       if (!b) return;
       if (this._swallow) { this._swallow = false; return; }
-      if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "n-design", "showlist", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
+      if (this._edit && !inDlg && !["done", "reset", "effects", "startopen", "bell", "belltest", "tiptest", "warntest", "tipok", "tipgo", "ringclose", "ringcam", "warnok", "warninfo"].includes(b.dataset.a) && !(b.dataset.a === "door" && b.closest(".ring"))) return;
       const { a, v, x } = b.dataset, room = this._index?.rooms.get(v);
       const scope = v === "*" ? this._index.all : room ? [room] : [];
       if (this._neu() && this._nClick(a, v, x, b)) return;
       switch (a) {
         case "room":
-          if (this._neu()) { this._popup = null; this._dlg.replaceChildren(); this._goRoom(v); this._render(); this._dlg.scrollTop = 0; break; }
           this._goRoom(v); this._render(); this.scrollIntoView({ block: "start" }); break;
         case "back":
           if (this._pushed) { this._pushed = false; history.back(); }
           else { this._room = null; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* Vorschau */ } this._render(); }
           break;
-        case "n-design": this._nClick(a, v, x, b); break;
         case "edit": this._armed = null; this._edit = true; this._render(); this._loadLayout(); break;
         case "startopen": this._popup = { kind: "start" }; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; break;
         case "start": this._setStart({ mode: x, ...(x === "room" && !this._index.rooms.has(this._start().room) && { room: this._index.groups.flatMap((g) => g.rooms).find((r) => r.id)?.id }) }); break;
@@ -5581,8 +6108,9 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       if (e.target.dataset?.note && e.key === "Enter") { e.preventDefault(); return this._itemSave(); }
       if (this._edit) {
         const el = e.target.closest?.(".grip")?.parentElement, dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        if (el && dir && !this._drag && this._neu()) { e.preventDefault(); return this._nSchub(el, dir, e.key); }
         if (el && dir && !this._drag) { e.preventDefault(); this._nudge(el, dir, e.key); }
-        if (el && !this._inRoom && this._config.view === "house" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); this._openShow(el); }
+        if (el && !this._neu() && !this._inRoom && this._config.view === "house" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); this._openShow(el); }
         return;
       }
       const w = e.target.closest?.(".wheel"), step = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
@@ -5595,13 +6123,14 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const p = e.target.closest?.("[data-dim]");
       if (!p || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
       e.preventDefault();
+      if (p.dataset.g) { const w = Number(p.dataset.dim); return this._nDimAlle(p.dataset.g, Math.min(100, Math.max(0, w + (e.key === "ArrowRight" ? 10 : -10))), w); }
       this._dim(p.dataset.v, Math.min(100, Math.max(0, Number(p.dataset.dim) + (e.key === "ArrowRight" ? 10 : -10))), 400);
     }
     _down(e) {
       this._swallow = false;
       const wheel = e.target.closest?.(".wheel");
       if (wheel) return this._wheel(e, wheel);
-      if (this._edit) return this._startMove(e);
+      if (this._edit) return this._neu() ? this._nZieh(e) : this._startMove(e);
       const p = e.target.closest("[data-e]");
       if (!p || e.button || e.target.closest(".ctl .round")) return;
       let x0 = e.clientX;
@@ -5616,18 +6145,14 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         if (pct == null) { x0 = m.clientX; dx = 0; this._drag = true; p.classList.add("drag"); } // ohne Sprung loslaufen
         pct = this._dimFit(id, Math.round(Math.min(100, Math.max(0, start + (dx / box.width) * 100))));
         const f = p.querySelector(".fill");
-        if (f) f.style.transform = `translateX(${pct - 100}%)`; else { p.style.setProperty("--v", `${pct}%`); p.classList.toggle("aus", !pct); }
-        for (const x of p.querySelectorAll("b")) x.textContent = this._dimText(id, pct);
+        if (f) f.style.transform = `translateX(${pct - 100}%)`; else { p.style.setProperty("--v", `${pct}%`); p.style.setProperty("--q", pct / 100); p.classList.toggle("aus", !pct); }
+        for (const x of p.querySelectorAll(".lz").length ? p.querySelectorAll("em") : p.querySelectorAll("b")) x.textContent = this._dimText(id, pct);
       };
-      const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); this._dim(id, v); } };
+      const up = () => { const v = pct; done(); if (v != null) { this._swallow = true; setTimeout(() => { this._swallow = false; }, 50); if (p.dataset.g) this._nDimAlle(p.dataset.g, v, start); else this._dim(id, v); } };
       const cancel = () => { done(); this._render(); };
       const done = () => { clearTimeout(hold); this._drag = false; p.classList.remove("drag"); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel); };
       window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
-    }
-    // ================================================================ Neues Design (1.3)
-    // --- Einstellungen: gelten für alle Geräte (liegen neben der Anordnung unter „ui“) oder nur für dieses.
-    _neu() { return this._ui("design") !== "alt"; }
-    _ui(k) { return this._own[k] ?? this._nAlle(k); }
+    }    _ui(k) { return this._own[k] ?? this._nAlle(k); }
     _nAlle(k) { return this._layout.ui?.[k] ?? UI[k]; }
     _nFuer() { return this._mayEdit() ? this._fuer || "alle" : "hier"; }
     _nZeig(k) { return this._nFuer() === "alle" ? this._nAlle(k) : this._ui(k); }
@@ -5643,7 +6168,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     _nOwnSave() { try { localStorage.setItem(EIGEN, JSON.stringify(this._own)); } catch { /* Speicher gesperrt */ } }
     _nDesign() { this._index = null; this._bgKey = null; this._fxOpen = false; this._plan = null; this._hush(); this._closePopup(true); this._dlg.replaceChildren(); this._tipPut(); }
     _nAn(k) { return this._ui(k) !== false; }
-
     // --- Kleine Bausteine
     _nAt(a, v = "", x = "") { return `data-a="${a}" data-v="${esc(v)}"${x === "" ? "" : ` data-x="${esc(x)}"`}`; }
     _nPop(kind, x = "") { return this._nAt("popup", kind, x); }
@@ -5667,20 +6191,11 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return [...groups, { key: "*rest", name: tr(groups.length ? "Weitere Räume" : "Räume"), rooms: rest }].map((g) => ({ ...g, rooms: g.rooms.filter(ok) })).filter((g) => g.rooms.length);
     }
     _nIds(kind, key) { return key === "*" ? this._index.all.flatMap((r) => r[kind]) : key.includes(".") ? [key] : this._index.rooms.get(key)?.[kind] || this._index.all.find((r) => r.id === key)?.[kind] || []; }
-
-    // --- Licht
-    _nHell(id) { const t = this._tintNow(id); return t ? hell(t) : "255,217,156"; }
     _nPct(id) {
       const s = this._s(id), on = this._on(id), level = s.state === "on" ? s.attributes.brightness ?? 255 : this._want.get(id)?.level || this._levels.get(id)?.level;
       return this._pending.get(id) ?? (on ? Math.max(1, Math.round((level || 255) / 2.55)) : 0);
     }
     _nDimmt(id) { return (this._s(id).attributes.supported_color_modes || []).some((m) => m !== "onoff"); }
-    // Farben eines Raums: hellste Lampe zuerst, dann die nächste mit anderer Farbe.
-    _nFarben(ids, glow) {
-      const on = ids.filter((id) => this._ok(id) && this._on(id)).sort((a, b) => this._nPct(b) - this._nPct(a)), f = (id) => { const t = this._tintNow(id); return !t ? "255,217,156" : glow && t[0] === "k" ? kelvin(Math.min(3000, Number(t.slice(1)))).join() : hell(t); };
-      const a = on.length ? f(on[0]) : "255,217,156", b = on.map(f).find((x) => x !== a);
-      return [a, b || a];
-    }
     _nLicht(id, room, o = {}) {
       const name = o.name ?? this._name(id, room), ic = o.ic || this._ic(id, "bulb"), k = `data-k="${esc(id)}"`;
       if (!this._ok(id)) return o.name != null ? `<div ${k} class="n-al">${icon(ic)}<span class="n-x">${tr("Nicht erreichbar")}</span></div>` : `<div class="n-lr" ${k}><button class="n-al off" ${this._nAt("info", id)}>${icon(ic)}<span class="n-x">${esc(name)}</span><span class="n-k">${tr("Nicht erreichbar")}</span></button></div>`;
@@ -5700,13 +6215,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const on = ids.some((id) => this._on(id)), [a, b] = this._nFarben(ids), heiss = key === "*" && this._armed === "*" && !on;
       return `<button class="n-rb ${on ? "on" : ""} ${heiss ? "heiss" : ""}" style="--c1:${a};--c2:${b}" ${this._nAt(on ? "lightsoff" : "lightson", key)} aria-label="${esc(name)}: ${tr(on ? "Licht aus" : "Licht an|Knopf")}">${icon("power")}</button>`;
     }
-    // Auf der Raumkarte: Brennt genau eine Lampe, ist es ihr Regler. Sonst ein Knopf für alle.
-    _nKarteLicht(r) {
-      const l = r.lights, on = l.filter((id) => this._on(id)), one = l.length === 1 ? l[0] : on.length === 1 ? on[0] : null;
-      if (one) return this._nLicht(one, r, { name: l.length > 1 ? this._name(one, r) : "", zwei: l.length > 1, ic: "power" });
-      const [a, b] = this._nFarben(l);
-      return `<div class="n-lr" data-k="alle"><button class="n-al ${on.length ? "on" : ""}" style="--c1:${a};--c2:${b}" ${this._nAt(on.length ? "lightsoff" : "lightson", r.id)} aria-label="${esc(r.name)}: ${tr(on.length ? "Licht aus" : "Licht an|Knopf")}">${icon("power")}<span class="n-x">${this._nLichtText(l)}</span></button></div>`;
-    }
     // Eine große Scheibe für Farbe oder Weiß
     _nLampe(id) {
       const a = this._s(id)?.attributes || {}, can = this._tints(id), now = this._tintNow(id), off = !this._ok(id), dis = off ? "disabled" : "", lo = a.min_color_temp_kelvin || 2000, hi = a.max_color_temp_kelvin || 6500;
@@ -5723,7 +6231,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         ${can.color && !ws ? `<label class="slide" data-k="x"><span>${tr("Farbwert, z. B. #FF8800")}</span><input type="text" data-s="x" data-v="${esc(id)}" maxlength="20" autocomplete="off" spellcheck="false" value="${now[0] === "h" ? this._tintCss(now).toUpperCase() : ""}" ${dis}></label>` : ""}${this._nMehr(id)}`;
       return this._sheet(`lamp-${id}`, [this._name(id), "palette", "amber"], body);
     }
-
     // --- Rollläden. Solange einer fährt, wird aus dem gedrückten Pfeil ein Stoppknopf.
     _nPos(id) { const p = this._pending.get(id) ?? this._s(id).attributes.current_position; return p ?? (this._isOpen(id) ? 100 : 0); }
     _nFaehrt(id) {
@@ -5737,24 +6244,19 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     }
     _nPfeile(kind, key, name) {
       const ids = this._nIds(kind, key), run = ids.map((id) => this._nFaehrt(id)), off = !ids.some((id) => this._ok(id));
-      return ["open", "close"].map((x) => { const r = run.includes(x); return this._nRb(`${this._nAt("n-cov", key, r ? "stop" : x)} data-k="${x}" data-kind="${kind}"`, r ? "stop" : x === "open" ? "up" : "down", `${name}: ${tr(r ? "anhalten" : x === "open" ? "öffnen" : "schließen")}`, r ? "run" : "", off); }).join("");
+      return ["open", "close"].map((x) => { const r = run.includes(x); return this._nRb(`${this._nAt("n-cov", key, r ? "stop" : x)} data-k="${x}" data-kind="${kind}"`, r ? "stop" : x === "open" ? "auf" : "zu", `${name}: ${tr(r ? "anhalten" : x === "open" ? "öffnen" : "schließen")}`, r ? "run" : "", off); }).join("");
     }
-    _nBlind(ids) { return `<span class="n-bl" style="--c:${Math.round(100 - ids.reduce((s, id) => s + this._nPos(id), 0) / Math.max(1, ids.length))}%"></span>`; }
     _nRollText(ids) {
       const ok = ids.filter((id) => this._ok(id)), open = ok.filter((id) => this._nPos(id) > 0), v = open.map((id) => this._nPos(id));
       if (!ok.length) return tr("Nicht erreichbar");
       if (ids.length === 1) return this._nPos(ids[0]) >= 100 ? tr("Offen") : v.length ? tr("{0} offen", percent(Math.round(v[0]))) : tr("Zu");
       return !open.length ? tr("Zu") : open.length < ok.length ? tr("{0} von {1} offen", open.length, ok.length) : Math.min(...v) >= 100 ? tr("Offen") : Math.min(...v) === Math.max(...v) ? tr("{0} offen", percent(Math.round(v[0]))) : tr("Teils offen");
     }
-    _nRoll(id, room, cls = "") {
-      const n = this._name(id, room).replace(/^Roll?l?laden\s+(?=\S)/i, ""), name = n.charAt(0).toUpperCase() + n.slice(1);
-      return this._nZeile(this._nBlind([id]), name, this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]), { k: id, cls, warm: this._armed === id, at: this._nPop("n-roll", id), x: this._nPfeile("covers", id, name) });
-    }
     _nViewRoll(id) {
       const s = this._s(id); if (!s) return this._sheet("roll", [this._name(id), "blind"], "");
       const p = Math.round(this._nPos(id)), set = this._can(id, 4) && !this._isGate(id) && !this._asks(id) && !this._config.hide_cover_position, x = this._nFaehrt(id);
-      return this._sheet(`roll-${id}`, [this._name(id), "blind"], `<div class="n-gr" data-k="p">${this._nRoll(id)}</div>${set ? `<h3>${tr("Wie weit offen?")}</h3><div class="n-gr pad" data-k="h"><label class="n-vr" style="--v:${p}%">${icon("blind")}<span>${tr("Höhe")}</span><input type="range" min="0" max="100" step="5" data-s="cov" data-v="${esc(id)}" value="${p}" aria-label="${tr("Höhe")}" ${this._ok(id) ? "" : "disabled"}><b>${percent(p)}</b></label><div class="n-seg">${[25, 50, 75].map((v) => `<button ${this._nAt("n-pos", id, v)} aria-pressed="${p === v}">${percent(v)}</button>`).join("")}</div></div>` : ""}
-        <div class="n-zw" data-k="z">${this._nBt(this._nAt("n-cov", id, "open") + ' data-kind="covers"', "up", tr("Öffnen"), x === "open" ? "an" : "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "stop") + ' data-kind="covers"', "stop", tr("Anhalten"), "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "close") + ' data-kind="covers"', "down", tr("Schließen"), x === "close" ? "an" : "", !this._ok(id))}</div>${this._nMehr(id)}`);
+      return this._sheet(`roll-${id}`, [this._name(id), "blind"], `<div class="s-rg" data-k="p">${this._nFen(id, 1)}<p class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</p></div>${set ? `<h3>${tr("Wie weit offen?")}</h3><div class="n-gr pad" data-k="h"><label class="n-vr" style="--v:${p}%">${icon("blind")}<span>${tr("Höhe")}</span><input type="range" min="0" max="100" step="5" data-s="cov" data-v="${esc(id)}" value="${p}" aria-label="${tr("Höhe")}" ${this._ok(id) ? "" : "disabled"}><b>${percent(p)}</b></label><div class="n-seg">${[25, 50, 75].map((v) => `<button ${this._nAt("n-pos", id, v)} aria-pressed="${p === v}">${percent(v)}</button>`).join("")}</div></div>` : ""}
+        <div class="n-zw" data-k="z">${this._nBt(this._nAt("n-cov", id, "open") + ' data-kind="covers"', "auf", tr("Öffnen"), x === "open" ? "an" : "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "stop") + ' data-kind="covers"', "stop", tr("Anhalten"), "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "close") + ' data-kind="covers"', "zu", tr("Schließen"), x === "close" ? "an" : "", !this._ok(id))}</div>${this._nMehr(id)}`);
     }
     // Beim Schließen für das ganze Haus bleiben Räume mit offenem Fenster offen, sonst sperrt man jemanden aus oder den Laden klemmt es ein.
     _nFahr(kind, key, x) {
@@ -5789,7 +6291,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const keys = !this._ok(id) || !ALARM[s.state] || s.state === "disarming" ? "" : s.state === "disarmed" ? ARM.filter(([bit]) => this._can(id, bit)).map(([, x, label, ic]) => b(x, label, ic)).join("") : b("alarm_disarm", "Entschärfen", "unlock");
       return `<div data-k="${esc(id)}">${this._nGr(this._nZeile("shield", this._name(id, room), tr(text), { at: this._nAt("info", id), warm: ["triggered", "pending"].includes(s.state) }))}${keys && `<div class="n-zw drei">${keys}</div>`}</div>`;
     }
-
     // --- Schalter, Melder, Szenen
     _nSchalter(id, room) {
       const d = domain(id), name = this._name(id, room), ic = this._ic(id, "plug"), armed = this._armed === id;
@@ -5809,7 +6310,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const ic = Object.entries({ moon: /nacht|schlaf|night|sleep|nuit|slaap/, sun: /morgen|hell|tag|morning|bright|matin/, tv: /fernseh|film|kino|movie|\btv\b/, door: /verlass|abwesen|leave|away|sortie/, flame: /gemüt|cozy|relax|entspann|kerze/, music: /party|musik|music/, bulb: /licht|light|lampe/ }).find(([, x]) => x.test(n))?.[0] || "spark";
       return `<button data-k="${esc(id)}" class="${armed ? "heiss" : this._ran === id ? "los" : ""}" ${this._nAt("press", id, this._sceneAsks(id) || domain(id) !== "scene" ? "" : "direct")} ${this._ok(id) ? "" : "disabled"}>${icon(this._ic(id, ic))}<span>${armed ? tr("Nochmal tippen") : esc(this._name(id, room))}</span></button>`;
     }
-
     // --- Musik und Fernseher
     _nBild(id) { const a = this._s(id).attributes, pic = a.entity_picture_local || a.entity_picture, src = pic && (this._hass.hassUrl?.(pic) ?? pic); return `<span class="n-co">${icon(this._nTv(id) ? "tv" : "music")}${src && !this._artBad.has(src) ? `<img data-art src="${esc(src)}" alt="" draggable="false">` : ""}</span>`; }
     _nTv(id) { return ["tv", "projector"].includes(this._s(id).attributes.device_class); }
@@ -5852,17 +6352,11 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const others = this._can(id, 524288) ? this._index.all.flatMap((r) => r.media.map((x) => [x, r])).filter(([x]) => x !== id && this._ok(x) && this._can(x, 524288) && this._hass.entities[x]?.platform === this._hass.entities[id]?.platform) : [];
       return this._sheet(`spielt-${id}`, [this._name(id), "music"], `<div class="n-pl" data-k="pl">${this._nBild(id)}<div class="n-ps"><h3>${esc(title)}</h3>${who ? `<p>${esc(who)}</p>` : ""}${this._nZeitbalken(id, true)}${this._nTasten(id)}<div class="n-gr pad" data-k="laut">${sp.map((x) => this._nLaut(x, sp.length > 1 ? this._name(x) : "")).join("")}</div>${others.length ? `<div class="n-chips" data-k="grp">${others.map(([x, r]) => `<button ${this._nAt("n-grp", id, x)} aria-pressed="${group.includes(x)}">${icon(group.includes(x) ? "check" : "plus")}${esc(r.name || this._name(x))}</button>`).join("")}</div>` : ""}${this._nQuellen(id)}</div></div>`);
     }
-
     // --- Geräte als Kacheln
     _nKachel(o) {
       return `<div class="n-g n-gk ${o.an ? "an" : ""}" data-k="${esc(o.k)}" style="${o.c ? `--c:${o.c}` : ""}"><button class="n-alles" ${o.at} aria-label="${esc(tr("{0} öffnen", o.name))}"></button><div class="oben">${this._nRing(o.ic, o.p, o.an && !o.c ? "rgb(var(--gut))" : "")}${o.btn || ""}</div><div class="unten"><span class="n-v">${esc(o.name)}</span><span class="n-k ${o.warm ? "n-warm" : ""}">${esc(o.text)}</span></div></div>`;
     }
     _nAutoWert(c) { const main = [c.soc, c.fuel].find((x) => this._has(x)), p = main && this._s(main).attributes.unit_of_measurement === "%" ? Math.min(100, Math.max(0, Number(this._s(main).state) || 0)) : null; return [main, p]; }
-    _nAuto(id) {
-      const c = this._cars.get(id), [main, p] = this._nAutoWert(c), lädt = this._carCharges(c), left = lädt && this._carLeft(c), offen = this._carLocked(c) === false;
-      const text = offen ? tr("Nicht verriegelt") : lädt ? (left ? tr("Lädt, noch {0}", left) : tr("Lädt")) : this._has(c.range) ? this._val(c.range, 0) : this._carLocked(c) ? tr("Verriegelt") : "";
-      return this._nKachel({ k: id, ic: "car", p, name: c.name, an: lädt, warm: offen, text, at: this._nPop("car", id), btn: main ? `<span class="n-n">${this._val(main, 0)}</span>` : "" });
-    }
     _nGross(wert, a, b, p, lädt) { return `<div class="n-gr pad" data-k="kopf"><div class="n-aw">${wert}<span class="n-x"><span class="n-v">${esc(a)}</span>${b ? `<span class="n-k">${esc(b)}</span>` : ""}</span></div>${p == null ? "" : `<div class="n-ab ${lädt ? "laed" : ""}"><i style="width:${p}%"></i></div>`}</div>`; }
     _nViewAuto(id) {
       const c = this._cars.get(id); if (!c) return this._sheet("car", ["Auto", "car"], "");
@@ -5872,8 +6366,8 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       if (this._has(c.climate)) { const on = this._s(c.climate).state !== "off"; if (Number(this._s(c.climate).attributes.supported_features) & (on ? 128 : 256)) acts += b(c.climate, on ? "turn_off" : "turn_on", "air", on ? "Klima aus" : "Klima an"); }
       const e = this._hass.entities, rest = c.ids.filter((x) => !e[x].entity_category && x !== c.lock), doors = rest.filter((x) => c.doors.includes(x)), of = (...d) => rest.filter((x) => d.includes(domain(x)) && !doors.includes(x)), part = (k, title, l) => (l.length ? this._nTeil(tr(title), `<div class="n-pi">${l.join("")}</div>`, k) : "");
       const facts = this._carFacts(c).filter(([, , x]) => x && !x.startsWith(tr("Lädt"))).map(([tone, ic, x]) => this._nZeile(ic, x, "", { warm: tone === "orange" })).join("");
-      return this._sheet(`car-${id}`, [c.name, "car"], (main ? this._nGross(`<span class="n-n">${this._val(main, 0)}</span>`, lädt ? (left ? tr("Lädt, noch {0}", left) : tr("Lädt")) : tr(main === c.fuel ? "Tank" : "Akku"), this._has(c.range) ? tr("{0} Reichweite", this._val(c.range, 0)) : "", p, lädt) : "") + (acts && `<div class="n-zw" data-k="acts">${acts}</div>`) + (facts && this._nTeil(tr("Zustand"), this._nGr(facts), "z"))
-        + part("doors", "Türen und Klappen", doors.map((x) => (domain(x) === "cover" ? this._more(x, c) : this._detector(x, c)))) + part("do", "Steuern", [...of("button").map((x) => this._switch(x, c)), ...of("switch", "climate", "lock", "number", "select").map((x) => this._more(x, c))]) + part("values", "Werte", of("sensor", "binary_sensor", "device_tracker").map((x) => this._more(x, c))));
+      return this._sheet(`car-${id}`, [c.name, "car"], this._nFz(id, null) + (main ? this._nGross(`<span class="n-n">${this._val(main, 0)}</span>`, lädt ? (left ? tr("Lädt, noch {0}", left) : tr("Lädt")) : tr(main === c.fuel ? "Tank" : "Akku"), this._has(c.range) ? tr("{0} Reichweite", this._val(c.range, 0)) : "", p, lädt) : "") + (acts && `<div class="n-zw" data-k="acts">${acts}</div>`) + (facts && this._nTeil(tr("Zustand"), this._nGr(facts), "z"))
+        + part("doors", "Türen und Klappen", doors.map((x) => (domain(x) === "cover" ? this._more(x, c) : this._detector(x, c)))) + part("do", "Steuern", [...of("button").map((x) => this._switch(x, c)), ...of("switch", "climate", "lock", "number", "select").map((x) => this._more(x, c))]) + part("values", "Werte", of("sensor", "binary_sensor", "device_tracker").map((x) => this._more(x, c))) + this._nAendern(id));
     }
     _nAkku(id) { const t = this._robotAkku(id), m = t.match(/\d+/); return m ? Number(m[0]) : null; }
     _nRobotKeys(id, gross) {
@@ -5881,24 +6375,19 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const b = (k, ic, label) => { const at = `${this._nAt("robot", id, k)}`; return gross ? this._nBt(at, ic, k === "start" && armed ? tr("Nochmal tippen") : tr(label), k === "start" && armed ? "heiss" : "", off, k === "home" ? k : "go") : this._nRb(`${at} data-k="${k === "home" ? k : "go"}"`, ic, `${this._name(id)}: ${tr(label)}`, k === "start" && armed ? "heiss" : "", off); };
       return (runs ? (can("pause") ? b("pause", "pause", "Pause") : can("stop") ? b("stop", "stop", "Anhalten") : "") : can("start") ? b("start", "play", "Starten") : "") + (can("home") && !["docked", "returning"].includes(s.state) && !off ? b("home", "home", "Zur Station") : "");
     }
-    _nRobot(id, room) {
-      const armed = this._armed === id;
-      return this._nKachel({ k: id, ic: ROBOT[domain(id)].ic, p: this._nAkku(id), name: this._name(id, room), an: this._robotRuns(id), warm: armed || this._s(id).state === "error", text: armed ? tr("Nochmal tippen") : this._robotText(id), at: this._nPop("n-robot", id), btn: this._nRobotKeys(id) });
-    }
-    _nViewRobot(id) { const p = this._nAkku(id); return this._sheet(`robot-${id}`, [this._name(id), "robot"], this._nGross(p == null ? this._nRing(ROBOT[domain(id)].ic) : `<span class="n-n">${percent(p)}</span>`, this._robotText(id), p == null ? "" : tr("Akku"), p) + `<div class="n-zw" data-k="acts">${this._nRobotKeys(id, true)}</div>${this._nMehr(id)}`); }
+    _nViewRobot(id) { const p = this._nAkku(id); return this._sheet(`robot-${id}`, [this._name(id), "robot"], this._nFz(id, null) + this._nGross(p == null ? this._nRing(ROBOT[domain(id)].ic) : `<span class="n-n">${percent(p)}</span>`, this._robotText(id), p == null ? "" : tr("Akku"), p) + `<div class="n-zw" data-k="acts">${this._nRobotKeys(id, true)}</div>${this._nMehr(id)}${this._nAendern(id)}`); }
     // Fertig, aber jemand hat „Erledigt“ getippt: gilt für alle Geräte desselben Benutzers.
     _nFertigSeit(id) { const m = this._machines.get(id); return READY.get(id) ?? Date.parse(this._s(m.state)?.last_changed); }
     _nMach(id) { const p = this._machState(id); return p === "done" && (this._snaps?.[`ok:${id}`]?.t || 0) >= this._nFertigSeit(id) ? "idle" : p; }
     _nMachText(id) { const m = this._machines.get(id), p = this._nMach(id), left = ["run", "pause"].includes(p) ? this._left(m) : null; return p === "bad" ? tr("Braucht Hilfe") : p === "done" ? tr("Fertig") : p === "pause" ? tr("Pausiert") : p === "run" ? (left ? tr("noch {0}", this._mins(left)).replace(/^./, (x) => x.toUpperCase()) : tr("Läuft")) : tr(this._phase(m) ? "Aus" : "Nicht erreichbar"); }
     _nWeit(id) { const e = Object.values(this._hass.entities).find((x) => x.device_id === id && /progress|fortschritt/.test(`${x.translation_key} ${x.entity_id}`) && this._s(x.entity_id)?.attributes.unit_of_measurement === "%"), v = e && Number(this._s(e.entity_id).state); return Number.isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : null; }
-    _nHaushalt(id) { const p = this._nMach(id); return this._nKachel({ k: id, ic: "washer", p: p === "run" ? this._nWeit(id) : null, name: this._machines.get(id).name, an: ["run", "done"].includes(p), warm: p === "bad", text: this._nMachText(id), at: this._nPop("n-mach", id) }); }
     _nViewMach(id) {
       const m = this._machines.get(id); if (!m) return this._sheet("mach", ["Haushaltsgeräte", "washer"], "");
       const p = this._nMach(id), left = this._left(m), w = p === "run" ? this._nWeit(id) : null, at = this._nFertigSeit(id), day = (t) => `${this._day(new Date(t))}, ${this._time(new Date(t))}`;
       const sub = p === "run" && left ? tr("Fertig um {0}", this._time(new Date(Date.now() + left * 6e4))) : p === "done" ? tr("seit {0}", this._time(new Date(at))) : READY.get(id) ? tr("Zuletzt fertig: {0}", day(READY.get(id))) : "";
       const more = Object.values(this._hass.entities).filter((e) => e.device_id === id && !e.entity_category && ![m.time, m.state].includes(e.entity_id) && ["sensor", "binary_sensor"].includes(domain(e.entity_id)) && this._has(e.entity_id)).slice(0, 8);
       const cut = (n) => (n.toLowerCase().startsWith(`${m.name.toLowerCase()} `) ? n.slice(m.name.length + 1) : n);
-      return this._sheet(`mach-${id}`, [m.name, "washer"], this._nGross(w == null ? this._nRing("washer") : `<span class="n-n">${percent(w)}</span>`, this._nMachText(id), sub, w) + (p === "done" ? `<div class="n-zw" data-k="ok">${this._nBt(this._nAt("n-ok", id), "check", tr("Erledigt"))}</div>` : "") + (more.length ? this._nTeil(tr("Werte"), this._nGr(more.map((e) => this._nZeile(this._ic(e.entity_id, "dots"), cut(this._name(e.entity_id)), "", { k: e.entity_id, at: this._nAt("info", e.entity_id), re: this._val(e.entity_id) })).join("")), "w") : "") + this._nMehr(m.state));
+      return this._sheet(`mach-${id}`, [m.name, "washer"], `<div class="s-gg" data-k="g">${this._nGerBild(id)}</div>` + this._nGross(w == null ? this._nRing("washer") : `<span class="n-n">${percent(w)}</span>`, this._nMachText(id), sub, w) + (p === "done" ? `<div class="n-zw" data-k="ok">${this._nBt(this._nAt("n-ok", id), "check", tr("Erledigt"))}</div>` : "") + (more.length ? this._nTeil(tr("Werte"), this._nGr(more.map((e) => this._nZeile(this._ic(e.entity_id, "dots"), cut(this._name(e.entity_id)), "", { k: e.entity_id, at: this._nAt("info", e.entity_id), re: this._val(e.entity_id) })).join("")), "w") : "") + this._nMehr(m.state));
     }
     _nMedia(id, room) { const [t] = this._nTitel(id), plays = this._plays(id); return this._nKachel({ k: id, ic: this._nTv(id) ? "tv" : "music", name: t, an: plays, c: "150,170,235", text: this._name(id, room), at: this._nPop("n-spielt", id), btn: this._can(id, 1) ? this._nRb(this._nAt("media", id, plays ? "media_pause" : "media_play"), plays ? "pause" : "play", `${this._name(id)}: ${tr(plays ? "pausieren" : "abspielen")}`) : "" }); }
     // Alles, was als Gerätekachel auf der Startseite stehen kann: [id, Name, zeigt gerade etwas?, Kachel]
@@ -5907,7 +6396,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return [...(c.hide_cars ? [] : [...this._cars.keys()].map((id) => [id, this._cars.get(id).name, true, () => this._nAuto(id)])), ...flat("robots").map((id) => [id, this._name(id), true, () => this._nRobot(id)]),
         ...[...this._machines.keys()].map((id) => [id, tr("{0}, wenn das Gerät läuft", this._machines.get(id).name), this._nMach(id) !== "idle", () => this._nHaushalt(id)]), ...(c.hide_media ? [] : flat("media").map((id) => [id, tr("{0}, wenn etwas läuft", this._name(id)), this._nLebt(id) && this._busyMedia(id), () => this._nMedia(id)]))];
     }
-
     // --- Pflanzen aus Blattwerk
     _nFindPflanzen(hide) {
       const by = new Map();
@@ -5924,47 +6412,7 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const text = dry ? tr("Jetzt gießen") : z === "check" ? tr("Sensor prüfen") : z === "learning" ? tr("Lernt noch") : next ? tr("Gießen: {0}", this._day(next)) : tr("Gut");
       return this._nZeile(this._nRing("leaf", f, dry ? "rgb(var(--glut))" : ""), p.name, [wo && this._hass.areas[p.room]?.name, text, f != null && percent(f)].filter(Boolean).join(", "), { k: p.id, at: this._nAt("info", p.moisture || p.state), x: dry && p.watered ? `<button class="n-ok" ${this._nAt("n-giess", p.watered)}>${icon("drop")}${tr("Gegossen")}</button>` : "" });
     }
-    _nPflanzen() {
-      const dry = this._nDurst(), rest = this._plants.filter((p) => !dry.includes(p)), rooms = [...new Set(rest.map((p) => p.room))];
-      return this._sheet("pflanzen", ["Pflanzen", "leaf"], (dry.length ? this._nTeil(tr("Jetzt gießen"), this._nGr(dry.map((p) => this._nPflanze(p, true)).join(""), "wi"), "dry") : this._nGr(this._nZeile("check", tr("Alle haben genug Wasser"), ""), "", "ok")) + rooms.map((r) => this._nTeil(this._hass.areas[r]?.name || tr("Ohne Raum"), this._nGr(rest.filter((p) => p.room === r).map((p) => this._nPflanze(p)).join("")), `r-${r}`)).join(""));
-    }
-
-    // --- Was gerade wichtig ist
-    _nMeldungen() {
-      const out = [], { all } = this._index, warm = "rgb(var(--glut))", gut = "rgb(var(--gut))", an = (k) => this._nAn(`m:${k}`), names = (l) => l.slice(0, 3).join(", ") + (l.length > 3 ? ` ${tr("und {0} weitere", l.length - 3)}` : "");
-      for (const id of this._alarms.filter((x) => this._alert(x))) out.push({ k: `al-${id}`, ic: this._danger(id)[1], rot: true, a: this._name(id), b: tr(this._danger(id)[0]), at: this._nAt("info", id) });
-      if (an("win")) {
-        const open = all.flatMap((r) => r.windows.filter((id) => this._on(id)).map((id) => [id, r]));
-        if (open.length) out.push({ k: "win", ic: "window", f: warm, a: names([...new Set(open.map(([, r]) => r.name))]), b: open.length === 1 ? tr("{0} ist offen", this._name(open[0][0], open[0][1])) : tr("{0} Fenster/Türen offen", open.length), at: this._nPop("windows") });
-        for (const id of all.flatMap((r) => r.gates).filter((x) => this._isOpen(x))) out.push({ k: id, ic: "door", f: warm, a: this._nRollText([id]), b: tr("{0} ist offen", this._name(id)), at: this._nPop("n-sich") });
-        for (const id of all.flatMap((r) => r.locks).filter((x) => this._s(x).state === "jammed")) out.push({ k: id, ic: "unlock", f: warm, a: tr("Schloss"), b: tr("{0} klemmt", this._name(id)), at: this._nPop("n-sich") });
-      }
-      if (an("ger")) {
-        for (const [id, m] of this._machines) { const p = this._nMach(id); if (p === "done") out.push({ k: id, ic: "washer", f: gut, a: tr("seit {0}", this._time(new Date(this._nFertigSeit(id)))).replace(/^./, (x) => x.toUpperCase()), b: tr("{0} ist fertig", m.name), at: this._nPop("n-mach", id), ok: this._nAt("n-ok", id) }); else if (p === "bad") out.push({ k: id, ic: "washer", f: warm, a: this._nMachText(id), b: tr("{0} braucht Hilfe|Gerät", m.name), at: this._nPop("n-mach", id) }); }
-        for (const id of all.flatMap((r) => r.robots).filter((x) => this._s(x).state === "error")) out.push({ k: id, ic: "robot", f: warm, a: this._robotText(id), b: tr("{0} braucht Hilfe|Gerät", this._name(id)), at: this._nPop("n-robot", id) });
-      }
-      const dry = an("pfl") ? this._nDurst() : [];
-      if (dry.length) out.push({ k: "pfl", ic: "leaf", f: warm, a: names(dry.map((p) => p.name)), b: dry.length === 1 ? tr("1 Pflanze gießen") : tr("{0} Pflanzen gießen", dry.length), at: this._nPop("n-pflanzen") });
-      if (an("tim")) for (const [id, t] of TIMER_AB) if (Date.now() - t < 36e5 && this._s(id)) out.push({ k: `t-${id}`, ic: "timer", f: gut, a: this._time(new Date(t)), b: tr("{0} ist abgelaufen", this._name(id)), at: this._nPop("n-geraete"), ok: this._nAt("n-tim", id) });
-      const lost = an("out") ? this._out.filter((d) => !(this._seen.offline || []).includes(d.id)) : [];
-      if (lost.length) out.push({ k: "out", ic: "unplug", a: names(lost.map((d) => d.name)), b: lost.length === 1 ? tr("1 Gerät ist nicht erreichbar") : tr("{0} Geräte sind nicht erreichbar", lost.length), at: this._nPop("offline"), ok: this._nAt("n-seen", "offline") });
-      const low = an("bat") ? all.flatMap((r) => r.batteries).filter((id) => this._has(id) && Number(this._s(id).state) <= 15) : [];
-      if (low.length) out.push({ k: "bat", ic: "battery", a: names(low.map((id) => this._name(id))), b: low.length === 1 ? tr("Batterie bei {0}", percent(this._num(this._s(low[0]).state, 0))) : tr("{0} schwache Batterien", low.length), at: this._nPop("batteries") });
-      const ups = an("ups") ? this._ups.filter((id) => !(this._seen.updates || []).includes(this._upKey(id))) : [];
-      if (ups.length) out.push({ k: "ups", ic: "update", a: names(ups.map((id) => this._upName(id))), b: ups.length === 1 ? tr("Update verfügbar") : tr("{0} Updates verfügbar", ups.length), at: this._nPop("updates"), ok: this._nAt("n-seen", "updates") });
-      return out;
-    }
-    _nAvatar(id) { const s = this._s(id), pic = s.attributes.entity_picture; return `<span class="n-av ${s.state === "home" ? "" : "weg"}">${pic ? `<img src="${esc(this._hass.hassUrl?.(pic) ?? pic)}" alt="" draggable="false">` : esc(this._name(id).slice(0, 1).toUpperCase())}</span>`; }
     _nWo(id) { const s = this._s(id); return s.state === "home" ? tr("Zu Hause") : s.state === "not_home" ? tr("Unterwegs") : ["unknown", "unavailable"].includes(s.state) ? tr("Unbekannt") : s.state; }
-    _nOben() {
-      const l = this._nMeldungen(), ppl = this._nAn("m:who") ? this._people() : [], un = this._unr && `<button class="n-un" ${this._nAt("n-un")}>${icon("back")}${tr("Rückgängig")}</button>`, viele = this._mehr ? l.length : 2;
-      const home = ppl.filter((id) => this._s(id).state === "home"), weg = ppl.filter((id) => !home.includes(id)), away = weg.filter((id) => !["unknown", "unavailable"].includes(this._s(id).state)), chip = (at, av, a, b, k) => `<button class="n-g n-who" data-k="${esc(k)}" ${at}>${av}<span class="n-x"><span class="n-v">${esc(a)}</span>${b ? `<span class="n-k">${esc(b)}</span>` : ""}</span></button>`;
-      const who = !ppl.length ? "" : this._ui("per") ? ppl.map((id) => chip(this._nAt("info", id), this._nAvatar(id), this._name(id), this._nWo(id), id)).join("") : chip(this._nPop("n-personen"), `<span class="n-avs">${[...home, ...weg].slice(0, 4).map((id) => this._nAvatar(id)).join("")}</span>`, !home.length ? tr(away.length ? "Niemand zu Hause" : "Unbekannt") : !weg.length ? tr("Alle zu Hause") : tr("{0} zu Hause", home.length), !home.length || !weg.length ? "" : !away.length ? tr("{0} unbekannt", weg.length) : away.length === 1 ? tr("{0} ist unterwegs", this._name(away[0])) : tr("{0} unterwegs|Personen", away.length), "who");
-      const nt = l.map((x, i) => `<div class="n-nz ${x.rot ? "rot" : ""} ${i >= viele && !x.rot ? "vers" : ""}" data-k="${esc(x.k)}"><button class="m" ${x.at} style="${x.f ? `--f:${x.f}` : ""}">${icon(x.ic)}<span class="n-x"><span class="n-k">${esc(x.a)}</span><span class="n-v">${esc(x.b)}</span></span></button>${x.ok ? `<button class="n-ok" ${x.ok} aria-label="${esc(x.b)}: ${tr("Erledigt")}">${tr("Erledigt")}</button>` : ""}</div>`).join(""), rest = l.filter((x, i) => i >= viele && !x.rot).length;
-      const fu = rest || un ? `<div class="n-fu" data-k="fu">${rest ? `<button class="mehr" ${this._nAt("n-mehr")}>${tr("{0} weitere", rest)}</button>` : ""}${un || ""}</div>` : "";
-      return `<div class="n-up" data-k="up">${who}${nt ? `<div class="n-nt" data-k="nt">${nt}${fu}</div>` : ppl.length && !un ? "" : `<div class="n-g n-who" data-k="gut" style="padding-left:18px">${icon("check")}<span class="n-v">${tr("Alles in Ordnung")}</span>${un || ""}</div>`}</div>`;
-    }
-
     // --- Startseite
     _nZahlen() {
       const c = this._config, wid = this._wid(), wa = wid ? this._s(wid).attributes : {}, out = [], add = (k, a, b, kind) => out.push([k, a, b, kind]);
@@ -5985,7 +6433,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const c = this._config, w = (k) => this._watts(c[k]), solar = w("solar"), imp = w("grid_import"), exp = w("grid_export") || 0, chg = w("battery_charge") || 0, dis = w("battery_discharge") || 0;
       return { solar, imp, exp, chg, dis, home: solar != null && imp != null ? Math.max(0, solar + imp - exp + dis - chg) : null };
     }
-    _nTag() { return this._ui("ans") === "tag" && list(this._config.solar).length > 0; }
     _nSkyBox(k) { return `<canvas class="n-sky" data-k="${k}" data-sky width="${this._skyW?.[k]?.[0] || 300}" height="${this._skyW?.[k]?.[1] || 120}" role="img" aria-label="${tr("Solarstrom über den Tag")}"></canvas>`; }
     // Der Sonnenstrom von heute als Polarlicht: Die Linie ist gemessen, der Schein darüber schmückt sie nur.
     _nSky() {
@@ -6021,11 +6468,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return out;
     }
     _nBar(all = this._nBereiche(), from = this._ui("bar")) { const l = list(from).filter((k) => all[k] != null).slice(0, 4); return l.length ? l : Object.keys(all).slice(0, 4); }
-    _nLeiste() {
-      const all = this._nBereiche(), bar = this._nBar(all), rest = Object.keys(all).filter((k) => !bar.includes(k)), n = bar.length + rest.length, je = Math.max(3, Math.floor((this._root.clientWidth - 40) / 158));
-      if (!n) return "";
-      return `<nav class="n-nav" data-k="nav" style="--m:${n <= je ? n : Math.ceil(n / Math.ceil(n / je))}">${[...bar, ...rest].map((k, i) => `<button data-k="${k}" ${i < bar.length ? "" : 'class="nl"'} ${this._nPop(`n-${k}`)}>${icon(BEREICH[k][1])}<span><span>${tr(BEREICH[k][0])}</span><span class="n-k">${esc(all[k])}</span></span></button>`).join("")}<button class="mh" data-k="mh" ${this._nPop("n-alles")}>${icon("dots")}<span><span>${tr("Mehr")}</span></span></button></nav>`;
-    }
     // Ein Satz zum Raum: das Wichtigste zuerst
     _nStatus(r) {
       const open = r.windows.filter((id) => this._on(id)), low = this._nDurst(r.id), co2 = r.air.find((id) => this._s(id).attributes.device_class === "carbon_dioxide" && this._ok(id) && Number(this._s(id).state) > 1000), play = r.media.find((id) => this._plays(id)), bad = r.robots.find((id) => this._s(id).state === "error") || [...r.machines].find((id) => this._nMach(id) === "bad");
@@ -6043,21 +6485,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       if (r.humidity && this._ok(r.humidity)) return [tr("{0} Feuchte", this._val(r.humidity, 0)), false];
       return ["", false];
     }
-    _nKarte(r, i) {
-      const t = this._temp(r), on = r.lights.filter((id) => this._on(id)), [text, warm] = this._nStatus(r), [a, b] = this._nFarben(r.lights, true), lv = on.length ? on.reduce((s, id) => s + this._nPct(id), 0) / on.length : 0, rows = [];
-      if (r.lights.length) rows.push(this._nKarteLicht(r));
-      const sr = (x, k) => `<div class="n-sr" data-k="${k}">${x}</div>`;
-      if (r.covers.length) rows.push(sr(`${this._nBlind(r.covers)}<span class="t">${esc(this._nRollText(r.covers))}</span>${this._nPfeile("covers", r.id, r.name)}`, "cov"));
-      // Räume ohne Licht oder Rollladen zeigen, was sie sonst haben.
-      const more = [];
-      for (const id of r.gates) more.push([this._ic(id, "door"), tr(this._isOpen(id) ? "{0} offen" : "{0} zu", this._name(id, r))]);
-      for (const id of r.climate) { const s = this._s(id).attributes, goal = this._pending.get(id) ?? s.temperature; if (this._ok(id)) more.push(["thermo", this._s(id).state === "off" ? tr("Heizung aus") : goal != null ? tr("Ziel {0}", `${this._num(goal)}°`) : this._name(id, r)]); }
-      const sw = r.switches.filter((id) => !PRESS.has(domain(id))); if (sw.length) { const n = sw.filter((id) => this._on(id)).length; more.push(["plug", n ? tr("{0} Schalter an", n) : tr("Schalter aus")]); }
-      for (const id of r.cars) more.push(["car", this._cars.get(id).name]); for (const id of r.robots) more.push([ROBOT[domain(id)].ic, this._name(id, r)]); for (const id of r.media) more.push([this._nTv(id) ? "tv" : "music", this._name(id, r)]);
-      if (r.scenes.length) more.push(["spark", lang === "de" ? plural(r.scenes.length, "Szene", "Szenen") : tr("{0} Szenen", r.scenes.length)]); if (r.cameras.length) more.push(["camera", lang === "de" ? plural(r.cameras.length, "Kamera", "Kameras") : tr("{0} Kameras", r.cameras.length)]);
-      while (rows.length < 2 && more.length) { const [ic, x] = more.shift(); rows.push(sr(`${icon(ic, "mute")}<span class="t">${esc(x)}</span>`, `m${rows.length}`)); }
-      return `<article class="n-g n-rm" data-k="${esc(r.id)}" style="--on:${lv ? (0.5 + lv / 200).toFixed(2) : 0};--c1:${a};--c2:${b};--i:${i}"><button class="n-alles" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div class="n-rh"><b>${esc(r.name)}</b><span class="n-n">${t == null ? "&nbsp;" : `${this._num(t)}°`}</span><span class="n-k ${warm ? "n-warm" : ""}">${esc(text)}</span></div>${rows.join("")}</article>`;
-    }
     _nKa(id) {
       const name = this._name(id), url = this._ok(id) && !this._camBad.has(id) && this._camUrl(id);
       return `<button class="n-ka cam0" data-k="${esc(id)}" ${this._nPop("n-kamera", id)} aria-label="${esc(tr("{0}, Kamera öffnen", name))}">${url ? `<img data-cam="${esc(id)}" src="${esc(url)}" alt="" loading="lazy" draggable="false">` : `<span class="leer">${icon("camera")}${tr(this._ok(id) ? "Kein Bild" : "Nicht erreichbar")}</span>`}<b>${esc(name)}</b></button>`;
@@ -6065,45 +6492,13 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
     _nKams() { const hide = new Set(list(this._config.hide)), pins = [...new Set(list(this._config.cameras))].filter((id) => this._s(id) && !hide.has(id)); return this._config.hide_cameras ? [] : (pins.length ? pins : this._index.all.flatMap((r) => r.cameras)).slice(0, 4); }
     _nAlleKams() { return [...new Set([...this._nKams(), ...this._index.all.flatMap((r) => r.cameras)])]; }
     _nViewKameras() { return this._sheet("kameras", ["Alle Kameras", "camera"], `<div class="n-kg gross0">${this._nAlleKams().map((id) => this._nKa(id)).join("")}</div>`); }
-    _nHaus() {
-      const c = this._config, { all, groups } = this._index, flat = (k) => all.flatMap((r) => r[k]), parts = [], part = (k, title, body, imp) => { if (body) parts.push([k, `<section data-k="${esc(k)}"><h3>${esc(title)}</h3>${body}</section>`, imp]); }, wrap = (cls, key, body) => body && `<div class="${cls}" data-list="${esc(key)}">${body}</div>`;
-      this._must = null; let i = 0;
-      const kam = this._ui("kam"), w = this._root.clientWidth, cams = kam === "aus" ? [] : this._nKams(), oben = kam !== "unten", breit = w >= 700 && !this._edit;
-      const cam = cams.length ? `<div class="n-ks" style="--k:${cams.length}">${cams.map((id) => this._nKa(id)).join("")}</div>` : "";
-      const kams = cam && `<section data-k="cameras"><div class="n-ko"><h3>${tr("Kameras")}</h3><span class="n-k"></span>${this._nAlleKams().length > 1 && !this._edit ? `<button class="n-lk" ${this._nPop("n-kameras")}>${tr("Alle ansehen")}${icon("next")}</button>` : ""}</div>${cam}</section>`, schnell = () => part("quick", tr("Schnellzugriff"), wrap("cats", "quick", this._quickAccess()));
-      if (breit) schnell();
-      if (kams && oben) parts.push(["cameras", kams]);
-      if (!breit) schnell();
-      // Auf großen Bildschirmen ist Platz für mehr Termine, neben der Kamera etwas weniger als allein.
-      const duo = breit && oben && cams.length === 1, voll = c.calendar_view === "full", weit = w >= 1100, platz = (((w * (weit ? 5 : 6)) / 12) * 9) / 16 - (list(c.lists).length && c.list_view === "count" ? 74 : 0) - 66;
-      this._evN = !breit ? 5 : duo ? Math.min(9, Math.max(5, Math.floor(platz / (voll ? 50 : 27)))) * (voll ? 1 : Math.max(1, Math.floor((w * (weit ? 0.58 : 0.5) - 64) / 280))) : voll ? 5 : 5 * Math.max(1, Math.floor(w / 320));
-      const [cards, small] = this._notes(); part("today", tr("Termine und Listen"), wrap("cats", "today-small", small) + wrap("rooms", "today", cards));
-      for (const g of groups) part(`g-${g.key}`, g.name, wrap("n-ga", `rooms:${g.key}`, g.rooms.filter((r) => this._shown(`rooms:${g.key}`, r.id)).map((r) => this._nKarte(r, i++)).join("")));
-      if (kams && !oben) parts.push(["cameras", kams]);
-      part("geraete", tr("Geräte"), wrap("n-ga", "n:geraete", this._sorted("n:geraete", this._nGeraete().filter(([id, , da]) => da && this._nAn(`g:${id}`)), ([id]) => id).map(([, , , f]) => f()).join("")));
-      const ticking = flat("helpers").filter((id) => domain(id) === "timer" && ["active", "paused"].includes(this._s(id).state)); part("timers", tr("Timer"), wrap("cats", "timers", this._sorted("timers", ticking).map((id) => this._timer(id)).join("")));
-      part("status", tr("Status"), wrap("cats", "n:status", this._sorted("n:status", [...new Set(list(c.status))].filter((id) => this._s(id))).map((id) => (domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id))).join("")));
-      part("fitness", tr("Fitness"), wrap("cats", "fitness", this._fitness("house")));
-      const z = this._nZahlen(), lage = this._sorted("n:house", parts, ([k]) => k), a = lage.findIndex(([k]) => k === "cameras"), b = lage.findIndex(([k]) => k === "today");
-      // Kamera und Termine nebeneinander, wenn sie aufeinander folgen.
-      if (duo && a >= 0 && b >= 0 && Math.abs(a - b) === 1) { const [x, y] = [Math.min(a, b), Math.max(a, b)]; lage.splice(x, 2, ["duo", `<div class="n-duo ${a > b ? "um" : ""}" data-k="duo">${lage[x][1]}${lage[y][1]}</div>`]); }
-      const body = lage.map(([, h]) => h).join("");
-      return `<div class="n-bau" data-k="bau">${this._nKopf(esc(c.title || tr("Unser Haus")), flat("lights"))}${this._edit ? "" : this._nOben()}${z.length ? `<div class="n-g n-ov" data-k="ov"><div class="n-fg" style="--n:${Math.min(6, z.length)}">${z.map(([k, a, b, kind], j) => `<button data-k="${k}" ${j > 2 ? `class="w${j}"` : ""} ${this._nPop(kind)}><span class="n-k">${esc(a)}</span><span class="n-n">${esc(b)}</span></button>`).join("")}</div>${this._nTag() ? this._nSkyBox("klein") : ""}</div>` : ""}${this._edit ? "" : this._nLeiste()}<div class="n-flow" data-k="flow" data-list="n:house">${body}</div></div>`;
-    }
-    _nKopf(title, lights, back, sub = "") {
-      const on = lights.some((id) => this._on(id)), key = back || this._inRoom ? this._nHier()?.id ?? "*" : "*", heiss = this._armed === "*" && key === "*" && !on, reset = this._armed === "reset";
-      return `<header class="n-hd ${lights.length && title.length > 9 ? "lang" : ""}" data-k="kopf">${back && !this._edit ? this._nRb(this._nAt("back"), "back", tr("Zurück zur Hausübersicht")) : ""}<div>${this._edit ? "" : this._hello()}<h1>${title}</h1>${this._edit ? `<p class="n-k">${tr(this._inRoom ? HINT : HINT_HOUSE)}</p>` : sub ? `<p class="n-k">${esc(sub)}</p>` : ""}</div>${this._edit ? `<button class="n-hl ${reset ? "heiss" : ""}" ${this._nAt("reset")}>${tr(reset ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="n-hl" ${this._nAt("done")}>${icon("check")}${tr("Fertig")}</button>`
-        : `${lights.length ? `<button class="n-hl ${on ? "on" : ""} ${heiss ? "heiss" : ""}" ${this._nAt(on ? "lightsoff" : "lightson", key)}>${icon("power")}<span>${tr(heiss ? "Nochmal tippen" : on ? "Licht aus" : "Licht an|Knopf")}</span></button>` : ""}${this._nRb(this._nPop("n-anpassen"), "dots3", tr("Anpassen"))}`}</header>`;
-    }
-
     // --- Ein Raum: als Fenster über der Startseite, beim Anordnen und als eigene Karte als Seite
     _nHier() { return this._index?.rooms.get(this._config.view === "house" ? this._room : this._config.area); }
-    _nOffen() { return this._neu() && !this._edit && this._config.view === "house" && this._room ? this._nHier() : null; }
     _nTeile(r) {
       const out = [], add = (k, title, cls, items, extra = "", key = `items:${r.id}:${k}`) => { if (items.length) out.push([k, tr(title), cls, items.join(""), extra, key]); }, n = (k) => r[k].length;
       add("scenes", "Szenen", "n-szn", r.scenes.map((id) => this._nSzene(id, r)));
-      add("lights", "Licht", "n-gr pad", r.lights.map((id) => this._nLicht(id, r)), n("lights") > 1 ? `<span class="n-k">${esc(this._nLichtText(r.lights))}</span>${this._nPower(r.id, r.lights, r.name)}` : "");
-      add("covers", "Rollläden", "n-gr", r.covers.map((id) => this._nRoll(id, r)), n("covers") > 1 ? `<span class="n-k">${esc(this._nRollText(r.covers))}</span>${this._nPfeile("covers", r.id, r.name)}` : "");
+      add("lights", "Licht", "s-stapel", r.lights.map((id) => this._nLicht(id, r)), n("lights") > 1 ? `<span class="n-k">${esc(this._nLichtText(r.lights))}</span>${this._nPower(r.id, r.lights, r.name)}` : "");
+      add("covers", "Rollläden", "s-fgr", r.covers.map((id) => this._nRollGross(id, r, r.covers.length === 1)), n("covers") > 1 ? `<span class="n-k">${esc(this._nRollText(r.covers))}</span>${this._nPfeile("covers", r.id, r.name)}` : "");
       add("gates", "Tore", "n-gr", r.gates.map((id) => this._nTor(id, r)));
       const cl = r.climate.map((id) => [id, this._nThermo(id, r)]);
       for (const id of [...r.air, ...list(this._config.charts_on).filter((x) => this._curveOn(x) && r.sensors.includes(x))]) cl.push([id, this._nMess(id, r)]);
@@ -6111,12 +6506,12 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       add("media", n("media") > 1 ? "Medien" : "Musik", "", r.media.map((id) => this._nMusik(id, r)));
       add("locks", "Schlösser", "n-gr", r.locks.map((id) => this._nSchloss(id, r)));
       add("alarms", "Alarmanlage", "", r.alarms.map((id) => this._nAlarm(id, r)));
-      add("machines", "Haushaltsgeräte", "n-ga", this._sorted("machines", r.machines).map((id) => this._nHaushalt(id)), "", "machines");
-      add("robots", "Roboter", "n-ga", r.robots.map((id) => this._nRobot(id, r)));
-      add("cars", "Autos", "n-ga", this._sorted("cars", r.cars).map((id) => this._nAuto(id)), "", "cars");
-      add("plants", "Pflanzen", "n-gr", this._plants.filter((p) => p.room === r.id).map((p) => this._nPflanze(p)));
+      add("machines", "Haushaltsgeräte", "s-hh", this._sorted("machines", r.machines).map((id) => this._nHaushalt(id)), "", "machines");
+      add("robots", "Roboter", "s-fz", r.robots.map((id) => this._nRobot(id, r)));
+      add("cars", "Autos", "s-fz", this._sorted("cars", r.cars).map((id) => this._nAuto(id)), "", "cars");
+      add("plants", "Pflanzen", "s-hh", this._plants.filter((p) => p.room === r.id).map((p) => this._nTopf(p)));
       add("switches", "Schalter", "n-gr", r.switches.map((id) => this._nSchalter(id, r)));
-      add("windows", "Fenster und Türen", "n-gr", r.windows.map((id) => this._nMelder(id, r)));
+      add("windows", "Fenster und Türen", "n-gr", r.windows.map((id) => this._nFZeile(id, r)));
       add("detectors", "Melder", "n-gr", r.detectors.map((id) => this._nMelder(id, r)));
       add("cameras", "Kameras", "n-kg", r.cameras.map((id) => this._nKa(id)));
       add("more", "Weiteres", "n-pi", r.more.map((id) => this._more(id, r)));
@@ -6137,21 +6532,10 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const teile = this._nTeile(r), body = this._arrange(`room:${r.id}`, teile.map(([k, title, cls, h, extra]) => [k, this._nTeil(title, `<div class="${cls}">${h}</div>`, k, extra)])), t = this._temp(r), sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(" · ");
       return this._sheet(`raum-${r.id}`, [r.name, "home"], (sub ? `<p class="n-p" data-k="sub">${esc(sub)}</p>` : "") + this._nWichtig(r) + (body ? `<div class="n-sp ${teile.length > 2 ? "zwei" : ""}" data-k="sp">${body}</div>` : `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`) + (this._mayEdit() && body ? `<button class="n-bt" style="width:100%;margin-top:12px" data-k="ed" ${this._nAt("n-ordnen")}>${icon("move")}<span>${tr("Raum anordnen")}</span></button>` : ""));
     }
-    _nSeite(r) {
-      const boxes = this._nTeile(r).map(([k, title, cls, h, extra, key]) => [k, `<section class="box n-g n-box" data-k="${k}" ${this._spot(r.id, k)}><div class="n-ko"><h3>${esc(title)}</h3>${extra}</div><div class="stack ${cls}" data-list="${esc(key)}">${h}</div></section>`]), t = this._temp(r), sub = [t != null && `${this._num(t)}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(" · ");
-      return `${this._nKopf(esc((this._config.view === "room" && this._config.title) || r.name), r.lights, false, sub)}${this._edit ? "" : this._nWichtig(r)}<div class="cols ${this._spot(r.id) && "even"}" ${this._spot(r.id)} data-k="c-${esc(r.id)}" data-list="room:${esc(r.id)}">${this._arrange(`room:${r.id}`, boxes) || `<p class="empty">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
-    }
-
     // --- Fenster der Bereiche
     _nSheet(key, [title], body, extra = "") {
       const p = this._popup, back = p && (p.back || this._nOffen()), voll = ["n-spielt", "n-kamera"].includes(p?.kind);
       return `<div class="sheet" data-k="${esc(key)}"><div class="bar">${back ? `<button class="n-rb" data-a="n-zk" data-k="zk" aria-label="${tr("Zurück")}">${icon("back")}</button>` : voll ? '<span style="width:44px"></span>' : ""}<h2>${esc(tr(title))}</h2>${extra}<button class="n-rb" data-a="close" data-k="zu" aria-label="${tr("Schließen")}">${icon("close")}</button></div>${body}</div>`;
-    }
-    _nBaum(kind) {
-      const light = kind === "lights", { all } = this._index, ids = all.flatMap((r) => r[kind]), auf = (this._auf ??= new Set());
-      const dots = (l) => (l.length > 1 && l.length < 13 ? `<span class="n-dt" aria-hidden="true">${l.map((id) => `<i class="${this._on(id) ? "an" : ""}" style="--f:${this._nHell(id)}"></i>`).join("")}</span>` : "");
-      const row = (key, name, l, open) => { const inner = light ? `<span class="n-x"><span class="n-v">${esc(name)}</span><span class="n-k">${esc(this._nLichtText(l, key === "*"))}</span>${key === "*" ? "" : dots(l)}</span>` : `${this._nBlind(l)}<span class="n-x"><span class="n-v">${esc(name)}</span><span class="n-k">${esc(l.some((id) => this._nFaehrt(id)) ? tr("fährt gerade") : this._nRollText(l))}</span></span>`, more = key !== "*" && (light || l.length > 1); return `<div class="n-tr" data-k="${esc(key || "-")}">${more ? `<button class="auf" ${this._nAt("n-auf", `${kind}:${key}`)} aria-expanded="${!!open}">${inner}${icon("next")}</button>` : inner}${light ? this._nPower(key, l, name) : this._nPfeile(kind, key, name)}</div>`; };
-      return this._sheet(kind, BEREICH[kind], this._nGr(row("*", tr("Ganzes Haus"), ids), "", "haus") + this._nEtagen((r) => r[kind].length).map((g) => this._nTeil(g.name, this._nGr(g.rooms.map((r) => { const open = auf.has(`${kind}:${r.id}`); return row(r.id, r.name, r[kind], open) + (open ? (light ? `<div class="lampen" data-k="l-${esc(r.id)}">${r.lights.map((id) => this._nLicht(id, r)).join("")}</div>` : r[kind].length > 1 ? r[kind].map((id) => this._nRoll(id, r, "kind")).join("") : "") : ""); }).join("")), g.key)).join(""));
     }
     _nJeRaum(kind, title, f, cls) { return this._sheet(kind, title, this._index.groups.flatMap((g) => g.rooms).concat(this._index.all.filter((r) => !this._index.groups.some((g) => g.rooms.includes(r)))).filter((r) => r[kind].length).map((r) => this._nTeil(r.name, `<div class="${cls}">${r[kind].map((id) => f(id, r)).join("")}</div>`, r.id || "-")).join("")); }
     _nHeiz(id, name, sub = "", bad) {
@@ -6190,11 +6574,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         + this._nTeil(tr("Haushaltsgeräte"), ga([...this._machines.keys()].map((id) => this._nHaushalt(id))), "mach") + this._nTeil(tr("Roboter"), ga(flat("robots").map((id) => this._nRobot(id))), "rob") + this._nTeil(tr(this._cars.size > 1 ? "Autos" : "Auto"), ga([...this._cars.keys()].map((id) => this._nAuto(id))), "cars")
         + all.filter((r) => r.helpers.length + r.more.length).map((r) => this._nTeil(r.name, `<div class="n-pi">${[...r.more.map((id) => this._more(id, r)), ...r.helpers.map((id) => this._helper(id, r))].join("")}</div>`, `h-${r.id}`)).join(""));
     }
-    _nFensterZeile(id, r) { return this._nZeile(this._ic(id, this._s(id).attributes.device_class === "window" ? "window" : "door"), this._name(id, r), r.name, { k: id, at: this._nAt("info", id), re: this._ok(id) ? "" : tr("Nicht erreichbar") }); }
-    _nFenster() {
-      const l = this._index.all.flatMap((r) => r.windows.map((id) => [id, r])), open = l.filter(([id]) => this._on(id)), zu = l.filter(([id]) => !this._on(id));
-      return this._sheet("windows", ["Fenster und Türen", "window"], (open.length ? this._nTeil(tr("Offen"), this._nGr(open.map(([id, r]) => this._nZeile(`<span class="n-wz">${icon("window")}</span>`, this._name(id, r), `${r.name}, ${tr("seit {0}", this._nSeit(this._s(id).last_changed))}`, { k: id, at: this._nAt("info", id) })).join(""), "wi"), "offen") : this._nGr(this._nZeile("check", tr("Alles zu"), ""), "", "ok")) + (zu.length ? this._nTeil(tr("Geschlossen"), this._nGr(zu.map(([id, r]) => this._nFensterZeile(id, r)).join("")), "zu") : ""));
-    }
     _nSicherheit() {
       const all = this._index.all, of = (k, f) => all.flatMap((r) => r[k].map((id) => f(id))).join(""), win = all.flatMap((r) => r.windows), open = win.filter((id) => this._on(id)).length, op = this._openers();
       return this._sheet("sich", BEREICH.sich, (of("alarms", (id) => id) ? this._nTeil(tr("Alarmanlage"), of("alarms", (id) => this._nAlarm(id)), "al") : "") + this._nTeil(tr("Türen und Tore"), this._nGr(of("locks", (id) => this._nSchloss(id)) + of("gates", (id) => this._nTor(id))) + (op.length ? `<div class="n-zw" data-k="op">${op.map((id) => this._nTuer(id)).join("")}</div>` : ""), "tore")
@@ -6224,7 +6603,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const all = this._nBereiche(), bar = this._nBar(all);
       return this._sheet("alles", ["Mehr", "list"], this._nGr(Object.keys(all).filter((k) => !bar.includes(k)).map((k) => this._nZeile(BEREICH[k][1], tr(BEREICH[k][0]), "", { k, at: this._nPop(`n-${k}`), go: true, re: all[k] })).join("") || this._nZeile("check", tr("Alles steht schon in der Leiste"), "")), this._nRb(this._nPop("n-leiste"), "pencil", tr("Leiste bearbeiten")));
     }
-
     // --- Kamera im Vollbild: Livevideo, wenn die Kamera es kann, sonst der Bildstrom
     _nKamEnd() { const g = this._kam; if (!g) return; this._kam = null; clearTimeout(g.wait); clearInterval(g.tick); g.el?.remove(); }
     async _nKamStart(id) {
@@ -6266,7 +6644,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       const light = this._nRingLicht().map((id) => { const on = this._on(id); return this._nBt(this._nAt("toggle", id), "bulb", tr(on ? "{0} aus" : "{0} an|Licht", this._name(id)), on ? "an" : "", !this._ok(id), `l-${id}`); }).join("");
       return `<div class="sheet" data-k="kl"><div class="n-kh"><h2>${tr("Es klingelt")}</h2><p>${g.test ? tr("Nur ein Test") : esc(this._time(g.at))}</p></div>${this._nRb(this._nAt("ringclose"), "close", tr("Schließen"), "n-zuk")}<div class="n-kv" data-k="kv">${this._nGrossbild(g, name, "data-ring").replace("n-gro ", `n-gro ${laut ? "laeutet" : ""} `)}${this._openers().length ? `<div class="n-zw" data-k="op">${this._openers().map((id) => this._nTuer(id, true)).join("")}</div>` : ""}<div class="n-zw" data-k="rest">${this._nBt(this._nAt("n-ton"), "mute", tr(laut ? "Ton aus" : "Ton ist aus"), "", !laut, "ton")}${light}</div></div></div>`;
     }
-
     // --- Töne: echte Aufnahmen statt erzeugter Klänge
     _tonArt(slot) {
       const own = this._config[`sound_${slot}`] || "off"; if (!this._neu()) return own;
@@ -6312,7 +6689,6 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         ${this._nTeil(tr("Lautstärke der Klingel"), `<div class="n-gr pad"><label class="n-vr" style="--v:${v}%">${icon("sound")}<input type="range" min="5" max="100" step="5" data-s="kl" value="${v}" aria-label="${tr("Lautstärke der Klingel")}"><b>${percent(v)}</b></label></div>`, "kl", this._nAbw("kl"))}
         ${this._nTeil(tr("Andere Töne"), this._nGr(other("done", "fertig") + other("notice", "tresen") + other("warn", "melder")), "and")}`);
     }
-
     // --- Anpassen
     _nAbw(k) { return k in this._own ? `<span class="n-abw">${tr(this._nFuer() === "alle" ? "Hier anders" : "Nur hier")}</span>` : ""; }
     _nWofuer() {
@@ -6320,24 +6696,11 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
       return `<div class="n-gr" data-k="fuer">${this._mayEdit() ? `<div class="n-seg">${[["alle", "Alle Geräte"], ["hier", "Nur dieses"]].map(([x, t]) => `<button ${this._nAt("n-fuer", x)} aria-pressed="${f === x}">${tr(t)}</button>`).join("")}</div>` : ""}<p class="n-p" style="padding:${this._mayEdit() ? 0 : "10px"} 0 10px">${tr(f === "alle" ? "Gilt im ganzen Haus. Ändern können das nur Administratoren." : "Gilt nur auf diesem Gerät. Alles andere kommt von „Alle Geräte“.")}</p>${n ? this._nZeile("", n === 1 ? tr("1 Einstellung ist hier anders") : tr("{0} Einstellungen sind hier anders", n), "", { x: `<button class="n-ok" style="margin:0" ${this._nAt("n-gleich")}>${tr("Angleichen")}</button>`, k: "n" }) : ""}</div>`;
     }
     _nFlip(k, name) { const on = this._nZeig(k) !== false; return `<button class="n-tr" data-k="${esc(k)}" ${this._nAt("n-flip", k, on ? "0" : "1")} role="switch" aria-checked="${on}"><span class="n-x"><span class="n-v" style="white-space:normal;font-weight:400">${esc(name)}${this._nAbw(k)}</span></span><span class="n-schalter"></span></button>`; }
-    _nAnpassen() {
-      const house = this._config.view === "house", ton = this._tonArt("bell"), ger = house ? this._nGeraete() : [], go = (ic, a, at, re = "") => this._nZeile(ic, tr(a), "", { at, go: true, re }), st = this._start();
-      return this._sheet("anpassen", ["Anpassen", "tune"], `${this._nWofuer()}${this._nTeil(tr("Design"), this._nGr(this._nSeg("design", [["neu", tr("Neu")], ["alt", tr("Bisher")]], this._nZeig("design"))) + `<p class="n-p">${tr("Im bisherigen Design kommst du über „Anordnen“ und „Neues Design“ wieder hierher.")}</p>`, "design", this._nAbw("design"))}
-        ${house && list(this._config.solar).length ? this._nTeil(tr("Anzeige"), this._nGr(this._nSeg("ans", [["", tr("Vertraut")], ["tag", tr("Tageslicht")]], this._nZeig("ans"))), "ans", this._nAbw("ans")) : ""}
-        ${house ? this._nTeil(tr("Aufbau"), this._nGr((this._mayEdit() ? go("move", "Startseite anordnen", this._nAt("n-ordnen")) : "") + go("list", "Leiste bearbeiten", this._nPop("n-leiste"))), "bau") : this._mayEdit() ? this._nTeil(tr("Aufbau"), this._nGr(go("move", "Raum anordnen", this._nAt("n-ordnen"))), "bau") : ""}
-        ${this._nTeil(tr("Töne"), this._nGr(go("bell", "Klingelton und Lautstärke", this._nPop("n-toene"), ton === "off" ? tr("Kein Ton") : ton === "own" ? tr("Eigener Ton") : tr(REC[ton][0]))), "ton")}
-        ${house ? this._nTeil(tr("Das steht oben"), this._nGr(Object.entries(MELD).filter(([k]) => k !== "pfl" || this._plants.length).map(([k, n]) => this._nFlip(`m:${k}`, tr(n))).join("")), "oben") + this._nTeil(tr("Personen"), this._nGr(this._nSeg("per", [["", tr("Zusammen")], ["1", tr("Einzeln")]], this._nZeig("per"))), "per", this._nAbw("per")) + (this._index.all.some((r) => r.cameras.length) || list(this._config.cameras).length ? this._nTeil(tr("Kameras auf der Startseite"), this._nGr(this._nSeg("kam", [["auto", tr("Automatisch")], ["oben", tr("Oben")], ["unten", tr("Unten")], ["aus", tr("Aus")]], this._nZeig("kam"))), "kam", this._nAbw("kam")) : "") : ""}
-        ${ger.length ? this._nTeil(tr("Geräte auf der Startseite"), this._nGr(ger.map(([id, n]) => this._nFlip(`g:${id}`, n)).join("")), "ger") : ""}
-        ${this._nTeil(tr("Nur auf diesem Gerät"), this._nGr(`<button class="n-tr" data-k="bell" ${this._nAt("bell")} role="switch" aria-checked="${this._bellOn()}"><span class="n-x"><span class="n-v">${tr("Dashboard-Gerät")}</span><span class="n-k" style="white-space:normal">${tr("Klingelfenster, Töne und die Uhr im Ruhezustand")}</span></span><span class="n-schalter"></span></button>`
-          + (this._bellOn() && this._bells?.length ? go("bell", "Klingel testen", this._nAt("belltest")) : "") + (this._bellOn() && this._tonArt("warn") !== "off" ? go("warn", "Warnton testen", this._nAt("warntest")) : "") + (house ? go("home", "Start", this._nAt("startopen"), st.mode === "room" ? this._index.rooms.get(st.room)?.name || tr("Hausansicht") : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")) : "") + this._nZeile("spark", tr("Effekte"), "", { at: this._nAt("effects"), re: tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch")) })), "hier")}
-        <p class="n-p">${tr("Alles Weitere, zum Beispiel Hintergrund, Räume und Sensoren, steht in den Karteneinstellungen von Home Assistant.")}</p>`);
-    }
     _nViewLeiste() {
       const all = this._nBereiche(), bar = this._nBar(all, this._nZeig("bar")), rest = Object.keys(all).filter((k) => !bar.includes(k)), b = (k, x, ic, l, off) => this._nRb(this._nAt("n-bar", k, x), ic, `${tr(BEREICH[k][0])}: ${tr(l)}`, "", off), row = (k, x) => this._nZeile(BEREICH[k][1], tr(BEREICH[k][0]), "", { k, x });
       return this._sheet("leiste", ["Leiste bearbeiten", "list"], `${this._nWofuer()}${this._nTeil(tr("In der Leiste"), this._nGr(bar.map((k, i) => row(k, b(k, "up", "up", "weiter nach vorn", !i) + b(k, "down", "down", "weiter nach hinten", i === bar.length - 1) + b(k, "weg", "minus", "aus der Leiste nehmen", bar.length < 2))).join("")), "in", this._nAbw("bar"))}${rest.length ? this._nTeil(tr("Unter „Mehr“"), this._nGr(rest.map((k) => row(k, b(k, "rein", "plus", "in die Leiste", bar.length > 3))).join("")), "mehr") : ""}<p class="n-p">${tr(bar.length > 3 ? "Die Leiste ist voll. Nimm erst etwas heraus." : "In die Leiste passen bis zu vier Bereiche.")}</p>`);
     }
     _nBarDo(k, x) { const l = this._nBar(this._nBereiche(), this._nZeig("bar")), i = l.indexOf(k); if (x === "rein") { if (l.length < 4) l.push(k); } else if (x === "weg") l.splice(i, 1); else { const j = i + (x === "up" ? -1 : 1); [l[i], l[j]] = [l[j], l[i]]; } this._nSetz("bar", l); }
-
     // --- Fenster öffnen, blättern, schließen
     _nView({ kind, room: x }) {
       switch (kind) {
@@ -6355,29 +6718,16 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         case "n-wetter": case "forecast": return this._nWetter();
         case "n-solar": return this._nEnergie("solar"); case "n-speicher": return this._nEnergie("speicher"); case "n-verbrauch": return this._nEnergie("verbrauch");
         case "n-personen": return this._nPersonen(); case "n-alles": return this._nAlles(); case "n-anpassen": return this._nAnpassen(); case "n-leiste": return this._nViewLeiste(); case "n-toene": return this._nToene();
+        case "n-licht": return this._nViewRaumteil("lights", x); case "n-rollo": return this._nViewRaumteil("covers", x); case "n-werte": return this._nWertewahl(); case "n-listen": return this._nListenwahl(); case "n-bild": return this._nViewBild(x); case "n-pflanze": return this._nViewPflanze(x); case "n-akku": return this._nAkkus(); case "n-hinweise": return this._nHinweise();
         case "n-roll": return this._nViewRoll(x); case "n-robot": return this._s(x) ? this._nViewRobot(x) : null; case "n-mach": return this._nViewMach(x); case "n-spielt": return this._nSpielt(x); case "n-kamera": return this._nKamera(x); case "n-kameras": return this._nViewKameras();
         case "car": return this._nViewAuto(x); case "lamp": return this._nLampe(x);
         default: return null;
       }
     }
     _nAuf(kind, x = "") { this._popup = { kind, room: x, back: this._popup ? { ...this._popup, top: this._dlg.scrollTop } : null }; if (kind !== "n-toene") this._probe0 = null; this._dlg.replaceChildren(); this._render(); this._dlg.scrollTop = 0; }
-    // Schließt alles bis zur Startseite.
-    _nZu() {
-      this._popup = null; this._nRaumWeg(); this._probe0 = null; if (this._sound === "probe") this._hush();
-      if (!this._dlg.open) return this._render();
-      if (matchMedia("(prefers-reduced-motion:reduce)").matches) { this._dlg.close(); return this._render(); }
-      this._dlg.classList.add("n-zu"); clearTimeout(this._zuT); this._zuT = setTimeout(() => { this._dlg.classList.remove("n-zu"); if (!this._popup && !this._nOffen()) this._dlg.close(); this._schedule(); }, 170);
-    }
     _nRaumWeg(still) {
       if (!this._room || this._config.view !== "house") return; this._room = null;
       if (this._pushed && !still) { this._pushed = false; history.back(); } else { this._pushed = false; try { history.replaceState(null, "", location.pathname + location.search); } catch { /* Vorschau */ } }
-    }
-    // Vor einem Fenster von Home Assistant macht unseres Platz. Danach geht es dort weiter, wo man war.
-    _nPlatz() { this._spaeter = this._room || this._popup ? { room: this._room, popup: this._popup, t: Date.now(), da: false } : null; this._nRaumWeg(true); }
-    _nWeiter(lock) {
-      const s = this._spaeter; if (!s) return; if (lock) { s.da = true; return; } if (!s.da) return;
-      this._spaeter = null; if (this._popup || this._room || !this.isConnected || Date.now() - s.t > 6e5 || s.popup?.kind === "n-kamera") return;
-      this._popup = s.popup; if (s.room) this._room = s.room; this._render();
     }
     _nNach() {
       this.shadowRoot.querySelectorAll(".n-ls").forEach((e) => { const w = e.clientWidth, h = e.clientHeight, g = Math.max(h, (Number(e.dataset.dim) * w) / 100) - 13, eng = [...e.firstElementChild.querySelectorAll("em,b")].some((c) => g > c.offsetLeft - 8 && g < c.offsetLeft + c.offsetWidth + 5); e.classList.toggle("eng", g > 8 && eng); });
@@ -6426,14 +6776,504 @@ dialog.neu .n-gr:not(.wi),dialog.neu :is(.n-gk,.n-gr:not(.wi)){background:rgba(2
         case "n-fuer": this._fuer = v; this._render(); return true;
         case "n-gleich": { const d = this._own.design; this._own = d ? { design: d } : {}; this._nOwnSave(); this._render(); return true; }
         case "n-bar": this._nBarDo(v, x); return true;
-        case "n-design": this._edit = false; this._nSetz("design", "neu", true); return true;
         case "n-ordnen": this._armed = null; this._popup = null; if (this._dlg.open) this._dlg.close(); this._edit = true; this._render(); this._loadLayout(); window.scrollTo?.(0, 0); return true;
         case "n-grp": this._call("media_player", list(this._s(v).attributes.group_members).includes(x) ? "unjoin" : "join", list(this._s(v).attributes.group_members).includes(x) ? { entity_id: x } : { entity_id: v, group_members: [x] }); return true;
         case "popup": if (v === "n-kamera" && this._popup?.kind === v) { this._popup.room = x; this._render(); } else this._nAuf(v, x); return true;
         case "startopen": this._nAuf("start"); return true;
+        case "door": return false;
         case "close": this._nZu(); return true;
+        default: return this._nNeuKlick(a, v, x);
+      }
+    }
+    // ================================================================ Stil „Sanft“
+    _neu() { return this._config?.style === "ruhig"; }
+    async _nGrund() {
+      const c = this._config, art = GRUND.some(([k]) => k === c.background_calm) ? c.background_calm : "schein", mood = STIMMUNG[c.background_mood] ? c.background_mood : "nacht", st = STIMMUNG[mood].slice(1), key = `ruhig|${art}|${mood}`;
+      if (key === this._bgKey || !this.isConnected) return;
+      this._bgKey = key; this._bgStop?.(); this._bgStop = null;
+      this._bg.hidden = false; this._bg.classList.remove("xmas", "strong"); this._bg.classList.add("leise"); this._bg.replaceChildren();
+      const view = document.createElement("div"); view.className = "view";
+      view.style.background = `radial-gradient(90% 70% at 12% -5%,${st[0]},transparent 65%),radial-gradient(80% 70% at 95% 15%,${st[1]},transparent 62%),${st[2]}`;
+      this._bg.append(view);
+      if (art !== "still") this._bgStop = this._shader(view, SHADER[art], st.map((x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16))), 1, 1, 0);
+    }
+    // --- Farben und Lichtregler: Pille, gefüllt in der Farbe der Lampe
+    _nPastell(t) {
+      if (!t) return "240,207,138";
+      const [h, s = 0] = t.slice(1).split(",").map(Number), mix = (a, b, p) => a.map((x, i) => Math.round(x + (b[i] - x) * p));
+      if (t[0] === "k") return mix([242, 198, 127], [230, 238, 247], Math.min(1, Math.max(0, (h - 2200) / 4300))).join();
+      const S = 0.4 + (s / 100) * 0.5, L = 0.84 - (s / 100) * 0.13, a = S * Math.min(L, 1 - L), f = (n) => { const k = (n + h / 30) % 12; return Math.round(255 * (L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); };
+      return [f(0), f(8), f(4)].join();
+    }
+    _nHell(id) { return this._nPastell(this._tintNow(id)); }
+    _nFarben(ids) {
+      const on = ids.filter((id) => this._ok(id) && this._on(id)).sort((a, b) => this._nPct(b) - this._nPct(a)), a = on.length ? this._nHell(on[0]) : "240,207,138";
+      return [a, on.map((id) => this._nHell(id)).find((x) => x !== a) || a];
+    }
+    _nMitte(ids) { const on = ids.filter((id) => this._on(id)); return on.length ? Math.max(1, Math.round(on.reduce((s, id) => s + this._nPct(id), 0) / on.length)) : 0; }
+    // Mehrere Lampen: Die Füllung zeigt alle Farben, die gerade leuchten.
+    _nGruppe(r, name, knopf = true) {
+      const ids = r.lights.filter((id) => this._ok(id)), on = ids.filter((id) => this._on(id)), v = this._nMitte(ids), f = [...new Set(on.map((id) => this._nHell(id)))], dim = ids.some((id) => this._nDimmt(id));
+      const more = !knopf || this._edit ? "" : `<button class="fb" ${this._nPop("n-licht", r.id)} aria-label="${esc(r.name)}: ${tr("Lampen einzeln")}">${f.length > 1 ? `<span class="s-punkte">${f.slice(0, 3).map((x) => `<i style="background:rgb(${x})"></i>`).join("")}</span>` : icon("zu")}</button>`;
+      const at = `${this._nAt(on.length ? "lightsoff" : "lightson", r.id)}`, n = on.length ? tr("{0} an", on.length) : "";
+      if (!dim) return `<div class="n-lr" data-k="alle"><button class="n-al ${on.length ? "on" : ""}" style="--c1:${f[0] || "240,207,138"};--c2:${f[1] || f[0] || "240,207,138"}" ${at}>${icon("bulb")}<span class="n-x">${esc(name)}</span><span class="z">${n || tr("Aus")}</span></button>${more}</div>`;
+      const txt = v ? percent(v) : tr("Aus"), c = `${icon("bulb")}<em>${esc(name)}${n ? ` <small>${n}</small>` : ""}</em><b>${txt}</b>`;
+      return `<div class="n-lr" data-k="alle"><button class="n-ls ${v ? "" : "aus"}" ${at} data-g="${esc(r.id)}" data-e="${esc(ids[0])}" data-dim="${v}" style="--v:${v}%;--q:${v / 100};--f:${f[0] || "240,207,138"}${f.length > 1 ? `;--m:linear-gradient(90deg,${f.map((x) => `rgb(${x})`).join()})` : ""}" aria-label="${esc(r.name)}, ${esc(name)}: ${txt}"><span>${c}</span><i aria-hidden="true">${c}</i></button>${more}</div>`;
+    }
+    _nRaumLicht(r, name = tr("Licht")) { const l = r.lights.filter((id) => this._ok(id)); return !l.length ? this._nLicht(r.lights[0], r) : l.length === 1 ? this._nLicht(l[0], r, { name, fb: true, ic: "bulb" }) : this._nGruppe(r, name); }
+    // Alle Lampen eines Raums dimmen und dabei das Verhältnis untereinander behalten.
+    _nDimAlle(key, v, start) {
+      const ids = (this._index.rooms.get(key)?.lights || []).filter((id) => this._ok(id)), on = ids.filter((id) => this._on(id));
+      if (!v) return this._lightsOff(key, [this._index.rooms.get(key)]);
+      for (const id of on.length ? on : ids) if (this._nDimmt(id)) this._dim(id, on.length && start ? Math.min(100, Math.max(1, Math.round((this._nPct(id) * v) / start))) : v); else if (!on.length) this._call("light", "turn_on", { entity_id: id });
+    }
+    _nAusk(key, ids) {
+      const on = ids.some((id) => this._on(id)), haus = key === "*", heiss = haus && this._armed === "*" && !on;
+      return !ids.length || this._edit ? "" : `<button class="s-ausk ${on ? "an" : ""} ${heiss ? "heiss" : ""}" data-k="ausk" ${this._nAt(on ? "lightsoff" : "lightson", key)}>${icon("power")}<span>${tr(heiss ? "Nochmal tippen" : on ? (haus ? "Alle Lichter aus" : "Licht aus") : haus ? "Lichter wieder an" : "Licht wieder an")}</span></button>`;
+    }
+    // --- Rollläden als Fenster mit Landschaft
+    _nFen(id, g) { return sFen(id, g, this._nPos(id), /doppel|double|dubbel/i.test(this._name(id)), S_PANZER[this._config.shutter_look] ? this._config.shutter_look : "hell"); }
+    _nRollZeile(id, name) { return `<div class="s-roll" data-k="${esc(id)}"><button class="s-fbt" ${this._nPop("n-roll", id)} aria-label="${esc(this._name(id))}">${this._nFen(id)}</button><span>${name ? `<b>${esc(name)}</b>` : ""}<span class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</span></span><div class="s-pf">${this._nPfeile("covers", id, this._name(id))}</div></div>`; }
+    _nRollGross(id, r, eins) {
+      const n = this._name(id, r).replace(/^Roll?l?laden\s+(?=\S)/i, ""), halb = this._can(id, 4) && !this._asks(id) && !this._config.hide_cover_position, p = Math.round(this._nPos(id));
+      return `<article class="s-karte s-fk ${eins ? "eins" : ""}" data-k="${esc(id)}"><button class="s-fbt" ${this._nPop("n-roll", id)} aria-label="${esc(n)}">${this._nFen(id, 1)}</button><div class="z"><div><b>${esc(eins ? tr("Rollladen") : n)}</b><small class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</small></div><div class="s-pf">${this._nPfeile("covers", id, n)}</div>${eins && halb ? `<button class="s-pille halb" ${this._nAt("n-pos", id, 50)} ${p === 50 || !this._ok(id) ? "disabled" : ""}>${tr("Halb")}</button>` : ""}</div></article>`;
+    }
+    // --- Fenster und Türen gezeichnet
+    _nFArt(id) { return /terrass|balkon|patio|balcon/i.test(this._name(id)) ? "terrasse" : this._s(id).attributes.device_class === "window" ? "fenster" : "tuer"; }
+    _nFPaar(ids) { if (ids.length !== 2 || !ids.every((id) => this._nFArt(id) === "fenster")) return null; const l = ids.find((id) => /links|left|gauche/i.test(this._name(id))), r = ids.find((id) => /rechts|right|droit/i.test(this._name(id))); return l && r && l !== r ? [l, r] : null; }
+    _nFBild(ids) { const p = this._nFPaar(ids); return `<div class="s-paar">${p ? sDoppel(this._on(p[0]), this._on(p[1])) : ids.slice(0, 2).map((id) => sBild(this._nFArt(id), this._on(id))).join("")}</div>`; }
+    _nFZeile(id, r, raum) { const on = this._on(id); return `<button class="n-tr" data-k="${esc(id)}" ${this._nAt("info", id)}><span class="s-fb0">${sBild(this._nFArt(id), on)}</span><span class="n-x"><span class="n-v">${esc(this._name(id, r))}</span>${raum ? `<span class="n-k">${esc(r.name)}</span>` : ""}</span><span class="re ${on ? "off" : ""}">${tr(!this._ok(id) ? "Nicht erreichbar" : on ? "Offen" : "Zu")}</span></button>`; }
+    // --- Startseite: Bereiche in zwei Spalten
+    _nWann(k) { return this._config[`when_${k}`] || "always"; }
+    // Ein Thema bleibt noch eine Minute stehen, nachdem es ruhig geworden ist. Sonst springt die Seite.
+    _nWichtigK(k) {
+      if (this._nWann(k) !== "key") return true;
+      const now = Date.now();
+      if (this._nStoff(k)) { this._wach.set(k, now); return true; }
+      const rest = 60000 - (now - (this._wach.get(k) || 0));
+      if (rest > 0) { clearTimeout(this._wachT); this._wachT = setTimeout(() => this._schedule(), rest + 100); return true; }
+      return false;
+    }
+    // Ist bei einem Thema gerade etwas los? Fehlt ein Gerät, gilt das auch, damit es nicht still verschwindet.
+    _nStoff(k) {
+      const all = this._index.all, flat = (x) => all.flatMap((r) => r[x]), weg = (l) => l.some((id) => !this._ok(id));
+      switch (k) {
+        case "tun": return this._nAufgaben().length > 0;
+        case "licht": return flat("lights").some((id) => this._on(id));
+        case "rollo": { const l = flat("covers"); return weg(l) || new Set(l.map((id) => Math.round(this._nPos(id)))).size > 1 || l.some((id) => this._nFaehrt(id)); }
+        case "klima": return flat("climate").some((id) => !this._ok(id) || ["heating", "cooling"].includes(this._s(id).attributes.hvac_action) || (!this._s(id).attributes.hvac_action && this._s(id).state !== "off")) || all.some((r) => r.air.some((id) => this._s(id).attributes.device_class === "carbon_dioxide" && Number(this._s(id).state) > 1000));
+        case "schalter": return flat("switches").some((id) => !PRESS.has(domain(id)) && this._on(id));
+        case "fenster": return weg(flat("windows")) || flat("windows").some((id) => this._on(id));
+        case "sicher": return this._nSicherText()[1];
+        case "hinweis": return this._out.length + this._ups.length + this._hist.length > 0;
+        case "pflanzen": return this._plants.some((p) => ["thirsty", "check"].includes(this._s(p.state)?.state));
+        case "akku": { const l = this._lowest(flat("batteries")); return l != null && l <= 15; }
+        case "kam": return this._nAlleKams().some((id) => !this._ok(id));
+        case "ter": { const t = new Date(); t.setHours(48, 0, 0, 0); const v = this._events; return !!v?.bad || !!v?.items?.some((e) => e.a < t); }
+        case "mus": return flat("media").some((id) => this._plays(id) || (this._nTv(id) && this._nLebt(id)));
+        case "listen": return this._nListen().some((id) => { const l = this._lists.get(id); return l?.bad || l?.items?.some((i) => i.status !== "completed"); });
+        case "fahr": return [...this._cars.values()].some((c) => { const [, p] = this._nAutoWert(c); return this._carCharges(c) || this._carLocked(c) === false || (p != null && p <= 15); }) || flat("robots").some((id) => this._robotRuns(id) || !this._ok(id) || this._s(id).state === "error" || (this._nAkku(id) ?? 100) <= 15);
+        case "haushalt": return [...this._machines.keys()].some((id) => this._nMach(id) !== "idle");
+        default: return true;
+      }
+    }
+    _nListen() { const hide = new Set(list(this._config.hide)); return [...new Set(list(this._config.lists))].filter((id) => this._s(id) && !hide.has(id)); }
+    _nSicherText() {
+      const flat = (k) => this._index.all.flatMap((r) => r[k]), gate = flat("gates").find((id) => this._isOpen(id)), free = flat("locks").find((id) => this._ok(id) && !["locked", "locking", "unknown"].includes(this._s(id).state)), weg = [...flat("locks"), ...flat("gates"), ...flat("alarms")].some((id) => !this._ok(id)), al = flat("alarms")[0];
+      return gate ? [tr("{0} offen", this._name(gate)), true] : free ? [tr("{0} offen", this._name(free)), true] : weg ? [tr("Nicht erreichbar"), true] : al ? [tr((ALARM[this._s(al).state] || ["Unbekannt"])[0]), this._s(al).state === "triggered"] : [tr("Alles zu"), false];
+    }
+    // Die Zeilen unter „Im ganzen Haus“: [Symbol, Farbe, Name, Stand, Fenster]
+    _nZeilenDa() {
+      const all = this._index.all, flat = (k) => all.flatMap((r) => r[k]), out = {}, on = all.filter((r) => r.lights.some((id) => this._on(id))).length, c = this._config, n = (k) => flat(k).length;
+      if (n("lights")) out.licht = ["bulb", "licht", "Lichter", on ? (on === 1 ? tr("in einem Raum") : tr("in {0} Räumen", on)) : tr("Alle aus"), "lights"];
+      if (n("covers")) out.rollo = ["blind", "roll", "Rollläden", flat("covers").some((id) => this._nFaehrt(id)) ? tr("fahren gerade") : this._nRollText(flat("covers")), "covers"];
+      if (all.some((r) => r.climate.length || (r.area && r.air.length))) { const t = all.filter((r) => r.area).map((r) => this._temp(r)).filter((x) => x != null); out.klima = ["thermo", "klima", "Klima", t.length ? tr("{0}° im Schnitt", this._num(t.reduce((a, b) => a + b, 0) / t.length)) : "", "climate"]; }
+      if (n("switches")) { const l = flat("switches").filter((id) => !PRESS.has(domain(id)) && this._on(id)).length; out.schalter = ["plug", "schalt", "Geräte und Schalter", l ? tr("{0} an", l) : tr("Alle aus"), "n-switches"]; }
+      if (n("windows")) { const l = flat("windows").filter((id) => this._on(id)).length; out.fenster = ["window", l ? "warn" : "schalt", "Fenster und Türen", l ? tr("{0} offen|Fenster", l) : tr("Alle zu"), "windows"]; }
+      if (["locks", "gates", "alarms", "detectors"].some(n) || this._openers().length) { const [t, laut] = this._nSicherText(); out.sicher = ["shield", laut ? "warn" : "schalt", "Sicherheit", t, "n-sich"]; }
+      const h = (c.hide_offline ? 0 : this._out.length) + (c.hide_updates ? 0 : this._ups.length) + this._hist.length; out.hinweis = ["warn", h ? "warn" : "schalt", "Hinweise", h ? String(h) : tr("Keine|Hinweise"), "n-hinweise"];
+      if (this._plants.length) { const d = this._nDurst().length; out.pflanzen = ["leaf", d ? "warn" : "schalt", "Pflanzen", d ? (d === 1 ? tr("Eine braucht Wasser") : tr("{0} brauchen Wasser", d)) : tr("Alles gut"), "n-pflanzen"]; }
+      if (n("batteries")) { const l = flat("batteries").filter((id) => this._has(id) && Number(this._s(id).state) <= 15).length; out.akku = ["battery", l ? "rot" : "schalt", "Akkus", l ? tr("{0} fast leer", l) : tr("Alle gut"), "n-akku"]; }
+      if (!c.hide_cameras && this._nAlleKams().length) out.kam = ["camera", "roll", "Kameras", String(this._nAlleKams().length), "n-kameras"];
+      if (list(c.calendars).length) { const e = this._events?.items?.[0]; out.ter = ["calendar", "musik", "Termine", e ? `${this._day(e.a)}${e.all ? "" : ` ${this._time(e.a)}`}` : tr(this._events?.items ? "Keine Termine" : "Lädt …"), "events"]; }
+      if (n("media") && !c.hide_media) { const l = flat("media").find((id) => this._plays(id)); out.mus = ["music", "musik", "Musik und Fernseher", l ? this._name(l) : tr("Aus"), "n-media"]; }
+      const li = this._nListen(); if (li.length) { const o = li.reduce((s, id) => s + (this._lists.get(id)?.items || []).filter((i) => i.status !== "completed").length, 0); out.listen = ["cart", "schalt", "Listen", o ? tr("{0} offen", o) : tr("Leer"), li.length > 1 ? "n-listen" : "list", li.length > 1 ? "" : li[0]]; }
+      for (const k in out) if (this._nWann(k) === "never") delete out[k];
+      return out;
+    }
+    _nReihe(key, def) { const o = this._layout[key]; if (!o) return def; const at = (k) => { const i = o.indexOf(k); return i < 0 ? 999 : i; }; return [...def].sort((a, b) => at(a) - at(b)); }
+    // Zwei Spalten: gespeichert als Liste mit „|“ dazwischen. Neues kommt an seinen üblichen Platz.
+    _nPlan(key, def) {
+      const o = this._layout[key], all = def.flat(); if (!o) return def.map((c) => [...c]);
+      const cols = [[], []]; let c = 0; for (const k of o) if (k === "|") c = 1; else if (all.includes(k)) cols[c].push(k);
+      def.forEach((l, i) => l.forEach((k, j) => { if (cols.flat().includes(k)) return; const vor = l.slice(0, j).reverse().find((x) => cols[i].includes(x)); vor ? cols[i].splice(cols[i].indexOf(vor) + 1, 0, k) : cols[i][j ? "push" : "unshift"](k); }));
+      return cols;
+    }
+    _nWeg(key, k) { return this._showMode(key, k) === "never"; }
+    _nGriff(name) { return `<button class="grip s-griff" aria-label="${esc(tr("{0} verschieben, mit Pfeiltasten", name))}">${icon("grip")}</button>`; }
+    _nAuge(key, name) { const [l, k] = [key.slice(0, key.indexOf("/")), key.slice(key.indexOf("/") + 1)], weg = this._nWeg(l, k); return `<button class="n-rb s-aug ${weg ? "" : "an"}" data-k="auge" ${this._nAt("s-auge", key)} aria-pressed="${!weg}" aria-label="${esc(`${name}: ${tr(weg ? "einblenden" : "ausblenden")}`)}">${icon(weg ? "eyeoff" : "eye")}</button>`; }
+    _nBlock(key, k, name, html, cls = "") {
+      const weg = this._nWeg(key, k); if (!html || (!this._edit && weg)) return "";
+      if (!this._edit) return `<div class="s-bl ${cls}" data-k="${esc(k)}">${html}</div>`;
+      return `<div class="s-bl s-ed ${cls} ${weg ? "weg0" : ""}" data-k="${esc(k)}" data-zug="bl"><div class="s-bk" data-k="bk">${this._nGriff(name)}<b>${esc(name)}</b>${this._nAuge(`${key}/${k}`, name)}</div>${weg ? "" : `<div class="s-in" data-k="in">${html}</div>`}</div>`;
+    }
+    _nH(title, extra = "") { return `<h2>${esc(title)}${extra}</h2>`; }
+    _nMehrKnopf(at, text) { return this._edit ? "" : `<button ${at}>${esc(text)}</button>`; }
+    _nHaus() {
+      const c = this._config, { all, groups } = this._index, flat = (k) => all.flatMap((r) => r[k]), T = new Map(), add = (k, name, f, cls) => T.set(k, [name, f, cls]);
+      this._must = null; this._evN = 4;
+      add("tun", tr("Aufgaben"), () => this._nTun());
+      add("werte", tr("Werte"), () => this._nWerte());
+      add("szenen", tr("Szenen und Schnellzugriff"), () => this._nSchnell());
+      for (const g of groups) add(`g-${g.key}`, g.name, () => this._nEtage(g));
+      add("fahr", tr("Autos und Roboter"), () => this._nFuhrpark());
+      add("haushalt", tr("Haushaltsgeräte"), () => this._machines.size && this._nH(tr("Haushaltsgeräte")) + `<div class="s-hh">${this._sorted("machines", [...this._machines.keys()]).map((id) => this._nHaushalt(id)).join("")}</div>`);
+      add("timers", tr("Timer"), () => { const l = flat("helpers").filter((id) => domain(id) === "timer" && ["active", "paused"].includes(this._s(id).state)); return l.length && this._nH(tr("Timer")) + `<div class="cats">${l.map((id) => this._timer(id)).join("")}</div>`; });
+      add("status", tr("Status"), () => { const l = [...new Set(list(c.status))].filter((id) => this._s(id)); return l.length && this._nH(tr("Status")) + `<div class="cats">${l.map((id) => (domain(id) === "light" ? this._light(id) : domain(id) === "switch" ? this._switch(id) : this._more(id))).join("")}</div>`; });
+      add("fitness", tr("Fitness"), () => { const f = this._fitness("house"); return f && this._nH(tr("Fitness")) + `<div class="cats">${f}</div>`; });
+      add("pflanzen", tr("Pflanzen"), () => this._plants.length && this._nH(tr("Pflanzen")) + `<div class="s-hh">${this._plants.map((p) => this._nTopf(p)).join("")}</div>`);
+      const links = [...T.keys()];
+      add("liste", tr("Im ganzen Haus"), (col) => this._nHausliste(col));
+      const kams = this._nKams(), alle = this._nAlleKams();
+      add("kam", tr("Kameras"), (col) => kams.length && this._nH(tr("Kameras"), alle.length > 1 ? this._nMehrKnopf(this._nPop("n-kameras"), tr("Alle {0}|Kameras", alle.length)) : "") + `<div class="s-kams ${col ? "" : "breit"}">${kams.slice(0, col ? 1 : 4).map((id) => this._nKa(id)).join("")}</div>`);
+      add("ter", tr("Termine"), () => list(c.calendars).length && this._nH(tr("Termine"), this._nMehrKnopf(this._nPop("events"), tr("Alle ansehen"))) + this._nTermine());
+      for (const id of this._nListen()) add(`l-${id}`, this._name(id), () => this._nListe(id));
+      add("mus", tr("Musik und Fernseher"), () => { if (c.hide_media) return ""; const l = all.flatMap((r) => r.media.map((id) => [id, r])), an = l.filter(([id]) => this._nLebt(id)).sort(([a], [b]) => this._plays(b) - this._plays(a)); return l.length && this._nH(tr("Musik und Fernseher"), l.length > 1 ? this._nMehrKnopf(this._nPop("n-media"), tr("Alle ansehen")) : "") + `<div class="s-stapel">${(an.length ? an.slice(0, 3) : l.slice(0, 1)).map(([id, r]) => this._nMusik(id, r)).join("")}</div>`; });
+      const def = [links, [...T.keys()].filter((k) => !links.includes(k))], plan = (this._hausplan = this._nPlan("s:haus", def));
+      const thema = (k) => (k.startsWith("l-") ? "listen" : WANN[k] ? k : null), bl = (k, i) => { const [name, f, cls] = T.get(k), t = thema(k); if (t && (this._nWann(t) === "never" || (!this._edit && !this._nWichtigK(t)))) return ""; return this._nBlock("s:haus", k, name, f(i) || "", `s-b-${k} ${cls || ""} ${i && k !== "liste" ? "nurgross" : ""}`); };
+      const lights = flat("lights"), on = all.filter((r) => r.lights.some((id) => this._on(id))).length, name = this._hass.user?.name, gruss = name && !c.hide_greeting, lock = flat("locks")[0];
+      const sub = [gruss && c.title, lights.length && (on ? (on === 1 ? tr("Licht in einem Raum") : tr("Licht in {0} Räumen", on)) : tr("Alle Lichter aus")), lock && this._ok(lock) && `${this._name(lock)} ${tr(this._s(lock).state === "locked" ? "verriegelt" : "offen")}`].filter(Boolean).join(", ");
+      return `<div class="s-seite" data-k="haus">${this._nStreifen()}${this._nKopf(esc(gruss ? tr("Hallo, {0}", name) : c.title || tr("Unser Haus")), lights, false, sub)}${this._nLeisteEd()}<div class="s-haupt" data-k="haupt"><div data-col="0" data-k="c0">${plan[0].map((k) => bl(k, 0)).join("")}</div><aside data-col="1" data-k="c1">${this._edit ? `<p class="s-bh" data-k="bh">${tr("Diese Spalte steht nur auf breiten Bildschirmen. Am Handy bleibt davon die Liste „Im ganzen Haus“.")}</p>` : ""}${plan[1].map((k) => bl(k, 1)).join("")}</aside></div></div>`;
+    }
+    _nLeisteEd() {
+      if (!this._edit) return ""; const reset = this._armed === "reset";
+      return `<section class="s-edl" role="status" data-k="edl"><span><b>${tr("Anordnen")}</b><small>${tr("An den Punkten ziehen, das Auge blendet aus")}</small></span><button class="s-pille ${reset ? "frag" : ""}" ${this._nAt("reset")}>${tr(reset ? "Nochmal tippen" : "Zurücksetzen")}</button><button class="s-pille hell" ${this._nAt("done")}>${tr("Fertig")}</button></section>`;
+    }
+    _nKopf(title, lights, back, sub = "") {
+      const haus = !this._inRoom, r = haus ? null : this._nHier(), ppl = haus && this._nAn("m:who") ? this._people() : [], it = (at, ic, a, b) => `<button ${at}>${icon(ic)}<span>${tr(a)}<small>${tr(b)}</small></span></button>`;
+      const menu = this._edit ? "" : `<div class="s-mm" data-k="mm"><button class="n-rb" ${this._nAt("s-menue")} aria-label="${tr("Mehr")}" aria-expanded="${!!this._menue}">${icon("dots3")}</button>${this._menue ? `<div class="s-menu">${this._mayEdit() ? it(this._nAt("n-ordnen"), "move", "Anordnen", "Alles verschieben, ein- und ausblenden") + (haus ? it(this._nPop("n-werte"), "tune", "Werte auswählen", "Draußen, Solar, Speicher und mehr") : "") : ""}${it(this._nPop("n-toene"), "bell", "Töne", "Klingelton und Lautstärke")}${it(this._nPop("n-anpassen"), "home", "Dieses Gerät", "Klingelfenster, Startseite, Effekte")}</div>` : ""}</div>`;
+      return `<header class="s-kopf" data-k="kopf">${back && !this._edit ? this._nRb(`${this._nAt("back")} data-k="zur"`, "back", tr("Zurück zur Hausübersicht")) : ""}<div data-k="t"><h1>${title}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${ppl.length && !this._edit ? `<button class="s-leute" data-k="leute" ${this._nPop("n-personen")} aria-label="${tr("Personen")}">${[...ppl].sort((a, b) => (this._s(b).state === "home") - (this._s(a).state === "home")).slice(0, 5).map((id) => this._nAvatar(id)).join("")}</button>` : ""}${this._nAusk(r ? r.id : "*", lights)}${menu}</header>`;
+    }
+    _nAvatar(id) { const s = this._s(id), pic = s.attributes.entity_picture, i = this._people().indexOf(id); return `<span class="n-av ${s.state === "home" ? "" : "weg"}" style="--c:${["#f0cf8a", "#a9c8ec", "#c5b8ea", "#a8d8bd", "#efb0a6"][Math.max(0, i) % 5]}">${pic ? `<img src="${esc(this._hass.hassUrl?.(pic) ?? pic)}" alt="" draggable="false">` : esc(this._name(id).slice(0, 1).toUpperCase())}</span>`; }
+    // --- Aufgaben. [Schlüssel, Symbol oder Bild, Farbe, Titel, Text, Ziel, was „Erledigt“ tut, Beschriftung]
+    _nAufgaben() {
+      const all = this._index.all, out = [], seit = (id) => tr("seit {0}", this._nSeit(this._s(id).last_changed)), an = (k) => this._ui(`m:${k}`) !== false;
+      const offen = all.map((r) => [r, r.windows.filter((id) => this._on(id))]).filter(([, l]) => l.length);
+      if (an("win")) {
+        if (offen.length > 3) out.push(["win", "window", "warn", tr("{0} Fenster/Türen offen", offen.reduce((s, [, l]) => s + l.length, 0)), offen.map(([r]) => r.name).join(", "), this._nPop("windows")]);
+        else for (const [r, l] of offen) out.push([`w-${r.id}`, this._nFBild(this._nFPaar(r.windows) ? r.windows : l), "warn", `${r.name}: ${l.length > 1 ? tr("{0} offen|Fenster", l.length) : tr("{0} offen", this._name(l[0], r))}`, seit(l[0]), r.area ? this._nAt("room", r.id) : this._nPop("windows")]);
+        for (const id of all.flatMap((r) => r.gates).filter((x) => this._isOpen(x))) out.push([id, "door", "warn", tr("{0} ist offen", this._name(id)), seit(id), this._nPop("n-sich")]);
+        for (const id of all.flatMap((r) => r.locks).filter((x) => this._s(x).state === "jammed")) out.push([id, "unlock", "rot", tr("{0} klemmt", this._name(id)), tr("Schloss"), this._nPop("n-sich")]);
+      }
+      if (an("ger")) {
+        for (const [id, m] of this._machines) { const p = this._nMach(id); if (p === "done") out.push([id, "washer", "roll", tr("{0} ausräumen", m.name), tr("fertig seit {0}", this._time(new Date(this._nFertigSeit(id)))), this._nPop("n-mach", id), () => { this._snaps[`ok:${id}`] = { t: Date.now(), l: {} }; this._saveSnaps(); }]); else if (p === "bad") out.push([id, "washer", "warn", tr("{0} braucht Hilfe|Gerät", m.name), "", this._nPop("n-mach", id)]); }
+        for (const id of all.flatMap((r) => r.robots).filter((x) => this._s(x).state === "error")) out.push([id, "robot", "licht", tr("{0} braucht Hilfe|Gerät", this._name(id)), this._robotText(id), this._nPop("n-robot", id)]);
+      }
+      if (an("pfl")) for (const p of this._nDurst()) out.push([`p-${p.id}`, "leaf", "schalt", tr("{0} gießen", p.name), this._hass.areas[p.room]?.name || tr("heute fällig"), this._nPop("n-pflanze", p.id), p.watered && (() => this._call("button", "press", { entity_id: p.watered })), "Gegossen"]);
+      if (an("tim")) for (const [id, t] of TIMER_AB) if (Date.now() - t < 36e5 && this._s(id)) out.push([`t-${id}`, "timer", "licht", tr("{0} ist abgelaufen", this._name(id)), this._time(new Date(t)), this._nAt("info", id), () => TIMER_AB.delete(id)]);
+      const low = all.flatMap((r) => r.batteries).filter((id) => this._has(id) && Number(this._s(id).state) <= 10); if (an("akku")) {
+        if (low.length > 2) out.push(["akku", "battery", "rot", tr("{0} schwache Batterien", low.length), low.slice(0, 3).map((id) => this._name(id)).join(", "), this._nPop("n-akku")]);
+        else for (const id of low) out.push([`b-${id}`, "battery", "rot", tr("Akku fast leer"), `${this._name(id).replace(/\s*(Batterie|Battery level|Battery)$/i, "")}, ${percent(this._num(this._s(id).state, 0))}`, this._nPop("n-akku")]);
+      }
+      return out;
+    }
+    _nTun() {
+      const l = this._nAufgaben(), fert = this._fert;
+      const row = ([k, ic, f, a, b, at, ok, wort]) => {
+        if (fert.has(k)) return `<div class="weg" data-k="${esc(k)}"><div class="s-haken">${icon("check")}</div><span><b>${esc(a)}</b><small>${tr("Erledigt")}</small></span><button class="s-pille" ${this._nAt("s-undo", k)}>${tr("Rückgängig")}</button></div>`;
+        return `<div data-k="${esc(k)}"><button class="s-tz" ${at}>${ic[0] === "<" ? ic : `<span class="s-ti" style="--c:var(--s-${f})">${icon(ic)}</span>`}<span><b>${esc(a)}</b>${b ? `<small>${esc(b)}</small>` : ""}</span></button>${ok ? `<button class="s-pille hell" ${this._nAt("s-ok", k)} aria-label="${esc(a)}: ${tr(wort || "Erledigt")}">${tr(wort || "Erledigt")}</button>` : ""}</div>`;
+      };
+      return `<section class="s-karte s-tun" aria-label="${tr("Aufgaben")}">${l.length ? l.map(row).join("") : `<div data-k="leer"><div class="s-haken">${icon("check")}</div><span><b>${tr("Alles erledigt")}</b></span></div>`}</section>`;
+    }
+    // Erst wenn die Bedenkzeit um ist, wird es wirklich weitergegeben. „Rückgängig“ bricht vorher ab.
+    _nErledigt(k) {
+      const x = this._nAufgaben().find((t) => t[0] === k); if (!x?.[6] || this._fert.has(k)) return;
+      this._fert.set(k, setTimeout(async () => {
+        const el = [...this._root.querySelectorAll(".s-tun>.weg")].find((e) => e.dataset.k === k);
+        if (el && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+          const w = el.offsetWidth, h = el.offsetHeight, voll = w > el.parentElement.clientWidth - 4, o = { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" };
+          const a = voll ? el.animate([{ height: `${h}px`, minHeight: `${h}px`, opacity: 1 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, opacity: 0 }], o) : el.animate([{ flexGrow: 0, flexBasis: `${w}px`, minWidth: 0, opacity: 1 }, { opacity: 0, offset: 0.5 }, { flexGrow: 0, flexBasis: "0px", minWidth: 0, paddingLeft: 0, paddingRight: 0, opacity: 0 }], o);
+          await new Promise((f) => setTimeout(f, 440)); setTimeout(() => a.cancel(), 40);
+        }
+        if (!this._fert.has(k)) return; x[6](); this._ruht = k;
+        // Bis Home Assistant die Änderung meldet, bleibt die Aufgabe weg.
+        this._fert.set(k, setTimeout(() => { this._fert.delete(k); this._schedule(); }, 1)); this._schedule();
+      }, 2200));
+      this._render();
+    }
+    // --- Werte, Szenen, Etagen
+    _nWerte() {
+      const l = this._sorted("s:werte", this._nZahlen(), ([k]) => k).filter(([k]) => !this._nWeg("s:werte", k));
+      return l.length ? `<section class="s-werte">${l.map(([k, a, b, kind]) => { const m = /^([-−\d.,–\s]+?)\s*(\D*)$/.exec(b) || [0, b, ""]; return `<button data-k="${k}" ${this._nPop(kind)}><small>${esc(a)}</small><span class="s-zahl">${esc(m[1])}<small>${esc(m[2])}</small></span></button>`; }).join("")}</section>` : "";
+    }
+    _nWertewahl() {
+      const l = this._nReihe("s:werte", this._nZahlen().map(([k]) => k)), z = Object.fromEntries(this._nZahlen().map((x) => [x[0], x]));
+      return this._sheet("werte", ["Werte auswählen", "tune"], this._nGr(l.map((k, i) => { const an = !this._nWeg("s:werte", k), b = (x, ic, w, off) => this._nRb(this._nAt("s-hoch", k, x), ic, `${z[k][1]}: ${tr(w)}`, "klein", off); return `<div class="n-tr" data-k="${k}"><span class="n-x"><span class="n-v">${esc(z[k][1])}</span><span class="n-k">${esc(z[k][2])}</span></span>${b(-1, "auf", "nach oben", !i)}${b(1, "zu", "nach unten", i === l.length - 1)}<button role="switch" aria-checked="${an}" ${this._nAt("s-auge", `s:werte/${k}`)} aria-label="${esc(tr("{0} zeigen", z[k][1]))}"><span class="n-schalter"></span></button></div>`; }).join("")) + `<p class="n-p">${tr("Welche Sensoren dahinterstehen, stellst du in den Karteneinstellungen von Home Assistant ein.")}</p>`);
+    }
+    _nSchnell() {
+      const c = this._config, own = [...new Set([...(c.door_in_house ? this._openers() : []), ...list(c.buttons)])].filter((id) => this._s(id)), l = own.length ? own : this._index.all.flatMap((r) => r.scenes).slice(0, 6);
+      return l.length ? `<section class="s-szenen" aria-label="${tr("Szenen")}">${this._sorted("quick", l).map((id) => this._nSzPille(id)).join("")}</section>` : "";
+    }
+    _nSzPille(id, room) {
+      const d = domain(id), heiss = this._armed === id || this._armed === `door:${id}`, n = `${id} ${this._name(id)}`.toLowerCase(), k = `data-k="${esc(id)}"`, off = this._ok(id) ? "" : "disabled";
+      if (this._openers().includes(id)) return `<button ${k} class="${heiss ? "frag" : this._doors.get(id) === "done" ? "los" : ""}" ${this._nAt("door", id)} ${off}>${icon("door")}<span>${esc(this._doorText(id))}</span></button>`;
+      if (!PRESS.has(d)) { const on = this._on(id); return `<button ${k} class="${heiss ? "frag" : on ? "los" : ""}" ${this._nAt("toggle", id)} aria-pressed="${on}" ${off}>${icon(this._ic(id, d === "light" ? "bulb" : "plug"))}<span>${heiss ? tr("Nochmal tippen") : esc(this._name(id, room))}</span></button>`; }
+      const ic = Object.entries({ moon: /nacht|schlaf|night|sleep|nuit|slaap/, sun: /morgen|hell|tag|morning|bright|matin/, tv: /fernseh|film|kino|movie|\btv\b/, door: /verlass|abwesen|leave|away|sortie/, flame: /gemüt|cozy|relax|entspann|kerze/, music: /party|musik|music/, bulb: /licht|light|lampe/ }).find(([, x]) => x.test(n))?.[0] || "spark";
+      return `<button ${k} class="${heiss ? "frag" : this._ran === id ? "los" : ""}" ${this._nAt("press", id, d === "scene" ? (this._sceneAsks(id) ? "" : "direct") : this._config.buttons_direct && !room ? "direct" : "")} ${off}>${icon(this._ic(id, ic))}<span>${heiss ? tr("Nochmal tippen") : esc(this._name(id, room))}</span></button>`;
+    }
+    _nEtage(g) {
+      const l = g.rooms.filter((r) => !this._nWeg(`rooms:${g.key}`, r.id)), gross = l.filter((r) => r.lights.length || r.covers.length), klein = l.filter((r) => !gross.includes(r));
+      return l.length ? `${this._nH(g.name)}<div data-etage="${esc(g.key)}">${gross.length ? `<div class="s-gross" data-k="gr">${gross.map((r) => this._nKarte(r)).join("")}</div>` : ""}${klein.length ? `<div class="s-klein" data-k="kl">${klein.map((r) => this._nKlein(r)).join("")}</div>` : ""}</div>` : "";
+    }
+    _nKarte(r) {
+      const on = r.lights.filter((id) => this._on(id)), [text, warm] = this._nStatus(r), t = this._temp(r), f = on.length ? this._nFarben(r.lights)[0] : "", z = r.covers.filter((id) => this._ok(id));
+      const roll = !r.covers.length ? "" : r.covers.length === 1 ? this._nRollZeile(r.covers[0]) : `<div class="s-roll" data-k="roll"><button class="s-fbt" ${this._nPop("n-rollo", r.id)} aria-label="${esc(r.name)}: ${tr("Rollläden")}">${r.covers.slice(0, 2).map((id) => this._nFen(id)).join("")}</button><span>${esc(z.some((id) => this._nFaehrt(id)) ? tr("fährt gerade") : this._nRollText(r.covers))}</span><div class="s-pf">${this._nPfeile("covers", r.id, r.name)}</div></div>`;
+      return `<article class="s-karte s-raum" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="rm"' : ""} style="${f ? `background:linear-gradient(200deg,rgba(${f},.22),transparent 62%),var(--s-karte)` : ""}"><button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div class="o"><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text)}</small></div>${t == null ? "" : `<span class="s-zahl">${this._num(t)}°</span>`}${r.lights.length ? `<button class="n-rb s-pw geht ${on.length ? "an" : ""}" style="${f ? `--pf:rgb(${f})` : ""}" ${this._nAt(on.length ? "lightsoff" : "lightson", r.id)} aria-label="${esc(r.name)}: ${tr(on.length ? "Licht aus" : "Licht wieder an")}">${icon("power")}</button>` : ""}</div>${r.lights.length ? `<div class="geht">${this._nRaumLicht(r)}</div>` : ""}${roll && `<div class="geht">${roll}</div>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
+    }
+    _nKlein(r) {
+      const t = this._temp(r); let [text, warm] = this._nStatus(r); if (!text) { const x = r.gates[0] ? this._coverText(r.gates[0]) : r.robots[0] ? this._robotText(r.robots[0]) : r.cars[0] ? this._cars.get(r.cars[0]).name : ""; text = x; }
+      return `<article class="s-karte s-nk s-raum" data-k="${esc(r.id)}" ${this._edit ? 'data-zug="nb"' : ""}><button class="s-auf0" ${this._nAt("room", r.id)} aria-label="${esc(tr("{0} öffnen", r.name))}"></button><div><h3>${esc(r.name)}</h3><small class="${warm ? "off" : ""}">${esc(text)}</small></div>${t == null ? "" : `<span class="s-zahl">${this._num(t)}°</span>`}${this._edit ? this._nGriff(r.name) : ""}</article>`;
+    }
+    // --- Liste „Im ganzen Haus“. Steht ein Bereich schon selbst auf der Seite, braucht er keine Zeile.
+    _nHausliste() {
+      const da = this._nZeilenDa(), l = this._nReihe("s:zeilen", Object.keys(WANN)).filter((k) => da[k]), plan = this._hausplan || [[], []];
+      const doppelt = (k) => { const b = k === "listen" ? this._nListen().map((id) => `l-${id}`) : [k], sicht = (c) => b.some((x) => plan[c].includes(x) && !this._nWeg("s:haus", x)); return !this._nWichtigK(k) ? 0 : sicht(0) ? 2 : sicht(1) ? 1 : 0; };
+      const zl = (k, w) => { const [ic, f, t, s, kind, x] = da[k]; return `<button class="n-tr ${w ? "nurklein" : ""}" data-k="${k}" ${this._nPop(kind, x || "")}>${icon(ic, `s-c-${f}`)}<span class="n-x">${tr(t)}</span><small>${esc(s)}</small></button>`; };
+      let h;
+      if (this._edit) h = l.map((k) => { const [ic, f, t] = da[k], w = doppelt(k), weg = this._nWeg("s:zeilen", k); return `<div class="n-tr s-zl ${weg ? "weg0" : ""}" data-k="${k}" data-zug="zl">${icon(ic, `s-c-${f}`)}<span class="n-x">${tr(t)}${this._nWann(k) === "key" ? `<small>${tr("Nur wenn wichtig")}</small>` : w ? `<small>${tr("Eigener Bereich")}</small>` : ""}</span>${this._nAuge(`s:zeilen/${k}`, tr(t))}${this._nGriff(tr(t))}</div>`; }).join("");
+      else {
+        const offen = l.filter((k) => !this._nWeg("s:zeilen", k)), still = offen.filter((k) => !this._nWichtigK(k)), laut = offen.filter((k) => this._nWichtigK(k) && doppelt(k) !== 2);
+        h = laut.map((k) => zl(k, doppelt(k))).join("") + (still.length && !this._config.collect_quiet ? `<button class="n-tr" data-k="rest" ${this._nAt("s-rest")} aria-expanded="${!!this._rest}">${icon("check", "s-c-schalt")}<span class="n-x">${tr(laut.some((k) => !doppelt(k)) ? "Sonst alles ruhig" : "Alles in Ordnung")}</span><small>${this._rest ? tr("Weniger") : tr("{0} mehr", still.length)}</small></button>${this._rest ? still.map((k) => zl(k, 0)).join("") : ""}` : !laut.length ? `<div class="n-tr" data-k="gut">${icon("check", "s-c-schalt")}<span class="n-x">${tr("Alles in Ordnung")}</span></div>` : "");
+      }
+      return `${this._nH(tr("Im ganzen Haus"))}<section class="s-karte s-liste">${h}</section>`;
+    }
+    _nTermine() {
+      if (this._config.calendar_view === "month") return this._monthCard();
+      const v = this._events; if (!v?.items?.length) return `<section class="s-karte s-ter"><p>${tr(v?.bad ? "Die Termine sind gerade nicht erreichbar." : v?.items ? "Keine Termine in den nächsten 60 Tagen." : "Lädt …")}</p></section>`;
+      return `<button class="s-karte s-ter" ${this._nPop("events")} aria-label="${tr("Termine")}">${v.items.slice(0, 4).map((e, i) => `<span class="te" data-k="e${i}"><i>${esc(this._day(e.a))}</i><b>${esc(e.title)}</b><i>${esc(e.all ? "" : e.a < new Date() ? tr("läuft bis {0}", this._time(e.b)) : this._time(e.a))}</i></span>`).join("")}</button>`;
+    }
+    _nListe(id) {
+      const l = this._lists.get(id), now = Date.now(), da = (l?.items || []).filter((i) => i.status !== "completed" || now - (this._hakAt?.get(i.uid) || 0) < 1600), rest = da.length - 5;
+      return this._nH(this._name(id), this._nMehrKnopf(this._nPop("list", id), rest > 0 ? tr("{0} mehr", rest) : tr("Öffnen"))) + `<section class="s-karte s-liste s-li">${da.slice(0, 5).map((i) => `<button class="n-tr ${i.status === "completed" ? "fert" : ""}" data-k="${esc(i.uid)}" ${this._nAt("todo", id, i.uid)}><span class="hk">${icon("check")}</span><span class="n-x">${esc(i.summary)}${i.description ? `<small>${esc(i.description)}</small>` : ""}</span></button>`).join("") || `<div class="n-tr" data-k="leer"><span class="n-x">${tr(l?.bad ? "Die Liste ist gerade nicht erreichbar." : l?.items ? "Nichts offen" : "Lädt …")}</span></div>`}</section>`;
+    }
+    _nListenwahl() { return this._sheet("listen", ["Listen", "cart"], this._nGr(this._nListen().map((id) => this._nZeile(this._listLook(id)[0], this._name(id), "", { k: id, at: this._nPop("list", id), go: true, re: String((this._lists.get(id)?.items || []).filter((i) => i.status !== "completed").length) })).join(""))); }
+    // --- Autos und Roboter mit eigenem Bild
+    _nFoto(id) {
+      const v = this._nAlle(`foto:${id}`); if (!v) return "";
+      const k = `${id}|${v}`, da = this._fotos.get(k); if (da != null) return da;
+      this._fotos.set(k, "");
+      this._ws({ type: `frontend/get_${this._shared === false ? "user" : "system"}_data`, key: `raum-dashboard-bild-${id}` }).then((r) => { const b = r?.value?.[v.endsWith("r") ? "voll" : "frei"] || r?.value?.voll || ""; if (/^data:image\/(png|webp|jpeg);base64,/.test(b)) { this._fotos.set(k, b); this._schedule(); } }).catch(() => this._fotos.delete(k));
+      return "";
+    }
+    _nWagen(id) { const n = [...this._cars.keys()].indexOf(id), l = this._nAlle(`lack:${id}`) || Object.values(LACK)[[4, 1, 6, 5][Math.max(0, n) % 4]]; return S_WAGEN.replaceAll("§i", id.replace(/\W/g, "_")).replaceAll("§l", /^#[0-9a-f]{6}$/i.test(l) ? l : LACK.Blau); }
+    _nFBalken(p, lädt, f) { return p == null ? "" : `<div class="s-lade ${lädt ? "laedt" : ""}"><i style="width:${p}%;background:var(--s-${f || (p <= 15 ? "rot" : p < 30 ? "warn" : "schalt")})"></i></div>`; }
+    _nFz(id, p, lädt) { const auto = this._cars.has(id), foto = this._nFoto(id); return `<div class="s-fzb" data-k="bild">${foto ? `<img src="${foto}" alt="" draggable="false">` : auto ? this._nWagen(id) : S_ROB[domain(id) === "lawn_mower" ? "maeher" : "saug"]}</div>${this._nFBalken(p, lädt)}`; }
+    _nAuto(id) {
+      const c = this._cars.get(id), [main, p] = this._nAutoWert(c), lädt = this._carCharges(c), left = lädt && this._carLeft(c), zu = this._carLocked(c), waits = (x) => { const w = this._busy.get(x); return (w && w.at === this._s(x).last_changed) || ["locking", "unlocking", "opening"].includes(this._s(x).state); };
+      const text = [lädt ? (left ? tr("Lädt, noch {0}", left) : tr("Lädt")) : this._has(c.range) ? tr("{0} Reichweite", this._val(c.range, 0)) : "", zu === false ? tr("Nicht verriegelt") : ""].filter(Boolean).join(", ") || (zu ? tr("Verriegelt") : ""), b = (x, a, wort, akt) => `<button class="s-pille geht ${this._armed === x ? "frag" : akt ? "akt" : ""}" ${this._nAt("car", x, a)} ${waits(x) || !this._ok(x) ? "disabled" : ""}>${tr(waits(x) ? "Moment …" : this._armed === x ? "Nochmal tippen" : wort)}</button>`;
+      let k = ""; if (this._has(c.lock)) { const l = this._s(c.lock).state === "locked"; k += b(c.lock, l ? "unlock" : "lock", l ? "Entriegeln" : "Verriegeln"); }
+      if (this._has(c.climate)) { const on = this._s(c.climate).state !== "off"; if (Number(this._s(c.climate).attributes.supported_features) & (on ? 128 : 256)) k += b(c.climate, on ? "turn_off" : "turn_on", on ? "Klima aus" : "Klima an", on); }
+      return this._nFzk(id, c.name, main ? this._val(main, 0) : "", p, lädt, text, zu === false, this._nPop("car", id), k);
+    }
+    _nFzk(id, name, wert, p, lädt, text, warm, at, knoepfe) { return `<article class="s-karte s-fzk" data-k="${esc(id)}"><button class="s-auf0" ${at} aria-label="${esc(tr("{0} öffnen", name))}"></button>${this._nFz(id, p, lädt)}<div class="o"><b>${esc(name)}</b><span class="s-zahl">${esc(wert)}</span></div><small class="${warm ? "off" : ""}">${esc(text)}</small>${knoepfe && `<div class="s-kn2">${knoepfe}</div>`}</article>`; }
+    _nRobot(id, room) {
+      const armed = this._armed === id, p = this._nAkku(id), def = ROBOT[domain(id)], s = this._s(id), can = (k) => (Number(s.attributes.supported_features) & def[k][1]) > 0, runs = this._robotRuns(id), off = !this._ok(id), b = (k, wort, cls = "") => `<button class="s-pille geht ${cls}" data-k="${k === "home" ? k : "go"}" ${this._nAt("robot", id, k)} ${off ? "disabled" : ""}>${tr(wort)}</button>`;
+      const k = (runs ? (can("pause") ? b("pause", "Pause", "akt") : can("stop") ? b("stop", "Anhalten", "akt") : "") : can("start") ? b("start", armed ? "Nochmal tippen" : s.state === "paused" ? "Weiter" : "Starten", armed ? "frag" : "") : "") + (can("home") && !["docked", "returning"].includes(s.state) && !off ? b("home", "Zur Station") : "");
+      return this._nFzk(id, this._name(id, room), p == null ? "" : percent(p), p, s.state === "docked" && p != null && p < 100, this._robotText(id), s.state === "error", this._nPop("n-robot", id), k);
+    }
+    _nFuhrpark() {
+      const l = [...(this._config.hide_cars ? [] : this._sorted("cars", [...this._cars.keys()]).map((id) => this._nAuto(id))), ...this._index.all.flatMap((r) => r.robots).map((id) => this._nRobot(id))], a = !this._config.hide_cars && this._cars.size, b = this._index.all.some((r) => r.robots.length);
+      return l.length && this._nH(tr(a && b ? "Autos und Roboter" : a ? "Autos" : "Roboter")) + `<div class="s-fz">${l.join("")}</div>`;
+    }
+    _nAendern(id) { return this._mayEdit() ? `<button class="s-aend" data-k="aend" ${this._nPop("n-bild", id)}>${icon("palette")}${tr(this._cars.has(id) ? "Farbe oder Bild ändern" : "Bild ändern")}</button>` : ""; }
+    _nViewBild(id) {
+      const auto = this._cars.has(id), v = this._nAlle(`foto:${id}`) || "", lack = this._nAlle(`lack:${id}`) || "", name = auto ? this._cars.get(id).name : this._name(id), eigen = lack && !Object.values(LACK).includes(lack);
+      return this._sheet(`bild-${id}`, [name, "palette"], `<div data-k="b">${this._nFz(id, null)}</div>${this._nTeil(tr("Bild"), `<div class="s-wahlr"><button class="s-pille ${v ? "" : "hell"}" ${this._nAt("s-ohne", id)} aria-pressed="${!v}">${tr("Zeichnung")}</button><label class="s-pille ${v ? "hell" : ""}">${tr(this._fotoLauf ? "Moment …" : "Eigenes Bild")}<input type="file" accept="image/*" data-foto="${esc(id)}" hidden></label></div>`, "bi")}${v ? this._nGr(`<button class="n-tr" ${this._nAt("s-roh", id)} role="switch" aria-checked="${!v.endsWith("r")}" ${/^\d+[fr]g/.test(v) || /g/.test(v) ? "" : "disabled"}><span class="n-x"><span class="n-v">${tr("Hintergrund entfernen")}</span><span class="n-k">${esc(tr(/g/.test(v) ? "Von selbst freigestellt" : "Hier klappt das nicht. Stell das Motiv vorher am Handy frei."))}</span></span><span class="n-schalter"></span></button>`) : `<p class="n-p">${tr("Am besten ein Foto von der Seite vor einer ruhigen Fläche. Der Hintergrund wird dann von selbst entfernt.")}</p>${auto ? this._nTeil(tr("Farbe"), `<div class="s-lacke">${Object.entries(LACK).map(([n, f]) => `<button style="--c:${f}" ${this._nAt("s-lack", id, f)} aria-label="${tr(n)}" title="${tr(n)}" aria-pressed="${lack === f}"></button>`).join("")}<label class="s-eigf ${eigen ? "an" : ""}" style="--c:${eigen ? lack : "transparent"}" aria-label="${tr("Eigene Farbe")}">${eigen ? "" : icon("palette")}<input type="color" data-lackf="${esc(id)}" value="${lack || LACK.Blau}"></label></div>`, "fa") : ""}`}`);
+    }
+    async _nWahl(e) {
+      const el = e.target, d = el.dataset || {};
+      if (d.lackf) return this._nSetz(`lack:${d.lackf}`, e.target.value, false);
+      const id = d.foto, datei = e.target.files?.[0]; if (!id || !datei) return;
+      this._fotoLauf = true; this._render();
+      try {
+        const x = await sFrei(datei), v = `${Date.now()}${x.frei ? "g" : ""}f`;
+        await this._ws({ type: `frontend/set_${this._shared === false ? "user" : "system"}_data`, key: `raum-dashboard-bild-${id}`, value: x });
+        this._fotos.set(`${id}|${v}`, x.frei || x.voll); this._fotoLauf = false; this._nSetz(`foto:${id}`, v, false);
+      } catch { this._toast(tr("Das Bild konnte nicht gespeichert werden.")); }
+      this._fotoLauf = false; el.value = ""; this._render();
+    }
+    // --- Haushaltsgeräte und Pflanzen
+    _nGerBild(id) { const n = this._machines.get(id).name.toLowerCase(), p = this._nMach(id); return S_GB[/trock|dry|sèche|droger/.test(n) ? "trockner" : /spül|geschirr|dish|vaisselle|vaatwas/.test(n) ? "spuel" : /wasch|wash|lave|was(machine)?/.test(n) ? "wasch" : "sonst"](p === "run"); }
+    _nHaushalt(id) {
+      const m = this._machines.get(id), p = this._nMach(id), w = p === "run" || p === "pause" ? this._nWeit(id) : p === "done" ? 100 : 0;
+      return `<button class="s-karte s-hhk" data-k="${esc(id)}" ${this._nPop("n-mach", id)}>${this._nGerBild(id)}<span><b>${esc(m.name)}</b><small class="${p === "bad" ? "off" : ""}">${esc(p === "done" ? tr("fertig seit {0}", this._time(new Date(this._nFertigSeit(id)))) : this._nMachText(id))}</small>${this._nFBalken(w, p === "run", "roll")}</span></button>`;
+    }
+    _nTopfArt(p) { const n = p.name.toLowerCase(); return /basil|kräuter|minze|mint|petersil|herb|schnittlauch|rosmarin/.test(n) ? "basilikum" : /bogenhanf|sansev|aloe|yucca|drachen|dracaena|palme|gras/.test(n) ? "bogenhanf" : "monstera"; }
+    _nPflText(p) { const z = this._s(p.state)?.state, d = p.next_watering && this._has(p.next_watering) ? new Date(`${this._s(p.next_watering).state}T00:00:00`) : null; return z === "thirsty" ? tr("Braucht Wasser") : z === "check" ? tr("Sensor prüfen") : z === "learning" ? tr("Lernt noch") : d && !isNaN(d) ? tr("Gießen: {0}", this._day(d)) : tr("Alles gut"); }
+    _nFeucht(p) { return p.moisture && this._has(p.moisture) ? Math.round(Number(this._s(p.moisture).state)) : null; }
+    _nTopf(p) { const dry = this._s(p.state)?.state === "thirsty"; return `<button class="s-karte s-hhk" data-k="${esc(p.id)}" ${this._nPop("n-pflanze", p.id)}>${sTopf(this._nTopfArt(p), dry)}<span><b>${esc(p.name)}</b><small class="${dry ? "off" : ""}">${esc(this._nPflText(p))}</small>${this._nFBalken(this._nFeucht(p), false, dry ? "warn" : "roll")}</span></button>`; }
+    _nPflanzen() { return this._sheet("pflanzen", ["Pflanzen", "leaf"], `<div class="s-hh">${this._plants.map((p) => this._nTopf(p)).join("")}</div>`); }
+    _nViewPflanze(id) {
+      const p = this._plants.find((x) => x.id === id); if (!p) return this._sheet("pflanze", ["Pflanzen", "leaf"], "");
+      const f = this._nFeucht(p), dry = this._s(p.state)?.state === "thirsty", k = p.moisture ? this._curve(p.moisture) : "", raum = this._hass.areas[p.room]?.name, t = p.room && this._index.rooms.get(p.room), hum = t && t.humidity && this._ok(t.humidity) ? this._val(t.humidity, 0) : "";
+      return this._sheet(`pflanze-${id}`, [p.name, "leaf"], `<div class="s-pfk" data-k="k">${sTopf(this._nTopfArt(p), dry)}<div>${f == null ? "" : `<span class="s-zahl">${f}<small>${tr("% feucht")}</small></span>`}<p class="${dry ? "off" : ""}">${esc(this._nPflText(p))}</p>${raum ? `<small>${esc(raum)}</small>` : ""}</div></div>${p.watered ? `<button class="s-pille hell s-weit" data-k="gi" ${this._nAt("s-giess", p.watered)}>${icon(this._ran === p.watered ? "check" : "drop")}${tr("Gegossen")}</button>` : ""}${k ? this._nTeil(tr("Verlauf der Feuchte"), `<div class="s-karte s-verl">${k}</div>`, "v") : ""}${this._nTeil(tr("Standort"), this._nGr((t && this._temp(t) != null ? this._nWert("thermo", "Raumtemperatur", `${this._num(this._temp(t))}°`) : "") + this._nWert("drop", "Luftfeuchte", hum)), "o")}${this._nMehr(p.moisture || p.state)}`);
+    }
+    // --- Akkus und Hinweise
+    _nAkkus() {
+      const b = this._index.all.flatMap((r) => r.batteries).filter((id) => this._has(id)).sort((x, y) => Number(this._s(x).state) - Number(this._s(y).state));
+      return this._sheet("akku", ["Akkus", "battery"], b.length ? `<div class="s-stapel">${b.map((id) => { const p = Math.min(100, Math.max(0, Math.round(Number(this._s(id).state)))), c = `<em>${esc(this._name(id).replace(/\s*(Batterie|Battery level|Battery)$/i, ""))}</em><b>${percent(p)}</b>`; return `<button class="n-ls s-akku" data-k="${esc(id)}" ${this._nAt("info", id)} style="--v:${p}%;--m:var(--s-${p <= 15 ? "rot" : p < 40 ? "warn" : "schalt"})"><span>${c}</span><i aria-hidden="true">${c}</i></button>`; }).join("")}</div>` : `<p class="n-p">${tr("Kein Gerät meldet einen Akkustand.")}</p>`);
+    }
+    _nHinweise() {
+      const c = this._config, out = c.hide_offline ? [] : this._out, ups = c.hide_updates ? [] : this._ups, h = this._hist;
+      return this._sheet("hinweise", ["Hinweise", "warn"], (h.length ? this._nTeil(tr("Frühere Warnungen"), this._nGr(h.map((x, i) => this._nZeile("check", x.text, `${x.name}, ${tr("vorbei seit {0}", this._nSeit(x.t))}`, { k: `h${i}` })).join("")), "h", `<span class="n-k"></span><button class="s-pille" ${this._nAt("s-histweg")}>${tr("Leeren")}</button>`) : "") + (out.length ? this._nTeil(tr("Nicht erreichbar"), this._nGr(out.map((d) => this._nZeile("unplug", d.name, d.room || tr("Ohne Raum"), { k: d.id, at: this._nAt("info", d.first) })).join("")), "o") : "") + (ups.length ? this._nTeil(tr("Updates"), this._nGr(ups.map((id) => this._nZeile("update", this._upName(id), tr("Update verfügbar"), { k: id, at: this._nAt("info", id) })).join("")), "u") : "") || this._nGr(this._nZeile("check", tr("Keine Hinweise"), "")));
+    }
+    // --- Ein Zimmer als eigene Seite
+    _nOffen() { return null; }
+    _nSeite(r) {
+      const T = new Map(this._nTeile(r).map((x) => [x[0], x])), links = ["scenes", "lights", "covers", "gates", "cars", "robots", "machines", "cameras", "more"], alle = [...T.keys()], def = [alle.filter((k) => links.includes(k)), alle.filter((k) => !links.includes(k))];
+      if (!def[0].length) def[0] = def[1].splice(0, Math.ceil(def[1].length / 2));
+      const key = `cols:${r.id}:s`, plan = this._nPlan(key, def), bl = (k) => { const [, title, cls, h, extra] = T.get(k); return this._nBlock(key, k, title, `<div class="s-h">${this._nH(title)}${this._edit ? "" : extra}</div><div class="${cls}">${h}</div>`); };
+      const g = this._index.groups.find((x) => x.rooms.includes(r)), sub = [g && this._index.groups.length > 1 && g.name, this._temp(r) != null && `${this._num(this._temp(r))}${this._deg()}`, r.humidity && this._ok(r.humidity) && tr("{0} Feuchte", this._val(r.humidity, 0))].filter(Boolean).join(", ");
+      return `<div class="s-seite" data-k="r-${esc(r.id)}">${this._nStreifen()}${this._nKopf(esc((this._config.view === "room" && this._config.title) || r.name), r.lights, this._config.view === "house", sub)}${this._edit ? "" : this._nHin(r)}${this._nLeisteEd()}${alle.length ? `<div class="s-zwei ${plan[1].length ? "" : "ein"}" data-k="zwei"><div data-col="0" data-k="c0">${plan[0].map(bl).join("")}</div><div data-col="1" data-k="c1">${plan[1].map(bl).join("")}</div></div>` : `<p class="n-p">${tr("Diesem Raum sind noch keine Geräte zugeordnet. Sobald du in Home Assistant eins zuweist, erscheint es hier.")}</p>`}</div>`;
+    }
+    _nHin(r) {
+      const l = r.windows.filter((id) => this._on(id)); if (!l.length) return "";
+      const z = this._nZahlen().find(([k]) => k === "temp");
+      return `<section class="s-karte s-hin" role="status" data-k="hin">${this._nFBild(this._nFPaar(r.windows) ? r.windows : l)}<div><b>${esc(l.length > 1 ? tr("{0} Fenster/Türen offen", l.length) : tr("{0} ist offen", this._name(l[0], r)))}</b><small>${esc(tr("seit {0}", this._nSeit(this._s(l[0]).last_changed)) + (z ? `, ${tr("draußen sind es {0}", z[2])}` : ""))}</small></div></section>`;
+    }
+    // --- Fenster „Lichter“, „Rollläden“ und „Fenster und Türen“
+    _nBaum(kind) {
+      const all = this._nEtagen((r) => r[kind].length), flat = this._index.all.flatMap((r) => r[kind]), licht = kind === "lights";
+      const oben = licht ? `<div class="s-ganz" data-k="ganz">${this._nAusk("*", flat)}</div>` : `<div class="s-roll s-ganz" data-k="ganz"><span><b>${tr("Ganzes Haus")}</b><span>${esc(this._nRollText(flat))}</span></span><div class="s-pf">${this._nPfeile("covers", "*", tr("Ganzes Haus"))}</div></div>`;
+      return this._sheet(kind, BEREICH[kind], oben + all.map((g) => this._nTeil(g.name, licht ? `<div class="s-stapel">${g.rooms.map((r) => this._nRaumLicht(r, r.name).replace('data-k="alle"', `data-k="${esc(r.id)}"`)).join("")}</div>` : `<div class="n-gr">${g.rooms.flatMap((r) => r.covers.map((id) => this._nRollZeile(id, r.covers.length > 1 ? `${r.name}, ${this._name(id, r)}` : r.name))).join("")}</div>`, g.key)).join(""));
+    }
+    _nViewRaumteil(kind, id) {
+      const r = this._index.rooms.get(id) || this._index.all.find((x) => x.id === id); if (!r) return this._sheet("teil", ["", ""], "");
+      return this._sheet(`${kind}-${id}`, [r.name, "bulb"], kind === "lights" ? `<div class="s-stapel">${r.lights.map((x) => this._nLicht(x, r)).join("")}</div>` : `<div class="n-gr">${r.covers.map((x) => this._nRollZeile(x, this._name(x, r))).join("")}</div>`);
+    }
+    _nFenster() {
+      const l = this._index.all.flatMap((r) => r.windows.map((id) => [id, r])), open = l.filter(([id]) => this._on(id)), zu = l.filter(([id]) => !this._on(id));
+      return this._sheet("windows", ["Fenster und Türen", "window"], (open.length ? this._nTeil(tr("Offen"), this._nGr(open.map(([id, r]) => this._nFZeile(id, r, true)).join("")), "offen") : "") + (zu.length ? this._nTeil(tr("Geschlossen"), this._nGr(zu.map(([id, r]) => this._nFZeile(id, r, true)).join("")), "zu") : ""));
+    }
+    // --- Dieses Gerät
+    _nAnpassen() {
+      const house = this._config.view === "house", st = this._start(), go = (ic, a, at, re = "") => this._nZeile(ic, tr(a), "", { at, go: true, re });
+      return this._sheet("anpassen", ["Dieses Gerät", "tune"], this._nGr(`<button class="n-tr" data-k="bell" ${this._nAt("bell")} role="switch" aria-checked="${this._bellOn()}"><span class="n-x"><span class="n-v">${tr("Dashboard-Gerät")}</span><span class="n-k">${tr("Klingelfenster, Töne und die Uhr im Ruhezustand")}</span></span><span class="n-schalter"></span></button>` + (this._bellOn() && this._bells?.length ? go("bell", "Klingel testen", this._nAt("belltest")) : "") + (this._bellOn() && this._tonArt("warn") !== "off" ? go("warn", "Warnton testen", this._nAt("warntest")) : "") + (house ? go("home", "Start", this._nAt("startopen"), st.mode === "room" ? this._index.rooms.get(st.room)?.name || tr("Hausansicht") : tr(st.mode === "last" ? "Letzter Ort" : "Hausansicht")) : "") + this._nZeile("spark", tr("Effekte"), "", { at: this._nAt("effects"), re: tr({ eco: "Sparsam", full: "Voll" }[this._fx.mode] || (this._eco ? "Automatisch (sparsam)" : "Automatisch")) }))
+        + (house ? this._nTeil(tr("Als Aufgabe zeigen"), this._nWofuer() + this._nGr([["win", "Offene Fenster, Türen und Tore"], ["ger", "Geräte, die fertig sind oder Hilfe brauchen"], ["pfl", "Pflanzen, die Wasser brauchen"], ["tim", "Abgelaufene Timer"], ["akku", "Fast leere Akkus"]].filter(([k]) => k !== "pfl" || this._plants.length).map(([k, n]) => this._nFlip(`m:${k}`, tr(n))).join("")), "auf") : "") + `<p class="n-p">${tr("Stil, Hintergrund und was auf der Startseite steht, stellst du in den Karteneinstellungen von Home Assistant ein.")}</p>`);
+    }
+    // --- Warnungen: großes Fenster, danach Streifen, danach „Vorbei“
+    _nVorbei() {
+      if (!this._histDa) { this._histDa = true; try { this._hist = (JSON.parse(localStorage.getItem(ALARME)) || []).filter((x) => Date.now() - x.t < 6048e5); } catch { /* Speicher gesperrt */ } }
+      const jetzt = new Set(this._alarms.filter((id) => this._s(id) && this._alert(id)));
+      for (const id of jetzt) { if (!this._alarmAn.has(id)) this._alarmAn.set(id, Date.now()); this._vorbei = this._vorbei.filter((x) => x.id !== id); }
+      for (const id of [...this._alarmAn.keys()]) {
+        if (jetzt.has(id) || !this._s(id) || !this._ok(id) || this._s(id).state === "unknown") continue;
+        const x = { id, t: Date.now(), text: tr(this._danger(id)[0]), name: this._name(id) }, gesehen = SEEN.has(id);
+        this._alarmAn.delete(id); this._vorbei = [x, ...this._vorbei.filter((y) => y.id !== id)]; this._hist = [x, ...this._hist].slice(0, 10); this._almk = null;
+        try { localStorage.setItem(ALARME, JSON.stringify(this._hist)); } catch { /* Speicher gesperrt */ }
+        if (gesehen) setTimeout(() => { this._vorbei = this._vorbei.filter((y) => y !== x); this._schedule(); }, 10000);
+        this._schedule();
+      }
+    }
+    _nRang(id) { return domain(id) === "alarm_control_panel" ? 1 : this._s(id).attributes.device_class === "moisture" ? 2 : 0; }
+    _nStreifen() {
+      const l = (this._alarms || []).filter((id) => this._s(id) && this._alert(id) && !this._warn.includes(id)).sort((a, b) => this._nRang(a) - this._nRang(b));
+      return l.map((id) => `<button class="s-streif ${this._nRang(id) === 2 ? "blau" : ""}" data-k="s-${esc(id)}" ${this._nAt("s-zeig", id)}>${icon(this._danger(id)[1])}<span><b>${esc(tr(this._danger(id)[0]))}: ${esc(this._name(id))}</b><small>${tr("Der Melder schlägt noch an. Verschwindet von selbst, sobald er ruhig ist.")}</small></span></button>`).join("") + this._vorbei.map((x) => `<section class="s-streif gut" role="status" data-k="v-${esc(x.id)}">${icon("check")}<span><b>${tr("Vorbei: {0}", esc(x.text))}</b><small>${esc(tr("{0} ist seit {1} wieder ruhig. Steht noch unter Hinweise.", x.name, this._time(new Date(x.t))))}</small></span>${this._nRb(this._nAt("s-vorbei", x.id), "close", tr("Schließen"))}</section>`).join("");
+    }
+    _nWarn() {
+      const ids = [...this._warn].sort((a, b) => this._nRang(a) - this._nRang(b)), id = ids[0], rest = ids.slice(1), panel = domain(id) === "alarm_control_panel", dc = this._s(id).attributes.device_class, wasser = dc === "moisture", titel = esc(tr(this._danger(id)[0])), seit = tr("seit {0}", this._time(new Date(this._s(id).last_changed || Date.now())));
+      const text = { smoke: "Bring dich und andere zuerst in Sicherheit und ruf dann die Feuerwehr.", carbon_monoxide: "Das Gas ist giftig und nicht zu riechen. Geht sofort ins Freie und ruft dort die Feuerwehr.", gas: "Kein Licht schalten, keine Flamme. Geht ins Freie und ruft dort Hilfe.", moisture: "Dreh den Wasserhahn zu. Steht das Wasser hoch, geh nicht hinein, bevor der Strom aus ist." }[dc] || (panel ? "Die Alarmanlage hat ausgelöst." : "");
+      const mehr = rest.length ? `<div class="s-ausser">${rest.map((x) => `<div>${icon(this._danger(x)[1])}<span><b>${esc(tr(this._danger(x)[0]))}</b><small>${esc(this._name(x))}</small></span></div>`).join("")}</div>` : "", kams = this._nAlleKams().slice(0, 6), ok = `<button class="h1" ${this._nAt("warnok")} autofocus>${tr("Verstanden")}</button>`, cls = `s-alarm ${wasser ? "blau" : ""}`;
+      if (panel && this._almk && kams.length) return `<div class="${cls}" data-k="kam"><div class="ai weit"><div class="s-kopfk"><div class="s-puls still">${icon("shield")}</div><div><h1>${titel}</h1><small>${esc(this._name(id))}, ${esc(seit)}</small></div></div><div class="s-alk ${kams.includes(this._almk) ? "eine" : ""}">${kams.map((k) => this._nKa(k).replace(/data-a="popup" data-v="n-kamera" data-x="[^"]*"/, this._nAt("s-kam", k)).replace("n-ka cam0", `n-ka cam0 ${this._almk === k ? "gross" : ""}`)).join("")}</div><div class="s-at">${ok}<button ${this._nAt("s-kam", "")}>${icon("close")}${tr("Kameras schließen")}</button></div>${mehr}</div></div>`;
+      const hahn = wasser && Object.keys(this._hass.states).find((x) => x.startsWith("valve.") && this._ok(x) && !this._hass.entities[x]?.hidden && /haupt|main|princip|hoofd/i.test(`${x} ${this._name(x)}`) && /wasser|water|eau/i.test(`${x} ${this._name(x)}`)), hz = hahn && this._s(hahn).state, lampen = this._index.all.flatMap((r) => r.lights).length;
+      return `<div class="${cls}" data-k="a-${esc(id)}"><div class="ai"><div class="s-puls">${icon(panel ? "shield" : this._danger(id)[1])}</div><h1>${titel}</h1>${text ? `<p>${tr(text)}</p>` : ""}<p class="wann">${esc(this._name(id))}, ${esc(seit)}</p><div class="s-at">${ok}${hahn ? `<button class="${this._armed === hahn ? "frag" : ""}" ${this._nAt("s-hahn", hahn)} ${hz === "closed" ? "disabled" : ""}>${icon("drop")}${tr(hz === "closed" ? "Wasser ist abgestellt" : hz === "closing" ? "Moment …" : this._armed === hahn ? "Nochmal tippen" : "Hauptwasser abstellen")}</button>` : ""}${panel && kams.length ? `<button ${this._nAt("s-kam", "alle")}>${icon("camera")}${tr("Kameras ansehen")}</button>` : ""}${!wasser && dc !== "gas" && !panel && lampen ? `<button ${this._nAt("s-alleslicht")}>${icon("bulb")}${tr("Überall Licht an")}</button>` : ""}</div>${mehr}</div></div>`;
+    }
+    // --- Klicks dieses Stils
+    _nVorher(e) {
+      const b = e.target.closest?.("[data-a]"), innen = this._root.contains(e.target);
+      if (this._menue && !e.target.closest?.(".s-mm")) { this._menue = false; this._render(); return true; }
+      if (!this._edit || !innen) return false;
+      if (Date.now() - (this._movedAt || 0) < 300) return true;
+      if (b?.dataset.a === "s-auge") { const k = b.dataset.v, i = k.indexOf("/"); this._setShow(this._nWeg(k.slice(0, i), k.slice(i + 1)) ? "always" : "never", k, true); return true; }
+      return !["done", "reset"].includes(b?.dataset.a);
+    }
+    _nNeuKlick(a, v, x) {
+      if (this._menue && a !== "s-menue") this._menue = false;
+      switch (a) {
+        case "s-menue": this._menue = !this._menue; this._render(); return true;
+        case "s-rest": this._rest = !this._rest; this._render(); return true;
+        case "s-ok": this._nErledigt(v); return true;
+        case "s-undo": clearTimeout(this._fert.get(v)); this._fert.delete(v); this._render(); return true;
+        case "s-giess": this._call("button", "press", { entity_id: v }); this._ran = v; this._render(); setTimeout(() => { if (this._ran === v) this._ran = null; this._schedule(); }, 2500); return true;
+        case "s-auge": { const i = v.indexOf("/"); this._setShow(this._nWeg(v.slice(0, i), v.slice(i + 1)) ? "always" : "never", v, true); return true; }
+        case "s-hoch": { const l = [...this._nReihe("s:werte", this._nZahlen().map(([k]) => k))], i = l.indexOf(v), j = i + Number(x); if (l[j]) { [l[i], l[j]] = [l[j], l[i]]; this._saveLayout({ ...this._layout, "s:werte": mergeOrder(this._layout["s:werte"] || [], l) }); } return true; }
+        case "s-lack": this._nSetz(`lack:${v}`, x, false); return true;
+        case "s-ohne": this._nSetz(`foto:${v}`, "", false); return true;
+        case "s-roh": { const k = this._nAlle(`foto:${v}`) || ""; this._nSetz(`foto:${v}`, k.slice(0, -1) + (k.endsWith("r") ? "f" : "r"), false); return true; }
+        case "s-vorbei": this._vorbei = this._vorbei.filter((y) => y.id !== v); this._render(); return true;
+        case "s-histweg": this._hist = []; try { localStorage.removeItem(ALARME); } catch { /* Speicher gesperrt */ } this._render(); return true;
+        case "s-zeig": SEEN.delete(v); this._warn = [v]; this._render(); return true;
+        case "s-kam": this._almk = !v ? null : this._almk === v ? "alle" : v; this._render(); return true;
+        case "s-alleslicht": { const l = this._index.all.flatMap((r) => r.lights).filter((id) => this._ok(id)); this._expect(l, true, 255); this._call("light", "turn_on", { entity_id: l, brightness_pct: 100 }); this._render(); return true; }
+        case "s-hahn": if (this._confirmed(v)) this._call("valve", "close_valve", { entity_id: v }); return true;
+        case "todo": (this._hakAt ??= new Map()).set(x, Date.now()); setTimeout(() => this._schedule(), 1650); return false;
         default: return false;
       }
+    }
+    _nZu() {
+      this._popup = null; this._probe0 = null; if (this._sound === "probe") this._hush();
+      if (!this._dlg.open) return this._render();
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches) { this._dlg.close(); return this._render(); }
+      this._dlg.classList.add("n-zu"); clearTimeout(this._zuT); this._zuT = setTimeout(() => { this._dlg.classList.remove("n-zu"); if (!this._popup) this._dlg.close(); this._schedule(); }, 170);
+    }
+    _nPlatz() { this._spaeter = this._popup ? { popup: this._popup, t: Date.now(), da: false } : null; }
+    _nWeiter(lock) {
+      const s = this._spaeter; if (!s) return; if (lock) { s.da = true; return; } if (!s.da) return;
+      this._spaeter = null; if (this._popup || !this.isConnected || Date.now() - s.t > 6e5 || s.popup?.kind === "n-kamera") return;
+      this._popup = s.popup; this._render();
+    }
+    // --- Anordnen: Ein Abbild folgt dem Finger, die anderen rücken weich nach.
+    _nWeich(typ, tun) {
+      const l = () => [...this._root.querySelectorAll(`[data-zug="${typ}"]`)], alt = new Map(l().map((e) => [e, e.getBoundingClientRect()])); tun();
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) for (const e of l()) { const a = alt.get(e), b = e.getBoundingClientRect(); if (a && (Math.abs(a.x - b.x) > 1 || Math.abs(a.y - b.y) > 1)) e.animate([{ transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, { transform: "none" }], { duration: 200, easing: "cubic-bezier(.2,.8,.3,1)" }); }
+    }
+    _nMerke(el) {
+      const typ = el.dataset.zug, ks = (n, s) => [...n.querySelectorAll(s)].map((x) => x.dataset.k), set = (key, now) => this._saveLayout({ ...this._layout, [key]: mergeOrder(this._layout[key] || [], now) });
+      if (typ === "bl") { const [a, b] = this._root.querySelectorAll("[data-col]"); return set(this._inRoom ? `cols:${this._nHier().id}:s` : "s:haus", [...ks(a, ":scope>[data-zug=bl]"), "|", ...ks(b, ":scope>[data-zug=bl]")]); }
+      if (typ === "zl") return set("s:zeilen", ks(el.parentElement, "[data-zug=zl]"));
+      const f = el.closest("[data-etage]"); set(`rooms:${f.dataset.etage}`, ks(f, "[data-zug]"));
+    }
+    _nZieh(e) {
+      const h = e.target.closest?.(".s-griff"), el = h?.closest("[data-zug]"); if (!el || e.button || this._drag) return;
+      e.preventDefault();
+      const typ = el.dataset.zug, q = el.getBoundingClientRect(), dx = e.clientX - q.x, dy = Math.min(e.clientY - q.y, 60), von = [el.parentElement, el.nextSibling]; let x = e.clientX, y = e.clientY, da = true, zuletzt = 0;
+      const g = document.createElement("div"); g.className = "wrap neu edit s-geist"; g.style.cssText = `width:${q.width}px;transform:translate(${q.x}px,${y - dy}px)`; g.append(el.cloneNode(true)); this.shadowRoot.append(g);
+      this._drag = true; el.classList.add("zieht"); try { h.setPointerCapture(e.pointerId); } catch { /* egal */ }
+      const setz = () => {
+        if (typ === "bl" || typ === "zl") {
+          let ziel = el.parentElement;
+          if (typ === "bl") { const [a, b] = this._root.querySelectorAll("[data-col]"), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); ziel = rb.x > ra.right - 5 ? (x > rb.x - 14 ? b : a) : y > rb.y ? b : a; }
+          const l = [...ziel.querySelectorAll(`:scope>[data-zug="${typ}"]`)].filter((z) => z !== el), vor = l.find((z) => { const r = z.getBoundingClientRect(); return r.y + r.height / 2 >= y; }) || null, soll = vor || null;
+          if (el.parentElement === ziel && (soll ? el.nextElementSibling === soll : !el.nextElementSibling)) return false;
+          this._nWeich(typ, () => ziel.insertBefore(el, soll)); return true;
+        }
+        const t = [...el.parentElement.children].find((z) => { if (z === el) return false; const r = z.getBoundingClientRect(); return x >= r.x && x <= r.right && y >= r.y && y <= r.bottom; }); if (!t) return false;
+        const l = [...el.parentElement.children]; this._nWeich(typ, () => t[l.indexOf(t) > l.indexOf(el) ? "after" : "before"](el)); return true;
+      };
+      const lauf = () => { if (!da) return; g.style.transform = `translate(${x - dx}px,${y - dy}px) scale(1.02)`; if (y < 80) window.scrollBy(0, -11); else if (y > innerHeight - 70) window.scrollBy(0, 11); if (performance.now() - zuletzt > 230 && setz()) zuletzt = performance.now(); requestAnimationFrame(lauf); };
+      const move = (m) => { if (m.pointerId === e.pointerId) { x = m.clientX; y = m.clientY; } }, ende = (ok) => {
+        if (!da) return; da = false; this._stopMove = null; if (ok) setz(); else von[0].insertBefore(el, von[1]);
+        window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", weg);
+        el.classList.remove("zieht"); const n = el.getBoundingClientRect(); g.animate([{}, { transform: `translate(${n.x}px,${n.y}px)`, opacity: 0.4 }], { duration: 180, easing: "ease-out" }); setTimeout(() => g.remove(), 170);
+        this._drag = false; this._movedAt = Date.now(); if (ok && (el.parentElement !== von[0] || el.nextSibling !== von[1])) this._nMerke(el); else this._schedule();
+      }, up = (m) => { if (m.pointerId === e.pointerId) { x = m.clientX; y = m.clientY; ende(true); } }, weg = (m) => { if (m.pointerId === e.pointerId) ende(false); };
+      this._stopMove = () => ende(false);
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", weg); requestAnimationFrame(lauf);
+    }
+    _nSchub(griff, dir, key) {
+      const el = griff.closest("[data-zug]"); if (!el) return; const typ = el.dataset.zug, k = el.dataset.k, sib = dir < 0 ? el.previousElementSibling : el.nextElementSibling;
+      if (typ === "bl" && /Left|Right/.test(key)) { const [a, b] = this._root.querySelectorAll("[data-col]"), ziel = key === "ArrowRight" ? b : a; if (el.parentElement === ziel) return; ziel.append(el); } else if (sib?.dataset.zug === typ) sib[dir < 0 ? "before" : "after"](el); else return;
+      this._nMerke(el); [...this._root.querySelectorAll(`[data-zug="${typ}"]`)].find((z) => z.dataset.k === k)?.querySelector(".s-griff")?.focus();
     }
   }
 
