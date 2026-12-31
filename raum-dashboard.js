@@ -1,4 +1,4 @@
-/* Nordlicht für Home Assistant – Version 1.3.0-beta.7
+/* Nordlicht für Home Assistant – Version 1.3.0-beta.8
  * Eine Karte, zwei Ansichten: ein Raum oder das ganze Haus.
  * Geräte werden nie fest eingetragen. Die Karte liest die Bereiche live aus
  * hass.entities / hass.devices / hass.areas und sortiert nach Gerätetyp.
@@ -3277,10 +3277,10 @@ dialog.idle{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:non
 .idle:is(.dim,.red){background:#000}.idle.dim .clock{opacity:.4}.idle.red .clock :is(time,p,b,span,li,.i){color:#a62418}.idle.red .clock{opacity:.75}.idle:is(.dim,.red)[open]~.tips{opacity:.35}
 .note2{flex:1 1 100%;font-size:14px}
 @container(min-width:561px){.head .acts:has(.note2){margin-left:auto;flex-direction:row-reverse}.head .acts [data-k=done]{order:-1}.head .note2{flex:none;width:0;min-width:100%;text-align:right}}
-@media(min-width:900px){.tips.tips{margin:0 22px 0 auto}}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.tips.tips{margin:0 22px 0 auto}}
 .sheet .pair:empty{display:none}@media(max-width:600px){.sheet .airs{grid-template-columns:repeat(2,minmax(0,1fr))}}.sheet .pair:not(:empty)+.airs{margin-top:10px}.sheet>.sub+.pair{margin-top:14px}
 /* Pop-ups auf Dashboard-Geräten: unten am Rand, ohne den Rest zu sperren */
-.tips{position:fixed;z-index:8;inset:auto 0 max(18px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(560px,calc(100vw - 28px));overflow:visible;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
+.tips{position:fixed;z-index:8;top:auto;left:0;right:0;bottom:18px;bottom:max(18px,env(safe-area-inset-bottom));height:auto;margin:0 auto;width:min(560px,calc(100vw - 28px));overflow:visible;padding:0;border:0;background:none;color:inherit;display:grid;gap:10px}.tips:empty{display:none}
 .tip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#25262c;box-shadow:0 8px 24px rgba(0,0,0,.4)}.tip>.i{width:32px;height:32px}.tip>div:not(.acts){flex:1 1 200px;min-width:0;display:grid}.tip b{font-size:18px}.tip span{font-size:14px;color:#d6d6dc}.tip .acts{margin:0;flex:0 0 auto}.tip .act{flex:0 0 auto;padding:0 18px}
 /* Warnung: wie die Klingel, aber rot */
 .ring.alarm{width:min(640px,calc(100vw - 32px));border:3px solid var(--c-red);background:#3a1218}.alarm .rb{background:#b3263a}.alarm .rb::after{border-color:var(--c-red)}.alarm .rh p{color:#ffe3e3}.wl{display:grid;gap:10px;overflow:auto}
@@ -3756,10 +3756,16 @@ dialog.neu .s-ganz.s-roll{padding:0 10px 4px 20px}dialog.neu:not(.ring,.n-voll) 
 .s-tz .s-to{width:calc(34px + var(--n)*6px);height:40px;margin-left:-6px}
 
 .n-md{display:grid;gap:12px}.s-seite [data-col] .n-md>*,.s-seite [data-col] .n-md>*+*{margin:0}
-.n-av{position:relative}.n-av.da{outline:2.5px solid var(--s-schalt);outline-offset:-2.5px}.n-av.fragl::after{content:"?";position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:var(--s-warn);color:var(--s-dunkel);font:700 12px/17px system-ui;text-align:center}
+.n-av{position:relative}.n-av.da{outline:2.5px solid var(--s-schalt);outline-offset:-2.5px}.n-av.fragl{outline:2.5px dashed var(--s-warn);outline-offset:-2.5px}
 .s-fzk>.s-lade:first-of-type{flex:none}.n-mu{position:relative;z-index:1;flex:none;width:44px;height:44px;margin:-1px -8px -1px -12px;display:grid;place-items:center;border-radius:50%}
 .n-gr.n-mz .n-co{border-radius:22px}.s-fbt{min-height:44px}
 @container(max-width:560px){.s-seite .s-klein,[data-col="1"] .s-klein{grid-template-columns:minmax(0,1fr)}.s-fzk .o{padding:0 1px;gap:4px}.s-fzk .o b{font-size:14px;overflow:hidden;text-overflow:ellipsis;hyphens:auto}.s-fzk .s-zahl.s-zahl{font-size:17px}.s-fzk>small{padding:0 1px}}
+/* Abstände auf Tablets */
+.s-gross{grid-template-columns:repeat(auto-fit,minmax(min(100%,308px),1fr))}@container(min-width:660px) and (max-width:760px){.s-gross{grid-template-columns:repeat(2,minmax(0,1fr))}}@container(max-width:659px){.s-gross{grid-template-columns:minmax(0,1fr)}}@container(min-width:1100px){[data-col="1"] .s-gross{grid-template-columns:minmax(0,1fr)}}
+.s-raum h3.lang{font-size:15px;letter-spacing:-.025em}.s-raum .s-roll{gap:8px}.s-raum .s-roll>span{white-space:nowrap}.s-raum .s-roll:has(.run)>span{white-space:normal}
+.s-nk small:empty{display:none}.s-li>[data-k=leer]{padding-inline:24px}.s-ter .te{grid-template-columns:86px minmax(0,1fr) auto}.s-ter .te>i{white-space:nowrap}
+/* Echte Stellung, solange der Rollladen zum Ziel fährt */
+.n-ist{position:absolute;top:7px;bottom:7px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 1.5px #0007;pointer-events:none;transition:left .6s linear}.n-vr .n-ist{z-index:-1}
 /* ================= Stil „Bunt“ ================= */
 /* Ein Maß: Kasten 16, Rand 4, innen 12. Fenster 20, Rand 8, innen 12. */
 .neu.bunt.bunt.bunt.bunt.bunt{--f1:color-mix(in srgb,var(--grund,#0c0c0c) 92%,#fff);--f2:color-mix(in srgb,var(--grund,#0c0c0c) 86%,#fff);--k:#0c0c0c;--ink:#fff;--ink2:#d2d2d2;--soft:#d2d2d2;--licht:255,217,0;--glut:255,138,61;--gut:31,196,107;--s1:var(--f2);--rand:0 0 #0000;--kante:0 0 #0000;--glas:var(--f1);--dicht:color-mix(in srgb,var(--grund,#0c0c0c) 96%,#fff);--s-rot:#ff5b4a;--s-licht:#ffd900;--s-roll:#54c4ff;--s-schalt:#1fc46b;--s-klima:#ff8a3d;--s-warn:#ff9a4d;--s-musik:#ff8fc7;--s-dunkel:#0c0c0c;--s-karte:var(--f1);--s-linie:#0000;--c-amber:#ffd900;--c-green:#1fc46b;--c-red:#ff5b4a;--c-orange:#ff9a4d;--c-blue:#54c4ff;--tile:var(--f2);--dim:var(--f2);--card:var(--f2);--rm:var(--f2);--s-schrift:"Segoe UI Black",system-ui,-apple-system,Roboto,sans-serif;font-weight:500}
@@ -3864,14 +3870,14 @@ dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr.n-mz.n-mz.n-mz{background:var(--s-m
 .bunt.bunt.bunt.bunt.bunt .s-seite{animation:b-rein .4s cubic-bezier(.2,.8,.2,1)}@keyframes b-rein{from{transform:translateY(16px);opacity:0}}.edit.bunt.bunt.bunt.bunt.bunt .s-seite{animation:none}
 .bg.calm+.bunt .b-mu *{animation-play-state:paused}.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *::before,.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *::after,.ruhe.bunt.bunt.bunt.bunt.bunt:not(.alarm) *{animation:none!important}
 @container(max-width:1099px){.bunt.bunt.bunt.bunt.bunt .s-seite .s-haupt>aside>.s-bl:first-child>h2{margin-top:26px}}
-@container(max-width:760px){.bunt.bunt.bunt.bunt.bunt .s-gross:has(>:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}.bunt.bunt.bunt.bunt.bunt .s-kopf{gap:10px}.bunt.bunt.bunt.bunt.bunt .s-kopf h1{font-size:34px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal){display:flex;flex-wrap:wrap;gap:8px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal)>:first-child{flex:1 1 calc(100% - 60px);min-width:0;margin-bottom:6px}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-leute{order:2}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-ausk{order:3;flex:1 1 160px;width:auto;padding:0 12px;height:44px;margin:0}.bunt.bunt.bunt.bunt.bunt .n-av{width:44px;height:44px}.bunt.bunt.bunt.bunt.bunt .n-th{padding-bottom:16px}.bunt.bunt.bunt.bunt.bunt .b-hero .b-i{min-height:170px}.bunt.bunt.bunt.bunt.bunt .s-werte{grid-template-columns:repeat(3,1fr);gap:4px}.bunt.bunt.bunt.bunt.bunt .s-gross,.bunt.bunt.bunt.bunt.bunt .s-klein{gap:12px}.bunt.bunt.bunt.bunt.bunt .s-nk{padding:4px 10px 4px 4px}.bunt.bunt.bunt.bunt.bunt .s-nk .s-zahl{font-size:17px}.bunt.bunt.bunt.bunt.bunt .s-fgr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pf .n-rb,.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .s-pf .n-rb{border-radius:8px}.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .z>div:first-child{padding-left:6px}.bunt.bunt.bunt.bunt.bunt .s-fz{gap:8px}.bunt.bunt.bunt.bunt.bunt .s-fzb{height:88px}.bunt.bunt.bunt.bunt.bunt .b-schmal.s-kopf{flex-wrap:nowrap}}
+@container(max-width:760px){.bunt.bunt.bunt.bunt.bunt .s-kopf{gap:10px}.bunt.bunt.bunt.bunt.bunt .s-kopf h1{font-size:34px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal){display:flex;flex-wrap:wrap;gap:8px}.bunt.bunt.bunt.bunt.bunt .s-kopf:not(.b-schmal)>:first-child{flex:1 1 calc(100% - 60px);min-width:0;margin-bottom:6px}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-leute{order:2}.bunt.bunt.bunt.bunt.bunt .s-kopf .s-ausk{order:3;flex:1 1 160px;width:auto;padding:0 12px;height:44px;margin:0}.bunt.bunt.bunt.bunt.bunt .n-av{width:44px;height:44px}.bunt.bunt.bunt.bunt.bunt .n-th{padding-bottom:16px}.bunt.bunt.bunt.bunt.bunt .b-hero .b-i{min-height:170px}.bunt.bunt.bunt.bunt.bunt .s-werte{grid-template-columns:repeat(3,1fr);gap:4px}.bunt.bunt.bunt.bunt.bunt .s-gross,.bunt.bunt.bunt.bunt.bunt .s-klein{gap:12px}.bunt.bunt.bunt.bunt.bunt .s-nk{padding:4px 10px 4px 4px}.bunt.bunt.bunt.bunt.bunt .s-nk .s-zahl{font-size:17px}.bunt.bunt.bunt.bunt.bunt .s-fgr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px}.bunt.bunt.bunt.bunt.bunt .s-fk .s-pf .n-rb,.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .s-pf .n-rb{border-radius:8px}.bunt.bunt.bunt.bunt.bunt .s-fk:not(.eins) .z>div:first-child{padding-left:6px}.bunt.bunt.bunt.bunt.bunt .s-fz{gap:8px}.bunt.bunt.bunt.bunt.bunt .s-fzb{height:88px}.bunt.bunt.bunt.bunt.bunt .b-schmal.s-kopf{flex-wrap:nowrap}}
 @media(max-width:600px){dialog.bunt.bunt.bunt.bunt.bunt:not(.idle,.ring,.n-voll,.alarm){border-radius:20px 20px 0 0!important}dialog.bunt.bunt.bunt.bunt.bunt:not(.ring,.n-voll) .sheet{padding:0 8px calc(14px + env(safe-area-inset-bottom))}}
 
 /* Tasten mit fühlbarer Kante: Sie sitzen etwas höher und geben beim Drücken nach. */
 .bunt.bunt.bunt.bunt.bunt :is(.s-pw,.s-ausk,.s-pf .n-rb,.n-bt,.s-pille:not(.s-tun *),.s-szenen button,.n-szn button,.n-mt .n-rb,.n-th .st .n-rb,.s-kopf .n-rb){box-shadow:inset 0 -3px 0 #0000002e,inset 0 1px 0 #ffffff2e;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,background-color .25s}.bunt.bunt.bunt.bunt.bunt :is(.s-pw,.s-pf .n-rb:not(.run),.n-mt .n-rb,.n-th .st .n-rb){box-shadow:inset 0 -3px 0 #ffffff1c,inset 0 1px 0 #ffffff1c}.bunt.bunt.bunt.bunt.bunt :is(.s-pw,.s-ausk,.s-pf .n-rb,.n-bt,.s-pille:not(.s-tun *),.s-szenen button,.n-szn button,.n-mt .n-rb,.n-th .st .n-rb,.s-kopf .n-rb):active{transform:translateY(2px) scale(.97);box-shadow:inset 0 0 0 #0000,inset 0 2px 3px #0005}
 .bunt.bunt.bunt.bunt.bunt :is(.n-tr[role=switch],.n-al,.n-ls:not(.drag)){transition:transform .2s cubic-bezier(.3,1.6,.5,1)}.bunt.bunt.bunt.bunt.bunt :is(.n-tr[role=switch],.n-al):active{transform:scale(.985)}
 .an .s-pw::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px var(--k);opacity:0;animation:b-ring .6s ease-out}@keyframes b-ring{from{opacity:.55}to{opacity:0;transform:scale(1.5)}}
-.bunt.bunt.bunt.bunt.bunt .n-md{gap:12px}.bunt.bunt.bunt.bunt.bunt .n-av.da{outline-color:var(--s-schalt)}.bunt.bunt.bunt.bunt.bunt .n-av.fragl::after{border-radius:5px 0 0 0}
+.bunt.bunt.bunt.bunt.bunt .n-md{gap:12px}.bunt.bunt.bunt.bunt.bunt .n-av.da{outline-color:var(--s-schalt)}
 /* Bilder und Farbe wählen */
 .b-aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px;padding:0 0 12px}.bunt.bunt.bunt.bunt.bunt .b-aw button{background:var(--f1);padding:4px 4px 9px;border-radius:16px;font-size:14px;font-weight:600;text-align:center;display:block;color:var(--ink)}.b-aw .b-mu{display:block;height:auto;aspect-ratio:1;margin-bottom:7px}.bunt.bunt.bunt.bunt.bunt .b-aw [aria-pressed=true]{background:#fff;color:var(--k)}
 .b-fw{display:flex;flex-wrap:wrap;gap:4px;padding:0 0 4px}.bunt.bunt.bunt.bunt.bunt .b-fw button{width:48px;height:48px;background:var(--c);border-radius:12px}.bunt.bunt.bunt.bunt.bunt .b-fw .auto{width:auto;padding:0 16px;background:var(--f2);font-weight:700}.bunt.bunt.bunt.bunt.bunt .b-fw [aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--k),0 0 0 3px #fff;margin:0 3px}.bunt.bunt.bunt.bunt.bunt .b-fw .auto[aria-pressed=true]{background:#fff;color:var(--k);box-shadow:none;margin:0}
@@ -3889,6 +3895,7 @@ dialog.bunt.bunt.bunt.bunt.bunt .sheet .n-gr.n-mz.n-mz.n-mz{background:var(--s-m
 .bunt.bunt.bunt.bunt.bunt .s-roll>span{min-width:0}
 .bunt.bunt.bunt.bunt.bunt .n-ls.feder::after{transition:transform .15s!important}.bunt.bunt.bunt.bunt.bunt .s-raum .s-roll .b-pz{flex-direction:column;gap:0}.bunt.bunt.bunt.bunt.bunt .s-raum .s-roll .b-pz>small{line-height:1.2}.bunt.bunt.bunt.bunt.bunt .s-raum{min-width:0}
 .bunt.bunt.bunt.bunt.bunt .n-rb.run{background:var(--s-licht);color:var(--k)}.bunt.bunt.bunt.bunt.bunt .n-rb.run .i{fill:currentColor}
+@container(min-width:660px) and (max-width:760px){.bunt.bunt.bunt.bunt.bunt .s-gross.s-gross.s-gross.s-gross{grid-template-columns:repeat(2,minmax(0,1fr))}}@container(max-width:659px){.bunt.bunt.bunt.bunt.bunt .s-gross.s-gross.s-gross.s-gross{grid-template-columns:minmax(0,1fr)}}.bunt.bunt.bunt.bunt.bunt .s-li>[data-k=leer]{padding-inline:14px}.bunt.bunt.bunt.bunt.bunt .s-raum .s-roll{gap:12px}
 /* Aufgaben im Stil „Klassisch“ */
 .k-tun{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.k-tun>.pill{padding:8px 9px 8px 0;gap:8px}.k-tun>.pill:not(:has(.k-t)){padding-left:18px}.k-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:46px;padding-left:18px;text-align:left}.k-t>.s-to{flex:none;width:auto;height:34px;margin:0 -3px}.k-tun .act{flex:none;min-height:46px;padding:0 17px;background:rgba(0,0,0,.3);border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.k-tun .x{flex:1}
 /* Auto im Stil „Klassisch“ und die gemeinsamen Fenster dort */
@@ -3944,7 +3951,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
       this._room = null; this._popup = null; this._armed = null; this._imps = new Map(); this._must = null; this._begun = false;
       this._pending = new Map(); this._want = new Map(); this._runs = new Map(); this._before = new Map(); this._tap = null;
       this._levels = new Map(); this._turningOn = new Set(); this._snaps = null;
-      this._edit = false; this._layout = this._cachedLayout(); this._shared = null; this._own = this._nOwn(); this._faehrt = new Map(); this._plants = [];
+      this._edit = false; this._layout = this._cachedLayout(); this._shared = null; this._own = this._nOwn(); this._faehrt = new Map(); this._ziele = new Map(); this._plants = [];
       this._camAt = Date.now(); this._camBad = new Set(); this._busy = new Map(); this._ran = null;
       this._fx = this._loadFx(); this._probe = null; this._applyFx();
       this._onScroll = () => this._scrollProbe();
@@ -4497,14 +4504,33 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     }
     _now() { return this._time(new Date()); }
     _upName(id) { const a = this._s(id).attributes; return a.title || this._name(id); }
+    // Haken zeigen, dann gleitet die Nachricht hinaus und die übrigen rücken weich nach.
+    _tipHaken(b, fn) {
+      if (this._still()) return fn(); if (b.classList.contains("ok")) return;
+      const { width, height } = b.getBoundingClientRect(); Object.assign(b.style, { boxSizing: "border-box", width: `${width}px`, height: `${height}px`, minHeight: 0, padding: 0, display: "grid", placeItems: "center" }); b.classList.add("ok"); b.innerHTML = icon("check"); setTimeout(fn, 380);
+    }
     _tipPut() {
+      const box = this._tipBox, ruhig = this._still() || !box.getClientRects().length || document.hidden;
+      for (const g of box.querySelectorAll("[data-geist]")) g.remove();
+      const alt = ruhig ? [] : [...box.children].map((x) => [x, x.getBoundingClientRect(), x.dataset.k]); this._tipMal();
+      const neu = new Map([...box.children].map((x) => [x.dataset.k, x])), weg = alt.filter(([, , k]) => !neu.has(k));
+      for (const [, r, k] of alt) if (neu.has(k)) { const x = neu.get(k); x.style.animation = "none"; const dy = r.top - x.getBoundingClientRect().top; if (Math.abs(dy) > 1) x.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 480, delay: weg.length ? 140 : 0, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }); }
+      for (const [g, r] of weg) {
+        g.dataset.geist = "1"; g.removeAttribute("data-k"); g.inert = true; g.setAttribute("aria-hidden", "true");
+        Object.assign(g.style, { position: "absolute", boxSizing: "border-box", margin: 0, animation: "none", width: `${r.width}px`, height: `${r.height}px`, left: 0, top: 0 }); box.append(g);
+        const q = g.getBoundingClientRect(); g.style.left = `${r.left - q.left}px`; g.style.top = `${r.top - q.top}px`;
+        g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(34px)" }], { duration: 260, easing: "ease-in", fill: "forwards" }); setTimeout(() => { g.remove(); if (!this._tips.size) this._tipMal(); }, 270);
+      }
+    }
+    _tipMal() {
       this._tipBox.classList.toggle("neu", this._neu()); this._tipBox.classList.toggle("bunt", this._bunt());
       const el = this._tipBox;
       morph(el, Object.assign(document.createElement("template"), { innerHTML: [...this._tips].slice(-3).map(([k, t]) => `<div class="tip" data-k="${esc(k)}">${icon(t.ic, t.tone)}<div><b>${esc(t.title)}</b><span>${esc(t.text)}</span></div><div class="acts">${t.go ? `<button class="act" data-k="go" data-a="tipgo" data-v="${esc(k)}">${tr("Ansehen")}</button>` : ""}<button class="act blue" data-k="ok" data-a="tipok" data-v="${esc(k)}">${tr("Verstanden")}</button></div></div>`).join("") }).content);
       if (!el.showPopover) return;
       const open = el.matches(":popover-open");
-      if (this._tips.size && this.isConnected ? !open : false) el.showPopover(); else if (!this._tips.size && open) el.hidePopover();
+      if (this._tips.size && this.isConnected ? !open : false) el.showPopover(); else if (!this._tips.size && open) this._tipZu();
     }
+    _tipZu() { setTimeout(() => { const el = this._tipBox; if (!this._tips.size && el.matches(":popover-open")) el.hidePopover(); }, this.isConnected && !this._still() ? 280 : 0); }
     _tipOk(k) {
       if (k === "offline") this._mark("offline", [...(this._seen.offline || []), ...this._out.map((d) => d.id)]);
       if (k === "updates") this._mark("updates", [...(this._seen.updates || []), ...this._ups.map((id) => this._upKey(id))]);
@@ -4778,8 +4804,8 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
       // Wer eine Höhe anfahren kann, lässt sich wie eine Lampe wischen. Tore nie, das wäre zu leicht aus Versehen passiert.
       const at = this._s(id).attributes.current_position;
       if (!this._config.hide_cover_position && !this._isGate(id) && !this._asks(id) && this._ok(id) && this._can(id, 4) && at != null) {
-        const wish = this._pending.get(id), pct = Math.round(wish ?? at);
-        return this._ctl(id, "dimmed", "blind", short, wish == null ? this._coverText(id) : this._dimText(id, wish), buttons, false, `<i class="track"><i class="fill blue" style="transform:translateX(${pct - 100}%)"></i></i>`).replace("<div ", `<div data-dim="${pct}" data-e="${esc(id)}" data-v="${esc(id)}" `);
+        const ziel = this._nZiel(id), pct = Math.round(ziel?.v ?? at);
+        return this._ctl(id, "dimmed", "blind", short, this._coverText(id), buttons, false, `<i class="track"><i class="fill blue" style="transform:translateX(${pct - 100}%)"></i>${ziel ? `<i class="n-ist" style="left:${Math.round(at)}%"></i>` : ""}</i>`).replace("<div ", `<div data-dim="${pct}" data-e="${esc(id)}" data-v="${esc(id)}" `);
       }
       return this._ctl(id, armed ? "orange" : this._isOpen(id) ? "blue" : "", "blind", short, armed ? tr("Nochmal tippen") : this._coverText(id), buttons);
     }
@@ -6459,7 +6485,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
       this._popup = null; if (this._dlg.open) this._dlg.close();
     }
     // HA zeigt Fehler selbst an. Hier springt nur die Anzeige auf den echten Zustand zurück.
-    _call(d, s, data) { Promise.resolve(this._hass.callService(d, s, data)).catch(() => { for (const id of list(data.entity_id)) { this._forget(id); this._pending.delete(id); } this._schedule(); }); }
+    _call(d, s, data) { Promise.resolve(this._hass.callService(d, s, data)).catch(() => { for (const id of list(data.entity_id)) { this._forget(id); this._pending.delete(id); this._ziele.delete(id); } this._schedule(); }); }
     _info(entityId) { if (this._neu()) this._nPlatz(); this._closePopup(true); this.dispatchEvent(new CustomEvent("hass-more-info", { bubbles: true, composed: true, detail: { entityId } })); }
     // Tore und Startknöpfe lassen sich nicht zurücknehmen: zweites Tippen bestätigt.
     _confirmed(id) {
@@ -6514,7 +6540,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
         case "bell": this._bell = this._bellOn() ? "off" : "on"; try { localStorage.setItem("raum-dashboard:klingel", this._bell); } catch { /* Speicher gesperrt */ } this._ringWarm(); this._tipCheck(true); this._render(); break;
         case "tiptest": this._tips.set("test", { ic: "washer", tone: "green", title: tr("{0} ist fertig", tr("Die Waschmaschine")), text: tr("Nur ein Test") }); this._tipPut(); this._ping("done"); break;
         case "door": if (this._ok(v) && this._doors.get(v) !== "busy" && ((this._config.door_direct && !this._asks(v)) || this._confirmed(`door:${v}`))) this._openDoor(v); break;
-        case "tipok": if (v === "mute") this._muteOk = true; this._tipOk(v); break;
+        case "tipok": if (v === "mute") this._muteOk = true; this._tipHaken(b, () => this._tipOk(v)); break;
         case "tipgo": { const go = this._tips.get(v)?.go; this._tipOk(v); if (go) { this._edit = false; this._popup = { kind: go }; this._dlg.replaceChildren(); this._render(); } break; }
         case "warntest": this._ping("warn", 1); break;
         case "belltest": this._ringStart(this._bells[0], true); break;
@@ -6553,7 +6579,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
           break;
         case "robot": this._robotDo(v, x); break;
         case "car": this._carDo(v, x); break;
-        case "cover": if (x === "stop_cover" || !(this._isGate(v) || this._asks(v)) || this._confirmed(v)) this._call("cover", x, { entity_id: v }); break;
+        case "cover": if (x === "stop_cover" || !(this._isGate(v) || this._asks(v)) || this._confirmed(v)) { this._zielWeg([v]); this._call("cover", x, { entity_id: v }); } break;
         case "temp": this._setTemp(v, Number(x)); break;
         case "lightsoff": if (v === "*" && this._neu()) { this._root.classList.add("welle"); setTimeout(() => this._root.classList.remove("welle"), 2200); } this._lightsOff(v, scope); break;
         // Im ganzen Haus könnte jemand schlafen: zweites Tippen bestätigt.
@@ -6579,7 +6605,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
       if (d === "media_player") return this._volume(id, pct, delay);
       if (["cover", "fan", "humidifier"].includes(d)) {
         const v = this._dimFit(id, pct);
-        if (d === "cover") return this._hold(id, v, delay, () => this._call(d, "set_cover_position", { entity_id: id, position: v }));
+        if (d === "cover") return this._zielSetzen(id, v, delay);
         this._expect([id], d === "humidifier" || v > 0);
         return this._hold(id, v, delay, () => {
           if (d === "fan") return this._call(d, "set_percentage", { entity_id: id, percentage: v });
@@ -6817,12 +6843,31 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
       z.los = !!los;
     }
     // --- Rollläden. Solange einer fährt, wird aus dem gedrückten Pfeil ein Stoppknopf.
-    _nPos(id) { const p = this._pending.get(id) ?? this._s(id).attributes.current_position; return p ?? (this._isOpen(id) ? 100 : 0); }
+    _nPos(id) { const p = this._s(id).attributes.current_position; return p ?? (this._isOpen(id) ? 100 : 0); }
+    // Angefahrene Höhe: Der Regler bleibt auf dem Ziel, bis der Rollladen dort ist, anhält oder umgelenkt wird. Bild und Text zeigen die echte Stellung.
+    _zielSetzen(id, v, delay) {
+      const p = this._s(id).attributes.current_position; this._timers ??= new Map(); clearTimeout(this._timers.get(id)); this._pending.delete(id); this._faehrt.delete(id);
+      this._ziele.set(id, { v, x: p == null || v >= p ? "open" : "close", t: Date.now() + delay, von: p, p, tp: 0, fuhr: false }); this._render();
+      this._timers.set(id, setTimeout(() => this._call("cover", "set_cover_position", { entity_id: id, position: v }), delay));
+      for (const t of [1600, 4200, 60500]) setTimeout(() => this._schedule(), delay + t);
+    }
+    _zielWeg(ids) { for (const id of ids) if (this._ziele.delete(id)) clearTimeout(this._timers?.get(id)); }
+    _nZiel(id) {
+      const z = this._ziele.get(id); if (!z) return null;
+      const s = this._s(id), p = s?.attributes.current_position, los = { opening: "open", closing: "close" }[s?.state], alt = Date.now() - z.t;
+      if (los) z.fuhr = true;
+      if (p !== z.p) { z.p = p; z.tp = Date.now(); if (!los) setTimeout(() => this._schedule(), 12100); }
+      const da = p != null && Math.abs(p - z.v) <= 2 && !los, steht = z.fuhr && !los && alt > 1500, ruht = z.tp && !los && Date.now() - z.tp > 12000, anders = los && los !== z.x && alt > 4000;
+      if (!this._ok(id) || p == null || da || steht || ruht || anders || alt > 60000) { this._ziele.delete(id); return null; }
+      return z;
+    }
     _nFaehrt(id) {
-      const s = this._s(id), w = this._faehrt.get(id);
+      const s = this._s(id), w = this._faehrt.get(id), z = this._nZiel(id);
+      if (z && Date.now() - z.t < 1500) return z.x;
       if (w && Date.now() - w.t < 1500) return w.x; // gerade gedrückt, auch zum Umkehren: sofort zeigen
       if (s.state === "opening") return "open";
       if (s.state === "closing") return "close";
+      if (z) return z.x;
       if (!w) return "";
       const p = s.attributes.current_position;
       if (Date.now() - w.t > 60000 || (p != null && p === (w.x === "open" ? 100 : 0))) { this._faehrt.delete(id); return ""; }
@@ -6840,7 +6885,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     }
     // Stellung als Zahl: eine für alle, sonst von bis. Ohne gemeldete Stellung gibt es keine Zahl.
     _nRollZahl(ids) {
-      const ok = ids.filter((id) => this._ok(id)), los = ok.filter((id) => this._nFaehrt(id)), v = (los.length ? los : ok).map((id) => this._pending.get(id) ?? this._s(id).attributes.current_position);
+      const ok = ids.filter((id) => this._ok(id)), los = ok.filter((id) => this._nFaehrt(id)), v = (los.length ? los : ok).map((id) => this._s(id).attributes.current_position);
       if (!v.length || v.some((p) => p == null)) return null;
       const lo = Math.round(Math.min(...v)), hi = Math.round(Math.max(...v));
       return [lo === hi ? percent(lo) : `${lo}–${percent(hi)}`, los.length ? (this._nFaehrt(los[0]) === "open" ? "Öffnet" : "Schließt") : hi ? "Offen" : "Zu", lo !== hi];
@@ -6848,7 +6893,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     _nRollHtml(ids) {
       const z = this._nRollZahl(ids);
       if (this._bunt() && z) return `<span class="b-pz"><b>${esc(z[0])}</b><small>${tr(z[1])}</small></span>`;
-      return esc(this._nFahrText(ids) || (z?.[2] ? tr("{0} offen", z[0]) : this._nRollText(ids)));
+      return esc(this._nFahrText(ids) || (z?.[2] ? z[0] : this._nRollText(ids)));
     }
     _nRollText(ids) {
       if (ids.length === 1) { const f = this._nFahrText(ids); if (f) return f; }
@@ -6859,21 +6904,21 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     }
     _nViewRoll(id) {
       const s = this._s(id); if (!s) return this._sheet("roll", [this._name(id), "blind"], "");
-      const p = Math.round(this._nPos(id)), set = this._can(id, 4) && !this._isGate(id) && !this._asks(id) && !this._config.hide_cover_position, x = this._nFaehrt(id);
-      return this._sheet(`roll-${id}`, [this._name(id), "blind"], `<div class="s-rg" data-k="p">${this._nFen(id, 1)}<p class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</p></div>${set ? `<h3>${tr("Wie weit offen?")}</h3><div class="n-gr pad" data-k="h"><label class="n-vr" style="--v:${p}%">${icon("blind")}<span>${tr("Höhe")}</span><input type="range" min="0" max="100" step="5" data-s="cov" data-v="${esc(id)}" value="${p}" aria-label="${tr("Höhe")}" ${this._ok(id) ? "" : "disabled"}><b>${percent(p)}</b></label><div class="n-seg">${[25, 50, 75].map((v) => `<button ${this._nAt("n-pos", id, v)} aria-pressed="${p === v}">${percent(v)}</button>`).join("")}</div></div>` : ""}
+      const x = this._nFaehrt(id), ziel = this._nZiel(id), ist = Math.round(this._nPos(id)), p = Math.round(ziel?.v ?? ist), set = this._can(id, 4) && !this._isGate(id) && !this._asks(id) && !this._config.hide_cover_position;
+      return this._sheet(`roll-${id}`, [this._name(id), "blind"], `<div class="s-rg" data-k="p">${this._nFen(id, 1)}<p class="${this._armed === id ? "off" : ""}">${esc(this._armed === id ? tr("Nochmal tippen") : this._nRollText([id]))}</p></div>${set ? `<h3>${tr("Wie weit offen?")}</h3><div class="n-gr pad" data-k="h"><label class="n-vr" style="--v:${p}%">${icon("blind")}<span>${tr("Höhe")}</span><input type="range" min="0" max="100" step="5" data-s="cov" data-v="${esc(id)}" value="${p}" aria-label="${tr("Höhe")}" ${this._ok(id) ? "" : "disabled"}><b>${percent(p)}</b>${ziel ? `<i class="n-ist" style="left:${ist}%"></i>` : ""}</label><div class="n-seg">${[25, 50, 75].map((v) => `<button ${this._nAt("n-pos", id, v)} aria-pressed="${p === v}">${percent(v)}</button>`).join("")}</div></div>` : ""}
         <div class="n-zw" data-k="z">${this._nBt(this._nAt("n-cov", id, "open") + ' data-kind="covers"', "auf", tr("Öffnen"), x === "open" ? "an" : "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "stop") + ' data-kind="covers"', "stop", tr("Anhalten"), "", !this._ok(id))}${this._nBt(this._nAt("n-cov", id, "close") + ' data-kind="covers"', "zu", tr("Schließen"), x === "close" ? "an" : "", !this._ok(id))}</div>${this._nMehr(id)}`);
     }
     // Beim Schließen für das ganze Haus bleiben Räume mit offenem Fenster offen, sonst sperrt man jemanden aus oder den Laden klemmt es ein.
     _nFahr(kind, key, x) {
       const one = key.includes(".");
       let ids = this._nIds(kind, key).filter((id) => this._ok(id) && (one || !this._asks(id)));
-      if (x === "stop") { for (const id of ids) this._faehrt.delete(id); this._render(); if (ids.length) this._call("cover", "stop_cover", { entity_id: ids }); return; }
+      if (x === "stop") { this._zielWeg(ids); for (const id of ids) this._faehrt.delete(id); this._render(); if (ids.length) this._call("cover", "stop_cover", { entity_id: ids }); return; }
       if (one && (this._isGate(key) || this._asks(key)) && !this._confirmed(key)) return;
       if (key === "*" && x === "close") {
         const stay = this._index.all.filter((r) => r.covers.some((id) => ids.includes(id) && this._isOpen(id)) && r.windows.some((id) => this._on(id)));
         if (stay.length) { ids = ids.filter((id) => !stay.some((r) => r.covers.includes(id))); this._toast(tr("Bleibt offen, weil ein Fenster offen ist: {0}", stay.map((r) => r.name).join(", "))); }
       }
-      if (!ids.length) return;
+      if (!ids.length) return; this._zielWeg(ids);
       for (const id of ids) if (this._s(id).attributes.current_position !== (x === "open" ? 100 : 0)) this._faehrt.set(id, { x, t: Date.now() });
       this._render(); for (const t of [1600, 60500]) setTimeout(() => this._schedule(), t);
       this._call("cover", `${x}_cover`, { entity_id: ids });
@@ -7345,6 +7390,8 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     }
     _nNach() {
       this.shadowRoot.querySelectorAll(".n-ls").forEach((e) => { const w = e.clientWidth, h = e.clientHeight, g = Math.max(h, (Number(e.dataset.dim) * w) / 100) - 13, eng = [...e.firstElementChild.querySelectorAll("em,b")].some((c) => g > c.offsetLeft - 8 && g < c.offsetLeft + c.offsetWidth + 5); e.classList.toggle("eng", g > 8 && eng); });
+      // Passt ein Raumname knapp nicht, wird er etwas kleiner statt abgeschnitten.
+      const h3 = [...this._root.querySelectorAll(".s-raum .o h3")]; for (const e of h3) e.classList.remove("lang"); const zu = h3.filter((e) => e.scrollWidth > e.clientWidth); for (const e of zu) e.classList.add("lang");
       if (Date.now() - (this._slideAt || 0) > 1500) for (const el of this.shadowRoot.querySelectorAll('input[data-s="vol"],input[data-s="cov"],input[data-s="kl"]')) el.value = el.getAttribute("value");
       this._nSky(); this._nKamPut();
       // Wird das Fenster breiter oder schmaler, passt sich die Zahl der Termine und Spalten an.
@@ -7548,7 +7595,7 @@ dialog.klass.neu:not(.idle){border-radius:28px;--gut:48,209,88;--s-schalt:#30d15
     }
     _nRollZeile(id, name) { return `<div class="s-roll" data-k="${esc(id)}"><button class="s-fbt" ${this._nPop("n-roll", id)} aria-label="${esc(this._name(id))}">${this._nFen(id)}</button><span>${name ? `<b>${esc(name)}</b>` : ""}<span class="${this._armed === id ? "off" : ""}">${this._armed === id ? tr("Nochmal tippen") : this._nRollHtml([id])}</span></span><div class="s-pf">${this._nPfeile("covers", id, this._name(id))}</div></div>`; }
     _nRollGross(id, r, eins) {
-      const n = this._name(id, r).replace(/^Roll?l?laden\s+(?=\S)/i, ""), halb = this._can(id, 4) && !this._asks(id) && !this._config.hide_cover_position, p = Math.round(this._nPos(id));
+      const n = this._name(id, r).replace(/^Roll?l?laden\s+(?=\S)/i, ""), halb = this._can(id, 4) && !this._asks(id) && !this._config.hide_cover_position, p = Math.round(this._nZiel(id)?.v ?? this._nPos(id));
       return `<article class="s-karte s-fk ${eins ? "eins" : ""}" data-k="${esc(id)}"><button class="s-fbt" ${this._nPop("n-roll", id)} aria-label="${esc(n)}">${this._nFen(id, 1)}</button><div class="z"><div><b>${esc(eins ? tr("Rollladen") : n)}</b><small class="${this._armed === id ? "off" : ""}">${this._armed === id ? tr("Nochmal tippen") : this._nRollHtml([id])}</small></div><div class="s-pf">${this._nPfeile("covers", id, n)}</div>${eins && halb ? `<button class="s-pille halb" ${this._nAt("n-pos", id, 50)} ${p === 50 || !this._ok(id) ? "disabled" : ""}>${tr("Halb")}</button>` : ""}</div></article>`;
     }
     // --- Fenster und Türen gezeichnet
